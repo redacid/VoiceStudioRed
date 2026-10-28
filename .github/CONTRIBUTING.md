@@ -308,6 +308,10 @@ starting their short test deadline, and join released workers during cleanup.
 Cover delayed startup separately so runner scheduling does not masquerade as a
 native-call timeout or leak work into later tests.
 
+Shared React tests await `cleanupReact()` before resetting persistence and
+disposing JSDOM. Keep deferred focus restoration in that same realm; advance
+only the current fake-timer tick rather than flushing unrelated future timers.
+
 ```bash
 # Run what CI runs: backend suites and the Electron job
 make test                      # = make test-backend test-electron
