@@ -53,6 +53,7 @@ afterEach(() => {
   state.packaged = false;
   state.checkout = true;
   vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
 });
 it.each(['darwin', 'win32', 'linux'] as const)(
   'leaves China downloads eligible for automatic failover on %s',
