@@ -5,3 +5,8 @@ declare const __DISTRIBUTION_TARGET__: string;
 declare const __UPDATER_DISABLED__: boolean;
 declare const __CLOUD_ACCOUNTS__: boolean;
 declare const __CLOUD_CLIENT_ID__: string;
+
+declare module '*.lock?raw' {
+  const content: string;
+  export default content;
+}
