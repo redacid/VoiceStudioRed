@@ -2221,7 +2221,7 @@
     "port_in_use_short": "Port {{port}} ist belegt",
     "proxy_bypass_help": "Beende VoiceStudioRed vollständig, setze HTTP_PROXY/HTTPS_PROXY auf deine Proxy-URL und NO_PROXY auf die ausgenommenen Hosts in einem Terminal und starte VoiceStudioRed von dort. Ein erneuter Versuch in der laufenden App lädt keine neuen Umgebungsvariablen.",
     "hint_spawn_blocked": "Dein Betriebssystem oder deine Sicherheitssoftware hat den Start der lokalen Engine verweigert. Füge den Runtime-Ordner von VoiceStudioRed zu den Ausnahmen deines Virenscanners hinzu (Windows: Windows-Sicherheit → Viren- & Bedrohungsschutz → Einstellungen verwalten → Ausschlüsse), stelle sicher, dass er nicht in einem Cloud-synchronisierten Ordner wie OneDrive liegt, und versuche es dann erneut.",
-    "hint_smart_app_control": "Die intelligente App-Steuerung von Windows (Smart App Control) hat die lokale Engine blockiert. Sie kennt keine Ausnahmen für einzelne Apps, daher hilft ein Virenscanner-Ausschluss nicht. Schalte sie unter Windows-Sicherheit → App- und Browsersteuerung → Einstellungen für die intelligente App-Steuerung aus (Windows kann sie ohne Zurücksetzen nicht wieder einschalten) oder verbinde VoiceStudioRed mit einer Engine auf einem anderen Computer und versuche es erneut.",
+    "hint_smart_app_control": "Die intelligente App-Steuerung von Windows (Smart App Control) hat die lokale Engine blockiert. Sie kennt keine Ausnahmen für einzelne Apps, daher hilft ein Virenscanner-Ausschluss nicht. Schalte sie unter Windows-Sicherheit → App- und Browsersteuerung → Einstellungen für die intelligente App-Steuerung aus oder verbinde VoiceStudio mit einer Engine auf einem anderen Computer und versuche es erneut.",
     "hint_slow_start": "Die Engine startete noch, als die Wartezeit ablief. Langsame Computer – besonders ohne dedizierte GPU – und der erste Start nach einer Installation (der Virenscanner prüft jede neue Datei) können mehrere Minuten brauchen. Schließe speicherhungrige Apps und versuche es erneut; spätere Starts sind deutlich schneller.",
     "hint_synced_folder": "Dieser Speicherort liegt in einem Cloud-synchronisierten Ordner (OneDrive, Dropbox, iCloud Drive, Google Drive). Nur-online-Platzhalter und Dateisperren zerstören die Python-Umgebung. Verschiebe VoiceStudioRed in einen normalen lokalen Ordner (z. B. C:\\VoiceStudioRed unter Windows oder ~/VoiceStudio unter macOS und Linux) und richte es erneut ein.",
     "cause_smart_app_control": "Die intelligente App-Steuerung von Windows hat die Engine blockiert",
@@ -2239,7 +2239,22 @@
     "pill_recovering": "Erholt sich",
     "pill_failed": "Fehlgeschlagen",
     "pill_repeats": "{{count}}× in Folge",
-    "offline_bar": "Engine ausgelastet, Verbindung wird automatisch wiederhergestellt"
+    "offline_bar": "Engine ausgelastet, Verbindung wird automatisch wiederhergestellt",
+    "setup_smart_app_control": "Windows Smart App Control ist aktiv und blockiert die lokale Engine möglicherweise nach dem Download. Es gibt keine Ausnahmen pro App. Sie können es unter Windows-Sicherheit → App- und Browsersteuerung ausschalten, eine Engine auf einem anderen Computer verbinden, die Engine in WSL oder Docker ausführen oder trotzdem installieren.",
+    "fix_docs": "So beheben Sie das",
+    "cause_illegal_instruction": "Die Engine stoppte bei einem Befehl, den dieser Computer nicht ausführen konnte",
+    "hint_download": "Versuchen Sie es erneut, um fortzufahren. Bricht er weiter ab, nutzen Sie ein anderes Netzwerk, schalten Sie Ihr VPN aus oder wählen Sie eine andere Download-Region.",
+    "hint_noexec": "Dieses Laufwerk ist mit noexec eingebunden. Wählen Sie einen Ordner auf einem anderen Laufwerk oder binden Sie es ohne noexec neu ein und versuchen Sie es erneut.",
+    "hint_gatekeeper": "Entfernen Sie die Quarantäne mit xattr -cr von der VoiceStudio-App und ihrem Runtime-Ordner und öffnen Sie die App erneut.",
+    "hint_smart_app_control_local": "Sie können die Engine auf diesem PC auch in WSL oder Docker ausführen.",
+    "cause_antivirus": "Ihr Virenschutz hat eine Datei der Engine blockiert",
+    "hint_antivirus": "Stellen Sie die Datei aus der Quarantäne wieder her, nehmen Sie den Runtime-Ordner von VoiceStudio in die Ausnahmen auf und versuchen Sie es erneut.",
+    "cause_gatekeeper": "macOS hat die Engine unter Quarantäne gestellt",
+    "cause_download": "Der Download wurde vor Abschluss der Einrichtung abgebrochen",
+    "hint_illegal_instruction": "Dem Prozessor fehlt möglicherweise eine Funktion, die die Bibliotheken der Engine benötigen. Kopieren Sie die Diagnosedaten und fügen Sie sie mit Ihrem Prozessormodell einem Bericht bei.",
+    "cause_noexec": "Der Engine-Ordner erlaubt keine Programmausführung",
+    "cause_app_control_policy": "Eine Windows-Anwendungssteuerungsrichtlinie hat die Engine blockiert",
+    "hint_app_control_policy": "Bitten Sie auf einem Arbeitscomputer Ihre IT, den Runtime-Ordner von VoiceStudio zuzulassen. Antivirus-Ausnahmen ändern diese Richtlinie nicht."
   },
   "bootstrap": {
     "checking": "Umgebung wird überprüft…",
@@ -2459,7 +2474,8 @@
     "learn_more": "Was genau wird gesendet?",
     "yes": "Ja, anonyme Statistiken teilen",
     "no": "Nein, danke",
-    "dismiss": "Schließen (Analytik bleibt aus)"
+    "dismiss": "Schließen (Analytik bleibt aus)",
+    "setup_note": "Dazu gehören Einrichtungsfortschritt und Fehlercodes, die uns zeigen, warum Installationen scheitern."
   },
   "account": {
     "title": "VoiceStudioRed-Konto",
@@ -2659,7 +2675,10 @@
     "sent_logs": "Letzte Engine-Logzeilen, ohne Ihren Home-Ordner-Pfad und Tokens",
     "sent_pages": "Namen zuletzt besuchter Seiten",
     "not_sent": "Nie gesendet: Ihr Audio, Text oder Stimmen. Dateinamen können in Logs oder Ihrer Beschreibung vorkommen – prüfen Sie daher die GitHub-Vorschau vor dem Absenden.",
-    "submit": "GitHub-Issue öffnen"
+    "submit": "GitHub-Issue öffnen",
+    "save_diagnostics": "Vollständige Diagnose zum Anhängen speichern",
+    "sent_install_failure": "Details zum Installationsfehler: Name des fehlgeschlagenen Programms, Sicherheitsstatus, Namen blockierter Dateien und Virenschutzprodukte",
+    "save_diagnostics_failed": "Die Diagnose konnte nicht gespeichert werden. Wählen Sie einen anderen Ordner oder senden Sie den Bericht ohne sie."
   },
   "crash": {
     "notice_unclean": "Die vorherige Sitzung wurde vor {{ago}} nicht sauber beendet. Das ist oft harmlos — Ruhezustand, erzwungenes Beenden oder eine gestoppte VM/Container.",

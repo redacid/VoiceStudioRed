@@ -2223,7 +2223,7 @@
     "port_in_use_short": "El puerto {{port}} está en uso",
     "proxy_bypass_help": "Cierra VoiceStudioRed por completo, configura HTTP_PROXY/HTTPS_PROXY con la URL del proxy y NO_PROXY con los hosts excluidos en una terminal y abre VoiceStudioRed desde ella. Reintentar en la aplicación actual no carga las nuevas variables de entorno.",
     "hint_spawn_blocked": "Tu sistema operativo o tu software de seguridad se negó a iniciar el motor local. Añade la carpeta del entorno de ejecución de VoiceStudioRed a las exclusiones de tu antivirus (Windows: Seguridad de Windows → Protección antivirus y contra amenazas → Administrar la configuración → Exclusiones), asegúrate de que no esté dentro de una carpeta sincronizada en la nube como OneDrive y vuelve a intentarlo.",
-    "hint_smart_app_control": "El Control inteligente de aplicaciones de Windows bloqueó el motor local. No admite excepciones por aplicación, así que una exclusión del antivirus no sirve. Desactívalo en Seguridad de Windows → Control de aplicaciones y navegador → Configuración del Control inteligente de aplicaciones (Windows no puede volver a activarlo sin restablecer), o conecta VoiceStudioRed a un motor que se ejecute en otro equipo y vuelve a intentarlo.",
+    "hint_smart_app_control": "El Control inteligente de aplicaciones de Windows bloqueó el motor local. No admite excepciones por aplicación, así que una exclusión del antivirus no sirve. Desactívalo en Seguridad de Windows → Control de aplicaciones y navegador → Configuración del Control inteligente de aplicaciones, o conecta VoiceStudio a un motor que se ejecute en otro equipo y vuelve a intentarlo.",
     "hint_slow_start": "El motor aún se estaba iniciando cuando se agotó la espera. Los equipos lentos, sobre todo los que no tienen una GPU dedicada, y el primer inicio tras una instalación (el antivirus analiza cada archivo nuevo) pueden tardar varios minutos. Cierra las aplicaciones que consumen mucha memoria y vuelve a intentarlo; los siguientes inicios son mucho más rápidos.",
     "hint_synced_folder": "Esta ubicación está dentro de una carpeta sincronizada en la nube (OneDrive, Dropbox, iCloud Drive, Google Drive). Los marcadores de solo en línea y el bloqueo de archivos dañan el entorno de Python. Mueve VoiceStudioRed a una carpeta local normal (por ejemplo, C:\\VoiceStudioRed en Windows o ~/VoiceStudio en macOS y Linux) y configúralo de nuevo.",
     "cause_smart_app_control": "El Control inteligente de aplicaciones de Windows bloqueó el motor",
@@ -2241,7 +2241,22 @@
     "pill_recovering": "Recuperando",
     "pill_failed": "Error",
     "pill_repeats": "{{count}} veces seguidas",
-    "offline_bar": "Motor ocupado, reconectando automáticamente"
+    "offline_bar": "Motor ocupado, reconectando automáticamente",
+    "cause_app_control_policy": "Una directiva de control de aplicaciones de Windows bloqueó el motor",
+    "hint_download": "Reintenta para continuar. Si sigue deteniéndose, prueba otra red, desactiva la VPN o elige otra región de descarga.",
+    "cause_noexec": "La carpeta del motor no permite ejecutar programas",
+    "cause_antivirus": "Tu antivirus bloqueó uno de los archivos del motor",
+    "cause_gatekeeper": "macOS puso el motor en cuarentena",
+    "hint_noexec": "Esta unidad está montada con noexec. Elige una carpeta en otra unidad o vuelve a montarla sin noexec, y reintenta.",
+    "hint_illegal_instruction": "Puede que al procesador le falte una función que necesitan las bibliotecas del motor. Copia el diagnóstico e inclúyelo en un informe junto con el modelo de tu procesador.",
+    "fix_docs": "Cómo solucionarlo",
+    "hint_smart_app_control_local": "También puedes ejecutar el motor en WSL o Docker en este PC.",
+    "hint_gatekeeper": "Quita la marca de cuarentena con xattr -cr en la app VoiceStudio y su carpeta del entorno, y vuelve a abrir la app.",
+    "cause_download": "La descarga se detuvo antes de terminar la instalación",
+    "hint_antivirus": "Restaura el archivo desde la cuarentena del antivirus, añade la carpeta del entorno de VoiceStudio a sus exclusiones y vuelve a intentarlo.",
+    "setup_smart_app_control": "Control inteligente de aplicaciones de Windows está activado y puede bloquear el motor local tras la descarga. No admite excepciones por app. Puedes desactivarlo en Seguridad de Windows → Control de aplicaciones y navegador, conectarte a un motor en otro equipo, ejecutar el motor en WSL o Docker, o instalar de todos modos.",
+    "hint_app_control_policy": "En un equipo de trabajo, pide a tu equipo de TI que permita la carpeta del entorno de VoiceStudio. Las exclusiones del antivirus no cambian esta directiva.",
+    "cause_illegal_instruction": "El motor se detuvo en una instrucción que este equipo no pudo ejecutar"
   },
   "bootstrap": {
     "checking": "Comprobando el entorno…",
@@ -2461,7 +2476,8 @@
     "learn_more": "¿Qué se envía exactamente?",
     "yes": "Sí, compartir estadísticas anónimas",
     "no": "No, gracias",
-    "dismiss": "Descartar (la analítica sigue desactivada)"
+    "dismiss": "Descartar (la analítica sigue desactivada)",
+    "setup_note": "Esto incluye el progreso de la instalación y los códigos de error, que nos muestran por qué fallan las instalaciones."
   },
   "account": {
     "title": "Cuenta de VoiceStudioRed",
@@ -2661,7 +2677,10 @@
     "sent_logs": "Últimas líneas del registro del motor, sin la ruta de tu carpeta personal ni tokens",
     "sent_pages": "Nombres de las páginas visitadas recientemente",
     "not_sent": "Nunca se envía: tu audio, texto o voces. Los nombres de archivo pueden aparecer en los registros o en tu descripción, así que revisa la vista previa de GitHub antes de enviar.",
-    "submit": "Abrir incidencia en GitHub"
+    "submit": "Abrir incidencia en GitHub",
+    "save_diagnostics": "Guardar el diagnóstico completo para adjuntarlo",
+    "save_diagnostics_failed": "No se pudo guardar el diagnóstico. Prueba otra carpeta o envía el informe sin él.",
+    "sent_install_failure": "Detalles del fallo de instalación: nombre del programa que falló, estado de seguridad, nombres de archivos bloqueados y de antivirus"
   },
   "crash": {
     "notice_unclean": "La sesión anterior terminó sin un cierre limpio hace {{ago}}. Suele ser inofensivo: el equipo se suspendió, la app se cerró a la fuerza o se detuvo una VM/contenedor.",

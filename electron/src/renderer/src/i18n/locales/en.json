@@ -369,7 +369,7 @@
     "download_apple_silicon": "Download the Apple Silicon build",
     "proxy_bypass_help": "Fully quit VoiceStudioRed, set HTTP_PROXY/HTTPS_PROXY to your proxy URL and NO_PROXY to excluded hosts in a terminal, then launch VoiceStudioRed from that terminal. Retrying in the current app cannot load new environment variables.",
     "hint_spawn_blocked": "Your operating system or security software refused to launch the local engine. Add VoiceStudioRed’s runtime folder to your antivirus exclusions (Windows: Windows Security → Virus & threat protection → Manage settings → Exclusions), make sure it is not inside a cloud-synced folder such as OneDrive, then retry.",
-    "hint_smart_app_control": "Windows Smart App Control blocked the local engine. It has no per-app exceptions, so an antivirus exclusion will not help. Turn it off in Windows Security → App & browser control → Smart App Control settings (Windows cannot turn it back on without a reset), or connect VoiceStudioRed to an engine running on another computer, then retry.",
+    "hint_smart_app_control": "Windows Smart App Control blocked the local engine. It has no per-app exceptions, so an antivirus exclusion will not help. Turn it off in Windows Security → App & browser control → Smart App Control settings, or connect VoiceStudio to an engine running on another computer, then retry.",
     "hint_slow_start": "The engine was still starting when the wait ran out. Slow computers — especially ones without a dedicated GPU — and the first launch after an install (antivirus scans every new file) can need several minutes. Close memory-heavy apps and retry; later starts are much faster.",
     "hint_synced_folder": "This location is inside a cloud-synced folder (OneDrive, Dropbox, iCloud Drive, Google Drive). Online-only placeholders and file locking break the Python environment. Move VoiceStudioRed to a plain local folder (for example C:\\VoiceStudioRed on Windows or ~/VoiceStudio on macOS and Linux) and set it up again.",
     "cause_smart_app_control": "Windows Smart App Control blocked the engine",
@@ -387,7 +387,22 @@
     "pill_recovering": "Recovering",
     "pill_failed": "Failed",
     "pill_repeats": "{{count}} times in a row",
-    "offline_bar": "Engine busy, reconnecting automatically"
+    "offline_bar": "Engine busy, reconnecting automatically",
+    "fix_docs": "How to fix this",
+    "setup_smart_app_control": "Windows Smart App Control is on and may block the local engine after it downloads. It has no per-app exceptions. You can turn it off in Windows Security → App & browser control, connect to an engine on another computer, run the engine in WSL or Docker, or install anyway.",
+    "cause_app_control_policy": "A Windows application control policy blocked the engine",
+    "cause_antivirus": "Your antivirus blocked one of the engine’s files",
+    "cause_gatekeeper": "macOS quarantined the engine",
+    "hint_illegal_instruction": "The processor may lack a feature the engine’s libraries need. Copy the diagnostics and include them, with your processor model, in a report.",
+    "hint_app_control_policy": "On a work computer, ask your IT team to allow VoiceStudio’s runtime folder. Antivirus exclusions do not change this policy.",
+    "cause_illegal_instruction": "The engine stopped on an instruction this computer could not run",
+    "hint_antivirus": "Restore the file from your antivirus quarantine, add VoiceStudio’s runtime folder to its exclusions, then retry.",
+    "hint_smart_app_control_local": "You can also run the engine in WSL or Docker on this PC.",
+    "hint_download": "Retry to continue. If it keeps stopping, try another network, turn off your VPN or choose a different download region.",
+    "cause_noexec": "The engine folder does not allow running programs",
+    "hint_gatekeeper": "Clear the quarantine flag with xattr -cr on the VoiceStudio app and its runtime folder, then reopen the app.",
+    "hint_noexec": "This drive is mounted with noexec. Choose a folder on another drive, or remount this one without noexec, then retry.",
+    "cause_download": "The download stopped before setup finished"
   },
   "engines": {
     "selectCpuFallback": "{{engine}}: running on CPU — {{reason}}",
@@ -2540,7 +2555,8 @@
     "learn_more": "What exactly is sent?",
     "yes": "Yes, share anonymous stats",
     "no": "No thanks",
-    "dismiss": "Dismiss (keeps analytics off)"
+    "dismiss": "Dismiss (keeps analytics off)",
+    "setup_note": "This includes setup progress and failure codes, which show us why installs fail."
   },
   "account": {
     "title": "VoiceStudioRed account",
@@ -2740,7 +2756,10 @@
     "sent_logs": "Recent engine log lines, with your home folder path and tokens removed",
     "sent_pages": "Names of recently visited pages",
     "not_sent": "Never sent: your audio, text or voices. File names can appear in logs or your description, so review the GitHub preview before submitting.",
-    "submit": "Open GitHub issue"
+    "submit": "Open GitHub issue",
+    "sent_install_failure": "Install failure details: failed program name, security state, blocked file names and antivirus names",
+    "save_diagnostics_failed": "Could not save the diagnostics. Try another folder, or send the report without them.",
+    "save_diagnostics": "Save full diagnostics to attach"
   },
   "crash": {
     "notice": "The voice backend crashed ({{exit}}) {{ago}} ago and is being restarted automatically.",

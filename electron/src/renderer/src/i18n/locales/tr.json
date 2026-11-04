@@ -2221,7 +2221,7 @@
     "port_in_use_short": "{{port}} bağlantı noktası kullanımda",
     "proxy_bypass_help": "VoiceStudioRed’yu tamamen kapatın, terminalde HTTP_PROXY/HTTPS_PROXY değerini proxy URL’sine ve NO_PROXY değerini hariç tutulacak sunuculara ayarlayın, ardından VoiceStudioRed’yu o terminalden başlatın. Açık uygulamada yeniden denemek yeni ortam değişkenlerini yüklemez.",
     "hint_spawn_blocked": "İşletim sisteminiz veya güvenlik yazılımınız yerel motorun başlatılmasını reddetti. VoiceStudioRed çalışma zamanı klasörünü antivirüs dışlamalarınıza ekleyin (Windows: Windows Güvenliği → Virüs ve tehdit koruması → Ayarları yönet → Dışlamalar), klasörün OneDrive gibi bulutla eşitlenen bir klasörde olmadığından emin olun ve yeniden deneyin.",
-    "hint_smart_app_control": "Windows Akıllı Uygulama Denetimi yerel motoru engelledi. Uygulama başına istisna tanımıyor, bu yüzden antivirüs dışlaması işe yaramaz. Windows Güvenliği → Uygulama ve tarayıcı denetimi → Akıllı Uygulama Denetimi ayarları bölümünden kapatın (Windows sıfırlanmadan tekrar açamaz) ya da VoiceStudioRed’yu başka bir bilgisayarda çalışan bir motora bağlayıp yeniden deneyin.",
+    "hint_smart_app_control": "Windows Akıllı Uygulama Denetimi yerel motoru engelledi. Uygulama başına istisna tanımıyor, bu yüzden antivirüs dışlaması işe yaramaz. Windows Güvenliği → Uygulama ve tarayıcı denetimi → Akıllı Uygulama Denetimi ayarları bölümünden kapatın ya da VoiceStudio’yu başka bir bilgisayarda çalışan bir motora bağlayıp yeniden deneyin.",
     "hint_slow_start": "Bekleme süresi dolduğunda motor hâlâ başlıyordu. Yavaş bilgisayarlar, özellikle ayrı ekran kartı olmayanlar, ve bir kurulumdan sonraki ilk başlatma (antivirüs her yeni dosyayı tarar) birkaç dakika sürebilir. Çok bellek kullanan uygulamaları kapatıp yeniden deneyin; sonraki başlatmalar çok daha hızlıdır.",
     "hint_synced_folder": "Bu konum, bulutla eşitlenen bir klasörde (OneDrive, Dropbox, iCloud Drive, Google Drive). Yalnızca çevrimiçi yer tutucular ve dosya kilitleme Python ortamını bozar. VoiceStudioRed'yu normal bir yerel klasöre (örneğin Windows'ta C:\\VoiceStudioRed, macOS ve Linux'ta ~/VoiceStudio) taşıyın ve yeniden kurun.",
     "cause_smart_app_control": "Windows Akıllı Uygulama Denetimi altyapıyı engelledi",
@@ -2239,7 +2239,22 @@
     "pill_recovering": "Toparlanıyor",
     "pill_failed": "Başarısız",
     "pill_repeats": "Art arda {{count}} kez",
-    "offline_bar": "Altyapı meşgul, otomatik olarak yeniden bağlanılıyor"
+    "offline_bar": "Altyapı meşgul, otomatik olarak yeniden bağlanılıyor",
+    "hint_download": "Devam etmek için yeniden deneyin. Durmaya devam ederse başka bir ağ deneyin, VPN’i kapatın veya farklı bir indirme bölgesi seçin.",
+    "hint_smart_app_control_local": "Motoru bu bilgisayarda WSL veya Docker içinde de çalıştırabilirsiniz.",
+    "hint_illegal_instruction": "İşlemcide motor kitaplıklarının gerektirdiği bir özellik eksik olabilir. Tanılama bilgilerini kopyalayıp işlemci modelinizle birlikte bir rapora ekleyin.",
+    "cause_noexec": "Motor klasörü program çalıştırmaya izin vermiyor",
+    "cause_download": "İndirme, kurulum bitmeden durdu",
+    "cause_illegal_instruction": "Motor, bu bilgisayarın çalıştıramadığı bir komutta durdu",
+    "hint_gatekeeper": "VoiceStudio uygulaması ve çalışma zamanı klasöründeki karantina işaretini xattr -cr ile kaldırın, ardından uygulamayı yeniden açın.",
+    "cause_gatekeeper": "macOS motoru karantinaya aldı",
+    "hint_antivirus": "Dosyayı antivirüs karantinasından geri yükleyin, VoiceStudio çalışma zamanı klasörünü istisnalara ekleyin ve yeniden deneyin.",
+    "cause_app_control_policy": "Bir Windows uygulama denetimi ilkesi motoru engelledi",
+    "cause_antivirus": "Antivirüsünüz motorun dosyalarından birini engelledi",
+    "hint_noexec": "Bu sürücü noexec ile bağlanmış. Başka bir sürücüde klasör seçin veya sürücüyü noexec olmadan yeniden bağlayıp tekrar deneyin.",
+    "fix_docs": "Nasıl düzeltilir",
+    "setup_smart_app_control": "Windows Akıllı Uygulama Denetimi açık ve yerel motoru indirildikten sonra engelleyebilir. Uygulama başına istisna yoktur. Windows Güvenliği → Uygulama ve tarayıcı denetimi bölümünden kapatabilir, başka bir bilgisayardaki motora bağlanabilir, motoru WSL veya Docker içinde çalıştırabilir ya da yine de yükleyebilirsiniz.",
+    "hint_app_control_policy": "İş bilgisayarında BT ekibinizden VoiceStudio çalışma zamanı klasörüne izin vermesini isteyin. Antivirüs istisnaları bu ilkeyi değiştirmez."
   },
   "bootstrap": {
     "checking": "Ortam kontrol ediliyor…",
@@ -2459,7 +2474,8 @@
     "learn_more": "Tam olarak ne gönderiliyor?",
     "yes": "Evet, anonim istatistikleri paylaş",
     "no": "Hayır, teşekkürler",
-    "dismiss": "Kapat (analitik kapalı kalır)"
+    "dismiss": "Kapat (analitik kapalı kalır)",
+    "setup_note": "Buna kurulum ilerlemesi ve hata kodları da dahildir; bunlar kurulumların neden başarısız olduğunu bize gösterir."
   },
   "account": {
     "title": "VoiceStudioRed hesabı",
@@ -2659,7 +2675,10 @@
     "sent_logs": "Ana klasör yolunuz ve belirteçler çıkarılmış son altyapı günlük satırları",
     "sent_pages": "Son ziyaret edilen sayfa adları",
     "not_sent": "Asla gönderilmez: sesiniz, metniniz veya seslendirmeleriniz. Dosya adları günlüklerde veya açıklamanızda yer alabilir; göndermeden önce GitHub önizlemesini kontrol edin.",
-    "submit": "GitHub sorunu aç"
+    "submit": "GitHub sorunu aç",
+    "save_diagnostics_failed": "Tanılama kaydedilemedi. Başka bir klasör deneyin veya raporu onsuz gönderin.",
+    "save_diagnostics": "Eklemek için tüm tanılamayı kaydet",
+    "sent_install_failure": "Kurulum hatası ayrıntıları: başarısız programın adı, güvenlik durumu, engellenen dosya ve antivirüs adları"
   },
   "crash": {
     "notice_unclean": "Önceki oturum {{ago}} önce düzgün kapanmadan sona erdi. Bu çoğu zaman zararsızdır — makine uykuya geçti, uygulama zorla kapatıldı veya bir VM/kapsayıcı durduruldu.",

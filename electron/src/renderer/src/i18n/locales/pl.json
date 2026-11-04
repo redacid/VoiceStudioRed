@@ -2245,7 +2245,7 @@
     "port_in_use_short": "Port {{port}} jest zajęty",
     "proxy_bypass_help": "Całkowicie zamknij VoiceStudioRed, ustaw w terminalu HTTP_PROXY/HTTPS_PROXY na adres proxy oraz NO_PROXY na wykluczone hosty, a następnie uruchom VoiceStudioRed z tego terminala. Ponowienie próby w działającej aplikacji nie wczytuje nowych zmiennych środowiskowych.",
     "hint_spawn_blocked": "System operacyjny lub oprogramowanie zabezpieczające odmówiło uruchomienia lokalnego silnika. Dodaj folder środowiska uruchomieniowego VoiceStudioRed do wyjątków programu antywirusowego (Windows: Zabezpieczenia Windows → Ochrona przed wirusami i zagrożeniami → Zarządzaj ustawieniami → Wykluczenia), upewnij się, że nie znajduje się w folderze synchronizowanym z chmurą, takim jak OneDrive, i spróbuj ponownie.",
-    "hint_smart_app_control": "Inteligentna kontrola aplikacji w systemie Windows zablokowała lokalny silnik. Nie ma wyjątków dla pojedynczych aplikacji, więc wykluczenie w programie antywirusowym nie pomoże. Wyłącz ją w Zabezpieczeniach Windows → Kontrola aplikacji i przeglądarki → Ustawienia inteligentnej kontroli aplikacji (bez resetu systemu nie da się jej ponownie włączyć) albo połącz VoiceStudioRed z silnikiem działającym na innym komputerze i spróbuj ponownie.",
+    "hint_smart_app_control": "Inteligentna kontrola aplikacji w systemie Windows zablokowała lokalny silnik. Nie ma wyjątków dla pojedynczych aplikacji, więc wykluczenie w programie antywirusowym nie pomoże. Wyłącz ją w Zabezpieczeniach Windows → Kontrola aplikacji i przeglądarki → Ustawienia inteligentnej kontroli aplikacji albo połącz VoiceStudio z silnikiem działającym na innym komputerze i spróbuj ponownie.",
     "hint_slow_start": "Silnik nadal się uruchamiał, gdy skończył się czas oczekiwania. Wolne komputery, zwłaszcza bez dedykowanej karty graficznej, oraz pierwsze uruchomienie po instalacji (antywirus skanuje każdy nowy plik) mogą potrzebować kilku minut. Zamknij aplikacje zajmujące dużo pamięci i spróbuj ponownie; kolejne uruchomienia są znacznie szybsze.",
     "hint_synced_folder": "Ta lokalizacja znajduje się w folderze synchronizowanym z chmurą (OneDrive, Dropbox, iCloud Drive, Google Drive). Symbole zastępcze tylko online i blokowanie plików psują środowisko Pythona. Przenieś VoiceStudioRed do zwykłego folderu lokalnego (na przykład C:\\VoiceStudioRed w systemie Windows lub ~/VoiceStudio w macOS i Linux) i skonfiguruj go ponownie.",
     "cause_smart_app_control": "Inteligentna kontrola aplikacji systemu Windows zablokowała silnik",
@@ -2263,7 +2263,22 @@
     "pill_recovering": "Odzyskiwanie",
     "pill_failed": "Niepowodzenie",
     "pill_repeats": "{{count}} razy z rzędu",
-    "offline_bar": "Silnik jest zajęty, trwa automatyczne ponowne łączenie"
+    "offline_bar": "Silnik jest zajęty, trwa automatyczne ponowne łączenie",
+    "cause_gatekeeper": "macOS objął silnik kwarantanną",
+    "fix_docs": "Jak to naprawić",
+    "cause_illegal_instruction": "Silnik zatrzymał się na instrukcji, której ten komputer nie mógł wykonać",
+    "hint_app_control_policy": "Na komputerze służbowym poproś dział IT o zezwolenie na folder środowiska VoiceStudio. Wykluczenia antywirusa nie zmieniają tej zasady.",
+    "hint_gatekeeper": "Usuń flagę kwarantanny poleceniem xattr -cr z aplikacji VoiceStudio i jej folderu środowiska, a potem otwórz aplikację ponownie.",
+    "hint_download": "Spróbuj ponownie, aby kontynuować. Jeśli nadal się zatrzymuje, użyj innej sieci, wyłącz VPN lub wybierz inny region pobierania.",
+    "hint_smart_app_control_local": "Możesz też uruchomić silnik w WSL lub Dockerze na tym komputerze.",
+    "hint_antivirus": "Przywróć plik z kwarantanny antywirusa, dodaj folder środowiska VoiceStudio do wykluczeń i spróbuj ponownie.",
+    "cause_noexec": "Folder silnika nie pozwala na uruchamianie programów",
+    "hint_noexec": "Ten dysk jest zamontowany z opcją noexec. Wybierz folder na innym dysku lub zamontuj go ponownie bez noexec i spróbuj jeszcze raz.",
+    "cause_download": "Pobieranie zatrzymało się przed końcem konfiguracji",
+    "cause_antivirus": "Antywirus zablokował jeden z plików silnika",
+    "cause_app_control_policy": "Zasada kontroli aplikacji systemu Windows zablokowała silnik",
+    "hint_illegal_instruction": "Procesorowi może brakować funkcji wymaganej przez biblioteki silnika. Skopiuj diagnostykę i dołącz ją do zgłoszenia wraz z modelem procesora.",
+    "setup_smart_app_control": "Inteligentne sterowanie aplikacjami systemu Windows jest włączone i może zablokować lokalny silnik po pobraniu. Nie ma wyjątków dla poszczególnych aplikacji. Możesz je wyłączyć w Zabezpieczenia Windows → Kontrola aplikacji i przeglądarki, połączyć się z silnikiem na innym komputerze, uruchomić silnik w WSL lub Dockerze albo mimo to zainstalować."
   },
   "bootstrap": {
     "checking": "Sprawdzanie środowiska…",
@@ -2483,7 +2498,8 @@
     "learn_more": "Co dokładnie jest wysyłane?",
     "yes": "Tak, udostępniaj anonimowe statystyki",
     "no": "Nie, dziękuję",
-    "dismiss": "Zamknij (analityka pozostaje wyłączona)"
+    "dismiss": "Zamknij (analityka pozostaje wyłączona)",
+    "setup_note": "Obejmuje to postęp konfiguracji i kody błędów, które pokazują nam, dlaczego instalacje się nie udają."
   },
   "account": {
     "title": "Konto VoiceStudioRed",
@@ -2683,7 +2699,10 @@
     "sent_logs": "Ostatnie wiersze dziennika silnika, bez ścieżki folderu domowego i tokenów",
     "sent_pages": "Nazwy ostatnio odwiedzonych stron",
     "not_sent": "Nigdy nie wysyłamy: dźwięku, tekstu ani głosów. Nazwy plików mogą pojawić się w dziennikach lub opisie, więc przed wysłaniem sprawdź podgląd na GitHubie.",
-    "submit": "Otwórz zgłoszenie na GitHubie"
+    "submit": "Otwórz zgłoszenie na GitHubie",
+    "save_diagnostics_failed": "Nie udało się zapisać diagnostyki. Wybierz inny folder lub wyślij zgłoszenie bez niej.",
+    "sent_install_failure": "Szczegóły błędu instalacji: nazwa programu, stan zabezpieczeń, nazwy zablokowanych plików i programów antywirusowych",
+    "save_diagnostics": "Zapisz pełną diagnostykę do załączenia"
   },
   "crash": {
     "notice_unclean": "Poprzednia sesja zakończyła się bez poprawnego zamknięcia {{ago}} temu. To często niegroźne — komputer uśpiono, wymuszono zamknięcie aplikacji albo zatrzymano VM/kontener.",

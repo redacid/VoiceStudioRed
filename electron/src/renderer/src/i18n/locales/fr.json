@@ -2223,7 +2223,7 @@
     "port_in_use_short": "Le port {{port}} est utilisé",
     "proxy_bypass_help": "Quittez complètement VoiceStudioRed, définissez HTTP_PROXY/HTTPS_PROXY avec l’URL du proxy et NO_PROXY avec les hôtes exclus dans un terminal, puis lancez VoiceStudioRed depuis ce terminal. Réessayer dans l’application ouverte ne charge pas les nouvelles variables d’environnement.",
     "hint_spawn_blocked": "Votre système d’exploitation ou votre logiciel de sécurité a refusé de lancer le moteur local. Ajoutez le dossier d’exécution de VoiceStudioRed aux exclusions de votre antivirus (Windows : Sécurité Windows → Protection contre les virus et menaces → Gérer les paramètres → Exclusions), vérifiez qu’il ne se trouve pas dans un dossier synchronisé dans le cloud comme OneDrive, puis réessayez.",
-    "hint_smart_app_control": "Le contrôle intelligent des applications de Windows a bloqué le moteur local. Il n’autorise aucune exception par application, donc une exclusion antivirus ne sert à rien. Désactivez-le dans Sécurité Windows → Contrôle des applications et du navigateur → Paramètres du contrôle intelligent des applications (Windows ne peut pas le réactiver sans réinitialisation), ou connectez VoiceStudioRed à un moteur exécuté sur un autre ordinateur, puis réessayez.",
+    "hint_smart_app_control": "Le contrôle intelligent des applications de Windows a bloqué le moteur local. Il n’autorise aucune exception par application, donc une exclusion antivirus ne sert à rien. Désactivez-le dans Sécurité Windows → Contrôle des applications et du navigateur → Paramètres du contrôle intelligent des applications, ou connectez VoiceStudio à un moteur exécuté sur un autre ordinateur, puis réessayez.",
     "hint_slow_start": "Le moteur était encore en cours de démarrage lorsque l’attente a expiré. Les ordinateurs lents, surtout sans GPU dédié, et le premier lancement après une installation (l’antivirus analyse chaque nouveau fichier) peuvent demander plusieurs minutes. Fermez les applications gourmandes en mémoire puis réessayez ; les démarrages suivants sont bien plus rapides.",
     "hint_synced_folder": "Cet emplacement se trouve dans un dossier synchronisé dans le cloud (OneDrive, Dropbox, iCloud Drive, Google Drive). Les espaces réservés en ligne uniquement et le verrouillage des fichiers cassent l’environnement Python. Déplacez VoiceStudioRed vers un dossier local ordinaire (par exemple C:\\VoiceStudioRed sous Windows ou ~/VoiceStudio sous macOS et Linux), puis configurez-le à nouveau.",
     "cause_smart_app_control": "Le contrôle intelligent des applications de Windows a bloqué le moteur",
@@ -2241,7 +2241,22 @@
     "pill_recovering": "Récupération",
     "pill_failed": "Échec",
     "pill_repeats": "{{count}} fois de suite",
-    "offline_bar": "Moteur occupé, reconnexion automatique"
+    "offline_bar": "Moteur occupé, reconnexion automatique",
+    "hint_antivirus": "Restaurez le fichier depuis la quarantaine de l’antivirus, ajoutez le dossier d’exécution de VoiceStudio à ses exclusions, puis réessayez.",
+    "cause_download": "Le téléchargement s’est arrêté avant la fin de l’installation",
+    "hint_smart_app_control_local": "Vous pouvez aussi exécuter le moteur dans WSL ou Docker sur ce PC.",
+    "cause_app_control_policy": "Une stratégie de contrôle des applications Windows a bloqué le moteur",
+    "cause_illegal_instruction": "Le moteur s’est arrêté sur une instruction que cet ordinateur n’a pas pu exécuter",
+    "cause_gatekeeper": "macOS a mis le moteur en quarantaine",
+    "setup_smart_app_control": "Le contrôle intelligent des applications de Windows est activé et peut bloquer le moteur local après son téléchargement. Il n’accepte aucune exception par application. Vous pouvez le désactiver dans Sécurité Windows → Contrôle des applications et du navigateur, vous connecter à un moteur sur un autre ordinateur, exécuter le moteur dans WSL ou Docker, ou installer quand même.",
+    "hint_noexec": "Ce lecteur est monté avec noexec. Choisissez un dossier sur un autre lecteur ou remontez-le sans noexec, puis réessayez.",
+    "hint_illegal_instruction": "Il manque peut-être au processeur une fonction requise par les bibliothèques du moteur. Copiez les diagnostics et joignez-les à un rapport avec le modèle de votre processeur.",
+    "hint_gatekeeper": "Retirez l’indicateur de quarantaine avec xattr -cr sur l’app VoiceStudio et son dossier d’exécution, puis rouvrez l’app.",
+    "cause_noexec": "Le dossier du moteur n’autorise pas l’exécution de programmes",
+    "cause_antivirus": "Votre antivirus a bloqué un fichier du moteur",
+    "hint_app_control_policy": "Sur un ordinateur professionnel, demandez à votre service informatique d’autoriser le dossier d’exécution de VoiceStudio. Les exclusions antivirus ne modifient pas cette stratégie.",
+    "fix_docs": "Comment résoudre ce problème",
+    "hint_download": "Réessayez pour continuer. S’il s’arrête encore, essayez un autre réseau, désactivez votre VPN ou choisissez une autre région de téléchargement."
   },
   "bootstrap": {
     "checking": "Vérification de l'environnement…",
@@ -2461,7 +2476,8 @@
     "learn_more": "Qu'est-ce qui est envoyé exactement ?",
     "yes": "Oui, partager des statistiques anonymes",
     "no": "Non merci",
-    "dismiss": "Fermer (l'analyse reste désactivée)"
+    "dismiss": "Fermer (l'analyse reste désactivée)",
+    "setup_note": "Cela inclut la progression de l’installation et les codes d’échec, qui nous montrent pourquoi les installations échouent."
   },
   "account": {
     "title": "Compte VoiceStudioRed",
@@ -2661,7 +2677,10 @@
     "sent_logs": "Dernières lignes du journal du moteur, sans le chemin de votre dossier personnel ni les jetons",
     "sent_pages": "Noms des pages visitées récemment",
     "not_sent": "Jamais envoyés : votre audio, vos textes ou vos voix. Des noms de fichiers peuvent figurer dans les journaux ou votre description : relisez l’aperçu GitHub avant d’envoyer.",
-    "submit": "Ouvrir un ticket GitHub"
+    "submit": "Ouvrir un ticket GitHub",
+    "save_diagnostics": "Enregistrer le diagnostic complet à joindre",
+    "save_diagnostics_failed": "Impossible d’enregistrer le diagnostic. Essayez un autre dossier ou envoyez le rapport sans lui.",
+    "sent_install_failure": "Détails de l’échec d’installation : nom du programme en échec, état de sécurité, noms des fichiers bloqués et des antivirus"
   },
   "crash": {
     "notice_unclean": "La session précédente s'est terminée sans arrêt propre il y a {{ago}}. C'est souvent bénin : mise en veille, fermeture forcée ou arrêt d'une VM/d'un conteneur.",

@@ -2221,7 +2221,7 @@
     "port_in_use_short": "Port {{port}} används",
     "proxy_bypass_help": "Avsluta VoiceStudioRed helt, ange proxyadressen i HTTP_PROXY/HTTPS_PROXY och undantagna värdar i NO_PROXY i en terminal och starta sedan VoiceStudioRed därifrån. Ett nytt försök i den öppna appen läser inte in nya miljövariabler.",
     "hint_spawn_blocked": "Operativsystemet eller säkerhetsprogramvaran vägrade starta den lokala motorn. Lägg till VoiceStudioReds körtidsmapp bland undantagen i ditt antivirusprogram (Windows: Windows-säkerhet → Virus- och hotskydd → Hantera inställningar → Undantag), kontrollera att den inte ligger i en molnsynkad mapp som OneDrive och försök igen.",
-    "hint_smart_app_control": "Windows Smart appkontroll blockerade den lokala motorn. Den saknar undantag per app, så ett undantag i antivirusprogrammet hjälper inte. Stäng av den i Windows-säkerhet → App- och webbläsarkontroll → Inställningar för Smart appkontroll (Windows kan inte slå på den igen utan en återställning), eller anslut VoiceStudioRed till en motor på en annan dator och försök igen.",
+    "hint_smart_app_control": "Windows Smart appkontroll blockerade den lokala motorn. Den saknar undantag per app, så ett undantag i antivirusprogrammet hjälper inte. Stäng av den i Windows-säkerhet → App- och webbläsarkontroll → Inställningar för Smart appkontroll, eller anslut VoiceStudio till en motor på en annan dator och försök igen.",
     "hint_slow_start": "Motorn höll fortfarande på att starta när väntetiden tog slut. Långsamma datorer, särskilt utan dedikerat grafikkort, och den första starten efter en installation (antivirusprogrammet skannar varje ny fil) kan ta flera minuter. Stäng minneskrävande appar och försök igen; senare starter går mycket snabbare.",
     "hint_synced_folder": "Den här platsen ligger i en molnsynkad mapp (OneDrive, Dropbox, iCloud Drive, Google Drive). Platshållare som bara finns online och fillåsning förstör Python-miljön. Flytta VoiceStudioRed till en vanlig lokal mapp (till exempel C:\\VoiceStudioRed i Windows eller ~/VoiceStudio i macOS och Linux) och konfigurera den på nytt.",
     "cause_smart_app_control": "Windows Smart App Control blockerade motorn",
@@ -2239,7 +2239,22 @@
     "pill_recovering": "Återhämtar",
     "pill_failed": "Misslyckades",
     "pill_repeats": "{{count}} gånger i rad",
-    "offline_bar": "Motorn är upptagen, återansluter automatiskt"
+    "offline_bar": "Motorn är upptagen, återansluter automatiskt",
+    "hint_illegal_instruction": "Processorn kan sakna en funktion som motorns bibliotek behöver. Kopiera diagnostiken och bifoga den i en rapport tillsammans med din processormodell.",
+    "hint_app_control_policy": "På en arbetsdator: be IT-avdelningen att tillåta VoiceStudios körningsmapp. Undantag i antivirusprogrammet ändrar inte den här principen.",
+    "fix_docs": "Så här åtgärdar du det",
+    "hint_gatekeeper": "Ta bort karantänflaggan med xattr -cr på VoiceStudio-appen och dess körningsmapp och öppna sedan appen igen.",
+    "hint_antivirus": "Återställ filen från antivirusprogrammets karantän, lägg till VoiceStudios körningsmapp i undantagen och försök igen.",
+    "cause_app_control_policy": "En princip för programkontroll i Windows blockerade motorn",
+    "cause_illegal_instruction": "Motorn stoppades av en instruktion som den här datorn inte kunde köra",
+    "cause_noexec": "Motormappen tillåter inte att program körs",
+    "cause_antivirus": "Ditt antivirusprogram blockerade en av motorns filer",
+    "hint_smart_app_control_local": "Du kan också köra motorn i WSL eller Docker på den här datorn.",
+    "cause_gatekeeper": "macOS satte motorn i karantän",
+    "setup_smart_app_control": "Smart App Control i Windows är på och kan blockera den lokala motorn efter hämtningen. Det finns inga undantag per app. Du kan stänga av det i Windows-säkerhet → Appar och webbläsarkontroll, ansluta till en motor på en annan dator, köra motorn i WSL eller Docker eller installera ändå.",
+    "hint_noexec": "Den här enheten är monterad med noexec. Välj en mapp på en annan enhet eller montera om den utan noexec och försök igen.",
+    "hint_download": "Försök igen för att fortsätta. Om den fortsätter att stoppas, prova ett annat nätverk, stäng av VPN eller välj en annan hämtningsregion.",
+    "cause_download": "Hämtningen stoppades innan installationen var klar"
   },
   "bootstrap": {
     "checking": "Kontrollerar miljö…",
@@ -2459,7 +2474,8 @@
     "learn_more": "Vad skickas egentligen?",
     "yes": "Ja, dela anonym statistik",
     "no": "Nej tack",
-    "dismiss": "Stäng (analys förblir av)"
+    "dismiss": "Stäng (analys förblir av)",
+    "setup_note": "Detta omfattar installationsförlopp och felkoder, som visar oss varför installationer misslyckas."
   },
   "account": {
     "title": "VoiceStudioRed-konto",
@@ -2659,7 +2675,10 @@
     "sent_logs": "Senaste raderna i motorloggen, utan sökvägen till din hemmapp och token",
     "sent_pages": "Namn på nyligen besökta sidor",
     "not_sent": "Skickas aldrig: ditt ljud, din text eller dina röster. Filnamn kan förekomma i loggar eller din beskrivning, så granska GitHub-förhandsvisningen innan du skickar.",
-    "submit": "Öppna GitHub-ärende"
+    "submit": "Öppna GitHub-ärende",
+    "save_diagnostics": "Spara fullständig diagnostik att bifoga",
+    "sent_install_failure": "Information om installationsfelet: namn på programmet som misslyckades, säkerhetsstatus, namn på blockerade filer och antivirusprogram",
+    "save_diagnostics_failed": "Diagnostiken kunde inte sparas. Prova en annan mapp eller skicka rapporten utan den."
   },
   "crash": {
     "notice_unclean": "Föregående session avslutades utan en ren avstängning för {{ago}} sedan. Det är ofta ofarligt — datorn sov, appen tvångsavslutades eller en VM/container stoppades.",
