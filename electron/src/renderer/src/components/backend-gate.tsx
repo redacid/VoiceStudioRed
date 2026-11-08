@@ -49,6 +49,11 @@ import { cn } from '@/lib/utils';
 import type { RuntimeRegion } from '../../../preload/index.d';
 import { getBridge, isMac } from './bridge';
 import { ExternalLink } from './external-link';
+import {
+  MODEL_HEADROOM_GIB,
+  SetupHelpLinks,
+  SetupVersion,
+} from './setup-extras';
 
 interface BackendGateProps {
   children: ReactNode;
@@ -242,6 +247,7 @@ export function BackendGate({ children, repairDock }: BackendGateProps) {
         <span className="whitespace-nowrap text-sm font-medium tracking-tight">
           {t('app.name')}
         </span>
+        <SetupVersion />
       </header>
       <div
         data-testid="backend-gate-scroll"
@@ -449,6 +455,14 @@ export function BackendGate({ children, repairDock }: BackendGateProps) {
                           })}
                         </p>
                       ) : null}
+                      {status.runtimeFreeGib !== undefined &&
+                      status.setupRequiredGib !== undefined &&
+                      status.runtimeFreeGib >= status.setupRequiredGib &&
+                      status.runtimeFreeGib < status.setupRequiredGib + MODEL_HEADROOM_GIB ? (
+                        <p data-testid="setup-model-space" className="mt-0.5 text-xs text-warning">
+                          {t('setup.models_space')}
+                        </p>
+                      ) : null}
                       {status.runtimeStorage && (
                         <dl className="mt-2 space-y-0.5 text-xs text-muted-foreground">
                           {(['data', 'models', 'temp'] as const).map((kind) => (
@@ -609,6 +623,7 @@ export function BackendGate({ children, repairDock }: BackendGateProps) {
           {(installing || setupFailed || (setup && status.runtimeInterrupted)) && (
             <SetupSupport key={`${status.stage}:${status.message ?? ''}`} status={status} />
           )}
+          {setup || installing ? <SetupHelpLinks /> : null}
           {failed && <ReportBug error={status.message} />}
           {failed && <CrashDetails />}
           <ConfirmDialog

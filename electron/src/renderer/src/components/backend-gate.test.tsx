@@ -29,6 +29,8 @@ vi.mock('@/hooks/use-backend-status', () => ({
 vi.mock('./bridge', () => ({
   getBridge: () => bridgeStub.current,
   isMac: () => platform.current === 'darwin',
+  appVersion: () => '0.5.8-beta.1',
+  platformFamily: () => (platform.current === 'darwin' ? 'mac' : platform.current === 'win32' ? 'windows' : 'linux'),
 }));
 
 beforeEach(() => {
