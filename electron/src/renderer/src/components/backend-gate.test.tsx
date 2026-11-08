@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider, onlineManager } from '@tanstack/react-query';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { beforeEach, expect, it, onTestFinished, vi } from 'vitest';
 import i18n from '@/i18n';
 import type { BackendStatus } from '../../../preload/index.d';
 import { BackendGate, delimitedDiagnostic } from './backend-gate';
@@ -45,6 +45,7 @@ beforeEach(() => {
   delete backendStatus.runtimeFreeGib;
   delete backendStatus.setupPhase;
   delete backendStatus.setupProgress;
+  delete backendStatus.setupHardware;
   platform.current = 'linux';
 });
 
@@ -637,4 +638,103 @@ it('explains a stuck install and holds back setup actions until it stops', () =>
   expect(screen.getByRole('button', { name: i18n.t('common.resume') })).toBeDisabled();
   expect(screen.getByRole('button', { name: i18n.t('bootstrap.clean_retry') })).toBeDisabled();
   expect(screen.getByRole('button', { name: /^Change/ })).toBeDisabled();
+});
+it('names the app version and Beta channel in the setup header (setup screen info)', () => {
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  const header = screen.getByRole('banner');
+  expect(header).toHaveTextContent(i18n.t('app.version', { version: '0.5.8-beta.1' }));
+  expect(header).toHaveTextContent(i18n.t('update.channel_beta'));
+  const notes = screen.getByRole('link', { name: i18n.t('update.whats_new') });
+  expect(notes).toHaveAttribute(
+    'href',
+    'https://github.com/redacid/VoiceStudioRed/releases/tag/v0.5.8-beta.1',
+  );
+});
+
+it('offers help links before anything fails', () => {
+  backendStatus.runtimeInterrupted = false;
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  const help = screen.getByTestId('setup-help-links');
+  expect(help).toHaveTextContent(i18n.t('setup.help_install'));
+  expect(help).toHaveTextContent(i18n.t('setup.help_troubleshooting'));
+  expect(screen.getByRole('link', { name: new RegExp(i18n.t('setup.help_install')) })).toHaveAttribute(
+    'href',
+    expect.stringContaining('docs/install/linux.md'),
+  );
+  backendStatus.runtimeInterrupted = true;
+});
+
+it.each([
+  [20, false],
+  [12, true],
+  [6, false],
+])('with %s GiB free (9 needed) warns about voice-model room: %s', (free, warns) => {
+  backendStatus.runtimeFreeGib = free;
+  backendStatus.setupRequiredGib = 9;
+  onTestFinished(() => {
+    delete backendStatus.runtimeFreeGib;
+    delete backendStatus.setupRequiredGib;
+  });
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  expect(screen.queryByTestId('setup-model-space') !== null).toBe(warns);
+});
+
+it('links development builds to the release list, not a tag of the same version', async () => {
+  const { releaseNotesUrl } = await import('./setup-extras');
+  expect(releaseNotesUrl('0.5.8-beta.1', false)).toMatch(/\/releases\/tag\/v0\.5\.8-beta\.1$/);
+  expect(releaseNotesUrl('0.5.8-beta.1', true)).toMatch(/\/releases$/);
+  expect(releaseNotesUrl('0.5.8-dev', false)).toMatch(/\/releases$/);
+});
+
+it('keeps install help visible after a setup failure', () => {
+  backendStatus.message = 'uv sync failed';
+  backendStatus.runtimeInterrupted = false;
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  expect(screen.getByTestId('setup-help-links')).toHaveTextContent(i18n.t('setup.help_troubleshooting'));
+  backendStatus.runtimeInterrupted = true;
+});
+
+it.each([
+  [{ gpu: 'Apple M3 Pro', build: 'metal' }, 'setup.hardware_metal', { gpu: 'Apple M3 Pro' }],
+  [{ gpu: 'NVIDIA GeForce RTX 4070', build: 'cuda' }, 'setup.hardware_cuda', { gpu: 'NVIDIA GeForce RTX 4070' }],
+  [{ build: 'cuda' }, 'setup.hardware_cuda_unnamed', {}],
+  [{ build: 'rocm' }, 'setup.hardware_rocm', {}],
+  [{ build: 'cpu', reason: 'no_nvidia' }, 'setup.hardware_cpu_no_nvidia', {}],
+  [{ build: 'cpu', reason: 'windows_arm' }, 'setup.hardware_cpu_windows_arm', {}],
+  [{ build: 'cpu', reason: 'explicit' }, 'setup.hardware_cpu_explicit', {}],
+] as const)('shows the detected hardware build %#', (hardware, key, vars) => {
+  backendStatus.setupHardware = hardware as BackendStatus['setupHardware'];
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  expect(screen.getByTestId('setup-hardware')).toHaveTextContent(i18n.t(key, vars));
+  delete backendStatus.setupHardware;
+});
+
+it('shows no hardware line when none was detected', () => {
+  delete backendStatus.setupHardware;
+  render(
+    <BackendGate>
+      <div>workspace</div>
+    </BackendGate>,
+  );
+  expect(screen.queryByTestId('setup-hardware')).not.toBeInTheDocument();
 });
