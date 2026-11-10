@@ -1681,7 +1681,9 @@
     "gpu_report_engine_no_family_path": "CPU: no path for your GPU type",
     "gpu_report_engine_no_gpu": "CPU: no GPU available",
     "gpu_report_engine_needs_accelerator": "Needs a GPU ({{needs}}) this machine does not have",
-    "models_dir_desc": "Downloaded models are stored here. Choose a drive with more free space if this one fills up."
+    "models_dir_desc": "Downloaded models are stored here. Choose a drive with more free space if this one fills up.",
+    "gpu_report_option_vulkan_engines_any": "Use a Vulkan engine, which runs on this GPU without PyTorch: {{vulkan_engines}} (Settings → Models → install the runtime).",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} is an older NVIDIA GPU (GTX 900 / 1000 series or older). This PyTorch build ({{torch}}) no longer supports that generation, so PyTorch engines run on the CPU. Engines with their own Vulkan runtime can still use the GPU."
   },
   "gallery": {
     "title": "VoiceStudioRed Gallery",

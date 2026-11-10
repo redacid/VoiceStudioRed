@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: geen pad voor uw GPU-type",
     "gpu_report_engine_no_gpu": "CPU: geen GPU beschikbaar",
     "gpu_report_engine_needs_accelerator": "Heeft een GPU ({{needs}}) nodig die deze computer niet heeft",
-    "models_dir_desc": "Gedownloade modellen worden hier opgeslagen. Kies een schijf met meer vrije ruimte als deze volraakt."
+    "models_dir_desc": "Gedownloade modellen worden hier opgeslagen. Kies een schijf met meer vrije ruimte als deze volraakt.",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} is een oudere NVIDIA-GPU (GTX 900-/1000-serie of ouder). Deze PyTorch-build ({{torch}}) ondersteunt die generatie niet meer, dus PyTorch-engines draaien op de CPU. Engines met een eigen Vulkan-runtime kunnen de GPU nog wel gebruiken.",
+    "gpu_report_option_vulkan_engines_any": "Gebruik een Vulkan-engine, die zonder PyTorch op deze GPU draait: {{vulkan_engines}} (Instellingen → Modellen → runtime installeren)."
   },
   "gallery": {
     "title": "VoiceStudioRed Galerij",

@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: ingen väg för din GPU-typ",
     "gpu_report_engine_no_gpu": "CPU: ingen GPU tillgänglig",
     "gpu_report_engine_needs_accelerator": "Kräver en GPU ({{needs}}) som den här datorn inte har",
-    "models_dir_desc": "Nedladdade modeller lagras här. Välj en enhet med mer ledigt utrymme om den här blir full."
+    "models_dir_desc": "Nedladdade modeller lagras här. Välj en enhet med mer ledigt utrymme om den här blir full.",
+    "gpu_report_option_vulkan_engines_any": "Använd en Vulkan-motor, som körs på det här grafikkortet utan PyTorch: {{vulkan_engines}} (Inställningar → Modeller → installera körmiljön).",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} är ett äldre NVIDIA-grafikkort (GTX 900-/1000-serien eller äldre). Den här PyTorch-versionen ({{torch}}) stöder inte längre den generationen, så PyTorch-motorer körs på CPU:n. Motorer med egen Vulkan-körmiljö kan fortfarande använda grafikkortet."
   },
   "gallery": {
     "title": "VoiceStudioRed Galleri",

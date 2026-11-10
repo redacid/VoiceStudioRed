@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU：沒有適用於你的 GPU 類型的路徑",
     "gpu_report_engine_no_gpu": "CPU：沒有可用的 GPU",
     "gpu_report_engine_needs_accelerator": "需要這台電腦沒有的 GPU（{{needs}}）",
-    "models_dir_desc": "下載的模型存放在這裡。如果此磁碟空間不足，請選擇剩餘空間更多的磁碟。"
+    "models_dir_desc": "下載的模型存放在這裡。如果此磁碟空間不足，請選擇剩餘空間更多的磁碟。",
+    "gpu_report_option_vulkan_engines_any": "使用 Vulkan 引擎，它無需 PyTorch 即可在此 GPU 上執行：{{vulkan_engines}}（設定 → 模型 → 安裝執行環境）。",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} 是較舊的 NVIDIA GPU（GTX 900 / 1000 系列或更早）。此 PyTorch 組建（{{torch}}）已不再支援該世代，因此 PyTorch 引擎在 CPU 上執行。自帶 Vulkan 執行環境的引擎仍可使用該 GPU。"
   },
   "gallery": {
     "title": "VoiceStudioRed 畫廊",

@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: ไม่มีเส้นทางสำหรับ GPU ประเภทของคุณ",
     "gpu_report_engine_no_gpu": "CPU: ไม่มี GPU ให้ใช้",
     "gpu_report_engine_needs_accelerator": "ต้องใช้ GPU ({{needs}}) ซึ่งเครื่องนี้ไม่มี",
-    "models_dir_desc": "โมเดลที่ดาวน์โหลดจะเก็บไว้ที่นี่ หากไดรฟ์นี้เต็ม ให้เลือกไดรฟ์ที่มีพื้นที่ว่างมากกว่า"
+    "models_dir_desc": "โมเดลที่ดาวน์โหลดจะเก็บไว้ที่นี่ หากไดรฟ์นี้เต็ม ให้เลือกไดรฟ์ที่มีพื้นที่ว่างมากกว่า",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} เป็น GPU NVIDIA รุ่นเก่า (ซีรีส์ GTX 900 / 1000 หรือเก่ากว่า) PyTorch บิลด์นี้ ({{torch}}) ไม่รองรับรุ่นดังกล่าวแล้ว เอนจิน PyTorch จึงทำงานบน CPU ส่วนเอนจินที่มีรันไทม์ Vulkan ของตัวเองยังใช้ GPU ได้",
+    "gpu_report_option_vulkan_engines_any": "ใช้เอนจิน Vulkan ซึ่งทำงานบน GPU นี้โดยไม่ต้องใช้ PyTorch: {{vulkan_engines}} (การตั้งค่า → โมเดล → ติดตั้งรันไทม์)"
   },
   "gallery": {
     "title": "VoiceStudioRed แกลเลอรี่",

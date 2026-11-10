@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: GPU türünüz için yol yok",
     "gpu_report_engine_no_gpu": "CPU: kullanılabilir GPU yok",
     "gpu_report_engine_needs_accelerator": "Bu bilgisayarda olmayan bir GPU ({{needs}}) gerekir",
-    "models_dir_desc": "İndirilen modeller burada saklanır. Bu sürücü dolarsa daha fazla boş alanı olan bir sürücü seçin."
+    "models_dir_desc": "İndirilen modeller burada saklanır. Bu sürücü dolarsa daha fazla boş alanı olan bir sürücü seçin.",
+    "gpu_report_option_vulkan_engines_any": "PyTorch olmadan bu GPU'da çalışan bir Vulkan motoru kullanın: {{vulkan_engines}} (Ayarlar → Modeller → çalışma zamanını yükle).",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} eski bir NVIDIA GPU'dur (GTX 900 / 1000 serisi veya daha eski). Bu PyTorch derlemesi ({{torch}}) bu nesli artık desteklemiyor, bu yüzden PyTorch motorları CPU'da çalışır. Kendi Vulkan çalışma zamanı olan motorlar GPU'yu yine de kullanabilir."
   },
   "gallery": {
     "title": "VoiceStudioRed Galeri",

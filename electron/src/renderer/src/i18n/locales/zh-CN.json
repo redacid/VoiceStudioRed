@@ -1513,7 +1513,9 @@
     "review_mode": "审核模式",
     "review_mode_off": "直接执行到底",
     "translate_cinematic": "影视级",
-    "translate_quality_desc": "快速模式直译且速度快；影视级模式使用 LLM 生成自然表达。"
+    "translate_quality_desc": "快速模式直译且速度快；影视级模式使用 LLM 生成自然表达。",
+    "gpu_report_option_vulkan_engines_any": "使用 Vulkan 引擎，它无需 PyTorch 即可在此 GPU 上运行：{{vulkan_engines}}（设置 → 模型 → 安装运行时）。",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} 是较旧的 NVIDIA GPU（GTX 900 / 1000 系列或更早）。此 PyTorch 构建（{{torch}}）已不再支持该代，因此 PyTorch 引擎在 CPU 上运行。自带 Vulkan 运行时的引擎仍可使用该 GPU。"
   },
   "gallery": {
     "title": "VoiceStudioRed 音色库",

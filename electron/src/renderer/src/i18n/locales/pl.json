@@ -1527,7 +1527,9 @@
     "gpu_report_engine_no_family_path": "CPU: brak ścieżki dla Twojego typu GPU",
     "gpu_report_engine_no_gpu": "CPU: brak dostępnego GPU",
     "gpu_report_engine_needs_accelerator": "Wymaga GPU ({{needs}}), którego ten komputer nie ma",
-    "models_dir_desc": "Tu są przechowywane pobrane modele. Jeśli ten dysk się zapełni, wybierz dysk z większą ilością wolnego miejsca."
+    "models_dir_desc": "Tu są przechowywane pobrane modele. Jeśli ten dysk się zapełni, wybierz dysk z większą ilością wolnego miejsca.",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} to starsza karta NVIDIA (seria GTX 900 / 1000 lub starsza). Ta kompilacja PyTorch ({{torch}}) nie obsługuje już tej generacji, więc silniki PyTorch działają na CPU. Silniki z własnym środowiskiem Vulkan nadal mogą używać karty.",
+    "gpu_report_option_vulkan_engines_any": "Użyj silnika Vulkan, który działa na tej karcie bez PyTorch: {{vulkan_engines}} (Ustawienia → Modele → zainstaluj środowisko uruchomieniowe)."
   },
   "gallery": {
     "title": "VoiceStudioRed Galeria",

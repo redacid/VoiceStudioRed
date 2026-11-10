@@ -1541,7 +1541,9 @@
     "gpu_report_engine_no_family_path": "CPU: لا يوجد مسار لنوع GPU لديك",
     "gpu_report_engine_no_gpu": "CPU: لا يتوفر GPU",
     "gpu_report_engine_needs_accelerator": "يحتاج إلى GPU ({{needs}}) غير موجود في هذا الجهاز",
-    "models_dir_desc": "تُخزَّن النماذج المنزّلة هنا. اختر قرصًا به مساحة أكبر إذا امتلأ هذا القرص."
+    "models_dir_desc": "تُخزَّن النماذج المنزّلة هنا. اختر قرصًا به مساحة أكبر إذا امتلأ هذا القرص.",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} بطاقة رسومات NVIDIA قديمة (سلسلة GTX 900 / 1000 أو أقدم). إصدار PyTorch هذا ({{torch}}) لم يعد يدعم هذا الجيل، لذا تعمل محركات PyTorch على المعالج. أما المحركات ذات بيئة Vulkan الخاصة بها فما زالت تستطيع استخدام البطاقة.",
+    "gpu_report_option_vulkan_engines_any": "استخدم محرك Vulkan الذي يعمل على هذه البطاقة دون PyTorch: {{vulkan_engines}} (الإعدادات ← النماذج ← تثبيت بيئة التشغيل)."
   },
   "gallery": {
     "title": "VoiceStudioRed معرض",

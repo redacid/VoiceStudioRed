@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: không có đường chạy cho loại GPU của bạn",
     "gpu_report_engine_no_gpu": "CPU: không có GPU",
     "gpu_report_engine_needs_accelerator": "Cần GPU ({{needs}}) mà máy này không có",
-    "models_dir_desc": "Các mô hình đã tải được lưu ở đây. Hãy chọn ổ có nhiều dung lượng trống hơn nếu ổ này đầy."
+    "models_dir_desc": "Các mô hình đã tải được lưu ở đây. Hãy chọn ổ có nhiều dung lượng trống hơn nếu ổ này đầy.",
+    "gpu_report_option_vulkan_engines_any": "Dùng engine Vulkan, chạy trên GPU này mà không cần PyTorch: {{vulkan_engines}} (Cài đặt → Mô hình → cài runtime).",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} là GPU NVIDIA đời cũ (dòng GTX 900 / 1000 trở về trước). Bản PyTorch này ({{torch}}) không còn hỗ trợ thế hệ đó, nên các engine PyTorch chạy trên CPU. Các engine có runtime Vulkan riêng vẫn dùng được GPU."
   },
   "gallery": {
     "title": "VoiceStudioRed Thư viện ảnh",

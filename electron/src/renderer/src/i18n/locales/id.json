@@ -1513,7 +1513,9 @@
     "gpu_report_engine_no_family_path": "CPU: tidak ada jalur untuk jenis GPU Anda",
     "gpu_report_engine_no_gpu": "CPU: tidak ada GPU",
     "gpu_report_engine_needs_accelerator": "Memerlukan GPU ({{needs}}) yang tidak dimiliki komputer ini",
-    "models_dir_desc": "Model yang diunduh disimpan di sini. Pilih drive dengan ruang kosong lebih besar jika drive ini penuh."
+    "models_dir_desc": "Model yang diunduh disimpan di sini. Pilih drive dengan ruang kosong lebih besar jika drive ini penuh.",
+    "gpu_report_state_kernels_missing_legacy": "{{gpu}} adalah GPU NVIDIA lama (seri GTX 900 / 1000 atau lebih lama). Build PyTorch ini ({{torch}}) tidak lagi mendukung generasi tersebut, sehingga engine PyTorch berjalan di CPU. Engine dengan runtime Vulkan sendiri masih bisa memakai GPU.",
+    "gpu_report_option_vulkan_engines_any": "Pakai engine Vulkan, yang berjalan di GPU ini tanpa PyTorch: {{vulkan_engines}} (Pengaturan → Model → instal runtime)."
   },
   "gallery": {
     "title": "VoiceStudioRed Galeri",
