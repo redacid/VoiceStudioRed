@@ -1779,7 +1779,7 @@ class OmniVoiceBackend(TTSBackend):
     instruct_vocabulary = "tags"
     inline_tags = OMNIVOICE_INLINE_TAGS
     supports_voice_design = True
-    gpu_compat = ("cuda", "rocm", "mps", "cpu")
+    gpu_compat = ("cuda", "rocm", "xpu", "mps", "cpu")
     # Derived from the pool's own per-job budget (_GPU_VRAM_PER_JOB_GB = 5.0 in
     # model_manager, itself measured from the ~1.6 GB forward + autoregressive
     # decode and the co-loaded WhisperX on the clone path), plus room for the
