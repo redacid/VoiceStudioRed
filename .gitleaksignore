@@ -16,7 +16,3 @@ f6d634e19902c0fd0e64947e635359d5bc1f85de:electron/tests/fake-health-backend.test
 
 # SHA-256 digest in a historical test fixture.
 f9cf67e47de42543c7b2db52b25d814b74eedcb3:tests/test_gitleaks_allowlist.py:generic-api-key:12
-#
-# Synthetic test fixture value in a #4371 translation-error test (not a credential;
-# later commits build it at runtime).
-481aa43be57ec256349e659063c2f0d7751b8008:tests/test_translation_apis.py:generic-api-key:195

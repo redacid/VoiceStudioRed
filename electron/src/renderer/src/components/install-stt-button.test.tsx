@@ -40,7 +40,9 @@ it('downloads the first recommended speech-to-text model that is not installed',
               { repo_id: 'asr/wanted', role: 'ASR', installed: false },
             ],
           }
-        : {},
+        : path === '/models/install/status'
+          ? { jobs: [] }
+          : {},
     ),
   );
   renderButton();
