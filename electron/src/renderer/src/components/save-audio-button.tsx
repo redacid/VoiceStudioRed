@@ -23,7 +23,7 @@ export function SaveAudioButton({
   const bridge = getBridge();
 
   const save = async () => {
-    if (!url || !bridge) return;
+    if (!url) return;
     setSaving(true);
     try {
       const saved = await saveExport(url, suggestedName);
@@ -31,14 +31,16 @@ export function SaveAudioButton({
       if (!saved.canceled && saved.path) {
         const path = saved.path;
         toast.success(t('clone.saved_to', { path }), {
-          action: {
-            label: t('clone.reveal'),
-            onClick: () =>
-              void bridge.files.revealPath(path).catch((error) => {
-                const message = error instanceof Error ? error.message : String(error);
-                toast.error(t('clone.download_failed', { message }));
-              }),
-          },
+          action: bridge
+            ? {
+                label: t('clone.reveal'),
+                onClick: () =>
+                  void bridge.files.revealPath(path).catch((error) => {
+                    const message = error instanceof Error ? error.message : String(error);
+                    toast.error(t('clone.download_failed', { message }));
+                  }),
+              }
+            : undefined,
         });
       }
     } catch (error) {
@@ -56,7 +58,7 @@ export function SaveAudioButton({
       aria-label={iconOnly ? t('clone.download') : undefined}
       title={iconOnly ? t('clone.download') : undefined}
       onClick={() => void save()}
-      disabled={disabled || saving || !url || !bridge}
+      disabled={disabled || saving || !url}
     >
       <DownloadIcon />
       {iconOnly ? null : t('clone.download')}
