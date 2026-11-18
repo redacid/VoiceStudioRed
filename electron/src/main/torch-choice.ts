@@ -132,7 +132,8 @@ export function cpuSetupOffered(input: {
   cpuApplies: boolean;
 }): boolean {
   const { stage, failureCode, progress, choice, cpuApplies } = input;
-  if (!cpuApplies || choice.explicit || choice.variant !== 'default') return false;
+  if (!cpuApplies || choice.explicit || !['default', 'cu126'].includes(choice.variant))
+    return false;
   if (stage === 'setup_required') return DOWNLOAD_FAILURES.has(failureCode ?? '');
   return (
     stage === 'installing' &&

@@ -483,11 +483,18 @@ Sidecar engines, which run in their own environments, don't use this result.
 
 ## Older NVIDIA cards (GTX 900/1000 series)
 
-**Symptom:** a Maxwell or Pascal card (GTX 900 and 1000 series, compute capability below 7.0, such as a GTX 1060 or 1080 Ti) is found, but the app runs on the CPU. The GPU report in **Settings** says the PyTorch build no longer supports that GPU generation.
+**Symptom:** a Maxwell or Pascal card (GTX 900 and 1000 series, compute capability below 7.0, such as a GTX 970 or 1080 Ti) is found, but the app runs on the CPU. The GPU report in **Settings** says the PyTorch build no longer supports that GPU generation.
 
-**Cause:** the PyTorch build VoiceStudioRed ships (the cu128 build) includes kernels only for compute capability 7.0 and newer. Reinstalling another CUDA build or updating the driver does not add them.
+**Cause:** the locked PyTorch build (cu128) has no kernels for the card. A driver update does not add them. What PyTorch 2.8 covers depends on the system:
 
-**What works:** PyTorch engines run on the CPU. Engines with their own Vulkan runtime (audio.cpp, CosyVoice GGUF, OmniVoice GGUF) can use the GPU; **Settings → GPU acceleration** lists them. Install one under **Settings → Models**. See [audio.cpp](../engines/audio-cpp.md).
+| Card | Linux x64 | Windows x64 |
+|---|---|---|
+| GTX 1000 series (6.1) | CUDA 12.6 build, chosen by setup | works with the standard build |
+| GTX 900 series (5.x) | CUDA 12.6 build, chosen by setup | CPU, or a Vulkan engine |
+
+**Fix (desktop app on Linux x64):** nothing to do. When every NVIDIA card is compute capability 5.0 to 6.x and the driver is 525 or newer, runtime setup installs `torch 2.8.0+cu126` from `download.pytorch.org/whl/cu126` instead of the cu128 build. An existing cu128 runtime is switched the next time the app starts and asks to run setup, which downloads PyTorch again (about 3 GB). Setup then checks that `torch.cuda.is_available()` is true and that the build has kernels for the card; if not, it installs the CPU build, writes the reason to the setup log and `.runtime-torch-fallback` in the runtime folder, and the GPU report shows it. Set `OMNIVOICE_TORCH_VARIANT=cuda` to keep the cu128 build or `cpu` to force the CPU build. Kepler (3.x) cards, hosts with a Volta or newer card next to an older one, and older drivers keep the standard build. Docker images, source setups and sidecar engines are unchanged.
+
+**What else works:** engines with their own Vulkan runtime (audio.cpp, CosyVoice GGUF, OmniVoice GGUF) can use the GPU; **Settings → GPU acceleration** lists them. Install one under **Settings → Models**. See [audio.cpp](../engines/audio-cpp.md).
 
 ## 5a. Backend exits on the first `/generate` on an older NVIDIA GPU
 

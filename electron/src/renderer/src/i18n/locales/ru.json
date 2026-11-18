@@ -1515,6 +1515,7 @@
     "gpu_report_state_nvidia_rocm_build": "Найден {{gpu}}, но этот PyTorch — сборка AMD ROCm, и она не умеет работать с GPU NVIDIA.",
     "gpu_report_state_intel_unsupported": "Найден {{gpu}}, но ни один установленный движок не умеет использовать GPU Intel, поэтому всё выполняется на CPU.",
     "gpu_report_state_kernels_missing": "Найден {{gpu}}, но в этой сборке PyTorch ({{torch}}) нет ядер для её вычислительной архитектуры, поэтому движки работают на CPU.",
+    "gpu_report_torch_fallback": "Установка попробовала сборку PyTorch с CUDA 12.6 для этого GPU, но не смогла использовать карту, поэтому движки PyTorch работают на CPU. Причина: {{reason}}",
     "gpu_report_state_unknown": "Не удалось определить состояние GPU.",
     "gpu_report_option_vulkan_engines": "Используйте движок со своей средой выполнения для GPU: audio.cpp работает на GPU AMD Radeon через Vulkan (Настройки → Модели → установить среду выполнения).",
     "gpu_report_option_rocm_windows_manual": "На поддерживаемом оборудовании AMD с Windows 11 x64 включите установку ROCm 7.2.1 в VoiceStudioRed через OMNIVOICE_TORCH_VARIANT=rocm. Если он уже установлен, повторите установку и проверьте таблицу совместимости драйверов и оборудования AMD. У дополнительных движков есть отдельные ограничения; см. руководство по установке для Windows.",

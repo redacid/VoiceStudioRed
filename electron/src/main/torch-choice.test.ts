@@ -181,6 +181,12 @@ describe('cpuSetupOffered', () => {
     ).toBe(false);
   });
 
+  it('offers it for the CUDA 12.6 download of an older card too', () => {
+    const choice = { variant: 'cu126', explicit: false };
+    const progress = { downloadsComplete: false, stalled: true, stalledSeconds: 300 };
+    expect(cpuSetupOffered({ ...base, stage: 'installing', choice, progress })).toBe(true);
+  });
+
   it('stays away when the CPU build would not help or was not the question', () => {
     const failureCode = 'RUNTIME_DOWNLOAD_STALLED';
     expect(cpuSetupOffered({ ...base, failureCode: 'DISK_FULL' })).toBe(false);

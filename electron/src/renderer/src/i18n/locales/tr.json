@@ -1501,6 +1501,7 @@
     "gpu_report_state_nvidia_rocm_build": "{{gpu}} bulundu, ancak bu PyTorch bir AMD ROCm derlemesi ve NVIDIA GPU'ları sürmez.",
     "gpu_report_state_intel_unsupported": "{{gpu}} bulundu, ancak kurulu hiçbir motor Intel GPU'larını kullanamaz, bu yüzden her şey CPU'da çalışır.",
     "gpu_report_state_kernels_missing": "{{gpu}} bulundu, ancak bu PyTorch derlemesi ({{torch}}) kendi hesaplama mimarisine uygun çekirdek içermediği için motorlar CPU'da çalışır.",
+    "gpu_report_torch_fallback": "Kurulum bu GPU için CUDA 12.6 PyTorch sürümünü denedi ancak kartı kullanamadı, bu yüzden PyTorch motorları CPU'da çalışmaya devam ediyor. Neden: {{reason}}",
     "gpu_report_state_unknown": "GPU durumu belirlenemedi.",
     "gpu_report_option_vulkan_engines": "Kendi GPU çalışma zamanına sahip bir motor kullanın: audio.cpp, AMD Radeon GPU'larda Vulkan üzerinden çalışır (Ayarlar → Modeller → çalışma zamanını kur).",
     "gpu_report_option_rocm_windows_manual": "Desteklenen Windows 11 x64 AMD donanımında, OMNIVOICE_TORCH_VARIANT=rocm ile VoiceStudioRed'nun ROCm 7.2.1 kurulumunu etkinleştirin. Zaten kuruluysa kurulumu yeniden çalıştırın ve AMD'nin sürücü ve donanım uyumluluk tablosunu kontrol edin. İsteğe bağlı motorların ayrı sınırlamaları vardır; Windows kurulum kılavuzuna bakın.",

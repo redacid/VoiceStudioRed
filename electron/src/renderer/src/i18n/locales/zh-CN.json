@@ -1488,6 +1488,7 @@
     "gpu_report_state_nvidia_rocm_build": "找到了 {{gpu}}，但此 PyTorch 是 AMD ROCm 版本，无法驱动 NVIDIA GPU。",
     "gpu_report_state_intel_unsupported": "找到了 {{gpu}}，但已安装的引擎都无法使用 Intel GPU，因此所有任务都在 CPU 上运行。",
     "gpu_report_state_kernels_missing": "找到了 {{gpu}}，但此 PyTorch 版本（{{torch}}）没有其计算架构对应的内核，因此引擎在 CPU 上运行。",
+    "gpu_report_torch_fallback": "安装程序已为此 GPU 尝试 CUDA 12.6 版 PyTorch,但无法使用该显卡,因此 PyTorch 引擎仍在 CPU 上运行。原因:{{reason}}",
     "gpu_report_state_unknown": "无法确定 GPU 状态。",
     "gpu_report_option_vulkan_engines": "使用自带 GPU 运行时的引擎：audio.cpp 通过 Vulkan 在 AMD Radeon GPU 上运行（设置 → 模型 → 安装运行时）。",
     "gpu_report_option_rocm_windows_manual": "在受支持的 Windows 11 x64 AMD 硬件上，可通过 OMNIVOICE_TORCH_VARIANT=rocm 启用 VoiceStudioRed 的 ROCm 7.2.1 安装。若已安装，请重新运行安装程序并检查 AMD 的驱动和硬件兼容性表。可选引擎有各自的限制，请参阅 Windows 安装指南。",

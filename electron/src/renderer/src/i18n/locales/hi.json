@@ -1501,6 +1501,7 @@
     "gpu_report_state_nvidia_rocm_build": "{{gpu}} मिला, लेकिन यह PyTorch AMD ROCm बिल्ड है और NVIDIA GPU नहीं चला सकता।",
     "gpu_report_state_intel_unsupported": "{{gpu}} मिला, लेकिन कोई इंस्टॉल किया हुआ इंजन Intel GPU का उपयोग नहीं कर सकता, इसलिए सब कुछ CPU पर चलता है।",
     "gpu_report_state_kernels_missing": "{{gpu}} मिला, लेकिन यह PyTorch बिल्ड ({{torch}}) में उसकी कंप्यूट आर्किटेक्चर के लिए कोई कर्नेल नहीं है, इसलिए इंजन CPU पर चलते हैं।",
+    "gpu_report_torch_fallback": "सेटअप ने इस GPU के लिए CUDA 12.6 PyTorch बिल्ड आज़माया, लेकिन वह कार्ड का उपयोग नहीं कर सका, इसलिए PyTorch इंजन CPU पर ही चलेंगे। कारण: {{reason}}",
     "gpu_report_state_unknown": "GPU की स्थिति तय नहीं की जा सकी।",
     "gpu_report_option_vulkan_engines": "अपने GPU रनटाइम वाले इंजन का उपयोग करें: audio.cpp, Vulkan के ज़रिए AMD Radeon GPU पर चलता है (सेटिंग्स → मॉडल → रनटाइम इंस्टॉल करें)।",
     "gpu_report_option_rocm_windows_manual": "समर्थित Windows 11 x64 AMD हार्डवेयर पर, OMNIVOICE_TORCH_VARIANT=rocm से VoiceStudioRed का ROCm 7.2.1 सेटअप चालू करें। यदि यह पहले से इंस्टॉल है, तो सेटअप दोबारा चलाएँ और AMD की ड्राइवर व हार्डवेयर संगतता तालिका जाँचें। वैकल्पिक इंजनों की अलग सीमाएँ हैं; Windows इंस्टॉल गाइड देखें।",
