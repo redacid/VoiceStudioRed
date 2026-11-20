@@ -244,3 +244,12 @@ See [docs/setup/huggingface-token.md](../setup/huggingface-token.md).
 Hit a wall? See [docs/install/troubleshooting.md](troubleshooting.md).
 
 Migration configuration is kept ASCII so Alembic can read it under Windows locale code pages as well as UTF-8. This applies to source installs and direct Alembic commands.
+
+
+## Export filenames
+
+Suggested export filenames replace Windows device names with an underscore prefix,
+including superscript variants such as `COM¹.wav` → `_COM¹.wav` and
+`LPT².srt` → `_LPT².srt`. The same naming rule applies on macOS and Linux so
+exports remain portable. Windows reserves these names even when they have a file
+extension. See [Microsoft's filename rules](https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file).
