@@ -414,6 +414,8 @@ function useGenerateController(): UseGenerateClone {
           denoise: settings.denoise,
           postprocess: settings.postprocess,
           duration: settings.duration,
+          paragraphGapMs: settings.paragraphGapMs,
+          trimEngineSilence: settings.trimEngineSilence,
         };
         const result = await generateClone(input, {
           signal: controller.signal,
