@@ -2671,7 +2671,7 @@
     "view": "Ver detalles del accidente",
     "details_title": "Detalles del fallo del backend",
     "details_intro": "El proceso de backend finalizó inesperadamente ({{exit}}) hace {{ago}}. El resultado de error que dejó se encuentra a continuación: informarlo nos ayuda a solucionar el problema.",
-    "field_exit": "Salida",
+    "field_exit": "Estado de salida",
     "field_when": "Cuando",
     "field_uptime": "Tiempo de actividad antes del accidente",
     "stderr_title": "Última salida de error (stderr)",
@@ -4434,5 +4434,12 @@
     "backend_key_desc": "Se generó para este pod al crearlo y se le pasa como OMNIVOICE_API_KEY; la app inicia sesión con ella. Tu clave de API de RunPod solo gestiona pods y nunca llega al pod.",
     "copy_key": "Copiar clave",
     "key_copied": "Copiada"
+  },
+  "tray": {
+    "open": "Abrir {{app}}",
+    "start_dictation": "Iniciar dictado",
+    "stop_dictation": "Detener dictado",
+    "settings": "Ajustes",
+    "quit": "Salir"
   }
 }

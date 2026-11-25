@@ -2672,7 +2672,7 @@
     "field_uptime": "クラッシュ前の稼働時間",
     "no_stderr": "エラー出力はキャプチャされませんでした。",
     "details_intro": "バックエンド プロセスが予期せず終了しました ({{exit}}) {{ago}}前。残されたエラー出力は以下のとおりです。これを報告すると、クラッシュを修正するのに役立ちます。",
-    "field_exit": "出口",
+    "field_exit": "終了ステータス",
     "field_version": "バックエンドのバージョン",
     "stderr_title": "最後のエラー出力 (stderr)"
   },
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "作成時にこの Pod 用に生成され、OMNIVOICE_API_KEY として渡されます。アプリはこれでサインインします。RunPod の API キーは Pod の管理にのみ使われ、Pod には届きません。",
     "copy_key": "キーをコピー",
     "key_copied": "コピーしました"
+  },
+  "tray": {
+    "open": "{{app}} を開く",
+    "start_dictation": "音声入力を開始",
+    "stop_dictation": "音声入力を停止",
+    "settings": "設定",
+    "quit": "終了"
   }
 }

@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Pod를 만들 때 생성되어 OMNIVOICE_API_KEY로 전달됩니다. 앱은 이 키로 로그인합니다. RunPod API 키는 Pod 관리에만 쓰이며 Pod에 전달되지 않습니다.",
     "copy_key": "키 복사",
     "key_copied": "복사됨"
+  },
+  "tray": {
+    "open": "{{app}} 열기",
+    "start_dictation": "받아쓰기 시작",
+    "stop_dictation": "받아쓰기 중지",
+    "settings": "설정",
+    "quit": "종료"
   }
 }

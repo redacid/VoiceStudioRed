@@ -2675,7 +2675,7 @@
     "field_uptime": "Tempo de atividade antes da falha",
     "field_version": "Versão de back-end",
     "no_stderr": "Nenhuma saída de erro foi capturada.",
-    "field_exit": "Saída",
+    "field_exit": "Status de saída",
     "stderr_title": "Última saída de erro (stderr)"
   },
   "errors": {
@@ -4434,5 +4434,12 @@
     "backend_key_desc": "Gerada para este pod ao criá-lo e passada como OMNIVOICE_API_KEY; o app entra com ela. Sua chave de API do RunPod só gerencia pods e nunca chega ao pod.",
     "copy_key": "Copiar chave",
     "key_copied": "Copiada"
+  },
+  "tray": {
+    "open": "Abrir {{app}}",
+    "start_dictation": "Iniciar ditado",
+    "stop_dictation": "Parar ditado",
+    "settings": "Configurações",
+    "quit": "Sair"
   }
 }

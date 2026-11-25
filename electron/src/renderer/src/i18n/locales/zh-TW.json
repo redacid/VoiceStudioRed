@@ -2669,7 +2669,7 @@
     "view": "查看崩潰詳細信息",
     "details_title": "後端崩潰詳細信息",
     "details_intro": "後端程序在 {{ago}} 前意外終止 ({{exit}})。它留下的錯誤輸出如下——報告它可以幫助我們修復崩潰。",
-    "field_exit": "出口",
+    "field_exit": "結束狀態",
     "field_when": "什麼時候",
     "field_uptime": "崩潰前的正常運作時間",
     "field_version": "後端版本",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "建立 Pod 時為其產生,並以 OMNIVOICE_API_KEY 傳入;應用程式以它登入。你的 RunPod API 金鑰只用於管理 Pod,不會進入 Pod。",
     "copy_key": "複製金鑰",
     "key_copied": "已複製"
+  },
+  "tray": {
+    "open": "開啟 {{app}}",
+    "start_dictation": "開始聽寫",
+    "stop_dictation": "停止聽寫",
+    "settings": "設定",
+    "quit": "結束"
   }
 }

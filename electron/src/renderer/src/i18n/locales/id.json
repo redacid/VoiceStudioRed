@@ -2667,7 +2667,7 @@
     "uptime_value": "{{count}} s",
     "notice": "Backend suara mogok ({{exit}}) {{ago}} yang lalu dan dimulai ulang secara otomatis.",
     "details_intro": "Proses backend mati secara tidak terduga ({{exit}}) {{ago}} yang lalu. Output kesalahan yang ditinggalkannya ada di bawah — melaporkannya membantu kami memperbaiki kerusakan tersebut.",
-    "field_exit": "KELUAR",
+    "field_exit": "Status keluar",
     "field_when": "Kapan",
     "field_uptime": "Waktu aktif sebelum crash",
     "stderr_title": "Keluaran kesalahan terakhir (stderr)",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Dibuat untuk pod ini saat pembuatan dan diberikan sebagai OMNIVOICE_API_KEY; aplikasi masuk dengannya. Kunci API RunPod Anda hanya mengelola pod dan tidak pernah sampai ke pod.",
     "copy_key": "Salin kunci",
     "key_copied": "Disalin"
+  },
+  "tray": {
+    "open": "Buka {{app}}",
+    "start_dictation": "Mulai dikte",
+    "stop_dictation": "Hentikan dikte",
+    "settings": "Pengaturan",
+    "quit": "Keluar"
   }
 }

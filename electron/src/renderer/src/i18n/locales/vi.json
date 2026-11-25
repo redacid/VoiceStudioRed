@@ -2669,7 +2669,7 @@
     "view": "Xem chi tiết sự cố",
     "details_title": "Chi tiết sự cố phụ trợ",
     "details_intro": "Quá trình phụ trợ đã ngừng hoạt động đột ngột ({{exit}}) {{ago}} trước. Lỗi đầu ra mà nó để lại nằm ở bên dưới — việc báo cáo lỗi này sẽ giúp chúng tôi khắc phục sự cố.",
-    "field_exit": "Ra",
+    "field_exit": "Trạng thái thoát",
     "field_when": "Khi",
     "field_version": "Phiên bản phụ trợ",
     "stderr_title": "Đầu ra lỗi cuối cùng (stderr)",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Được tạo cho pod này khi tạo và truyền vào dưới dạng OMNIVOICE_API_KEY; ứng dụng đăng nhập bằng khóa này. Khóa API RunPod của bạn chỉ quản lý pod và không bao giờ đến pod.",
     "copy_key": "Sao chép khóa",
     "key_copied": "Đã sao chép"
+  },
+  "tray": {
+    "open": "Mở {{app}}",
+    "start_dictation": "Bắt đầu đọc chính tả",
+    "stop_dictation": "Dừng đọc chính tả",
+    "settings": "Cài đặt",
+    "quit": "Thoát"
   }
 }

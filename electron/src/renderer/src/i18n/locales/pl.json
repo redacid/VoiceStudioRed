@@ -2692,7 +2692,7 @@
     "notice": "Backend głosowy uległ awarii ({{exit}}) {{ago}} temu i jest automatycznie uruchamiany ponownie.",
     "view": "Wyświetl szczegóły awarii",
     "details_title": "Szczegóły awarii backendu",
-    "field_exit": "Wyjście",
+    "field_exit": "Status zakończenia",
     "field_when": "Gdy",
     "field_version": "Wersja backendowa",
     "stderr_title": "Ostatnie wyjście błędu (stderr)",
@@ -4458,5 +4458,12 @@
     "backend_key_desc": "Wygenerowany dla tego poda przy tworzeniu i przekazany jako OMNIVOICE_API_KEY; aplikacja loguje się nim. Twój klucz API RunPod tylko zarządza podami i nigdy nie trafia do poda.",
     "copy_key": "Kopiuj klucz",
     "key_copied": "Skopiowano"
+  },
+  "tray": {
+    "open": "Otwórz {{app}}",
+    "start_dictation": "Rozpocznij dyktowanie",
+    "stop_dictation": "Zatrzymaj dyktowanie",
+    "settings": "Ustawienia",
+    "quit": "Zakończ"
   }
 }

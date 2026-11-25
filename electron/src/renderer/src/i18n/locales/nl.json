@@ -2669,7 +2669,7 @@
     "view": "Bekijk crashdetails",
     "details_title": "Details over crashes in de backend",
     "details_intro": "Het backend-proces is onverwacht beëindigd ({{exit}}) {{ago}} geleden. De foutuitvoer die het achterliet, staat hieronder. Door dit te melden, kunnen we de crash oplossen.",
-    "field_exit": "Uitgang",
+    "field_exit": "Afsluitstatus",
     "field_when": "Wanneer",
     "field_uptime": "Uptime vóór crash",
     "field_version": "Backend-versie",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Bij het aanmaken voor deze pod gegenereerd en als OMNIVOICE_API_KEY doorgegeven; de app meldt zich daarmee aan. Je RunPod-API-sleutel beheert alleen pods en komt nooit in de pod.",
     "copy_key": "Sleutel kopiëren",
     "key_copied": "Gekopieerd"
+  },
+  "tray": {
+    "open": "{{app}} openen",
+    "start_dictation": "Dicteren starten",
+    "stop_dictation": "Dicteren stoppen",
+    "settings": "Instellingen",
+    "quit": "Afsluiten"
   }
 }

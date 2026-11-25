@@ -2732,7 +2732,7 @@
     "dismiss": "Dismiss",
     "details_title": "Backend crash details",
     "details_intro": "The backend process died unexpectedly ({{exit}}) {{ago}} ago. The error output it left behind is below — reporting it helps us fix the crash.",
-    "field_exit": "Exit",
+    "field_exit": "Exit status",
     "field_when": "When",
     "field_uptime": "Uptime before crash",
     "field_version": "Backend version",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Generated for this pod when it was created and passed to it as OMNIVOICE_API_KEY; the app signs in with it. Your RunPod API key only manages pods and never reaches the pod.",
     "copy_key": "Copy key",
     "key_copied": "Copied"
+  },
+  "tray": {
+    "open": "Open {{app}}",
+    "start_dictation": "Start dictation",
+    "stop_dictation": "Stop dictation",
+    "settings": "Settings",
+    "quit": "Quit"
   }
 }

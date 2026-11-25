@@ -2671,7 +2671,7 @@
     "view": "Visualizza i dettagli dell'incidente",
     "details_title": "Dettagli sull'arresto anomalo del backend",
     "details_intro": "Il processo di backend è terminato in modo imprevisto ({{exit}}) {{ago}} fa. L'output dell'errore lasciato è riportato di seguito: segnalarlo ci aiuta a correggere l'arresto anomalo.",
-    "field_exit": "Uscita",
+    "field_exit": "Stato di uscita",
     "field_when": "Quando",
     "field_uptime": "Tempo di attività prima dell'arresto anomalo",
     "field_version": "Versione back-end",
@@ -4434,5 +4434,12 @@
     "backend_key_desc": "Generata per questo pod alla creazione e passata come OMNIVOICE_API_KEY; l'app accede con essa. La tua chiave API RunPod gestisce solo i pod e non arriva mai al pod.",
     "copy_key": "Copia chiave",
     "key_copied": "Copiata"
+  },
+  "tray": {
+    "open": "Apri {{app}}",
+    "start_dictation": "Avvia dettatura",
+    "stop_dictation": "Interrompi dettatura",
+    "settings": "Impostazioni",
+    "quit": "Esci"
   }
 }

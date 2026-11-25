@@ -2661,7 +2661,7 @@
     "dismiss": "关闭",
     "details_title": "后端崩溃详情",
     "details_intro": "后端进程于 {{ago}}前意外退出（{{exit}}）。它留下的错误输出如下——报告它有助于我们修复此崩溃。",
-    "field_exit": "退出码",
+    "field_exit": "退出状态",
     "field_when": "发生时间",
     "field_uptime": "崩溃前运行时长",
     "field_version": "后端版本",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "创建 Pod 时为其生成,并以 OMNIVOICE_API_KEY 传入;应用用它登录。你的 RunPod API 密钥只用于管理 Pod,不会进入 Pod。",
     "copy_key": "复制密钥",
     "key_copied": "已复制"
+  },
+  "tray": {
+    "open": "打开 {{app}}",
+    "start_dictation": "开始听写",
+    "stop_dictation": "停止听写",
+    "settings": "设置",
+    "quit": "退出"
   }
 }

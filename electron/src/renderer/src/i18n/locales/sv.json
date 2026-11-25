@@ -2667,7 +2667,7 @@
     "uptime_value": "{{count}} s",
     "details_title": "Backend-kraschdetaljer",
     "details_intro": "Backend-processen dog oväntat ({{exit}}) för {{ago}} sedan. Felutmatningen den lämnade efter sig är nedan - rapportering hjälper oss att fixa kraschen.",
-    "field_exit": "Utgång",
+    "field_exit": "Avslutningsstatus",
     "field_when": "När",
     "field_uptime": "Drifttid före krasch",
     "field_version": "Backend-version",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Skapades för den här podden när den skapades och skickas till den som OMNIVOICE_API_KEY; appen loggar in med den. Din RunPod-API-nyckel hanterar bara poddar och når aldrig podden.",
     "copy_key": "Kopiera nyckel",
     "key_copied": "Kopierad"
+  },
+  "tray": {
+    "open": "Öppna {{app}}",
+    "start_dictation": "Starta diktering",
+    "stop_dictation": "Stoppa diktering",
+    "settings": "Inställningar",
+    "quit": "Avsluta"
   }
 }

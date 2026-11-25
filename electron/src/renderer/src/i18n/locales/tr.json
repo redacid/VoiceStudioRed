@@ -2668,7 +2668,7 @@
     "notice": "Ses arka ucu {{exit}}) {{ago}} önce kilitlendi ve otomatik olarak yeniden başlatılıyor.",
     "details_title": "Arka uç kilitlenme ayrıntıları",
     "details_intro": "Arka uç işlemi beklenmedik bir şekilde ({{exit}}) {{ago}} önce sona erdi. Geride bıraktığı hata çıktısı aşağıdadır; bunun raporlanması, çökmeyi düzeltmemize yardımcı olur.",
-    "field_exit": "Çıkış",
+    "field_exit": "Çıkış durumu",
     "field_when": "Ne zaman",
     "field_uptime": "Çökmeden önce çalışma süresi",
     "field_version": "Arka uç sürümü",
@@ -4432,5 +4432,12 @@
     "backend_key_desc": "Bu pod oluşturulurken üretildi ve ona OMNIVOICE_API_KEY olarak verildi; uygulama bununla oturum açar. RunPod API anahtarınız yalnızca pod'ları yönetir ve pod'a hiç ulaşmaz.",
     "copy_key": "Anahtarı kopyala",
     "key_copied": "Kopyalandı"
+  },
+  "tray": {
+    "open": "{{app}} uygulamasını aç",
+    "start_dictation": "Dikteyi başlat",
+    "stop_dictation": "Dikteyi durdur",
+    "settings": "Ayarlar",
+    "quit": "Çık"
   }
 }
