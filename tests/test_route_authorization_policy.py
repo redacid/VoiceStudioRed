@@ -73,6 +73,10 @@ ALLOWLIST: dict[str, str] = {
         "Streams audio; inline require_ws_access checks Origin and the local, trusted-network "
         "or remote-admin principal before accept. The HTTP-only PIN does not authorize a socket."
     ),
+    "WS /elevenlabs/v1/text-to-speech/{voice_id}/stream-input": (
+        "ElevenLabs input streaming, the same audio as /ws/tts; inline require_ws_access checks "
+        "Origin and the local, trusted-network or remote-admin principal before accept."
+    ),
     "WS /ws/events": (
         "Read-only event feed; inline require_ws_access checks Origin and the local, trusted-network "
         "or remote-admin principal before accept. The HTTP-only PIN does not authorize a socket."
@@ -378,6 +382,11 @@ _STORED_AUDIO_READS: dict[str, str] = {
     "GET /audio/{audio_id}.opus": "require_generated_render_tier",
     "GET /audio/{audio_id}/quality": "require_consumer_credential",
     "GET /history": "require_consumer_credential",
+    "GET /elevenlabs/v1/dubbing/{dubbing_id}": "require_consumer_credential",
+    "GET /elevenlabs/v1/dubbing/{dubbing_id}/audio/{language_code}": "require_consumer_credential",
+    "GET /elevenlabs/v1/history": "require_consumer_credential",
+    "GET /elevenlabs/v1/history/{history_item_id}": "require_consumer_credential",
+    "GET /elevenlabs/v1/history/{history_item_id}/audio": "require_consumer_credential",
 }
 
 

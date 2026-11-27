@@ -24,7 +24,7 @@ every mutating HTTP route and every WebSocket to carry a recognized gate or an
 explicit, documented exception. Only the read-only `GET /` frontend fallback is
 excluded; mutations and WebSockets at `/` remain visible. Exceptions record the
 current policy, including known gaps; they do not add authorization themselves.
-All four WebSocket paths additionally await the shared inline `require_ws_access`
+All five WebSocket paths additionally await the shared inline `require_ws_access`
 guard before accepting a connection. The census lists this in-body authorization
 explicitly because it cannot infer it from FastAPI dependencies. The HTTP-only
 share PIN does not authorize a socket; the WebSocket policy is detailed below.
@@ -325,14 +325,14 @@ voice convert, capture, describe voice, audiobook render, clone creation),
 marked with `@consumer_generation`. The dub quality-control pass rewrites
 stored segments, so it stays admin-only.
 
-Reads that return stored recordings, transcripts or job rows (`/history`,
-`/jobs`, `/dub/*` and encoded renders under `/audio/`) need a real consumer:
-loopback, an administrator session or API key, a share PIN, or a trusted
-network. A server started without any credential refuses them to other
-machines.
-
 On the desktop build they are **true-loopback-only**: no PIN, key, or trusted
 network reaches them from another machine.
+
+Reads that return stored recordings, transcripts or job rows (`/history`,
+`/jobs`, `/dub/*`, encoded renders under `/audio/`, and history and dubbing
+under `/elevenlabs`) need a real consumer: loopback, an administrator session or
+API key, a share PIN, or a trusted network. A server started without any
+credential refuses them to other machines.
 
 In **server mode** (`OMNIVOICE_SERVER_MODE=1`, the Docker image) the loopback
 origin is unenforceable — NAT rewrites the source and even a

@@ -125,7 +125,10 @@ def test_remote_backend_without_the_key_is_refused(monkeypatch):
 
 # ── stored recordings, transcripts and job rows ─────────────────────────────
 
-STORED_READS = ["/history", "/jobs", "/dub/history", "/audio/deadbeef/quality", "/audio/deadbeef.opus"]
+STORED_READS = [
+    "/history", "/jobs", "/dub/history", "/audio/deadbeef/quality", "/audio/deadbeef.opus",
+    "/elevenlabs/v1/history", "/elevenlabs/v1/dubbing/nope",
+]
 
 
 @pytest.mark.parametrize("path", STORED_READS)
