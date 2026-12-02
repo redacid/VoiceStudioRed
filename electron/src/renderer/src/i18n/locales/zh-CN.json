@@ -1996,8 +1996,8 @@
     "expressive": "制作参数",
     "failed_note": "{{count}} 个章节失败 — 再次点击“创建”即可只重试这些章节。",
     "loudness_podcast": "响度标准化（播客）",
-    "ready": "有声书已就绪",
-    "synthesizing": "正在合成第 {{current}}/{{total}} 章 {{title}}"
+    "synthesizing": "正在合成第 {{current}}/{{total}} 章 {{title}}",
+    "last_completed_render": "上次完成的渲染"
   },
   "credentials": {
     "microsoft_base_url": "Microsoft Translator 服务地址",

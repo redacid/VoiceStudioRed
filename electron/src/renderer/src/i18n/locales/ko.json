@@ -1996,8 +1996,8 @@
     "import": "가져오기",
     "insert_pause": "일시 정지",
     "preview_plan": "계획 미리 보기",
-    "ready": "오디오북 준비 완료",
-    "title": "오디오북"
+    "title": "오디오북",
+    "last_completed_render": "마지막으로 완료된 렌더링"
   },
   "credentials": {
     "microsoft_key": "마이크로소프트 번역기 키",

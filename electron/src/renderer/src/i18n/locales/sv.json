@@ -1934,7 +1934,7 @@
     "chapter_meta": "{{spans}} span(n) · {{chars}} tecken",
     "synthesizing": "Syntetisera kapitel {{current}} av {{total}} {{title}}",
     "assembling": "Sätter ihop ljudboken...",
-    "ready": "Ljudbok klar",
+    "last_completed_render": "Senast slutförda rendering",
     "download": "Ladda ner",
     "download_cues": "Spara kapiteltider (.txt)",
     "lyrics": "Följ med i texten",
