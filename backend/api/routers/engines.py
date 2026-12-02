@@ -224,6 +224,7 @@ def diarisation_status():
         "runtime_installed": native_status["runtime_installed"],
         "installed": native_installed,
         "reason": native_reason,
+        "missing": native_status["missing"],
     })
 
     if native:
