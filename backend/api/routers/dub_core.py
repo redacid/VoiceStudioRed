@@ -16,7 +16,7 @@ from fastapi import Request, Depends
 from fastapi import APIRouter, File, Form, UploadFile, HTTPException
 from fastapi.responses import FileResponse, StreamingResponse, JSONResponse
 
-from api.dependencies import consumer_generation, require_admin, require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_admin, require_consumer_credential, require_consumer_reads_admin_writes
 from core.db import db_conn
 from core.config import PREVIEW_DIR
 from core.tasks import task_manager
@@ -56,7 +56,7 @@ from services.onset_align import snap_segment_starts, trim_segment_ends
 from services import dub_pipeline
 from core.browser_guard import reject_cross_site_get
 
-router = APIRouter()
+router = APIRouter(dependencies=[Depends(require_consumer_credential)])
 logger = logging.getLogger("omnivoice.api")
 
 _MAX_COOKIE_EXPORT_BYTES = 1024 * 1024

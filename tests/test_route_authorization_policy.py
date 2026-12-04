@@ -333,6 +333,53 @@ def test_allowlist_reasons_are_one_line_justifications():
         )
 
 
+def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
+    """The dub read family is content, not a pre-credential page.
+
+    Dubbed audio, full transcripts, segment text and the shared job inventory
+    were reachable by any caller that could reach the backend, because those
+    routes carried only `reject_cross_site_get` — a browser check that never
+    looks at the principal. Every sibling mutation in the same modules already
+    required the consumption tier. A peer that is neither loopback nor trusted,
+    presenting no credential, resolves to ANONYMOUS with no capabilities; the
+    PIN and API-key middlewares are inert when neither is configured, so a
+    backend published without a credential answered these reads.
+    """
+    routes = live_auth_routes["routes"]
+    reads = [
+        route
+        for route in routes
+        if "GET" in route["methods"]
+        and (route["path"] == "/jobs" or route["path"].startswith("/jobs/")
+             or route["path"].startswith("/dub/"))
+    ]
+    assert len(reads) >= 15, (
+        f"Only {len(reads)} dub/job GETs seen — the dump missed the routers, so "
+        "this guard would pass vacuously."
+    )
+    # require_consumer alone lets anonymous bare-server peers through, so it
+    # does not count: these reads need the strict credential variant.
+    capability_urls = {
+        # The unguessable per-render token in the path is the credential; it is
+        # only learnt from the job, which the strict tier guards.
+        "/dub/speech-preview/{job_id}/{render_id}/{token}",
+    }
+    undecided = sorted(
+        f"GET {route['path']}"
+        for route in reads
+        if "require_consumer_credential" not in route["auth_dependencies"]
+        and route["path"] not in capability_urls
+    )
+    assert not undecided, (
+        "These dub/job reads lack require_consumer_credential:\n  "
+        + "\n  ".join(undecided)
+        + "\nPut require_consumer_credential on the router (dub_export.py, "
+        "dub_core.py), or name a capability URL above with its reason."
+    )
+    live = {route["path"] for route in reads}
+    assert capability_urls <= live, f"Stale capability URLs: {capability_urls - live}"
+
+
 def test_route_counts_are_sane(live_auth_routes):
     """A floor so a broken router mount cannot pass silently.
 
