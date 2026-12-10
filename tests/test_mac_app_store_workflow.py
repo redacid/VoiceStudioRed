@@ -1,0 +1,90 @@
+from pathlib import Path
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WORKFLOW = ROOT / ".github" / "workflows" / "mac-app-store.yml"
+
+
+def load_workflow():
+    return yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+
+
+def test_workflow_is_manual_private_and_distribution_scoped():
+    workflow = load_workflow()
+    assert set(workflow["on"]) == {"workflow_dispatch"}
+    assert workflow["on"]["workflow_dispatch"]["inputs"]["testflight"]["default"] == "false"
+    assert workflow["permissions"] == {"contents": "read"}
+    assert workflow["env"]["VOICESTUDIO_DISTRIBUTION"] == "mac-app-store"
+    source = WORKFLOW.read_text(encoding="utf-8")
+    assert "--publish never" in source
+    assert "notarytool" not in source
+    assert "Transporter" not in source
+    # Only the opt-in testflight job talks to App Store Connect.
+    for name, job in workflow["jobs"].items():
+        if name != "testflight":
+            assert "altool" not in yaml.dump(job), name
+            assert "APP_STORE_CONNECT" not in yaml.dump(job), name
+
+
+def test_testflight_upload_is_opt_in_main_only_and_arm64():
+    job = load_workflow()["jobs"]["testflight"]
+    assert job["needs"] == "package"
+    assert job["if"] == "inputs.testflight && github.ref == 'refs/heads/main'"
+    assert job["environment"] == "app-store-connect"
+    assert job["steps"][0]["with"]["name"] == "mac-app-store-darwin-arm64"
+    upload = next(step for step in job["steps"] if step.get("name") == "Upload to TestFlight")
+    assert 'xcrun altool --upload-app --file "$PKG"' in upload["run"]
+    assert "--type macos" in upload["run"]
+    cleanup = job["steps"][-1]
+    assert cleanup["if"] == "always()"
+    assert ".appstoreconnect" in cleanup["run"]
+
+
+def test_workflow_enforces_compliance_signing_and_provenance():
+    workflow = load_workflow()
+    validate = workflow["jobs"]["validate"]["steps"][-1]
+    assert "--distribution=mac-app-store" in validate["run"]
+    package = workflow["jobs"]["package"]
+    names = [step.get("name") for step in package["steps"]]
+    assert "Prepare App Store signing inputs" in names
+    assert "Verify Apple Distribution signatures and sandbox" in names
+    assert "Record artifact provenance" in names
+    assert "Save private App Store handoff" in names
+    build = next(step for step in package["steps"] if step.get("name") == "Build signed sandbox packages")
+    assert set(build["env"]) == {
+        "SUPERMETRY_APP_ID",
+        "SUPERMETRY_INGEST_KEY",
+        "SUPERMETRY_APP_HOST",
+        "CSC_LINK",
+        "CSC_KEY_PASSWORD",
+        "CSC_INSTALLER_LINK",
+        "CSC_INSTALLER_KEY_PASSWORD",
+        "VOICESTUDIO_MAC_BUILD_NUMBER",
+    }
+    assert build["env"]["VOICESTUDIO_MAC_BUILD_NUMBER"] == "${{ github.run_number }}"
+
+
+def test_mas_stages_frozen_executable_code_at_build_time_on_supported_macs():
+    steps = load_workflow()["jobs"]["package"]["steps"]
+    runtime = next(step for step in steps if step.get("name") == "Stage frozen Python and media tools")
+    assert runtime["if"] == "matrix.arch == 'arm64'"
+    assert "--frozen --no-dev --no-editable --no-install-project" in runtime["run"]
+    assert "scripts/stage_mas_python.py" in runtime["run"]
+    assert "scripts/stage_mas_media.py --download" in runtime["run"]
+    gguf = next(step for step in steps if step.get("name") == "Build pinned Apple silicon GGUF runtime")
+    assert gguf["if"] == runtime["if"]
+    assert "runtime_commit_sha" in gguf["run"]
+    assert "scripts/build-omnivoice-tts.sh" in gguf["run"]
+
+
+def test_installed_files_stay_readable_by_every_user():
+    # Build 0.6.0 (8) failed App Store processing with ITMS-90255: the provisioning
+    # profile was written 0600 and embedded in the app with that mode.
+    steps = load_workflow()["jobs"]["package"]["steps"]
+    prepare = next(step for step in steps if step.get("name") == "Prepare App Store signing inputs")
+    assert 'chmod 644 "$PROFILE_PATH"' in prepare["run"]
+    assert "chmod 600" not in prepare["run"]
+    verify = next(step for step in steps if step.get("name") == "Verify Apple Distribution signatures and sandbox")
+    assert '! -perm -o+r' in verify["run"]
