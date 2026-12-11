@@ -121,3 +121,44 @@ def test_remote_backend_without_the_key_is_refused(monkeypatch):
     client = TestClient(app, client=("100.64.0.7", 50000))
     assert client.get("/profiles").status_code in (401, 403)
     assert client.delete("/profiles/missing").status_code in (401, 403)
+
+
+# ── stored recordings, transcripts and job rows ─────────────────────────────
+
+STORED_READS = ["/history", "/jobs", "/dub/history", "/audio/deadbeef/quality", "/audio/deadbeef.opus"]
+
+
+@pytest.mark.parametrize("path", STORED_READS)
+@pytest.mark.parametrize("credential", [
+    {"headers": {"X-OmniVoice-Pin": PIN}},   # phone app
+    {"params": {"pin": PIN}},                # QR link, <audio src>
+    {"headers": {"Cookie": f"ov_pin={PIN}"}},  # web UI after the first visit
+])
+def test_every_pin_transport_reads_stored_content(phone, path, credential):
+    response = phone.get(path, **credential)
+    assert response.status_code not in (401, 403), (path, response.text)
+
+
+@pytest.mark.parametrize("path", STORED_READS)
+def test_a_server_without_credentials_keeps_stored_content_private(monkeypatch, path):
+    """Server mode with neither a key nor a PIN used to answer any LAN peer."""
+    from types import SimpleNamespace
+
+    from fastapi.testclient import TestClient
+
+    from core.db import ensure_schema
+    from main import app
+
+    ensure_schema()
+    monkeypatch.setenv("OMNIVOICE_SERVER_MODE", "1")
+    monkeypatch.delenv("OMNIVOICE_API_KEY", raising=False)
+    monkeypatch.delenv("OMNIVOICE_TRUSTED_NETWORKS", raising=False)
+    monkeypatch.setattr(app.state, "network_share", SimpleNamespace(
+        enabled=False, pin=None, share_port=None, lan_addresses=[]), raising=False)
+    anonymous = TestClient(app, client=(LAN_PEER, 50000))
+    assert anonymous.get(path).status_code == 403
+    # Bootstrap reads the setup page needs stay open.
+    assert anonymous.get("/engines").status_code == 200
+    # The desktop app itself is loopback and is never asked for anything.
+    local = TestClient(app, client=("127.0.0.1", 50000))
+    assert local.get(path).status_code not in (401, 403)

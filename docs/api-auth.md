@@ -324,6 +324,12 @@ voice convert, capture, describe voice, audiobook render, clone creation),
 marked with `@consumer_generation`. The dub quality-control pass rewrites
 stored segments, so it stays admin-only.
 
+Reads that return stored recordings, transcripts or job rows (`/history`,
+`/jobs`, `/dub/*` and encoded renders under `/audio/`) need a real consumer:
+loopback, an administrator session or API key, a share PIN, or a trusted
+network. A server started without any credential refuses them to other
+machines.
+
 On the desktop build they are **true-loopback-only**: no PIN, key, or trusted
 network reaches them from another machine.
 

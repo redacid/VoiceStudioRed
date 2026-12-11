@@ -21,7 +21,12 @@ from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 import sqlite3
-from api.dependencies import require_admin, require_consumer
+from api.dependencies import (
+    require_admin,
+    require_consumer,
+    require_consumer_credential,
+    require_generated_render_tier,
+)
 from core.db import db_conn, ensure_schema
 from core.config import OUTPUTS_DIR, VOICES_DIR
 from core.path_security import contained_join
@@ -58,7 +63,10 @@ _ogg_state_lock = threading.Lock()
 _ogg_encode_locks = weakref.WeakValueDictionary()
 
 
-@router.get('/audio/{audio_id}/quality')
+@router.get(
+    '/audio/{audio_id}/quality',
+    dependencies=[Depends(reject_cross_site_get), Depends(require_consumer_credential)],
+)
 def generated_audio_quality(audio_id: str):
     """Analyze a generated WAV locally, off the async event loop."""
     from services.audio_quality import analyze_audio
@@ -87,8 +95,8 @@ def _cached_ogg(key: tuple[str, int, int, int]) -> bytes | None:
         return encoded
 
 
-@router.get("/audio/{audio_id}.ogg", dependencies=[Depends(reject_cross_site_get)])
-@router.get("/audio/{audio_id}.opus", dependencies=[Depends(reject_cross_site_get)])
+@router.get("/audio/{audio_id}.ogg", dependencies=[Depends(reject_cross_site_get), Depends(require_generated_render_tier)])
+@router.get("/audio/{audio_id}.opus", dependencies=[Depends(reject_cross_site_get), Depends(require_generated_render_tier)])
 async def generated_ogg_opus(audio_id: str):
     """Serve the same render as /audio/<id>.wav, encoded as Ogg/Opus."""
     if not re.fullmatch(r"[0-9a-f]{8}", audio_id):
@@ -2940,7 +2948,7 @@ def _prune_history_over_cap(*, keep_id: str | None = None) -> int:
     return len(victims)
 
 
-@router.get("/history", dependencies=[Depends(reject_cross_site_get)])
+@router.get("/history", dependencies=[Depends(reject_cross_site_get), Depends(require_consumer_credential)])
 def list_history():
     """The newest 50 generations plus every starred take, newest first, kept to
     rows whose audio still exists on disk.

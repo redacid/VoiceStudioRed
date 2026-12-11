@@ -359,25 +359,39 @@ def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
     )
     # require_consumer alone lets anonymous bare-server peers through, so it
     # does not count: these reads need the strict credential variant.
-    capability_urls = {
-        # The unguessable per-render token in the path is the credential; it is
-        # only learnt from the job, which the strict tier guards.
-        "/dub/speech-preview/{job_id}/{render_id}/{token}",
-    }
     undecided = sorted(
         f"GET {route['path']}"
         for route in reads
         if "require_consumer_credential" not in route["auth_dependencies"]
-        and route["path"] not in capability_urls
     )
     assert not undecided, (
         "These dub/job reads lack require_consumer_credential:\n  "
         + "\n  ".join(undecided)
         + "\nPut require_consumer_credential on the router (dub_export.py, "
-        "dub_core.py), or name a capability URL above with its reason."
+        "dub_core.py)."
     )
-    live = {route["path"] for route in reads}
-    assert capability_urls <= live, f"Stale capability URLs: {capability_urls - live}"
+
+
+# Stored recordings and their transcript text outside the dub/job routers.
+_STORED_AUDIO_READS: dict[str, str] = {
+    "GET /audio/{audio_id}.ogg": "require_generated_render_tier",
+    "GET /audio/{audio_id}.opus": "require_generated_render_tier",
+    "GET /audio/{audio_id}/quality": "require_consumer_credential",
+    "GET /history": "require_consumer_credential",
+}
+
+
+def test_stored_audio_and_history_reads_carry_the_consumption_tier(live_auth_routes):
+    """An anonymous remote peer must not list renders or read their audio."""
+    gates = {
+        key: route["auth_dependencies"]
+        for route in live_auth_routes["routes"]
+        for key in _route_keys(route)
+        if key in _STORED_AUDIO_READS
+    }
+    assert set(gates) == set(_STORED_AUDIO_READS), "a listed read no longer exists"
+    missing = [key for key, gate in _STORED_AUDIO_READS.items() if gate not in gates[key]]
+    assert not missing, f"stored-audio reads without their consumption tier: {missing}"
 
 
 def test_route_counts_are_sane(live_auth_routes):
