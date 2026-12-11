@@ -13,6 +13,7 @@ serve config on the same machine is never overwritten or reset.
 """
 import json
 import logging
+import os
 import shutil
 import subprocess
 from urllib.parse import urlsplit
@@ -21,6 +22,54 @@ from services import network_share
 
 _ADMIN_DNS = "https://login.tailscale.com/admin/dns"
 logger = logging.getLogger("omnivoice.tailscale")
+
+# Opt-in (#4753): while Serve shares this backend, let MCP's DNS-rebinding
+# guard accept this node's MagicDNS name. Off by default; pair it with
+# OMNIVOICE_MCP_REQUIRE_API_KEY so tailnet callers need the API key.
+_MCP_OPT_IN = "OMNIVOICE_MCP_OVER_TAILSCALE"
+_mcp_hosts: list[str] = []
+_mcp_origins: list[str] = []
+
+
+def mcp_over_tailscale_enabled() -> bool:
+    return os.getenv(_MCP_OPT_IN, "").strip().lower() in {"1", "true", "yes", "on"}
+
+
+def set_mcp_tailnet_host(app, dns_name: str, *, enabled: bool) -> None:
+    """Add (or remove) this node's MagicDNS name in MCP's allowed hosts."""
+    global _mcp_hosts, _mcp_origins
+    security = getattr(getattr(app, "state", None), "mcp_transport_security", None)
+    if security is not None:
+        for host in _mcp_hosts:
+            while host in security.allowed_hosts:
+                security.allowed_hosts.remove(host)
+        for origin in _mcp_origins:
+            while origin in security.allowed_origins:
+                security.allowed_origins.remove(origin)
+    _mcp_hosts, _mcp_origins = [], []
+    name = (dns_name or "").strip().rstrip(".").lower()
+    if security is None or not enabled or not name or not mcp_over_tailscale_enabled():
+        return
+    for host in (name, f"{name}:*"):
+        if host not in security.allowed_hosts:
+            security.allowed_hosts.append(host)
+            _mcp_hosts.append(host)
+        for scheme in ("http", "https"):
+            origin = f"{scheme}://{host}"
+            if origin not in security.allowed_origins:
+                security.allowed_origins.append(origin)
+                _mcp_origins.append(origin)
+
+
+def sync_mcp_tailnet_host(app, url: str = "") -> None:
+    """Register the host of an active share; with no URL, look it up."""
+    if not mcp_over_tailscale_enabled():
+        return
+    if not url:
+        st = status()
+        url = serving_url(st.get("magic_dns_name", "")) if st.get("running") else ""
+    host = (urlsplit(url).hostname or "") if url else ""
+    set_mcp_tailnet_host(app, host, enabled=bool(host))
 
 
 def _cli():
@@ -165,6 +214,30 @@ def _url(scheme: str, dns: str, port: int) -> str:
     if _DEFAULT_PORTS.get(scheme) == port:
         return f"{scheme}://{dns}"
     return f"{scheme}://{dns}:{port}"
+
+
+def serving_url(dns: str, port: int | None = None) -> str:
+    """The tailnet URL already proxying to this backend, or "" when none.
+
+    `serve --bg` outlives the app, so read the live config.
+    """
+    if port is None:
+        port = network_share.backend_port()
+    cli = _cli()
+    config = _serve_config(cli) if cli else None
+    if not config:
+        return ""
+    tcp = config.get("TCP") or {}
+    for serve_port, mount, handler in sorted(_web_handlers(config), key=lambda item: item[0]):
+        if _is_our_proxy(handler.get("Proxy"), port):
+            scheme = "https" if (tcp.get(str(serve_port)) or {}).get("HTTPS") else "http"
+            base = _url(scheme, dns, serve_port)
+            if not base:
+                return ""
+            if mount and mount != "/":
+                return f"{base}/{mount.lstrip('/')}"
+            return base
+    return ""
 
 
 def serve_enable(port: int | None = None) -> dict:

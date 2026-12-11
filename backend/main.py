@@ -954,6 +954,18 @@ def _disarm_startup_watchdog() -> None:
         pass  # diagnostics-only: a failed disarm must never affect startup
 
 
+async def _restore_mcp_tailnet_host(app: FastAPI) -> None:
+    """Serve persists across restarts (`--bg`): re-admit a share left on."""
+    from services import tailscale
+
+    if not tailscale.mcp_over_tailscale_enabled():
+        return
+    try:
+        await asyncio.to_thread(tailscale.sync_mcp_tailnet_host, app)
+    except Exception:  # noqa: BLE001 — optional feature: never blocks start-up
+        logger.exception("MCP over Tailscale host sync failed (non-fatal).")
+
+
 async def _deferred_startup(app: FastAPI) -> None:
     """Run the heavy phases behind the already-bound socket. A failure here
     has import-crash semantics: full traceback to stderr (→ backend_err.log,
@@ -1248,6 +1260,7 @@ async def _phase_b(app: FastAPI) -> None:
     app.state.cloud_sync_task = asyncio.create_task(_start_cloud_sync())
     if mcp_mounted:
         logger.info("MCP server mounted at /mcp")
+        app.state.mcp_tailnet_task = asyncio.create_task(_restore_mcp_tailnet_host(app))
     # Phone calls (opt-in): the separate loopback telephony listener resumes
     # only when the user left the Twilio integration enabled.
     try:
@@ -1945,7 +1958,13 @@ class BearerKeyMiddleware:
                 await receive()  # consume websocket.connect
                 await send({"type": "websocket.close", "code": 1008})
                 return
-            resp = JSONResponse({"detail": "API key required"}, status_code=401)
+            from core.mcp_remote_auth import mounted_mcp_challenge_headers
+
+            resp = JSONResponse(
+                {"detail": "API key required"},
+                status_code=401,
+                headers=mounted_mcp_challenge_headers(scope),
+            )
             return await resp(scope, receive, send)
         if (
             scope["type"] == "http"
