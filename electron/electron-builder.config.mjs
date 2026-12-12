@@ -19,6 +19,14 @@ const storeMetadata = JSON.parse(readFileSync(resolve(here, '../store/metadata.j
 // Downloads are `VoiceStudio-<version>-<os>-<arch>.<ext>`. Releases up to
 // v0.5.7-beta.3 used `VoiceStudio-Electron-*`; the installers still resolve those names.
 const artifactPrefix = PRODUCT_NAME.replace(/[^A-Za-z0-9]+/g, '-');
+// The NSIS installer unpacks its payload with the Nsis7z plugin, which decodes
+// only plain LZMA2 and the BCJ filter. electron-builder 26.15.3's 7za applies
+// the ARM64 branch filter to arm64 executables (and BCJ2 to x64 ones); Nsis7z
+// skips those files and still reports success, so the Windows ARM64 installer
+// shipped without the app executable (upstream #4700). Pin BCJ, as
+// electron-builder 26.15.6 does upstream. A non-empty filter is kept, and the
+// packaging contract rejects anything other than BCJ.
+if (process.platform === 'win32') process.env.ELECTRON_BUILDER_7Z_FILTER ||= 'BCJ';
 // Stable and Beta are the Electron update feeds (Beta = `-beta.N` prereleases,
 // stamped by electron-release.yml). Packaging rehearsals from main are stamped
 // stable; they are review artifacts and are never published.

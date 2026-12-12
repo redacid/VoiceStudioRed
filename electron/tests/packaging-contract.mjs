@@ -240,6 +240,13 @@ assert(
   'Early error capture is a standalone classic script',
 );
 
+if (process.platform === 'win32')
+  assert.equal(
+    process.env.ELECTRON_BUILDER_7Z_FILTER?.toUpperCase(),
+    'BCJ',
+    'NSIS payloads use a filter the Nsis7z extractor can decode (upstream #4700)',
+  );
+
 console.log(
   `PASS: built entry syntax, Python and web UI resource contract, app version source${artifactRequested ? ` and ${process.platform} artifact` : ''}`,
 );
