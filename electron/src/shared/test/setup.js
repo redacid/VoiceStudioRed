@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
-import { afterEach, beforeEach } from 'vitest';
+import { afterAll, afterEach, beforeEach } from 'vitest';
+import { setTimeout as delay } from 'node:timers/promises';
 // Initialize the real i18n instance so components that call the global
 // i18next.t() singleton (e.g. class components like ErrorBoundary) render
 // actual strings in tests instead of bare keys. fallbackLng: 'en' keeps
@@ -85,3 +86,9 @@ try {
     },
   });
 }
+
+// Radix FocusScope dispatches its unmount event on the next timer tick.
+// Keep this file's jsdom Event constructor alive until that callback runs.
+afterAll(async () => {
+  await delay(0);
+});

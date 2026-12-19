@@ -485,7 +485,7 @@ export interface SpawnPlanError {
 export async function resolveSpawnPlan(
   port: number,
   packagedProject?: string,
-  hostIssue: ReturnType<typeof platformSetupIssue> = platformSetupIssue(),
+  hostIssue: ReturnType<typeof platformSetupIssue> | null = platformSetupIssue(),
 ): Promise<SpawnPlan | SpawnPlanError> {
   const root = backendRoot();
   const override = parseBackendCmdOverride(process.env.OMNIVOICE_BACKEND_CMD);

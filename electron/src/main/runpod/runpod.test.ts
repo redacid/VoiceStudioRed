@@ -120,7 +120,8 @@ describe('RunPodStore', () => {
     const raw = readFileSync(path, 'utf8');
     expect(raw).not.toContain('rp-secret');
     expect(raw).not.toContain('vs-secret');
-    expect(statSync(path).mode & 0o777).toBe(0o600);
+    // Windows reports synthetic mode bits. Access is controlled by ACLs.
+    if (process.platform !== 'win32') expect(statSync(path).mode & 0o777).toBe(0o600);
     const again = new RunPodStore(path, safe, '1.0.0').get();
     expect(again).toMatchObject({ apiKey: 'rp-secret', backendKey: 'vs-secret', podId: 'p1' });
   });

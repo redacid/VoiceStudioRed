@@ -43,6 +43,10 @@ import {
   spawnFailureMessage,
   startupTimeoutMessage,
 } from './backend';
+
+// Passing undefined would re-run host detection on Intel Mac runners.
+const supportedHostPlan = (port: number) => resolveSpawnPlan(port, undefined, null);
+
 afterEach(() => {
   state.installed = true;
   state.ready = true;
@@ -52,7 +56,7 @@ afterEach(() => {
 });
 it('launches the prepared source interpreter without syncing or downloading dependencies', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
-  const plan = await resolveSpawnPlan(3912);
+  const plan = await supportedHostPlan(3912);
   expect(plan).toHaveProperty('argv');
   if ('error' in plan) throw new Error(plan.error);
   expect(plan.argv[0]).toBe(
@@ -69,19 +73,19 @@ it('launches the prepared source interpreter without syncing or downloading depe
 it('requires explicit source setup when no environment exists, even with uv installed', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
   state.installed = false;
-  expect(await resolveSpawnPlan(3900)).toEqual({
+  expect(await supportedHostPlan(3900)).toEqual({
     error: expect.stringContaining('bun run setup:api'),
   });
 });
 it('preserves an explicitly configured command', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '["custom-python", "-m", "uvicorn"]');
-  expect(await resolveSpawnPlan(3900)).toHaveProperty('argv', ['custom-python', '-m', 'uvicorn']);
+  expect(await supportedHostPlan(3900)).toHaveProperty('argv', ['custom-python', '-m', 'uvicorn']);
 });
 
 it('requires setup when an interpreter exists but required imports fail', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
   state.ready = false;
-  expect(await resolveSpawnPlan(3900)).toEqual({
+  expect(await supportedHostPlan(3900)).toEqual({
     error: expect.stringContaining('bun run setup:api'),
   });
 });
@@ -89,14 +93,14 @@ it('requires setup when an interpreter exists but required imports fail', async 
 it('names the failing import or the absent interpreter instead of one vague message (#2555)', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
   state.ready = false;
-  const incomplete = await resolveSpawnPlan(3900);
+  const incomplete = await supportedHostPlan(3900);
   if (!('error' in incomplete)) throw new Error('expected a setup error');
   expect(incomplete.error).toContain(
     "is incomplete: ModuleNotFoundError: No module named 'sentencepiece'.",
   );
 
   state.installed = false;
-  const missing = await resolveSpawnPlan(3900);
+  const missing = await supportedHostPlan(3900);
   if (!('error' in missing)) throw new Error('expected a setup error');
   expect(missing.error).toContain('is missing (no .venv');
   expect(missing.error).not.toContain('incomplete');
@@ -115,7 +119,7 @@ it('never gives an installed app the source-checkout setup command (#3480)', asy
 it('tells a source checkout to press Retry after setup, since Retry re-checks the environment', async () => {
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
   state.ready = false;
-  const plan = await resolveSpawnPlan(3900);
+  const plan = await supportedHostPlan(3900);
   if (!('error' in plan)) throw new Error('expected a setup error');
   expect(plan.error).toContain('then press Retry.');
 });
@@ -124,7 +128,7 @@ it('names the folder to open and refuses setup advice outside a checkout (#2988)
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '');
   state.installed = false;
   state.checkout = false;
-  const plan = await resolveSpawnPlan(3900);
+  const plan = await supportedHostPlan(3900);
   if (!('error' in plan)) throw new Error('expected a setup error');
   expect(plan.error).toContain('not a VoiceStudioRed source checkout');
   expect(plan.error).toContain('release installer');
