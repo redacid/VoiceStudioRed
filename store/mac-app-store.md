@@ -6,7 +6,7 @@ Branch: `feat/mac-app-store`
 
 Final commit: record when the platform branch is ready for review.
 
-Bundle identifier: `com.voicestudio.desktop`
+Bundle identifier: `com.voicestudiored.desktop`
 
 The manual `mac-app-store.yml` workflow prepares private, signed MAS packages
 for arm64 and x64. It has read-only repository permissions, never uploads to App

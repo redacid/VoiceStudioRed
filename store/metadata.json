@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "identity": {
     "productName": "VoiceStudioRed",
-    "applicationId": "com.voicestudio.desktop",
+    "applicationId": "com.voicestudiored.desktop",
     "publisherLegalName": "Yupcha Softwares Private Limited",
     "license": "AGPL-3.0-only",
     "defaultLocale": "en-US"

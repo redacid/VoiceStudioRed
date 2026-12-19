@@ -99,7 +99,7 @@ def sandbox(tmp_path, monkeypatch):
     home = tmp_path / "home"
     (home / "contributors").mkdir(parents=True)
     (home / "contributors/gone.jpg").write_bytes(b"x")
-    (home / "home-contributors-data.ts").write_text(uc.render_ts([], ["debpalash"], "2020-01-01"))
+    (home / "home-contributors-data.ts").write_text(uc.render_ts([], ["redacid"], "2020-01-01"))
     xcassets = tmp_path / "Contributors.xcassets"
     (xcassets / "contributor-gone.imageset").mkdir(parents=True)
     swift, kotlin = tmp_path / "H.swift", tmp_path / "H.kt"

@@ -1098,7 +1098,8 @@ System Settings → Privacy & Security → Microphone and enable VoiceStudioRed"
 but VoiceStudioRed never appears in that list, so there's nothing to enable.
 `NSMicrophoneUsageDescription` is present in the app's `Info.plist`, and
 resetting the permission (`tccutil reset Microphone
-com.voicestudio.desktop`) followed by a relaunch changes nothing — no
+com.voicestudiored.desktop`; builds before VoiceStudioRed used
+`com.voicestudio.desktop`) followed by a relaunch changes nothing — no
 system prompt ever appears.
 
 **Cause:** the app bundle was missing the Hardened Runtime *entitlement* for

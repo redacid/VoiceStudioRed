@@ -28,7 +28,7 @@ listing, support and release lessons are incorporated before the next store.
 Every worker must preserve:
 
 - Electron as the only desktop and UI shell.
-- `com.voicestudio.desktop`, `VoiceStudioRed` and the legal publisher from
+- `com.voicestudiored.desktop`, `VoiceStudioRed` and the legal publisher from
   `store/metadata.json` unless the store forces a documented identifier.
 - The privacy disclosures in `store/privacy.json`.
 - The capability and updater policy in `config/distributions.mjs`.
