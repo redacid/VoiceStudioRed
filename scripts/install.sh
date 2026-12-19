@@ -62,8 +62,11 @@ if [ -n "${VOICESTUDIO_INSTALL_DIR:-}" ]; then
     case "$VOICESTUDIO_INSTALL_DIR" in /*) ;; *) die 'Install directory must be absolute';; esac
     [ -d "$VOICESTUDIO_INSTALL_DIR" ] && [ -w "$VOICESTUDIO_INSTALL_DIR" ] || die 'Custom install directory must exist and be writable.'
 fi
+# The app is VoiceStudioRed; VoiceStudio is the upstream name a fork user may still have installed.
+APP=VoiceStudioRed
+LEGACY_APP=VoiceStudio
 require_closed() {
-    if have pgrep && { pgrep -f '/VoiceStudio[.]app/Contents/MacOS/VoiceStudio([[:space:]]|$)' >/dev/null 2>&1 || pgrep -x VoiceStudioRed >/dev/null 2>&1 || pgrep -f '(^|/)voicestudio-electron([[:space:]]|$)' >/dev/null 2>&1; }; then
+    if have pgrep && { pgrep -f '/VoiceStudio(Red)?[.]app/Contents/MacOS/VoiceStudio(Red)?([[:space:]]|$)' >/dev/null 2>&1 || pgrep -x VoiceStudioRed >/dev/null 2>&1 || pgrep -x VoiceStudio >/dev/null 2>&1 || pgrep -f '(^|/)voicestudio-electron([[:space:]]|$)' >/dev/null 2>&1; }; then
         die 'Quit VoiceStudioRed completely (macOS: Command-Q), then run this command again. No app files were changed.'
     fi
 }
@@ -97,13 +100,17 @@ if [ "$UNINSTALL" = 1 ]; then
     printf 'Quit VoiceStudioRed before uninstalling.\n'
     if [ -n "${VOICESTUDIO_INSTALL_DIR:-}" ]; then
         case "$VOICESTUDIO_INSTALL_DIR" in /*) ;; *) die 'Install directory must be absolute';; esac
-        if [ "$OS" = mac ]; then remove_app "$VOICESTUDIO_INSTALL_DIR/VoiceStudio.app";
-        else remove_app "$VOICESTUDIO_INSTALL_DIR/VoiceStudio"; fi
+        for name in "$APP" "$LEGACY_APP"; do
+            if [ "$OS" = mac ]; then remove_app "$VOICESTUDIO_INSTALL_DIR/$name.app";
+            else remove_app "$VOICESTUDIO_INSTALL_DIR/$name"; fi
+        done
     elif [ "$OS" = mac ]; then
-        remove_app /Applications/VoiceStudio.app
-        remove_app "$HOME/Applications/VoiceStudio.app"
+        for name in "$APP" "$LEGACY_APP"; do
+            remove_app "/Applications/$name.app"
+            remove_app "$HOME/Applications/$name.app"
+        done
     else
-        remove_app "$HOME/.local/bin/VoiceStudio"
+        for name in "$APP" "$LEGACY_APP"; do remove_app "$HOME/.local/bin/$name"; done
     fi
     printf 'Uninstall complete. Settings, models and projects are preserved.\n'
     exit 0
@@ -141,16 +148,16 @@ install_app() {
     if [ "$OS" = mac ]; then
         DEST_DIR=${VOICESTUDIO_INSTALL_DIR:-/Applications}
         if [ ! -w "$DEST_DIR" ]; then DEST_DIR="$HOME/Applications"; mkdir -p "$DEST_DIR"; fi
-        DEST="$DEST_DIR/VoiceStudio.app"
+        DEST="$DEST_DIR/$APP.app"
         STAGED=$(mktemp -d "$DEST_DIR/.voicestudio-install.XXXXXXXX")
         # Copy and validate first, retaining the prior app until the copy succeeds.
-        ditto "$1" "$STAGED/VoiceStudio.app"
-        [ -f "$STAGED/VoiceStudio.app/Contents/Info.plist" ] || die 'Invalid application bundle.'
+        ditto "$1" "$STAGED/$APP.app"
+        [ -f "$STAGED/$APP.app/Contents/Info.plist" ] || die 'Invalid application bundle.'
         if [ -e "$DEST" ]; then
             BACKUP="$STAGED/previous.app"
             mv "$DEST" "$BACKUP"
         fi
-        mv "$STAGED/VoiceStudio.app" "$DEST"
+        mv "$STAGED/$APP.app" "$DEST"
         # Releases without a Developer ID are only ad-hoc signed, and some were
         # shipped with a bundle signature that no longer matches (#2763, #2829,
         # #2681), which macOS reports as "damaged". Clear any quarantine flag and
@@ -166,11 +173,11 @@ install_app() {
     else
         DEST_DIR=${VOICESTUDIO_INSTALL_DIR:-"$HOME/.local/bin"}
         mkdir -p "$DEST_DIR"
-        DEST="$DEST_DIR/VoiceStudio"
+        DEST="$DEST_DIR/$APP"
         STAGED=$(mktemp -d "$DEST_DIR/.voicestudio-install.XXXXXXXX")
-        cp "$1" "$STAGED/VoiceStudio"
-        chmod +x "$STAGED/VoiceStudio"
-        mv -f "$STAGED/VoiceStudio" "$DEST"
+        cp "$1" "$STAGED/$APP"
+        chmod +x "$STAGED/$APP"
+        mv -f "$STAGED/$APP" "$DEST"
     fi
     printf 'Installed Electron: %s\n' "$DEST"
     printf 'Open VoiceStudioRed to configure its local backend and choose models. Existing data is preserved.\n'
@@ -248,8 +255,8 @@ if [ "$OS" = mac ]; then
     MOUNT="$WORK/mount"
     mkdir "$MOUNT"
     hdiutil attach -readonly -nobrowse -mountpoint "$MOUNT" "$PACKAGE" >/dev/null || die "Could not open the disk image $ASSET (checksum was verified). Free some disk space and retry."
-    [ -d "$MOUNT/VoiceStudio.app" ] || die 'VoiceStudioRed.app is missing from the disk image.'
-    install_app "$MOUNT/VoiceStudio.app"
+    [ -d "$MOUNT/$APP.app" ] || die "$APP.app is missing from the disk image."
+    install_app "$MOUNT/$APP.app"
 else
     install_app "$PACKAGE"
 fi

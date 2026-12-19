@@ -250,7 +250,7 @@ jobs:
         if: inputs.publish == true && inputs.allow_unsigned != true && matrix.platform == 'win32'
         shell: pwsh
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/VoiceStudioRed-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           foreach ($installer in $installers) {
             $signature = Get-AuthenticodeSignature $installer.FullName
@@ -291,7 +291,7 @@ jobs:
         env:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_WINDOWS_CSC_LINK != '' }}
         run: |
-          $installers = @(Get-ChildItem electron/release/VoiceStudio-*.exe)
+          $installers = @(Get-ChildItem electron/release/VoiceStudioRed-*.exe)
           if ($installers.Count -eq 0) { throw "No installer to verify" }
           $unsigned = @($installers | Where-Object { (Get-AuthenticodeSignature $_.FullName).Status -ne 'Valid' })
           if ($unsigned.Count -eq 0) { $status = 'signed' }
@@ -315,7 +315,7 @@ jobs:
         working-directory: electron
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
-            for image in release/VoiceStudio-*-linux-x64.AppImage; do
+            for image in release/VoiceStudioRed-*-linux-x64.AppImage; do
               VOICESTUDIO_PACKAGED_EXE="electron/$image" xvfb-run -a node tests/packaged-smoke.mjs --setup
             done
           else
@@ -328,7 +328,7 @@ jobs:
           retention-days: 14
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-*
+            electron/release/VoiceStudioRed-*
             electron/release/electron-*.yml
             electron/release/store-artifact-manifest-*.json
 
@@ -382,9 +382,9 @@ jobs:
         if: needs.mobile.result == 'success'
         run: |
           VERSION="${TAG#v}"
-          cp phone-assets/VoiceStudio-android-release/VoiceStudio.apk "release-assets/VoiceStudio-${VERSION}-android.apk"
-          cp phone-assets/VoiceStudio-android-release/VoiceStudio.aab "release-assets/VoiceStudio-${VERSION}-android.aab"
-          cp phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudio-${VERSION}-ios-unsigned.ipa"
+          cp phone-assets/VoiceStudio-android-release/VoiceStudio.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
+          cp phone-assets/VoiceStudio-android-release/VoiceStudio.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
+          cp phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
       - name: Validate all platforms before creating a release
         run: |
           python3 scripts/prepare_electron_release.py --assets release-assets --tag "$TAG" --repo "$GITHUB_REPOSITORY"
@@ -418,7 +418,7 @@ jobs:
             if [ "$MOBILE_RESULT" = success ]; then
               echo '### Phone downloads'
               echo
-              BASE="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/VoiceStudio-${TAG#v}"
+              BASE="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/VoiceStudioRed-${TAG#v}"
               echo "Android: [signed APK](${BASE}-android.apk) · [Play bundle](${BASE}-android.aab)."
               echo
               echo "iPhone: [unsigned sideload IPA](${BASE}-ios-unsigned.ipa). Sign with your own Apple ID to install; this is not a TestFlight build."

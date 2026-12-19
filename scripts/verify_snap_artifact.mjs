@@ -123,7 +123,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     root,
     option(
       "output",
-      `electron/release/VoiceStudio-${packageJson.version}-snap-verification.json`,
+      `electron/release/VoiceStudioRed-${packageJson.version}-snap-verification.json`,
     ),
   );
   writeFileSync(output, `${JSON.stringify(evidence, null, 2)}\n`);

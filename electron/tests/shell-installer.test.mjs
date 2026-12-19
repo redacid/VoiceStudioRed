@@ -17,10 +17,21 @@ test('installer isolates the app version from generic tooling variables', () => 
   assert.doesNotMatch(installerSource, /^VERSION=/m);
 });
 
+test('uninstall also removes an upstream-named VoiceStudio AppImage', (t) => {
+  const f = fixture(t, { mac: false });
+  const legacy = join(f.home, '.local/bin/VoiceStudio');
+  mkdirSync(join(f.home, '.local/bin'), { recursive: true });
+  writeFileSync(legacy, 'app');
+  const result = f.run(['--uninstall']);
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(existsSync(legacy), false);
+  assert.equal(readFileSync(f.settings, 'utf8'), 'preserve me');
+});
+
 for (const mac of [false, true]) {
   test(`uninstall preserves data and a recoverable app (${mac ? 'macOS' : 'Linux'})`, (t) => {
     const f = fixture(t, { mac });
-    const app = mac ? join(f.home, 'Applications/VoiceStudio.app') : join(f.home, '.local/bin/VoiceStudio');
+    const app = mac ? join(f.home, 'Applications/VoiceStudioRed.app') : join(f.home, '.local/bin/VoiceStudioRed');
     if (mac) {
       mkdirSync(join(app, 'Contents/Resources'), { recursive: true });
       writeFileSync(join(app, 'Contents/Resources/app.asar'), 'app');
@@ -66,8 +77,8 @@ function fixture(t, options = {}) {
 if [ "$1" = attach ]; then
  [ "$TEST_ATTACH_FAIL" = 0 ] || exit 1
  while [ "$1" != -mountpoint ]; do shift; done
- shift; mkdir -p "$1/VoiceStudio.app/Contents"
- printf fixture > "$1/VoiceStudio.app/Contents/Info.plist"
+ shift; mkdir -p "$1/VoiceStudioRed.app/Contents"
+ printf fixture > "$1/VoiceStudioRed.app/Contents/Info.plist"
 fi
 `,
   );
@@ -92,7 +103,7 @@ case "$url" in
    for brand in VoiceStudioRed VoiceStudio-Electron; do
     printf '%s  %s-%s-${options.mac ? 'mac-arm64.dmg' : 'linux-x64.AppImage'}\\n%s  %s-%s-mac-x64.dmg\\n' "$TEST_DIGEST" "$brand" "$version" "$TEST_DIGEST" "$brand" "$version" >> "$out"
    done;;
- */VoiceStudio-*.AppImage|*/VoiceStudio-*.dmg)
+ */VoiceStudioRed-*.AppImage|*/VoiceStudioRed-*.dmg|*/VoiceStudio-Electron-*.AppImage|*/VoiceStudio-Electron-*.dmg)
    [ "$TEST_MISSING" = 0 ] || exit 22
    printf '${payload}' > "$out";;
  *) exit 22;;
@@ -117,7 +128,7 @@ else echo fixture-commit; fi
     `
 printf 'bun %s\\n' "$*" >> "$TEST_ROOT/commands"
 [ "$TEST_BUILD_FAIL" = 0 ] || exit 1
-if [ "$1 $2" = 'run electron-builder' ]; then printf '${payload}' > release/VoiceStudio-1.2.4-linux-x64.AppImage; fi
+if [ "$1 $2" = 'run electron-builder' ]; then printf '${payload}' > release/VoiceStudioRed-1.2.4-linux-x64.AppImage; fi
 `,
   );
   shim('cargo', 'exit 0\n');
@@ -170,7 +181,7 @@ for (const [name, args, version, brand] of [
     const f = fixture(t);
     const r = f.run(args);
     assert.equal(r.status, 0, r.stderr);
-    assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudio'), 'utf8'), payload);
+    assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudioRed'), 'utf8'), payload);
     assert.equal(readFileSync(f.settings, 'utf8'), 'preserve me');
     const requests = readFileSync(join(f.root, 'requests'), 'utf8');
     assert.match(requests, new RegExp(`download/v${version}/${brand}-${version.replaceAll('.', '\\.')}-linux-x64\\.AppImage`));
@@ -183,7 +194,7 @@ for (const options of [{ badChecksum: true }, { missing: true }]) {
     const f = fixture(t, options);
     const r = f.run();
     assert.notEqual(r.status, 0);
-    assert.equal(existsSync(join(f.home, '.local/bin/VoiceStudio')), false);
+    assert.equal(existsSync(join(f.home, '.local/bin/VoiceStudioRed')), false);
   });
 }
 for (const option of ['--main', '--source']) {
@@ -191,7 +202,7 @@ for (const option of ['--main', '--source']) {
     const f = fixture(t);
     const r = f.run([option]);
     assert.equal(r.status, 0, r.stderr);
-    assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudio'), 'utf8'), payload);
+    assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudioRed'), 'utf8'), payload);
     const commands = readFileSync(join(f.root, 'commands'), 'utf8');
     assert.match(commands, /git clone --depth 1 --branch main --single-branch/);
     assert.match(commands, /bun install --frozen-lockfile/);
@@ -203,9 +214,9 @@ for (const option of ['--main', '--source']) {
 test('build failure does not replace an existing installation', (t) => {
   const f = fixture(t, { buildFails: true });
   mkdirSync(join(f.home, '.local/bin'), { recursive: true });
-  writeFileSync(join(f.home, '.local/bin/VoiceStudio'), 'old app');
+  writeFileSync(join(f.home, '.local/bin/VoiceStudioRed'), 'old app');
   assert.notEqual(f.run(['--main']).status, 0);
-  assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudio'), 'utf8'), 'old app');
+  assert.equal(readFileSync(join(f.home, '.local/bin/VoiceStudioRed'), 'utf8'), 'old app');
 });
 test('rejects invalid arguments before downloading', (t) => {
   const f = fixture(t);
@@ -216,7 +227,7 @@ test('rejects invalid arguments before downloading', (t) => {
 });
 test('macOS installs the verified Electron bundle and replaces only the app', (t) => {
   const f = fixture(t, { mac: true });
-  const app = join(f.home, 'Applications/VoiceStudio.app');
+  const app = join(f.home, 'Applications/VoiceStudioRed.app');
   mkdirSync(app);
   writeFileSync(join(app, 'old-file'), 'old');
   const result = f.run();
@@ -236,7 +247,7 @@ for (const [name, options, asset, intel] of [
     const f = fixture(t, options);
     const r = f.run();
     assert.equal(r.status, 0, r.stderr);
-    assert.match(readFileSync(join(f.root, 'requests'), 'utf8'), new RegExp(`/VoiceStudio-1\\.2\\.3-${asset.replace('.', '\\.')}`));
+    assert.match(readFileSync(join(f.root, 'requests'), 'utf8'), new RegExp(`/VoiceStudioRed-1\\.2\\.3-${asset.replace('.', '\\.')}`));
     assert.equal(r.stdout.includes('Intel Mac'), intel);
   });
 }
@@ -260,8 +271,8 @@ test('macOS reports an unreadable disk image clearly and installs nothing', (t) 
   const f = fixture(t, { mac: true, attachFails: true });
   const r = f.run();
   assert.notEqual(r.status, 0);
-  assert.match(r.stderr, /Could not open the disk image VoiceStudio-1\.2\.3-mac-arm64\.dmg/);
-  assert.equal(existsSync(join(f.home, 'Applications/VoiceStudio.app')), false);
+  assert.match(r.stderr, /Could not open the disk image VoiceStudioRed-1\.2\.3-mac-arm64\.dmg/);
+  assert.equal(existsSync(join(f.home, 'Applications/VoiceStudioRed.app')), false);
 });
 
 test('refuses replacement and uninstall while VoiceStudioRed is running', (t) => {
@@ -276,7 +287,7 @@ test('refuses replacement and uninstall while VoiceStudioRed is running', (t) =>
 
 test('macOS still removes the launchable copy if stale registration refresh fails', (t) => {
   const f = fixture(t, { mac: true, registrationFails: true });
-  const app = join(f.home, 'Applications/VoiceStudio.app');
+  const app = join(f.home, 'Applications/VoiceStudioRed.app');
   mkdirSync(join(app, 'Contents/Resources'), { recursive: true });
   writeFileSync(join(app, 'Contents/Resources/app.asar'), 'app');
   const result = f.run(['--uninstall']);

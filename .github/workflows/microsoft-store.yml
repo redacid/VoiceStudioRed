@@ -141,7 +141,7 @@ jobs:
       - name: Verify Authenticode signatures
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe)
+          $installer = @(Get-ChildItem electron/release/VoiceStudioRed-MicrosoftStore-*-win-${{ matrix.arch }}.exe)
           if ($installer.Count -ne 1) { throw "Expected one Store installer, found $($installer.Count)" }
           $unpacked = if ('${{ matrix.arch }}' -eq 'arm64') { 'electron/release/win-arm64-unpacked' } else { 'electron/release/win-unpacked' }
           $publisher = (Get-Content store/metadata.json | ConvertFrom-Json).identity.publisherLegalName
@@ -149,7 +149,7 @@ jobs:
       - name: Validate clean silent install, launch and uninstall
         shell: pwsh
         run: |
-          $installer = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe)[0]
+          $installer = @(Get-ChildItem electron/release/VoiceStudioRed-MicrosoftStore-*-win-${{ matrix.arch }}.exe)[0]
           $result = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Silent install failed: $($result.ExitCode)" }
           $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudioRed')
@@ -188,11 +188,11 @@ jobs:
           # Direct installers are VoiceStudio-<version>-win-x64.exe; releases up to
           # v0.5.7-beta.3 named them VoiceStudio-Electron-<version>-win-x64.exe.
           gh release download $previous.Tag --repo $env:GITHUB_REPOSITORY --pattern 'VoiceStudio-[0-9]*-win-x64.exe' --pattern 'VoiceStudio-Electron-*-win-x64.exe' --dir previous-release
-          $directInstaller = @(Get-ChildItem previous-release/VoiceStudio-*-win-x64.exe)
+          $directInstaller = @(Get-ChildItem previous-release/VoiceStudioRed-*-win-x64.exe)
           if ($directInstaller.Count -ne 1) { throw "Expected one previous direct installer, found $($directInstaller.Count)" }
           $result = Start-Process -FilePath $directInstaller[0].FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Previous release install failed: $($result.ExitCode)" }
-          $storeInstaller = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-x64.exe)[0]
+          $storeInstaller = @(Get-ChildItem electron/release/VoiceStudioRed-MicrosoftStore-*-win-x64.exe)[0]
           $result = Start-Process -FilePath $storeInstaller.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Store upgrade failed: $($result.ExitCode)" }
           $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudioRed')
@@ -218,8 +218,8 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe
-            electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe.blockmap
+            electron/release/VoiceStudioRed-MicrosoftStore-*-win-${{ matrix.arch }}.exe
+            electron/release/VoiceStudioRed-MicrosoftStore-*-win-${{ matrix.arch }}.exe.blockmap
             electron/release/electron-microsoft-store-stable-win32-${{ matrix.arch }}.yml
             electron/release/store-artifact-manifest-win32-${{ matrix.arch }}.json
             electron/release/authenticode-win32-${{ matrix.arch }}.json

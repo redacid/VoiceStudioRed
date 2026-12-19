@@ -131,12 +131,16 @@ app_targets=()
 if [ "$REMOVE_APP" -eq 1 ]; then
   case "$OS" in
     Darwin)
-      for app_dir in "/Applications/VoiceStudio.app" "$HOME/Applications/VoiceStudio.app"; do
-        [ -e "$app_dir" ] && app_targets+=("$app_dir")
+      for name in "$ELECTRON_APP_NAME" "$ELECTRON_LEGACY_APP_NAME"; do
+        for app_dir in "/Applications/$name.app" "$HOME/Applications/$name.app"; do
+          [ -e "$app_dir" ] && app_targets+=("$app_dir")
+        done
       done
       ;;
     Linux)
-      [ -e "$HOME/.local/bin/VoiceStudio" ] && app_targets+=("$HOME/.local/bin/VoiceStudio")
+      for name in "$ELECTRON_APP_NAME" "$ELECTRON_LEGACY_APP_NAME"; do
+        [ -e "$HOME/.local/bin/$name" ] && app_targets+=("$HOME/.local/bin/$name")
+      done
       ;;
   esac
 fi

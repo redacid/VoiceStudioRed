@@ -92,9 +92,9 @@ export const APP_BUNDLE_ID = "com.debpalash.omnivoice-studio";
 
 // The Electron app's managed runtime venv: `<userData>/runtime/project/.venv`
 // where userData is the `VoiceStudioRed` app folder, or a custom runtime location,
-// which the app always roots in a folder named `VoiceStudioRed`
+// which the app always roots in a folder named `VoiceStudioRed` (or the pre-rename `VoiceStudio` profile)
 // (electron/src/main/backend.ts defaultRuntimeRoot / selectedRuntimeRoot).
-export const ELECTRON_RUNTIME_VENV = /[\\/]voicestudio[\\/](?:runtime[\\/])?project[\\/]\.venv[\\/]/i;
+export const ELECTRON_RUNTIME_VENV = /[\\/]voicestudio(?:red)?[\\/](?:runtime[\\/])?project[\\/]\.venv[\\/]/i;
 
 export function belongsToCheckout(
   cwd,

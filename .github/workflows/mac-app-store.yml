@@ -134,6 +134,6 @@ jobs:
           retention-days: 30
           if-no-files-found: error
           path: |
-            electron/release/VoiceStudio-MacAppStore-*-mac-${{ matrix.arch }}.pkg
+            electron/release/VoiceStudioRed-MacAppStore-*-mac-${{ matrix.arch }}.pkg
             electron/release/store-artifact-manifest-darwin-${{ matrix.arch }}.json
             electron/release/apple-signing-darwin-${{ matrix.arch }}.json
