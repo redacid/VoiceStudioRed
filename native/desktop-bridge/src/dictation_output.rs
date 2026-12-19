@@ -1211,7 +1211,7 @@ impl DictationOutput {
     }
 }
 
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", test))]
 impl LinuxTool {
     fn command(self) -> &'static str {
         match self {
@@ -1234,11 +1234,7 @@ where
     P: FnOnce(&str, &[&str]) -> bool,
     U: FnOnce() -> bool,
 {
-    let command = match tool {
-        LinuxTool::Wtype => "wtype",
-        LinuxTool::Dotool => "dotool",
-        LinuxTool::Ydotool => "ydotool",
-    };
+    let command = tool.command();
     if !exists(command) {
         return false;
     }
