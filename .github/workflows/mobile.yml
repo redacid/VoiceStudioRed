@@ -98,6 +98,8 @@ jobs:
           retention-days: 7
 
   ios:
+    # VoiceStudioRed: iOS builds are off until the repository variable IOS_BUILDS is `true`.
+    if: vars.IOS_BUILDS == 'true'
     # Same SDK as the TestFlight upload, so App Store toolchain breaks show up here first.
     runs-on: macos-26
     # Leave room for cold native builds plus simulator and device validation.
@@ -221,6 +223,8 @@ jobs:
   # native code the phones run. Models are user-started downloads in the app;
   # here they are fetched for the test with its explicit test-licence flag.
   ios-inference:
+    # VoiceStudioRed: iOS builds are off until the repository variable IOS_BUILDS is `true`.
+    if: vars.IOS_BUILDS == 'true'
     runs-on: macos-15
     timeout-minutes: 60
     steps:

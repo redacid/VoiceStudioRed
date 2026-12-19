@@ -384,7 +384,10 @@ jobs:
           VERSION="${TAG#v}"
           cp phone-assets/VoiceStudio-android-release/VoiceStudio.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
           cp phone-assets/VoiceStudio-android-release/VoiceStudio.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
-          cp phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
+          # iOS is built only when vars.IOS_BUILDS is true.
+          if [ -f phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa ]; then
+            cp phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
+          fi
       - name: Validate all platforms before creating a release
         run: |
           python3 scripts/prepare_electron_release.py --assets release-assets --tag "$TAG" --repo "$GITHUB_REPOSITORY"
@@ -421,8 +424,10 @@ jobs:
               BASE="https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/VoiceStudioRed-${TAG#v}"
               echo "Android: [signed APK](${BASE}-android.apk) · [Play bundle](${BASE}-android.aab)."
               echo
-              echo "iPhone: [unsigned sideload IPA](${BASE}-ios-unsigned.ipa). Sign with your own Apple ID to install; this is not a TestFlight build."
-              echo
+              if [ -f "release-assets/VoiceStudioRed-${TAG#v}-ios-unsigned.ipa" ]; then
+                echo "iPhone: [unsigned sideload IPA](${BASE}-ios-unsigned.ipa). Sign with your own Apple ID to install; this is not a TestFlight build."
+                echo
+              fi
             fi
             cat release-assets/RELEASE_NOTES.md
           } > "$RUNNER_TEMP/RELEASE_NOTES.md"

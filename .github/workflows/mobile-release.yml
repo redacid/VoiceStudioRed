@@ -131,7 +131,8 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.keystore"
 
   ios:
-    if: github.event_name == 'push' || inputs.release_ref != '' || inputs.ios
+    # VoiceStudioRed: iOS builds are off until the repository variable IOS_BUILDS is `true`.
+    if: vars.IOS_BUILDS == 'true' && (github.event_name == 'push' || inputs.release_ref != '' || inputs.ios)
     runs-on: macos-26
     timeout-minutes: 80
     environment: mobile-release
