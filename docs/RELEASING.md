@@ -113,14 +113,7 @@ version only after validation.
    `### Contributors` heading, so write one by hand when you want roles or
    reporters credited.
 5. Run `uv run pytest tests/test_app_version.py tests/test_changelog_style.py -q`.
-6. Audit contributor agreements: `git fetch origin cla-signatures`, then
-   `GH_TOKEN=... python scripts/cla_audit.py`. Follow up with each unsigned
-   contributor it lists, asking them to sign `.github/CLA-1.0.md` (or their
-   employer the Corporate CLA). This step applies once the CLA workflow and
-   `scripts/cla_audit.py` are on `main`. The audit aborts if Git cannot read
-   any file’s history; restore access to missing objects and rerun before
-   treating its contributor list as complete.
-7. Confirm the version matches the intended tag.
+6. Confirm the version matches the intended tag.
 
 ## Build a release draft
 
@@ -329,7 +322,7 @@ Do not move or recreate an existing tag.
 
 With "Require branches to be up to date" on, every merge to `main` puts every other open PR behind, and each needs an update plus a full CI run. The merge queue replaces that: a PR that passes its checks joins the queue, GitHub builds a temporary commit of `main` plus the queued PRs, runs CI once on it, and merges.
 
-The workflows are ready: `ci.yml` runs on `merge_group`, and `merge-queue-checks.yml` reports the PR-level required checks ("CLA gate", "Commit identities", "CLA", "Commit identity policy") on the queue's commit, because they cannot run there. `tests/test_merge_queue.py` keeps those names equal to the ruleset's required list; change both together.
+The workflows are ready: `ci.yml` runs on `merge_group`, and `merge-queue-checks.yml` reports the PR-level required checks ("Commit identities", "Commit identity policy") on the queue's commit, because they cannot run there. `tests/test_merge_queue.py` keeps those names equal to the ruleset's required list; change both together.
 
 To turn it on (Settings → Rules → Rulesets → `main`):
 

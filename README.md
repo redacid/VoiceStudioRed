@@ -143,7 +143,7 @@ Upgrading from 0.5.3 or older (the Tauri app)? [Install the new app separately](
 | Models & quality | [Engine guides](docs/engines/README.md) · [whisper.cpp ASR](docs/engines/whisper-cpp.md) · [Benchmarks](docs/benchmarks.md) |
 | Integrations | [Local API](docs/speech-platform.md) · [MCP](docs/mcp.md) · [Examples](examples/README.md) |
 | Phone apps | [iOS and Android](docs/mobile.md) |
-| Development | [Contributing](.github/CONTRIBUTING.md) ([sign the CLA](.github/CONTRIBUTING.md#contribution-licensing) before your first PR) · [Changelog](CHANGELOG.md) |
+| Development | [Contributing](.github/CONTRIBUTING.md) · [Changelog](CHANGELOG.md) |
 
 Agent skills: `npx skills add redacid/VoiceStudioRed` (**voicestudio** for audio work, **voicestudio-maintainer** for the repo).
 

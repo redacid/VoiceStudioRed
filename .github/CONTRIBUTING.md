@@ -13,14 +13,8 @@ Thanks for your interest in improving VoiceStudioRed! This guide covers everythi
 
 ---
 
-> **Before your first pull request:** unless exempt under the
-> [CLA checker’s policy](#contribution-licensing), sign the
-> [Contributor License Agreement](CLA-1.0.md) once. GitHub cannot stop you opening a pull request first, so it is checked at
-> merge instead: an unsigned pull request cannot merge unless a maintainer applies
-> the `cla-override` label after manual review. You can sign now on the
-> [signing issue (#2586)](https://github.com/redacid/VoiceStudioRed/issues/2586) and
-> your signature covers your future contributions. Every other non-exempt human commit
-> author and co-author must also sign before the check passes. Details are in
+> **No CLA.** VoiceStudioRed accepts contributions under the project licence
+> (AGPL-3.0-only); there is nothing to sign. See
 > [Contribution licensing](#contribution-licensing).
 
 ---
@@ -407,7 +401,7 @@ as Claude, Jules, or Devin. Known agent email addresses remain blocked. The
 identity workflow runs the base branch's policy and publishes `Commit identity
 policy`; changing the checker or workflow in your PR does not bypass it.
 
-Keep one open PR per head commit. CLA checks reject duplicate heads because
+Keep one open PR per head commit. Commit-identity checks reject duplicate heads because
 GitHub commit statuses are shared by SHA, even when PR descriptions or authors
 differ. Close duplicates and comment `recheck` on the survivor, then rerun its
 trusted identity workflow.
@@ -542,44 +536,17 @@ hard rules from the first prompt.
 
 ## Contribution licensing
 
-VoiceStudioRed is **AGPL-3.0-only**, and the maintainer also offers a
-**commercial license** (see [LICENSE-NOTICE.md](../LICENSE-NOTICE.md)). Before
-a pull request can merge, every non-exempt human contributor — the opener,
-commit authors and co-authors — signs the [Contributor License Agreement](CLA-1.0.md)
-once. The [checker](scripts/cla_check.py) exempts its configured maintainer and
-bot account IDs. You keep
-your copyright. The agreement lets Yupcha Softwares Private Limited, the
-company that maintains VoiceStudioRed, ship your work in both the AGPL-3.0 app and
-commercial builds. In return, the company commits that while your contribution
-is in the public VoiceStudioRed repository, it stays available there under
-AGPL-3.0 or another OSI-approved licence (CLA section 4). AI agents can't be co-authors (see
+VoiceStudioRed is **AGPL-3.0-only** and has **no Contributor License
+Agreement**. By opening a pull request you agree that your contribution is
+licensed under the same AGPL-3.0-only terms as the rest of the project
+(inbound = outbound), and you keep your copyright. There is no commercial or
+dual licence in this fork. Adding a `Signed-off-by:` line (DCO) is welcome.
+AI agents can't be co-authors (see
 [Contributing with AI agents](#contributing-with-ai-agents)); the person
-submitting the work signs for it.
+submitting the work is responsible for it.
 
-The **CLA** check comments on your pull request when someone still needs to
-sign. To sign, post this as a new comment, on its own line:
-
-```text
-I have read the VoiceStudioRed CLA 1.0 and I hereby sign it.
-```
-
-The signature covers your earlier and future contributions. The CLA check
-identifies other required signers or cases needing manual review.
-New contributors can sign first: post the same line on the
-[signing issue (#2586)](https://github.com/redacid/VoiceStudioRed/issues/2586)
-before opening a pull request, or on the pull request itself if you prefer. The
-same signature applies if a maintainer folds your pull request into another one.
-If a pull request contains `Supersedes #N`, its CLA check also covers the
-non-exempt human opener, commit authors and co-authors of pull request #N.
-Contributed before and have no open pull request? Post
-the same line on the [issue labelled `cla`](https://github.com/redacid/VoiceStudioRed/issues?q=label%3Acla). If it lists a commit it cannot link to a GitHub
-account, either add that commit email to your account (Settings → Emails), or
-rewrite the commits with an email that is on it (`git commit --amend
---reset-author`, or an interactive rebase) and push again. Comment `recheck` to
-run the check without pushing. Contributing as part of your job? Your employer
-signs the [Corporate CLA](CCLA-1.0.md) first, and you still sign the CLA
-yourself. Adding a `Signed-off-by:` line (DCO) is appreciated but does not
-replace the CLA.
+Code taken from the upstream project keeps the licensing it was contributed
+under there; see [FORK.md](../FORK.md).
 
 ---
 

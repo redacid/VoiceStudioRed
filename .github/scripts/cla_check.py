@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Contributor License Agreement check for pull requests.
+"""Contributor License Agreement check for pull requests (upstream).
 
-Runs from .github/workflows/cla.yml on the base branch's copy of this file, so
+VoiceStudioRed has no CLA and no cla.yml workflow (FORK.md). This module stays
+only because .github/scripts/identity_check.py imports its GitHub client,
+set_status and head_blockers; the signing code below is unused in the fork.
+
+Upstream ran it from .github/workflows/cla.yml on the base branch's copy, so
 pull-request code never executes with the write token. Standard library only.
 
 A pull request passes when the person who opened it and every commit author and

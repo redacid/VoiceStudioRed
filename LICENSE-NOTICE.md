@@ -2,7 +2,9 @@
 
 > **VoiceStudioRed:** this project is a modified version of VoiceStudio. Its
 > modifications, corresponding-source location and privacy differences are in
-> [`FORK.md`](FORK.md); everything below is upstream's notice, unchanged.
+> [`FORK.md`](FORK.md). This fork has **no CLA and no commercial licence**:
+> contributions to it are accepted under AGPL-3.0-only. Everything below is
+> upstream's notice, unchanged except that its CLA link points to upstream.
 
 ## Abbreviation
 
@@ -33,7 +35,7 @@ other inquiries contact `hi@voicestudio.sh`.
 
 Contributors license their contributions to Yupcha Softwares Private Limited,
 the company that maintains VoiceStudio, under the
-[Contributor License Agreement](.github/CLA-1.0.md). While a contribution is
+[Contributor License Agreement](https://github.com/debpalash/VoiceStudio/blob/main/.github/CLA-1.0.md). While a contribution is
 in the public repository, it stays available there under the AGPL-3.0 or
 another OSI-approved licence (CLA section 4).
 

@@ -11,8 +11,6 @@
 # Licensing and contributor agreements
 /LICENSE                               @debpalash
 /LICENSE-NOTICE.md                     @debpalash
-/.github/CLA-*.md                      @debpalash
-/.github/CCLA-*.md                     @debpalash
 
 # Release, packaging, and container builds
 /electron/electron-builder.config.mjs  @debpalash

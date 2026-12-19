@@ -126,7 +126,7 @@ VoiceStudioRed/
 │
 ├── .github/workflows/           ⟵ ci, electron-build, electron-release, docker, security,
 │                                   docs-drift, evals, install-smoke, build-omnivoice-tts,
-│                                   cla, commit-identity, cosyvoice-dependencies
+│                                   commit-identity, cosyvoice-dependencies
 └── .git/
 ```
 
