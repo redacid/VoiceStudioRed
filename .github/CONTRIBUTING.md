@@ -43,7 +43,9 @@ Read it before opening a proposal; the licence check in particular ends most of 
 - [Rust / Cargo](https://rustup.rs/) (`native/desktop-bridge` and its imported Rust modules)
 - Python 3.11+ (`requires-python` in `pyproject.toml`; managed automatically by `uv`)
 
-Linux desktop development needs the native helper libraries. On Debian or
+[Dependencies](../docs/install/dependencies.md) lists everything with versions;
+on Linux and macOS `make deps-check` reports what is missing and `make deps`
+installs it. Linux desktop development needs the native helper libraries. On Debian or
 Ubuntu, install the same packages used by CI:
 
 ```bash
@@ -63,8 +65,15 @@ git clone https://github.com/redacid/VoiceStudioRed.git
 cd VoiceStudioRed
 bun install
 bun run setup:api  # prepare Python dependencies before starting Electron
+make deps          # install missing build dependencies (asks first)
+make native        # build the native helper (global shortcut, typing, tray)
 bun run dev
 ```
+
+`bun run dev` runs the helper from `native/desktop-bridge/target/debug/`; without
+it, changing the dictation shortcut fails with "Native desktop helper not found".
+`make dev` builds it first and warns if the libraries above are missing
+(`make native-check` lists them).
 
 This launches Electron with hot reload. Run source dependency setup explicitly before launching; the supervisor manages backend
 startup; do not launch a second backend. See [Electron setup](../electron/README.md).
@@ -85,7 +94,7 @@ bun run dev:web     # maintained Electron renderer in a browser + backend
 ```
 
 The same flows have `make` shortcuts (`make help` lists them): `make setup`,
-`make dev`, `make web` and `make api` (backend only on `:3900`).
+`make native`, `make dev`, `make web` and `make api` (backend only on `:3900`).
 
 `bun run dev:web` starts both services:
 

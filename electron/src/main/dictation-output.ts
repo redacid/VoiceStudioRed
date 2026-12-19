@@ -64,7 +64,7 @@ export class DictationOutputClient {
       );
       this.pending.set(id, { resolve, reject, timer });
       child.stdin.write(JSON.stringify({ id, ...command }) + '\n', (error) => {
-        if (error) this.fail(error);
+        if (error && this.child === child) this.fail(error);
       });
     });
   }
@@ -83,16 +83,19 @@ export class DictationOutputClient {
   }
 
   private start(): void {
-    this.child = spawn(this.executable, [String(this.ownerPid)], {
+    const child = spawn(this.executable, [String(this.ownerPid)], {
       env: { ...process.env, VOICESTUDIO_DESKTOP_EXE: process.execPath },
       stdio: ['pipe', 'pipe', 'pipe'],
       windowsHide: true,
       detached: process.platform !== 'win32',
     });
+    this.child = child;
+    // Events from a helper that never started (see `missing`) must not close the client.
+    const current = () => this.child === child;
     let buffered = '';
-    this.child.stdout.setEncoding('utf8');
-    this.child.stdout.on('data', (chunk: string) => {
-      if (this.closed) return;
+    child.stdout.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
+      if (this.closed || !current()) return;
       buffered += chunk;
       if (buffered.length > 1024 * 1024) {
         this.fail(new Error('Invalid native output response'));
@@ -133,16 +136,34 @@ export class DictationOutputClient {
         }
       }
     });
-    this.child.stdout.on('error', (error) => this.fail(error));
+    child.stdout.on('error', (error) => current() && this.fail(error));
     // Consume diagnostics without mixing them into protocol frames or transcript logs.
-    this.child.stderr.resume();
-    this.child.stderr.on('error', (error) => this.fail(error));
-    this.child.stdin.on('error', (error) => this.fail(error));
-    this.child.once('error', (error) => this.fail(error));
-    this.child.once('exit', () => {
+    child.stderr.resume();
+    child.stderr.on('error', (error) => current() && this.fail(error));
+    child.stdin.on('error', (error) => current() && this.fail(error));
+    child.once('error', (error: NodeJS.ErrnoException) => {
+      if (!current()) return;
+      if (error.code === 'ENOENT') this.missing();
+      else this.fail(error);
+    });
+    child.once('exit', () => {
+      if (!current()) return;
       this.closed = true;
       this.rejectPending(new Error('Native output helper exited'));
     });
+  }
+
+  /** The helper binary is absent (e.g. a dev checkout that never built it). Nothing
+   * ran, so say how to fix it and spawn again on the next request instead of
+   * closing for good: building it then works without restarting the app. */
+  private missing(): void {
+    this.child = null;
+    this.rejectPending(
+      new Error(
+        `Native desktop helper not found at ${this.executable}. ` +
+          'Build it with "make native" (cargo build --manifest-path native/desktop-bridge/Cargo.toml).',
+      ),
+    );
   }
 
   private fail(error: Error): void {

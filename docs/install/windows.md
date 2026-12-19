@@ -154,7 +154,7 @@ Use this for development or to run current `main`. The install script's
 builds and installs a desktop package from `main` without a checkout; see
 [the install script guide](script.md).
 
-Prerequisites:
+Prerequisites (full list: [Dependencies](dependencies.md)):
 
 - **Git for Windows** — `winget install --id Git.Git -e`.
 - **Bun** — `powershell -c "irm bun.sh/install.ps1 | iex"`.

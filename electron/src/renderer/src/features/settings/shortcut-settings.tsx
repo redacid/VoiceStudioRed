@@ -14,6 +14,17 @@ import {
 import { keyEventToAccelerator, isPureModifierEvent } from '@shared/utils/shortcutAccelerator';
 import { SettingsSection, SettingsRow } from './settings-layout';
 
+/** The main-process reason, without Electron's IPC wrapper ("Error invoking remote
+ * method 'capture:setShortcut': Error: …"), so the user sees what to fix. */
+export function shortcutErrorDetail(error: unknown): string | null {
+  const text = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
+  const detail = text
+    .replace(/^Error invoking remote method '[^']*':\s*/, '')
+    .replace(/^Error:\s*/, '')
+    .trim();
+  return detail || null;
+}
+
 export function ShortcutSettings() {
   const { t } = useTranslation();
   const api = window.voicestudio?.capture;
@@ -29,6 +40,7 @@ export function ShortcutSettings() {
   const [rejected, setRejected] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [verifiedShortcut, setVerifiedShortcut] = useState<string | null>(null);
   // `hintDraft` is null whenever the field simply mirrors the stored hint, so a
   // refreshed stored value shows through; it holds text only for a real, unsaved edit.
@@ -71,12 +83,14 @@ export function ShortcutSettings() {
     if (!api) return;
     setBusy(true);
     setError(false);
+    setErrorDetail(null);
     try {
       const saved = await api.setShortcut(value);
       client.setQueryData(nativeShortcutKey, saved);
       setPending('');
-    } catch {
+    } catch (caught) {
       setError(true);
+      setErrorDetail(shortcutErrorDetail(caught));
     } finally {
       setBusy(false);
     }
@@ -85,6 +99,7 @@ export function ShortcutSettings() {
     if (!prefs.data) return;
     setBusy(true);
     setError(false);
+    setErrorDetail(null);
     try {
       await apiJson('/dictation/prefs', {
         method: 'POST',
@@ -93,8 +108,9 @@ export function ShortcutSettings() {
       });
       await api?.syncPreferences({ enabled: prefs.data.enabled, mode: value });
       await client.invalidateQueries({ queryKey: dictationPreferencesKey });
-    } catch {
+    } catch (caught) {
       setError(true);
+      setErrorDetail(shortcutErrorDetail(caught));
     } finally {
       setBusy(false);
     }
@@ -116,6 +132,8 @@ export function ShortcutSettings() {
     }
     setBusy(false);
   };
+  const errorText =
+    errorDetail ?? shortcutErrorDetail(shortcut.data?.error) ?? shortcutErrorDetail(shortcut.error);
   return (
     <>
       <DictationDemo />
@@ -221,7 +239,12 @@ export function ShortcutSettings() {
                 role="alert"
                 className="flex items-center justify-between gap-3 px-4 py-3 text-sm text-destructive"
               >
-                <span>{t('common.error')}</span>
+                <span className="flex min-w-0 flex-col gap-1">
+                  <span>{t('common.error')}</span>
+                  {errorText && (
+                    <span className="text-xs break-all text-muted-foreground">{errorText}</span>
+                  )}
+                </span>
                 <Button
                   size="sm"
                   variant="ghost"

@@ -115,12 +115,13 @@ Prerequisites and behavior: [installer guide](docs/install/script.md).
 ```bash
 git clone https://github.com/redacid/VoiceStudioRed.git
 cd VoiceStudioRed
+make deps     # check and install missing build dependencies (Linux, macOS)
 bun install
 bun run setup:api
 bun run dev
 ```
 
-See [Electron setup](electron/README.md).
+See [Dependencies](docs/install/dependencies.md) and [Electron setup](electron/README.md).
 
 **With a coding agent** (Claude Code, Codex, Cursor, …), paste:
 

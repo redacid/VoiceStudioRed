@@ -150,7 +150,8 @@ desktop package from `main` without a checkout, use the shell installer's
 [`--main` mode](script.md#building-main). Local source builds are not
 local-backend capable on Intel Macs either.
 
-Prerequisites (use a native arm64 terminal on Apple Silicon):
+Prerequisites (use a native arm64 terminal on Apple Silicon; full list:
+[Dependencies](dependencies.md), and `make deps` checks and installs them):
 
 - **Xcode Command Line Tools** — `xcode-select --install` (includes **git**
   and the C toolchain; `curl` ships with macOS).

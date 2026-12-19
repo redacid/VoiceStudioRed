@@ -90,7 +90,8 @@ Use this for development or to run current `main`. To build and install a
 desktop package from `main` without a checkout, use the shell installer's
 [`--main` mode](script.md#building-main).
 
-Prerequisites:
+Prerequisites (full list: [Dependencies](dependencies.md); `make deps` checks
+and installs them):
 
 - **git** and **curl**
 - **Bun** — `curl -fsSL https://bun.sh/install | bash`

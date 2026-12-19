@@ -7,7 +7,7 @@ BUN_BIN ?= $(shell command -v bun 2>/dev/null || printf '%s/.bun/bin/bun' "$$HOM
 export PATH := $(dir $(BUN_BIN)):$(PATH)
 
 .PHONY: help release release-dry release-publish virustotal \
-	setup dev web api \
+	setup dev web api deps deps-check native native-check \
 	docker-base docker-base-cpu docker-base-gpu docker-app docker-app-cpu docker-app-gpu \
 	docker-build docker-push-base docker-push-app docker-push \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
@@ -58,12 +58,40 @@ help: ## Show this help
 
 # ── Local run ────────────────────────────────────────────────────────────
 
-setup: ## Install JS deps and prepare the Python backend (run once)
+setup: ## Install JS deps and prepare the Python backend (run once; `make deps` first)
+	@scripts/deps.sh check core || { echo "Run 'make deps' to install them."; exit 2; }
 	"$(BUN_BIN)" install
 	"$(BUN_BIN)" run setup:api
 
-dev: ## Run the Electron desktop app with hot reload
+dev: ## Run the Electron desktop app with hot reload (builds the native helper first)
+	@$(MAKE) --no-print-directory native || { \
+		echo "WARNING: native helper not built: the global dictation shortcut, typing into"; \
+		echo "         other apps and the tray will not work. Run 'make deps', then"; \
+		echo "         'make native', and restart the app."; }
 	"$(BUN_BIN)" run dev
+
+# ── Dependencies ─────────────────────────────────────────────────────────
+# One source for what a source checkout needs: scripts/deps.sh (Linux: apt,
+# dnf, pacman, zypper; macOS: Homebrew + Xcode CLT). Full list with reasons:
+# docs/install/dependencies.md. GROUPS: core native packaging.
+DEPS_GROUPS ?= core native
+
+deps-check: ## Report missing build/run dependencies: make deps-check [DEPS_GROUPS="core native packaging"]
+	@scripts/deps.sh check $(DEPS_GROUPS)
+
+deps: ## Install missing dependencies (asks first; YES=1 skips): make deps [DEPS_GROUPS=...]
+	@scripts/deps.sh install $(DEPS_GROUPS)
+
+# ── Native desktop helper ────────────────────────────────────────────────
+# Electron's dev mode runs native/desktop-bridge/target/debug/voicestudio-desktop-bridge
+# for the global shortcut, typing into other apps, the tray and watch folders.
+NATIVE_MANIFEST := native/desktop-bridge/Cargo.toml
+
+native-check: ## Check the tools and libraries the native helper needs
+	@scripts/deps.sh check native || { echo "Run 'make deps' to install them."; exit 2; }
+
+native: native-check ## Build the native helper used by `make dev` (shortcut, typing, tray)
+	cargo build --manifest-path $(NATIVE_MANIFEST)
 
 web: ## Run backend (:3900) + renderer in a browser (:3901)
 	"$(BUN_BIN)" run dev:web
@@ -145,22 +173,16 @@ LINUX_PKG_ENV = VOICESTUDIO_DISABLE_UPDATER=1 \
 	VOICESTUDIO_BUNDLED_UV="$$(command -v uv)" \
 	VOICESTUDIO_UPDATE_CHANNEL=electron-stable-linux-x64
 
-linux-packages-check: ## Check the host tools needed for make deb / rpm
+linux-packages-check: native-check ## Check the host tools needed for make deb / rpm
 	@test "$$(uname -s)-$$(uname -m)" = Linux-x86_64 || { echo "deb/rpm builds need a Linux x86_64 host"; exit 2; }
 	@missing=""; \
-	for t in uv cargo $(if $(filter deb,$(LINUX_PKG_TARGETS)),dpkg-deb fakeroot) $(if $(filter rpm,$(LINUX_PKG_TARGETS)),rpmbuild); do \
+	for t in uv $(if $(filter deb,$(LINUX_PKG_TARGETS)),dpkg-deb fakeroot) $(if $(filter rpm,$(LINUX_PKG_TARGETS)),rpmbuild); do \
 		command -v $$t >/dev/null 2>&1 || missing="$$missing $$t"; \
 	done; \
 	test -x "$(BUN_BIN)" || missing="$$missing bun"; \
-	command -v pkg-config >/dev/null 2>&1 || missing="$$missing pkg-config"; \
-	for p in alsa x11 xtst xkbcommon wayland-client openssl; do \
-		pkg-config --exists $$p 2>/dev/null || missing="$$missing lib:$$p"; \
-	done; \
-	test -f /usr/include/xdo.h || missing="$$missing lib:xdo"; \
 	if [ -n "$$missing" ]; then \
-		echo "missing tools/libraries:$$missing"; \
-		echo "  Debian/Ubuntu: sudo apt install dpkg-dev fakeroot rpm pkg-config libasound2-dev libxdo-dev libxtst-dev libx11-dev libxkbcommon-dev libwayland-dev libssl-dev"; \
-		echo "  Fedora:        sudo dnf install rpm-build dpkg fakeroot pkgconf alsa-lib-devel libxdo-devel libXtst-devel libX11-devel libxkbcommon-devel wayland-devel openssl-devel"; \
+		echo "missing tools:$$missing"; \
+		echo "  Install them with: make deps DEPS_GROUPS=\"core native packaging\""; \
 		exit 2; \
 	fi
 

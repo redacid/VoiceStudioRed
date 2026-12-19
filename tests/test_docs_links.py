@@ -47,7 +47,7 @@ def _anchors(path: Path) -> frozenset[str]:
 
 def test_slug_matches_github():
     assert _slug("7. Fact-check: the pyvideotrans ↔ VoiceStudioRed integration") == (
-        "7-fact-check-the-pyvideotrans--voicestudio-integration"
+        "7-fact-check-the-pyvideotrans--voicestudiored-integration"
     )
     assert _slug("License & responsible use") == "license--responsible-use"
 

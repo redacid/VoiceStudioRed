@@ -119,3 +119,21 @@ it('allows streamed watch uploads to exceed the short interactive request timeou
   expect(await pending).toEqual({ status: 200 });
   native.emit('exit', 0);
 });
+
+it('explains a missing helper and spawns again once it exists', async () => {
+  const absent = helper();
+  const client = new DictationOutputClient('/missing/voicestudio-desktop-bridge');
+  const first = client.request({ method: 'set_shortcut', accelerator: 'Ctrl+Shift+Space' });
+  absent.emit('error', Object.assign(new Error('spawn ENOENT'), { code: 'ENOENT' }));
+  // Node then fails the stdin write with EPIPE; that stale stream must not close the client.
+  absent.stdin.emit('error', Object.assign(new Error('write EPIPE'), { code: 'EPIPE' }));
+  await expect(first).rejects.toThrow(/not found at \/missing\/.*make native/);
+
+  const built = helper();
+  const frames: { id: number }[] = [];
+  built.stdin.on('data', (data) => frames.push(JSON.parse(data.toString())));
+  const second = client.request({ method: 'ping' });
+  built.stdout.write(JSON.stringify({ id: frames[0].id, result: { protocol: 1 } }) + '\n');
+  expect(await second).toEqual({ protocol: 1 });
+  expect(mock.spawn).toHaveBeenCalledTimes(2);
+});
