@@ -9,7 +9,8 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 .PHONY: help release release-dry release-publish virustotal \
 	setup dev web api deps deps-check native native-check \
 	docker-base docker-base-cpu docker-base-gpu docker-app docker-app-cpu docker-app-gpu \
-	docker-build docker-push-base docker-push-app docker-push \
+	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
+	docker-push-base-cpu docker-push-base-gpu docker-push-app-cpu docker-push-app-gpu \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
 	deb rpm linux-packages linux-packages-check \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
@@ -118,11 +119,20 @@ docker-app-cpu docker-app-gpu: docker-app-%: ## Build one app image on IMAGE:bas
 
 docker-build: docker-base docker-app ## Build everything: both bases, then both app images
 
-docker-push-base: ## Push both base images
-	$(foreach f,$(FLAVORS),$(DOCKER) push $(IMAGE):base-$(f) &&) true
+docker-push-base: $(addprefix docker-push-base-,$(FLAVORS)) ## Push both base images
 
-docker-push-app: ## Push both app images (<version>-* and latest-*)
-	$(foreach f,$(FLAVORS),$(DOCKER) push $(IMAGE):$(IMAGE_TAG)-$(f) && $(DOCKER) push $(IMAGE):latest-$(f) &&) true
+docker-push-base-cpu docker-push-base-gpu: docker-push-base-%: ## Push one base image
+	$(DOCKER) push $(IMAGE):base-$*
+
+docker-push-app: $(addprefix docker-push-app-,$(FLAVORS)) ## Push both app images (<version>-* and latest-*)
+
+docker-push-app-cpu docker-push-app-gpu: docker-push-app-%: ## Push one app image (<version>-* and latest-*)
+	$(DOCKER) push $(IMAGE):$(IMAGE_TAG)-$* && $(DOCKER) push $(IMAGE):latest-$*
+
+# Everything a base image is built from; CI reuses a pushed base while this is unchanged.
+BASE_INPUTS := deploy/Dockerfile.base deploy/torch-constraints.txt deploy/uv-overrides.txt pyproject.toml
+docker-base-hash: ## Print the base-image input hash for FLAVOR=cpu|gpu (CI tag base-<flavor>-<hash>)
+	@{ cat $(BASE_INPUTS); echo "$(BASE_FROM_$(FLAVOR)) $(call torch_flavor,$(FLAVOR))"; } | sha256sum | cut -c1-12
 
 docker-push: docker-push-base docker-push-app ## Push all images to Docker Hub (run docker login first)
 

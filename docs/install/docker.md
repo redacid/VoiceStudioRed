@@ -172,6 +172,21 @@ generate one on first run into the git-ignored `.env`.
 Override `IMAGE`, `IMAGE_TAG`, `PLATFORM` (default `linux/amd64`),
 `BASE_FROM_cpu` / `BASE_FROM_gpu` or `DOCKER_BUILD_ARGS` on the command line.
 
+CI builds the same images with these targets
+(`.github/workflows/docker-images.yml`) on every push to `main`, on `v*` tags
+and on manual runs:
+
+| Trigger | App tags (per flavor) |
+|---|---|
+| push to `main`, manual run | `:sha-<short>-cpu` / `-gpu`, `:latest-cpu` / `-gpu` |
+| `vX.Y.Z` tag (must equal `package.json`) | `:X.Y.Z-cpu` / `-gpu`, `:latest-cpu` / `-gpu` |
+
+The base is reused as `:base-<flavor>-<hash>` (`make docker-base-hash
+FLAVOR=cpu|gpu`) and rebuilt only when its inputs change, or on a manual run
+with **rebuild_base**. Images go to Docker Hub (`vars.DOCKERHUB_IMAGE`, default
+`redacid/voicestudiored`) when the `DOCKERHUB_USERNAME` / `DOCKERHUB_TOKEN`
+repository secrets are set, and always to `ghcr.io/<owner>/voicestudiored`.
+
 All image variants verify installed dependency versions against
 `deploy/uv-overrides.txt` after installation. The check strips surrounding
 whitespace and line endings before parsing requirements, including with
