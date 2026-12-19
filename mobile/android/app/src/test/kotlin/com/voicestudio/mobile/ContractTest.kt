@@ -25,7 +25,7 @@ class ContractTest {
         val l=L10n.load(ApplicationProvider.getApplicationContext<Context>(),"en")
         val error=com.voicestudio.mobile.network.BackendErrors.parse(403,"""{"detail":{"code":"model_licence_required","message":"Licence not accepted for org/model, org/other. Review and accept it in Model Catalogue.","models":[{"repo_id":"org/model","license":"Example licence"},{"repo_id":"org/other","license":"Other terms"},{"repo_id":"org/model","license":"Example licence"}]}}""")
         val copy=l.t(error.key,error.params)
-        assertEquals("org/model · Example licence\norg/other · Other terms\nAccept it on your computer in VoiceStudio \u2192 Model Catalogue",copy)
+        assertEquals("org/model · Example licence\norg/other · Other terms\nAccept it on your computer in VoiceStudioRed \u2192 Model Catalogue",copy)
     }
     @Test fun unreadableLicenceRecordsKeepServerRecoveryAdvice() {
         val l=L10n.load(ApplicationProvider.getApplicationContext<Context>(),"en")
@@ -44,8 +44,8 @@ class ContractTest {
         assertTrue(l.has("themeAppearance.default"))
         val palettes=com.voicestudio.mobile.features.paletteChoices(l).toMap()
         assertEquals(l.t("themeAppearance.default"),palettes["default"])
-        assertEquals("VoiceStudio Original",palettes["signal"])
-        assertEquals("VoiceStudio Classic",palettes["heritage"])
+        assertEquals("VoiceStudioRed Original",palettes["signal"])
+        assertEquals("VoiceStudioRed Classic",palettes["heritage"])
         assertEquals("Connect",l.t("mobile.tabs.connect"))
         val guidance=l.t("mobile.dictate.install_model_size",mapOf("model" to "Small ASR","size" to 0.6))
         assertTrue(guidance,guidance.contains("0.6 GB"))

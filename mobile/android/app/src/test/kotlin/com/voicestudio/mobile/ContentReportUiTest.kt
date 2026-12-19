@@ -39,7 +39,7 @@ class ContentReportUiTest {
     @Test fun sendWaitsForAReasonAndTheTextBoxStartsUnticked() {
         val reports=show(ReportSubject("speak:phone:1","speak","phone","org/model","a".repeat(40),"Typed words"))
         compose.onNodeWithText("Report this result").assertExists()
-        compose.onNodeWithText("Sends your reason, note, the app version and the model that made this to the VoiceStudio team. No audio, account or device ID is sent.").assertExists()
+        compose.onNodeWithText("Sends your reason, note, the app version and the model that made this to the VoiceStudioRed team. No audio, account or device ID is sent.").assertExists()
         compose.onNodeWithText("Send report").assertIsNotEnabled()
         listOf("Sexual content","Hateful or abusive","Impersonation or a voice cloned without consent","Misleading or harmful","Something else").forEach {
             compose.onNodeWithText(it).assertIsNotSelected()

@@ -171,7 +171,7 @@ final class SmokeTests: XCTestCase {
         XCTAssertEqual(light.value as? String, "Studio")
         light.tap()
         app.buttons["choice.option.signal"].tap()
-        XCTAssertEqual(light.value as? String, "VoiceStudio Original")
+        XCTAssertEqual(light.value as? String, "VoiceStudioRed Original")
     }
 
     @MainActor func testEveryTabRendersWhileHostInventoryIsLoading() throws {

@@ -52,7 +52,7 @@ func licenceMessageListsModelsAndComputerActionOnce(_ message: String) throws {
     do { _ = try APIClient.validate(reply, authenticated: true); Issue.record("Expected licence error") }
     catch let error as ClientError {
         let rendered = try L10n(catalogs: catalogs()).t(error.key, error.params)
-        #expect(rendered == "org/voice · Research licence\norg/other · Community licence\nAccept it on your computer in VoiceStudio → Model Catalogue")
+        #expect(rendered == "org/voice · Research licence\norg/other · Community licence\nAccept it on your computer in VoiceStudioRed → Model Catalogue")
     }
 }
 
@@ -61,7 +61,7 @@ func licenceMessageListsModelsAndComputerActionOnce(_ message: String) throws {
     let payload: [String: Any] = ["detail": ["code": "model_licence_required", "message": diagnostic, "models": []]]
     let error = try #require(ServerFailure.parse(JSONSerialization.data(withJSONObject: payload), status: 403))
     let rendered = try L10n(catalogs: catalogs()).t(error.key, error.params)
-    #expect(rendered == diagnostic + "\nAccept it on your computer in VoiceStudio → Model Catalogue")
+    #expect(rendered == diagnostic + "\nAccept it on your computer in VoiceStudioRed → Model Catalogue")
 }
 
 @Test func presetGenerationOmitsProfileAndAutomaticLanguage() async throws {
@@ -135,7 +135,7 @@ func licenceMessageListsModelsAndComputerActionOnce(_ message: String) throws {
     for palette in VSTokens.palettes {
         #expect(Theme.paletteLabel(palette, l10n: l10n) == (palette.id == "default" ? l10n.t("themeAppearance.default") : palette.label))
     }
-    #expect(Theme.paletteLabel(try #require(VSTokens.palettes.first { $0.id == "signal" }), l10n: l10n) == "VoiceStudio Original")
+    #expect(Theme.paletteLabel(try #require(VSTokens.palettes.first { $0.id == "signal" }), l10n: l10n) == "VoiceStudioRed Original")
 }
 
 @Test(arguments: [(0.0, "0:00"), (1.0, "0:01"), (61.9, "1:01"), (3601.0, "60:01"), (-3.0, "0:00"), (Double.nan, "0:00"), (Double.infinity, "0:00")])
