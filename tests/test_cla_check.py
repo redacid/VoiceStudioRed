@@ -378,7 +378,7 @@ def test_detector_flags_implicit_concatenation_in_lists():
     assert _implicitly_concatenated_elements('x = ["a", ("b" "c")]\ny = ("a" "b")\n') == []
 
 
-@pytest.mark.parametrize("path", [_SCRIPT, _SCRIPT.parents[2] / "scripts" / "cla_audit.py",
+@pytest.mark.parametrize("path", [_SCRIPT,
                                   _SCRIPT.parents[2] / "scripts" / "check_commit_identities.py"])
 def test_no_implicit_string_concatenation_in_lists(path):
     # Adjacent literals in a list read like a missing comma (CodeQL

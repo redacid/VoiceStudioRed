@@ -90,7 +90,8 @@ try {
       }),
     );
     await page.goto(ui + '/#/clone');
-    await page.getByRole('button', { name: 'Language fixture', exact: true }).first().click();
+    // Click the name end of the row: the hover actions sit over its right side.
+    await page.getByRole('button', { name: 'Language fixture', exact: true }).first().click({ position: { x: 12, y: 12 } });
     const trigger = page.getByRole('button', { name: strings.clone.language, exact: true }).first();
     await trigger.waitFor();
     const openMs = await trigger.evaluate(async (element) => {
