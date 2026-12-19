@@ -1,14 +1,14 @@
 <div align="center">
-  <img src="../../docs/logo.png" alt="VoiceStudio" width="88" />
-  <h1>VoiceStudio</h1>
+  <img src="../../docs/logo.png" alt="VoiceStudioRed" width="88" />
+  <h1>VoiceStudioRed</h1>
   <p>
-    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift における VoiceStudio のランキング" width="220" height="48" /></a>
+    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift における VoiceStudioRed のランキング" width="220" height="48" /></a>
   </p>
   <p><strong>ローカルで動くボイススタジオ。646 言語で、音声クローン、ボイスデザイン、吹き替え、音声入力、文字起こし、ナレーション。</strong><br />
   お使いのパソコンとスマートフォンで動作します。アカウントも API キーも不要。あなたが許可しない限り、データが端末の外に出ることはありません。</p>
   <p>
     <a href="https://voicestudio.sh/?utm_source=github&utm_medium=readme&utm_campaign=project">ウェブサイト</a> ·
-    <a href="https://github.com/debpalash/VoiceStudio/releases/latest">ダウンロード</a> ·
+    <a href="https://github.com/redacid/VoiceStudioRed/releases/latest">ダウンロード</a> ·
     <a href="#はじめに">はじめに</a> ·
     <a href="#ドキュメント">ドキュメント</a> ·
     <a href="https://discord.gg/bzQavDfVV9">Discord</a> ·
@@ -18,10 +18,10 @@
     <a href="README_RU.md">Русский</a>
   </p>
   <p>
-    <a href="https://github.com/debpalash/VoiceStudio/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/debpalash/VoiceStudio/ci.yml?branch=main" alt="CI" /></a>
-    <a href="https://github.com/debpalash/VoiceStudio/releases/latest"><img src="https://img.shields.io/github/v/release/debpalash/VoiceStudio" alt="最新リリース" /></a>
+    <a href="https://github.com/redacid/VoiceStudioRed/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/redacid/VoiceStudioRed/ci.yml?branch=main" alt="CI" /></a>
+    <a href="https://github.com/redacid/VoiceStudioRed/releases/latest"><img src="https://img.shields.io/github/v/release/redacid/VoiceStudioRed" alt="最新リリース" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudio&style=stats" alt="閲覧数" /></a>
+    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudioRed&style=stats" alt="閲覧数" /></a>
   </p>
   <p>
     <sub>戦略スポンサー</sub><br />
@@ -38,7 +38,7 @@
 | 声をクローン、または独自にデザイン | タイミングを合わせた音声で動画を吹き替え | エージェント向けのローカル API と MCP |
 | フローティングウィジェットで音声入力 | ストーリー、オーディオブック、バッチ処理 | 再利用できるレシピと監視フォルダー |
 
-まずはデフォルトの **VoiceStudio**（k2-fsa/OmniVoice ベース）から。モデルマネージャーでは、ほかにも数十のエンジンから選べます。[機能とエンジンの一覧](../../docs/feature-catalog.md)を参照してください。
+まずはデフォルトの **VoiceStudioRed**（k2-fsa/OmniVoice ベース）から。モデルマネージャーでは、ほかにも数十のエンジンから選べます。[機能とエンジンの一覧](../../docs/feature-catalog.md)を参照してください。
 
 <details>
 <summary><strong>スクリーンショット</strong></summary>
@@ -65,13 +65,13 @@
 | **macOS**（Apple Silicon） | `.dmg` · [ガイド](../../docs/install/macos.md) | Metal（MPS） | 安定版 |
 | **Windows 10/11**（x64） | `.exe` · [ガイド](../../docs/install/windows.md) | NVIDIA CUDA · [AMD ROCm（オプトイン）](../../docs/install/windows-rocm.md) · CPU | 安定版 |
 | **Linux**（x64） | `.AppImage` · `.deb` · `snap` · [Nix](../../docs/install/nix.md) · [ガイド](../../docs/install/linux.md) | NVIDIA CUDA · CPU | 安定版 |
-| **Docker** | [`ghcr.io/debpalash/voicestudio`](../../docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | 安定版 |
+| **Docker** | [`ghcr.io/redacid/voicestudiored`](../../docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | 安定版 |
 | **Android** 10+ | `.apk` · [ガイド](../../docs/mobile.md#install) | 端末上で動作、オフライン対応 | プレビュー |
 | **iPhone / iPad**（iOS 17+） | `.ipa`（サイドロード） · [ガイド](../../docs/mobile.md#install) | 端末上で動作、オフライン対応 | プレビュー |
 | **Windows on ARM** | `.exe` · [ガイド](../../docs/install/windows.md) | CPU（x64 バックエンドをエミュレーションで実行） | 実験的 |
 | **Intel Mac** | `.dmg` · [理由](../../docs/install/macos.md) | アプリ UI のみ。リモートバックエンドに接続 | 限定 |
 
-デスクトップ版とスマートフォン版のインストーラーは[最新リリース](https://github.com/debpalash/VoiceStudio/releases/latest)から入手できます。Docker イメージは GHCR で配布しています。GPU がなくても、CPU ですべての機能を使えます（速度は落ちます）。オプトインのネイティブ GGUF エンジンは、AMD GPU を含め Vulkan も利用できます（[OmniVoice](../../docs/engines/omnivoice-gguf.md#vulkan-acceleration)、[CosyVoice](../../docs/engines/cosyvoice-gguf.md)）。エンジンとハードウェアごとの速度は[パフォーマンス](../../docs/performance.md)を参照してください。
+デスクトップ版とスマートフォン版のインストーラーは[最新リリース](https://github.com/redacid/VoiceStudioRed/releases/latest)から入手できます。Docker イメージは GHCR で配布しています。GPU がなくても、CPU ですべての機能を使えます（速度は落ちます）。オプトインのネイティブ GGUF エンジンは、AMD GPU を含め Vulkan も利用できます（[OmniVoice](../../docs/engines/omnivoice-gguf.md#vulkan-acceleration)、[CosyVoice](../../docs/engines/cosyvoice-gguf.md)）。エンジンとハードウェアごとの速度は[パフォーマンス](../../docs/performance.md)を参照してください。
 
 ## はじめに
 
@@ -90,7 +90,7 @@ irm https://voicestudio.sh/install.ps1 | iex
 上の表からインストーラーをダウンロードしても構いません。インストールしたら**音声クローン**を開き、声を選ぶかクリアな参照音声を追加して、テキストを入力し生成します。モデルをダウンロードする前には、必ず確認が表示されます。
 
 > [!NOTE]
-> macOS で「VoiceStudio は壊れているため開けません」と表示されるのは、Gatekeeper がアプリをブロックしているためで、ダウンロードが壊れているわけではありません。[Gatekeeper の対処法](../../docs/install/macos.md#gatekeeper-quarantine)を参照してください。
+> macOS で「VoiceStudioRed は壊れているため開けません」と表示されるのは、Gatekeeper がアプリをブロックしているためで、ダウンロードが壊れているわけではありません。[Gatekeeper の対処法](../../docs/install/macos.md#gatekeeper-quarantine)を参照してください。
 
 <details>
 <summary><strong>その他のインストール方法</strong>：特定のバージョン、最新の main、アンインストール、ソースから、コーディングエージェントで</summary>
@@ -102,14 +102,14 @@ curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # デー�
 ```
 
 `voicestudio.sh` にアクセスできない場合は、リポジトリから直接スクリプトを実行できます：
-`curl -fsSL https://raw.githubusercontent.com/debpalash/VoiceStudio/main/scripts/install.sh | sh`。
+`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`。
 前提条件と動作：[インストーラーガイド](../../docs/install/script.md)。
 
 **ソースから**
 
 ```bash
-git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+git clone https://github.com/redacid/VoiceStudioRed.git
+cd VoiceStudioRed
 bun install
 bun run setup:api
 bun run dev
@@ -120,8 +120,8 @@ bun run dev
 **コーディングエージェントで**（Claude Code、Codex、Cursor など）、次の内容を貼り付けます：
 
 ```text
-Install the VoiceStudio app on this device and verify it works, following
-https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
+Install the VoiceStudioRed app on this device and verify it works, following
+https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/agent.md
 ```
 
 0.5.3 以前（Tauri 版アプリ）からアップグレードする場合は、[新しいアプリを別途インストール](../../docs/electron-migration.md)してください。
@@ -139,20 +139,7 @@ https://github.com/debpalash/VoiceStudio/blob/main/docs/install/agent.md
 | スマートフォンアプリ | [iOS と Android](../../docs/mobile.md) |
 | 開発 | [コントリビューション](../../.github/CONTRIBUTING.md)（初めての PR の前に [CLA への署名](../../.github/CONTRIBUTING.md#contribution-licensing)が必要です）· [変更履歴](../../CHANGELOG.md) |
 
-エージェントスキル：`npx skills add debpalash/VoiceStudio`（音声作業には **voicestudio**、リポジトリのメンテナンスには **voicestudio-maintainer**）。
-
-## スポンサー
-
-VoiceStudio は無料で、背後に有料クラウドはありません。開発を続けられるのはスポンサーのおかげです。スポンサー資金はメンテナーの作業時間、テスト用ハードウェア、コード署名、リリース基盤に充てられます。
-
-<p>
-    <a href="https://supermetry.com/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/sponsors/supermetry-dark.svg" /><img src="../../docs/sponsors/supermetry.svg" alt="Supermetry" height="48" /></picture></a>
-</p>
-
-**ここにあなたのロゴを。** Development・Company・Strategic スポンサー枠を月額 100 ドルから募集中です。Community スポンサー（25 ドル）は名前入りのリンクを掲載します。スポンサーシップで得られるのは謝辞の掲載であり、機能ではありません。
-
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub Sponsors でスポンサーになる" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [プランと特典](../../SPONSORS.md) · [ロゴの掲載を申し込む](https://github.com/debpalash/VoiceStudio/issues/new?template=sponsor.yml)
+エージェントスキル：`npx skills add redacid/VoiceStudioRed`（音声作業には **voicestudio**、リポジトリのメンテナンスには **voicestudio-maintainer**）。
 
 ## チーム
 
@@ -169,7 +156,7 @@ VoiceStudio は無料で、背後に有料クラウドはありません。開�
 
 <a href="https://github.com/kevin9327"><img src="https://github.com/kevin9327.png?size=96" width="44" height="44" alt="@kevin9327" title="@kevin9327"></a> <a href="https://github.com/jaketame"><img src="https://github.com/jaketame.png?size=96" width="44" height="44" alt="@jaketame" title="@jaketame"></a> <a href="https://github.com/psiberfunk"><img src="https://github.com/psiberfunk.png?size=96" width="44" height="44" alt="@psiberfunk" title="@psiberfunk"></a> <a href="https://github.com/rudycelekli"><img src="https://github.com/rudycelekli.png?size=96" width="44" height="44" alt="@rudycelekli" title="@rudycelekli"></a> <a href="https://github.com/paoloantinori"><img src="https://github.com/paoloantinori.png?size=96" width="44" height="44" alt="@paoloantinori" title="@paoloantinori"></a> <a href="https://github.com/Chang-Jin-Lee"><img src="https://github.com/Chang-Jin-Lee.png?size=96" width="44" height="44" alt="@Chang-Jin-Lee" title="@Chang-Jin-Lee"></a> <a href="https://github.com/swadhinbiswas"><img src="https://github.com/swadhinbiswas.png?size=96" width="44" height="44" alt="@swadhinbiswas" title="@swadhinbiswas"></a> <a href="https://github.com/BichengWang"><img src="https://github.com/BichengWang.png?size=96" width="44" height="44" alt="@BichengWang" title="@BichengWang"></a> <a href="https://github.com/nirmalchatur"><img src="https://github.com/nirmalchatur.png?size=96" width="44" height="44" alt="@nirmalchatur" title="@nirmalchatur"></a> <a href="https://github.com/Shivendra-Coherent"><img src="https://github.com/Shivendra-Coherent.png?size=96" width="44" height="44" alt="@Shivendra-Coherent" title="@Shivendra-Coherent"></a> <a href="https://github.com/marreiradigital"><img src="https://github.com/marreiradigital.png?size=96" width="44" height="44" alt="@marreiradigital" title="@marreiradigital"></a> <a href="https://github.com/nvtoan0201-swe"><img src="https://github.com/nvtoan0201-swe.png?size=96" width="44" height="44" alt="@nvtoan0201-swe" title="@nvtoan0201-swe"></a>
 
-コード、報告、翻訳、アイデアを寄せてくださったすべての方に感謝します。[すべてのコントリビューター](https://github.com/debpalash/VoiceStudio/graphs/contributors) · [コントリビュート](../../.github/CONTRIBUTING.md)
+コード、報告、翻訳、アイデアを寄せてくださったすべての方に感謝します。[すべてのコントリビューター](https://github.com/redacid/VoiceStudioRed/graphs/contributors) · [コントリビュート](../../.github/CONTRIBUTING.md)
 
 ## ライセンスと責任ある利用
 

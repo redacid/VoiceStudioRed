@@ -1,0 +1,85 @@
+# VoiceStudioRed — origin, licence and modifications
+
+**VoiceStudioRed** is an independently maintained project based on
+[VoiceStudio](https://github.com/debpalash/VoiceStudio) by Palash Debnath and the
+VoiceStudio contributors. It is **not affiliated with, endorsed by, or supported
+by** the VoiceStudio authors or Yupcha Softwares Private Limited. "VoiceStudio"
+names the original project only to state where this code comes from. Report
+problems with VoiceStudioRed to <https://github.com/redacid/VoiceStudioRed>,
+never to the original project.
+
+## Copyright and licence
+
+- Copyright 2024-present Palash Debnath and VoiceStudio contributors
+  (original work).
+- Copyright 2026-present the VoiceStudioRed contributors (modifications listed
+  below).
+
+VoiceStudioRed is distributed under the same **GNU Affero General Public
+License, version 3 only (AGPL-3.0-only)** as VoiceStudio — full text in
+[`LICENSE`](LICENSE), the original notice in [`LICENSE-NOTICE.md`](LICENSE-NOTICE.md)
+(kept unchanged). No additional restrictions are imposed. Components under other
+licences keep them (`omnivoice/` — Apache-2.0, by Han Zhu; `electron/T3CODE-LICENSE.txt`
+— MIT; third-party dependencies — see `uv.lock`, `bun.lock`,
+`native/desktop-bridge/Cargo.lock`). VoiceStudioRed does not hold, use or need
+the VoiceStudio commercial licence; its paid "Pro" features are not part of
+this code.
+
+## Corresponding source (AGPL-3.0 §6 and §13)
+
+The complete corresponding source of every build, package and image published
+by VoiceStudioRed is <https://github.com/redacid/VoiceStudioRed>.
+
+- Docker images built with `make docker-app*` carry the exact commit in the
+  `org.opencontainers.image.revision` label and in `BUILD_COMMIT`, and ship
+  `LICENSE`, `LICENSE-NOTICE.md` and this file.
+- If you run a **modified** version as a network service that other people use,
+  AGPL-3.0 §13 requires you to offer those users the source of the version you
+  run — e.g. a visible link to the matching commit or tag. A private instance
+  used only by its operator (such as a personal RunPod pod) carries no such
+  obligation.
+
+## Modifications from VoiceStudio (AGPL-3.0 §5a)
+
+Based on VoiceStudio `main` at commit `8a65b404b` (2026-10). The authoritative
+list is the git history of this repository compared with that commit.
+
+| Date | Change |
+| --- | --- |
+| 2026-12-19 | Two-layer Docker images (`deploy/Dockerfile.base`, `deploy/Dockerfile.app`), Makefile targets for building, pushing and running them. |
+| 2026-12-19 | RunPod GPU integration: `scripts/runpod.mjs`, Electron main `runpod/` module and Settings panel (calls `api.runpod.io` only with the user's own API key, only when the user uses it). |
+| 2026-12-19 | Persona export and voice-library UI changes; CSRF allows the RunPod HTTPS proxy origin inside a pod. |
+| 2026-12-19 | Local `.deb` / `.rpm` builds (`make deb`, `make rpm`) with the in-app updater baked off (`__UPDATER_DISABLED__`). |
+| 2026-12-19 | **Product analytics removed.** No PostHog token, SDK, CSP origin or uninstall ping; `POSTHOG_*`/`VITE_POSTHOG_*` overrides are ignored. Guarded by `tests/test_fork_no_analytics.py`. |
+| 2026-12-19 | **Renamed to VoiceStudioRed** with a new logo (red tile, equalizer bars). Internal identifiers (`omnivoice` package, `OMNIVOICE_*`/`VOICESTUDIO_*` variables, data directories, protocol headers, mobile module names) are unchanged so existing data keeps working; the desktop app reuses an existing `VoiceStudio` Electron profile directory. |
+| 2026-12-19 | **Pro upsell removed** (pricing page, sidebar/command-palette entries, Support tile). Nothing in this code was gated by Pro. |
+| 2026-12-19 | **Online services of the original project removed:** VoiceStudio Cloud sign-in and settings sync are permanently off (no upstream endpoints); phone content reports default to an unresolvable `.invalid` host; donation, sponsor and funding links removed. Update checks, issue links, galleries and the star badge point to the VoiceStudioRed repository. |
+
+## Privacy
+
+VoiceStudioRed sends **no telemetry or product analytics** and talks to no
+service run by the original project. The remaining network calls are
+user-initiated (model downloads, dependency install, update checks against
+this repository's releases, optional galleries), plus RunPod API calls when you
+use the RunPod integration.
+
+## Models, outputs and voices
+
+The AGPL covers the application code only. **Model weights, tokenizers and
+generated audio are under their own licences**, which VoiceStudioRed does not
+change or clear. Notably, the default `k2-fsa/OmniVoice` weights are **CC-BY-NC
+(non-commercial)**, and its audio tokenizer carries separate Boson Higgs Audio 2
+and Meta Llama community terms; the About panel keeps their required
+attributions. Check each model's licence in the Model Manager and
+[`docs/licensing/model-inventory.md`](docs/licensing/model-inventory.md) before
+any commercial use. Docker images contain no model weights; users download them
+at runtime from Hugging Face.
+
+Clone or imitate a voice only with the explicit consent of the person it
+belongs to, and follow the law where you use it. You are responsible for what
+you generate.
+
+## No warranty
+
+As stated in AGPL-3.0 §15–16, this software is provided **"as is", without
+warranty of any kind**, and its contributors accept no liability for its use.

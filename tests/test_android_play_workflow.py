@@ -103,8 +103,8 @@ def test_mobile_ci_configures_a_beta_version():
 
 def test_store_app_id_matches_on_both_platforms_and_the_upload():
     # The shared mobile contract ships both apps under one store identity.
-    ios = load(ROOT / "mobile" / "ios" / "VoiceStudio" / "project.yml")
-    bundle_id = ios["targets"]["VoiceStudio"]["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"]
+    ios = load(ROOT / "mobile" / "ios" / "VoiceStudioRed" / "project.yml")
+    bundle_id = ios["targets"]["VoiceStudioRed"]["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"]
     assert bundle_id == "sh.voicestudio.mobile"
     assert f'applicationId = "{bundle_id}"' in GRADLE.read_text()
     steps = load(WORKFLOW)["jobs"]["play-internal"]["steps"]

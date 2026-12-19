@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Let a user expose the *same running* VoiceStudio backend to their other machines — PIN-gated LAN sharing (with QR) and Tailscale private remote access — without restarting the backend or dropping the loaded model / in-flight jobs, and with loopback-only as the default on every launch.
+**Goal:** Let a user expose the *same running* VoiceStudioRed backend to their other machines — PIN-gated LAN sharing (with QR) and Tailscale private remote access — without restarting the backend or dropping the loaded model / in-flight jobs, and with loopback-only as the default on every launch.
 
 **Architecture:** A second in-process `uvicorn.Server` bound to `0.0.0.0:<P+1>` serves the *same* FastAPI `app` (no restart). A PIN middleware gates non-loopback clients (inert unless a PIN is set → docker deploys unaffected). The existing loopback-gated `system` router hosts the control endpoints (desktop-only by construction). Tailscale is driven by shelling out to the `tailscale` CLI and proxies the loopback backend. Frontend: a footer toggle + Settings panel, a global `X-VoiceStudio-Pin` header injection in the single `apiFetch` chokepoint, and a remote PIN gate.
 
@@ -575,7 +575,7 @@ export default function RemoteAuthGate({ children, forceGate = false }) {
     <div className="remote-auth-gate" role="dialog" aria-modal="true">
       <form onSubmit={submit} className="remote-auth-gate__card">
         <h2>Enter access PIN</h2>
-        <p>This VoiceStudio instance is shared on the network. Enter the PIN shown on the host.</p>
+        <p>This VoiceStudioRed instance is shared on the network. Enter the PIN shown on the host.</p>
         <label htmlFor="ov-pin">Access PIN</label>
         <input id="ov-pin" inputMode="numeric" value={pin} onChange={(e) => setPin(e.target.value)} autoFocus />
         <button type="submit">Connect</button>
@@ -675,7 +675,7 @@ export default function NetworkToggle() {
   }, [st.enabled, st.pin, st.share_port, st.lan_addresses]);
 
   const enable = async () => {
-    if (!window.confirm('Share VoiceStudio on your local network? Other devices will be able to reach it with the access PIN.')) return;
+    if (!window.confirm('Share VoiceStudioRed on your local network? Other devices will be able to reach it with the access PIN.')) return;
     setBusy(true);
     try { setSt(await apiPost('/system/network/enable')); setOpen(true); }
     catch (e) { toast.error(`Could not enable sharing: ${e.message}`); }

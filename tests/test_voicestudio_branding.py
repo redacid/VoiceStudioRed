@@ -1,4 +1,4 @@
-"""VoiceStudio release-brand and source-launch contracts."""
+"""VoiceStudioRed release-brand and source-launch contracts."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def test_current_version_is_in_lockstep_everywhere() -> None:
 def test_visible_brand_surfaces_say_voicestudio() -> None:
     visible_files = ("electron/build/Info.plist", "electron/src/renderer/index.html")
     product_name = json.loads((ROOT / "config/app.json").read_text())["productName"]
-    assert product_name == "VoiceStudio"
+    assert product_name == "VoiceStudioRed"
     for path in visible_files:
         text = (ROOT / path).read_text()
         assert "__APP_PRODUCT_NAME__" in text, path
@@ -46,7 +46,7 @@ def test_visible_brand_surfaces_say_voicestudio() -> None:
         assert "OmniVoice Gallery" not in text, path
 
     readme = (ROOT / "README.md").read_text()
-    assert "**VoiceStudio** (default, powered by k2-fsa/OmniVoice)" in readme
+    assert "**VoiceStudioRed** (default, powered by k2-fsa/OmniVoice)" in readme
     assert "**OmniVoice** (default)" not in readme
 
 
@@ -123,8 +123,8 @@ def test_canonical_logo_changes_run_mobile_builds(event: str) -> None:
 
 def test_python_package_metadata_points_to_voicestudio() -> None:
     pyproject = (ROOT / "pyproject.toml").read_text()
-    assert 'Homepage = "https://github.com/debpalash/VoiceStudio"' in pyproject
-    assert 'Repository = "https://github.com/debpalash/VoiceStudio"' in pyproject
+    assert 'Homepage = "https://github.com/redacid/VoiceStudioRed"' in pyproject
+    assert 'Repository = "https://github.com/redacid/VoiceStudioRed"' in pyproject
     assert '"Upstream TTS Model" = "https://github.com/k2-fsa/OmniVoice"' in pyproject
 
 

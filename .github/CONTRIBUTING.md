@@ -1,14 +1,14 @@
-# Contributing to VoiceStudio
+# Contributing to VoiceStudioRed
 
-Thanks for your interest in improving VoiceStudio! This guide covers everything you need to get started.
+Thanks for your interest in improving VoiceStudioRed! This guide covers everything you need to get started.
 
 ## Quick Links
 
 | | |
 |---|---|
 | 💬 **Chat** | [Discord](https://discord.gg/bzQavDfVV9) |
-| 🐛 **Bugs** | [GitHub Issues](https://github.com/debpalash/VoiceStudio/issues) |
-| 🏷️ **Good First Issues** | [Filtered list](https://github.com/debpalash/VoiceStudio/labels/good%20first%20issue) |
+| 🐛 **Bugs** | [GitHub Issues](https://github.com/redacid/VoiceStudioRed/issues) |
+| 🏷️ **Good First Issues** | [Filtered list](https://github.com/redacid/VoiceStudioRed/labels/good%20first%20issue) |
 | 📋 **Roadmap** | [docs/ROADMAP.md](../docs/ROADMAP.md) |
 
 ---
@@ -18,7 +18,7 @@ Thanks for your interest in improving VoiceStudio! This guide covers everything 
 > [Contributor License Agreement](CLA-1.0.md) once. GitHub cannot stop you opening a pull request first, so it is checked at
 > merge instead: an unsigned pull request cannot merge unless a maintainer applies
 > the `cla-override` label after manual review. You can sign now on the
-> [signing issue (#2586)](https://github.com/debpalash/VoiceStudio/issues/2586) and
+> [signing issue (#2586)](https://github.com/redacid/VoiceStudioRed/issues/2586) and
 > your signature covers your future contributions. Every other non-exempt human commit
 > author and co-author must also sign before the check passes. Details are in
 > [Contribution licensing](#contribution-licensing).
@@ -59,8 +59,8 @@ for Fedora and Arch packages.
 ### Clone & Run
 
 ```bash
-git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+git clone https://github.com/redacid/VoiceStudioRed.git
+cd VoiceStudioRed
 bun install
 bun run setup:api  # prepare Python dependencies before starting Electron
 bun run dev
@@ -96,7 +96,7 @@ The same flows have `make` shortcuts (`make help` lists them): `make setup`,
 
 `bun run dev` keeps one desktop dev instance per checkout: starting it again
 stops the earlier dev app and its dev server (only this checkout's, never an
-installed VoiceStudio or another project) instead of failing with "Port 3902 is
+installed VoiceStudioRed or another project) instead of failing with "Port 3902 is
 already in use". To run two side by side, start the second one with
 `VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES=1` plus its own ports, for example
 `VOICESTUDIO_UI_PORT=3912 VOICESTUDIO_ELECTRON_PROXY_PORT=3913`.
@@ -132,7 +132,7 @@ modules and native helpers used by Electron remain maintained.
 ## Project Structure
 
 ```
-VoiceStudio/
+VoiceStudioRed/
 ├── backend/                 # Python FastAPI server
 │   ├── api/                 # Route handlers
 │   ├── core/                # Config, prefs, constants
@@ -158,7 +158,7 @@ VoiceStudio/
 
 ### Bug Reports
 
-Open an [issue](https://github.com/debpalash/VoiceStudio/issues/new) with:
+Open an [issue](https://github.com/redacid/VoiceStudioRed/issues/new) with:
 
 1. **What happened** vs **what you expected**
 2. **Steps to reproduce**
@@ -185,7 +185,7 @@ Open an [issue](https://github.com/debpalash/VoiceStudio/issues/new) with:
 
 ### Adding a New TTS Engine
 
-VoiceStudio's TTS backend is a plugin registry. Adding a new engine takes ~50 lines:
+VoiceStudioRed's TTS backend is a plugin registry. Adding a new engine takes ~50 lines:
 
 1. Open `backend/services/tts_backend.py`
 2. Create a class extending `TTSBackend`:
@@ -409,7 +409,7 @@ that — the agent recalls the architecture, conventions, and your past findings
 instead of re-reading the tree each time. [**memxt**](https://github.com/debpalash/memxt)
 (100% local, MCP-based, built by this project's maintainer) exists for exactly
 this; any MCP memory server works. Pair it with the repo's agent skill —
-`npx skills add debpalash/VoiceStudio` — so your agent knows the project's
+`npx skills add redacid/VoiceStudioRed` — so your agent knows the project's
 hard rules from the first prompt.
 
 ## Quality gates your PR must pass
@@ -501,7 +501,7 @@ hard rules from the first prompt.
     stop, terminate, and a stop on quit when that switch is on), and the pod's
     backend through `<pod>-3900.proxy.runpod.net` once the user connects to it
     (`electron/src/main/runpod/`, `scripts/runpod.mjs`).
-  - **VoiceStudio Cloud account features, only after the user turns them on**
+  - **VoiceStudioRed Cloud account features, only after the user turns them on**
     (first-run setup or Settings → Account; off by default, skipping = off):
     browser sign-in against `voicestudio.sh/identity` and the account API at
     `appapi.voicestudio.sh` from Electron main (`electron/src/main/account/`),
@@ -510,7 +510,7 @@ hard rules from the first prompt.
     (`backend/services/cloud_sync/`), which can call only with a token main
     hands out. Turning either off stops every request at once; switching
     account features off sends one best-effort token revocation. Hidden in
-    packaged builds until VoiceStudio Cloud launches.
+    packaged builds until VoiceStudioRed Cloud launches.
   - Bug reports as prefilled GitHub Issue URLs opened in the user's browser.
   - **Phone content reports, only when the user taps Send** in a generated
     result's Report sheet: `appapi.voicestudio.sh/v1/content-reports` with the
@@ -533,16 +533,16 @@ hard rules from the first prompt.
 
 ## Contribution licensing
 
-VoiceStudio is **AGPL-3.0-only**, and the maintainer also offers a
+VoiceStudioRed is **AGPL-3.0-only**, and the maintainer also offers a
 **commercial license** (see [LICENSE-NOTICE.md](../LICENSE-NOTICE.md)). Before
 a pull request can merge, every non-exempt human contributor — the opener,
 commit authors and co-authors — signs the [Contributor License Agreement](CLA-1.0.md)
 once. The [checker](scripts/cla_check.py) exempts its configured maintainer and
 bot account IDs. You keep
 your copyright. The agreement lets Yupcha Softwares Private Limited, the
-company that maintains VoiceStudio, ship your work in both the AGPL-3.0 app and
+company that maintains VoiceStudioRed, ship your work in both the AGPL-3.0 app and
 commercial builds. In return, the company commits that while your contribution
-is in the public VoiceStudio repository, it stays available there under
+is in the public VoiceStudioRed repository, it stays available there under
 AGPL-3.0 or another OSI-approved licence (CLA section 4). AI agents can't be co-authors (see
 [Contributing with AI agents](#contributing-with-ai-agents)); the person
 submitting the work signs for it.
@@ -551,19 +551,19 @@ The **CLA** check comments on your pull request when someone still needs to
 sign. To sign, post this as a new comment, on its own line:
 
 ```text
-I have read the VoiceStudio CLA 1.0 and I hereby sign it.
+I have read the VoiceStudioRed CLA 1.0 and I hereby sign it.
 ```
 
 The signature covers your earlier and future contributions. The CLA check
 identifies other required signers or cases needing manual review.
 New contributors can sign first: post the same line on the
-[signing issue (#2586)](https://github.com/debpalash/VoiceStudio/issues/2586)
+[signing issue (#2586)](https://github.com/redacid/VoiceStudioRed/issues/2586)
 before opening a pull request, or on the pull request itself if you prefer. The
 same signature applies if a maintainer folds your pull request into another one.
 If a pull request contains `Supersedes #N`, its CLA check also covers the
 non-exempt human opener, commit authors and co-authors of pull request #N.
 Contributed before and have no open pull request? Post
-the same line on the [issue labelled `cla`](https://github.com/debpalash/VoiceStudio/issues?q=label%3Acla). If it lists a commit it cannot link to a GitHub
+the same line on the [issue labelled `cla`](https://github.com/redacid/VoiceStudioRed/issues?q=label%3Acla). If it lists a commit it cannot link to a GitHub
 account, either add that commit email to your account (Settings → Emails), or
 rewrite the commits with an email that is on it (`git commit --amend
 --reset-author`, or an interactive rebase) and push again. Comment `recheck` to
@@ -577,7 +577,7 @@ replace the CLA.
 ## Need Help?
 
 - **Stuck on setup?** Ask in [Discord #help](https://discord.gg/bzQavDfVV9)
-- **Not sure where to start?** Check [good first issues](https://github.com/debpalash/VoiceStudio/labels/good%20first%20issue)
-- **Want to discuss a big change?** Open a [discussion](https://github.com/debpalash/VoiceStudio/discussions) or Discord thread before coding
+- **Not sure where to start?** Check [good first issues](https://github.com/redacid/VoiceStudioRed/labels/good%20first%20issue)
+- **Want to discuss a big change?** Open a [discussion](https://github.com/redacid/VoiceStudioRed/discussions) or Discord thread before coding
 
 Thank you for contributing! 🎙️

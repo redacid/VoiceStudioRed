@@ -64,7 +64,7 @@ def test_new_contributors_are_told_to_sign_before_their_first_pull_request():
     """GitHub cannot block opening a pull request, so the docs must say that the
     merge is gated and where to sign first: the maintainer-labelled signing issue
     that ``sign_on_issue`` records for anyone."""
-    signing_issue = "https://github.com/debpalash/VoiceStudio/issues/2586"
+    signing_issue = "https://github.com/redacid/VoiceStudioRed/issues/2586"
     contributing = (_REPO / ".github" / "CONTRIBUTING.md").read_text(encoding="utf-8")
     template = (_REPO / ".github" / "pull_request_template.md").read_text(encoding="utf-8")
     readme = (_REPO / "README.md").read_text(encoding="utf-8")
@@ -165,7 +165,7 @@ def test_contributing_states_the_open_source_commitment_limits():
     assert "Open Source\nInitiative" in agreement and "public source repository" in agreement
     section = (_REPO / ".github" / "CONTRIBUTING.md").read_text(encoding="utf-8").split("## Contribution licensing")[1]
     summary = " ".join(section.split("\n## ")[0].split())
-    assert "while your contribution is in the public VoiceStudio repository" in summary
+    assert "while your contribution is in the public VoiceStudioRed repository" in summary
     assert "AGPL-3.0 or another OSI-approved licence" in summary
 
 

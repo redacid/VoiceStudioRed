@@ -16,8 +16,8 @@ not establish identical generation requests or processing.
 | Supplied file | Reported version | WAV format | Duration | Bytes | Loudness |
 | --- | --- | --- | ---: | ---: | ---: |
 | `4619c980.wav` | approximately OmniVoice 0.2.7, reporter uncertain | mono 24 kHz, 32-bit float | 7.64 s | 733,520 | -18.5 LUFS |
-| `3ff95c1d.wav` | VoiceStudio 0.5.3 | mono 24 kHz, 16-bit PCM | 7.57 s | 363,404 | -19.2 LUFS |
-| `voicestudio-43577f3a.wav` | VoiceStudio 0.5.6 | mono 24 kHz, 16-bit PCM | 7.73 s | 371,084 | -18.5 LUFS |
+| `3ff95c1d.wav` | VoiceStudioRed 0.5.3 | mono 24 kHz, 16-bit PCM | 7.57 s | 363,404 | -19.2 LUFS |
+| `voicestudio-43577f3a.wav` | VoiceStudioRed 0.5.6 | mono 24 kHz, 16-bit PCM | 7.73 s | 371,084 | -18.5 LUFS |
 
 All are uncompressed WAVs. At 24 kHz mono, 16-bit samples carry 384 kbps and
 32-bit samples carry 768 kbps, excluding headers. This explains the approximate

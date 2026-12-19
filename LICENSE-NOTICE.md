@@ -1,5 +1,9 @@
 # VoiceStudio — License Notice
 
+> **VoiceStudioRed:** this project is a modified version of VoiceStudio. Its
+> modifications, corresponding-source location and privacy differences are in
+> [`FORK.md`](FORK.md); everything below is upstream's notice, unchanged.
+
 ## Abbreviation
 
 AGPL-3.0-only

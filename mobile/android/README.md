@@ -1,7 +1,7 @@
-# VoiceStudio Android
+# VoiceStudioRed Android
 
 Native Kotlin / Jetpack Compose app with phone-first speech, voice cloning, dubbing and dictation,
-plus an optional connection to a user-owned VoiceStudio computer. Installed
+plus an optional connection to a user-owned VoiceStudioRed computer. Installed
 models run offline. No cloud relay, analytics transmission, crash reporter or
 push service is used.
 
@@ -11,7 +11,7 @@ push service is used.
 - Android SDK platform 36 and build tools; minimum device API 29.
 - Internet for the first Gradle/dependency/native-source download; NDK
   27.1.12297006 and SDK CMake 3.22.1.
-- Optional: a VoiceStudio computer with Network sharing enabled, or a private
+- Optional: a VoiceStudioRed computer with Network sharing enabled, or a private
   server/Tailscale URL, for computer tasks. Phone model installation and
   licence acceptance are available without a computer.
 
@@ -163,7 +163,7 @@ an empty `profile_id` explicitly means the engine preset, never source cloning.
 
 Before creating a computer job, Dub fetches `/engines/translation`, selects exactly its
 `active` ID, and requires positive `installed` and `ready` fields. Missing or
-unready engines direct the user to VoiceStudio Settings on the computer. An
+unready engines direct the user to VoiceStudioRed Settings on the computer. An
 `online` engine names the service and requires confirmation for that job using
 equally styled Allow/Decline buttons; dismissal and decline start no upload or
 translation. LLM engines also require that consent unless the resolved

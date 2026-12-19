@@ -1,21 +1,21 @@
 #!/usr/bin/env bash
 #
-# VoiceStudio — clean uninstaller (macOS + Linux).
+# VoiceStudioRed — clean uninstaller (macOS + Linux).
 #
-# Finds every folder VoiceStudio wrote (app data, the managed Python env, config,
+# Finds every folder VoiceStudioRed wrote (app data, the managed Python env, config,
 # logs) and — separately, because it's a SHARED cache — the Hugging Face model
 # cache, prints each with its size, and removes them. Dry-run by default: it
 # prints what it WOULD delete and stops, so you always see the plan first.
 #
 #   scripts/uninstall.sh            # dry-run: list targets + sizes, delete nothing
-#   scripts/uninstall.sh --yes      # delete the VoiceStudio data/env/config/logs
+#   scripts/uninstall.sh --yes      # delete the VoiceStudioRed data/env/config/logs
 #   scripts/uninstall.sh --yes --models   # also delete the shared HF model cache
 #
 # Honors custom locations via the same env vars the app reads:
 #   OMNIVOICE_DATA_DIR, OMNIVOICE_CACHE_DIR, HF_HOME, HF_HUB_CACHE
-# Export the ones you set for VoiceStudio before running, and it targets those.
+# Export the ones you set for VoiceStudioRed before running, and it targets those.
 #
-# Covers the Electron desktop app (its VoiceStudio app folder: managed Python
+# Covers the Electron desktop app (its VoiceStudioRed app folder: managed Python
 # runtime, window state, logs, updater cache) and the folders a final Tauri
 # install left behind (com.debpalash.omnivoice-studio).
 #
@@ -44,7 +44,9 @@ done
 LEGACY_IDENTIFIER="com.debpalash.omnivoice-studio"
 # Electron app folder (app.getPath('userData'); electron/src/main/app-identity.ts)
 # and electron-updater's download cache (package name + "-updater").
-ELECTRON_APP_NAME="VoiceStudio"
+ELECTRON_APP_NAME="VoiceStudioRed"
+# The app keeps using a profile from before the VoiceStudioRed rename (app-identity.ts).
+ELECTRON_LEGACY_APP_NAME="VoiceStudio"
 ELECTRON_UPDATER_CACHE="voicestudio-electron-updater"
 OS="$(uname -s)"
 
@@ -87,6 +89,12 @@ case "$OS" in
     exit 1 ;;
 esac
 
+# Mirror app-identity.ts: with no VoiceStudioRed profile, the app reused the former one.
+if [ ! -e "$electron_user_data" ]; then
+  legacy_user_data="$(dirname "$electron_user_data")/$ELECTRON_LEGACY_APP_NAME"
+  [ -e "$legacy_user_data" ] && electron_user_data="$legacy_user_data"
+fi
+
 # ── Apply env overrides the app honors ──────────────────────────────────────
 DATA_DIR="${OMNIVOICE_DATA_DIR:-$data_default}"
 # Model cache precedence matches the app: OMNIVOICE_CACHE_DIR → HF_HOME → HF_HUB_CACHE → default.
@@ -98,7 +106,7 @@ USER_ENV_DIR="$HOME/.config/omnivoice"
 
 # A custom runtime location the Electron app created (and therefore owns) is
 # recorded in runtime-location.json. Only an owned, absolute folder named
-# VoiceStudio that holds the app's project is removed — the same rule the
+# VoiceStudioRed that holds the app's project is removed — the same rule the
 # in-app uninstall applies; a reused Tauri environment is recorded unowned and
 # kept. The file must be exactly the object the app writes
 # ({"root": "...", "owned": true}); anything else is ignored, so a damaged or
@@ -110,7 +118,7 @@ electron_owned_runtime() {
   root=$(printf '%s' "$content" | sed -n 's/^[[:space:]]*{[[:space:]]*"root"[[:space:]]*:[[:space:]]*"\([^"\\]*\)"[[:space:]]*,[[:space:]]*"owned"[[:space:]]*:[[:space:]]*true[[:space:]]*}[[:space:]]*$/\1/p')
   case "$root" in /*) ;; *) return 0 ;; esac
   [ "$root" = "$electron_user_data/runtime" ] && return 0
-  [ "$(basename "$root" | tr '[:upper:]' '[:lower:]')" = "voicestudio" ] || return 0
+  case "$(basename "$root" | tr '[:upper:]' '[:lower:]')" in voicestudio|voicestudiored) ;; *) return 0 ;; esac
   [ -d "$root/project" ] || return 0
   printf '%s\n' "$root"
 }
@@ -142,10 +150,10 @@ for d in "${logs_extra[@]:-}"; do [ -n "$d" ] && [ -e "$d" ] && app_targets+=("$
 
 human_size() { du -sh "$1" 2>/dev/null | cut -f1 || echo "?"; }
 
-echo "VoiceStudio uninstaller ($OS)"
+echo "VoiceStudioRed uninstaller ($OS)"
 echo "----------------------------------"
 if [ "${#app_targets[@]}" -eq 0 ]; then
-  echo "No VoiceStudio app data / env / config folders found at the default or"
+  echo "No VoiceStudioRed app data / env / config folders found at the default or"
   echo "env-configured locations. Nothing to remove."
 else
   echo "App data, managed Python env, config, and logs:"

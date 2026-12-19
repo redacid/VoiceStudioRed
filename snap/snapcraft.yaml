@@ -6,17 +6,17 @@
 # target in electron/electron-builder.config.mjs and
 # docs/store-publishing/snap-store.md.
 name: voicestudio
-title: VoiceStudio
+title: VoiceStudioRed
 summary: Local voice cloning, voice design, dubbing and dictation on your computer.
 description: |
-  VoiceStudio is an open-source, fully local studio for voice cloning, voice
+  VoiceStudioRed is an open-source, fully local studio for voice cloning, voice
   design, video dubbing, audiobooks and real-time dictation. Models run on
   your own machine, with no account or API key; model downloads and other
   network features run when you start them.
 license: AGPL-3.0-only
 website: https://voicestudio.sh
-source-code: https://github.com/debpalash/VoiceStudio
-issues: https://github.com/debpalash/VoiceStudio/issues
+source-code: https://github.com/redacid/VoiceStudioRed
+issues: https://github.com/redacid/VoiceStudioRed/issues
 icon: snap/gui/voicestudio.png
 base: core22
 grade: stable
@@ -61,13 +61,13 @@ parts:
     plugin: nil
     build-packages: [curl, jq, dpkg]
     override-pull: |
-      tag=$(curl -fsSL https://api.github.com/repos/debpalash/VoiceStudio/releases/latest | jq -r .tag_name)
+      tag=$(curl -fsSL https://api.github.com/repos/redacid/VoiceStudioRed/releases/latest | jq -r .tag_name)
       version="${tag#v}"
       craftctl set version="$version"
       curl -fsSL -o voicestudio.deb \
-        "https://github.com/debpalash/VoiceStudio/releases/download/${tag}/VoiceStudio-${version}-linux-x64.deb"
+        "https://github.com/redacid/VoiceStudioRed/releases/download/${tag}/VoiceStudio-${version}-linux-x64.deb"
       curl -fsSL -o SHA256SUMS.txt \
-        "https://github.com/debpalash/VoiceStudio/releases/download/${tag}/SHA256SUMS.txt"
+        "https://github.com/redacid/VoiceStudioRed/releases/download/${tag}/SHA256SUMS.txt"
       expected=$(grep " VoiceStudio-${version}-linux-x64.deb\$" SHA256SUMS.txt | cut -d' ' -f1)
       echo "${expected}  voicestudio.deb" | sha256sum -c -
     override-build: |

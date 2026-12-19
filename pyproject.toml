@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "omnivoice"
 version = "0.5.7"
-description = "VoiceStudio — a private, local-first studio for voice cloning, speech generation, dubbing, transcription, and audiobooks"
+description = "VoiceStudioRed — a private, local-first studio for voice cloning, speech generation, dubbing, transcription, and audiobooks"
 readme = "README.md"
 # Free and open-source under the GNU Affero General Public License v3 (see
 # LICENSE). A commercial license is available for proprietary/closed-source use
@@ -128,10 +128,6 @@ dependencies = [
     # false — `cryptography` is not on the install path today).
     "cryptography>=41",
     "mcp>=1.28.1,<2",
-    # Opt-in product analytics (core/analytics.py). Inert unless the build ships a
-    # POSTHOG_PROJECT_TOKEN *and* the user opts in — default OFF. No exception
-    # autocapture (it would ship raw tracebacks past core.failure.sanitize()).
-    "posthog>=3.7",
     # Fast model downloads (FDL plan). huggingface_hub arrives transitively via
     # transformers, but we pin it directly so the Xet fast-download path can't
     # silently disappear on a resolve, and we pull `hf-xet` explicitly: it is
@@ -257,10 +253,10 @@ omnivoice-demo = "omnivoice.cli.demo:main"
 omnivoice-dub = "omnivoice.cli.dub:main"
 
 [project.urls]
-Homepage = "https://github.com/debpalash/VoiceStudio"
-Repository = "https://github.com/debpalash/VoiceStudio"
-Documentation = "https://github.com/debpalash/VoiceStudio/tree/main/docs"
-"Bug Tracker" = "https://github.com/debpalash/VoiceStudio/issues"
+Homepage = "https://github.com/redacid/VoiceStudioRed"
+Repository = "https://github.com/redacid/VoiceStudioRed"
+Documentation = "https://github.com/redacid/VoiceStudioRed/tree/main/docs"
+"Bug Tracker" = "https://github.com/redacid/VoiceStudioRed/issues"
 "Upstream TTS Model" = "https://github.com/k2-fsa/OmniVoice"
 
 [tool.uv.sources]

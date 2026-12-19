@@ -34,9 +34,9 @@ for (const mac of [false, true]) {
     const recovery = result.stdout.match(/Recoverable copy: (.+)/)[1];
     if (mac) {
       assert.ok(recovery.startsWith(join(f.home, '.Trash') + '/'));
-      assert.match(readFileSync(join(f.root, 'registration'), 'utf8'), /-u .*VoiceStudio\.app/);
+      assert.match(readFileSync(join(f.root, 'registration'), 'utf8'), /-u .*VoiceStudioRed\.app/);
     }
-    assert.equal(existsSync(join(recovery, mac ? 'VoiceStudio.app' : 'VoiceStudio')), true);
+    assert.equal(existsSync(join(recovery, mac ? 'VoiceStudioRed.app' : 'VoiceStudioRed')), true);
     assert.equal(readFileSync(f.settings, 'utf8'), 'preserve me');
     assert.equal(existsSync(join(f.root, 'requests')), false);
     assert.equal(f.run(['--uninstall']).status, 0);
@@ -85,11 +85,11 @@ while [ "$#" -gt 0 ]; do
  shift
 done
 case "$url" in
- */latest) printf 'https://github.com/debpalash/VoiceStudio/releases/tag/v1.2.3';;
+ */latest) printf 'https://github.com/redacid/VoiceStudioRed/releases/tag/v1.2.3';;
  */SHA256SUMS.txt)
    version=$(printf '%s' "$url" | sed 's|.*/download/v||; s|/.*||')
    : > "$out"
-   for brand in VoiceStudio VoiceStudio-Electron; do
+   for brand in VoiceStudioRed VoiceStudio-Electron; do
     printf '%s  %s-%s-${options.mac ? 'mac-arm64.dmg' : 'linux-x64.AppImage'}\\n%s  %s-%s-mac-x64.dmg\\n' "$TEST_DIGEST" "$brand" "$version" "$TEST_DIGEST" "$brand" "$version" >> "$out"
    done;;
  */VoiceStudio-*.AppImage|*/VoiceStudio-*.dmg)
@@ -160,9 +160,9 @@ if [ "$1 $2" = 'run electron-builder' ]; then printf '${payload}' > release/Voic
 
 // Releases up to v0.5.7-beta.3 named their packages VoiceStudio-Electron-*.
 for (const [name, args, version, brand] of [
-  ['latest', [], '1.2.3', 'VoiceStudio'],
-  ['older release', ['--version', 'v1.0.0'], '1.0.0', 'VoiceStudio'],
-  ['next beta', ['--version', '0.5.7-beta.4'], '0.5.7-beta.4', 'VoiceStudio'],
+  ['latest', [], '1.2.3', 'VoiceStudioRed'],
+  ['older release', ['--version', 'v1.0.0'], '1.0.0', 'VoiceStudioRed'],
+  ['next beta', ['--version', '0.5.7-beta.4'], '0.5.7-beta.4', 'VoiceStudioRed'],
   ['legacy-named beta', ['--version', '0.5.7-beta.3'], '0.5.7-beta.3', 'VoiceStudio-Electron'],
   ['legacy-named release', ['--version', '0.5.6'], '0.5.6', 'VoiceStudio-Electron'],
 ]) {
@@ -224,7 +224,7 @@ test('macOS installs the verified Electron bundle and replaces only the app', (t
   assert.equal(readFileSync(join(app, 'Contents/Info.plist'), 'utf8'), 'fixture');
   assert.equal(existsSync(join(app, 'old-file')), false);
   assert.equal(readFileSync(f.settings, 'utf8'), 'preserve me');
-  assert.match(readFileSync(join(f.root, 'registration'), 'utf8'), /-f .*VoiceStudio\.app/);
+  assert.match(readFileSync(join(f.root, 'registration'), 'utf8'), /-f .*VoiceStudioRed\.app/);
 });
 
 for (const [name, options, asset, intel] of [
@@ -245,8 +245,8 @@ test('macOS clears quarantine and repairs an invalid signature after install', (
   const f = fixture(t, { mac: true, sigInvalid: true });
   const r = f.run();
   assert.equal(r.status, 0, r.stderr);
-  assert.match(readFileSync(join(f.root, 'xattr'), 'utf8'), /-dr com\.apple\.quarantine .*VoiceStudio\.app/);
-  assert.match(readFileSync(join(f.root, 'codesign'), 'utf8'), /--force --deep --sign - .*VoiceStudio\.app/);
+  assert.match(readFileSync(join(f.root, 'xattr'), 'utf8'), /-dr com\.apple\.quarantine .*VoiceStudioRed\.app/);
+  assert.match(readFileSync(join(f.root, 'codesign'), 'utf8'), /--force --deep --sign - .*VoiceStudioRed\.app/);
   assert.match(r.stdout, /Repaired the app signature/);
 });
 
@@ -264,12 +264,12 @@ test('macOS reports an unreadable disk image clearly and installs nothing', (t) 
   assert.equal(existsSync(join(f.home, 'Applications/VoiceStudio.app')), false);
 });
 
-test('refuses replacement and uninstall while VoiceStudio is running', (t) => {
+test('refuses replacement and uninstall while VoiceStudioRed is running', (t) => {
   const f = fixture(t, { mac: true, running: true });
   for (const args of [[], ['--uninstall']]) {
     const result = f.run(args);
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /Quit VoiceStudio/);
+    assert.match(result.stderr, /Quit VoiceStudioRed/);
   }
   assert.equal(existsSync(join(f.root, 'requests')), false);
 });
@@ -291,7 +291,7 @@ test('Linux packaged process blocks installation and uninstall before downloads'
   for (const args of [[], ['--uninstall']]) {
     const r = f.run(args);
     assert.notEqual(r.status, 0);
-    assert.match(r.stderr, /Quit VoiceStudio/);
+    assert.match(r.stderr, /Quit VoiceStudioRed/);
   }
   assert.equal(existsSync(join(f.root, 'requests')), false);
 });

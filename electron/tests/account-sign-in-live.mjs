@@ -1,4 +1,4 @@
-// Live smoke for VoiceStudio Cloud sign-in against the dev realm. Needs a built app
+// Live smoke for VoiceStudioRed Cloud sign-in against the dev realm. Needs a built app
 // (`bun run build`), a display (xvfb-run on Linux) and network access to dev-app.voicestudio.sh.
 // It stops at the sign-in page (Zitadel + idlogin): finishing sign-in needs a dev test account.
 import { _electron as electron } from "playwright";

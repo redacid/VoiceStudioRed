@@ -38,7 +38,7 @@ try {
   await page
     .getByRole('textbox', { name: 'Script', exact: true })
     .fill(
-      '# Verification\nThis is a short VoiceStudio audiobook test.\n\n# Conclusion\nThis second chapter completes our test.',
+      '# Verification\nThis is a short VoiceStudioRed audiobook test.\n\n# Conclusion\nThis second chapter completes our test.',
     );
   await page.getByText('Production overrides', { exact: true }).click();
   await page.getByLabel('Seed', { exact: true }).fill('0');

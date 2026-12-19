@@ -1,5 +1,5 @@
 #!/bin/sh
-# VoiceStudio — universal launcher.
+# VoiceStudioRed — universal launcher.
 #
 # Works on macOS, Linux, and WSL. Starts the FastAPI backend, waits for it
 # to become healthy, then opens the web UI in the default browser.
@@ -148,7 +148,7 @@ if [ "$NO_OPEN" != true ]; then
 fi
 
 echo ""
-echo "VoiceStudio is running."
+echo "VoiceStudioRed is running."
 echo "Press Ctrl+C to shut down."
 
 # Block until user hits Ctrl+C or backend exits.

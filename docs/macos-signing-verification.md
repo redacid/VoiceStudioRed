@@ -17,9 +17,9 @@ credentials unless the owner explicitly sets `allow_unsigned=true`, and before
 publication it runs:
 
 ```bash
-codesign --verify --deep --strict "VoiceStudio.app"
-spctl --assess --type execute --verbose=2 "VoiceStudio.app"
-xcrun stapler validate "VoiceStudio.app"
+codesign --verify --deep --strict "VoiceStudioRed.app"
+spctl --assess --type execute --verbose=2 "VoiceStudioRed.app"
+xcrun stapler validate "VoiceStudioRed.app"
 ```
 
 Without credentials (artifact rehearsals, local `bun run dist`), packages keep
@@ -63,7 +63,7 @@ scripts/verify-macos-signing.sh "path/to/VoiceStudio.app"
 scripts/verify-macos-signing.sh ~/Downloads/VoiceStudio-*.dmg
 
 # Release gate — fail on any unsigned or un-notarized component:
-scripts/verify-macos-signing.sh "VoiceStudio.app" --require-signed
+scripts/verify-macos-signing.sh "VoiceStudioRed.app" --require-signed
 ```
 
 `xcrun notarytool history` runs when credentials are present in the environment

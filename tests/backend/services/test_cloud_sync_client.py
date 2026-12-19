@@ -5,9 +5,22 @@ import json
 import httpx
 import pytest
 
+from services.cloud_sync import client as client_module
 from services.cloud_sync.client import CloudOff, SyncApiError, SyncClient
 
-BASE = "https://appapi.voicestudio.sh/v1/sync"
+#: What the app ships with — captured before the fixture below swaps it.
+_SHIPPED_SYNC_APIS = client_module._KNOWN_SYNC_APIS
+BASE = "https://sync.example.test/v1/sync"
+
+
+@pytest.fixture(autouse=True)
+def _a_test_sync_endpoint(monkeypatch):
+    """VoiceStudioRed ships no sync endpoint; request-shape tests use a fake one."""
+    monkeypatch.setattr(client_module, "_KNOWN_SYNC_APIS", (BASE,))
+
+
+def test_voicestudiored_ships_no_sync_endpoint():
+    assert _SHIPPED_SYNC_APIS == ()
 
 
 def make(handler, token="tok", device="Dv7kQ2mZx9LpR4sT"):
@@ -119,8 +132,8 @@ def test_a_rejected_token_is_replaced_once_then_the_call_retried():
     [
         ("http://evil.example/v1/sync", "Or1"),
         ("file:///etc/passwd", "Or1"),
-        ("https://appapi.voicestudio.sh/v1/sync", "../admin"),
-        ("https://appapi.voicestudio.sh/v1/sync", "Or1/x"),
+        (BASE, "../admin"),
+        (BASE, "Or1/x"),
     ],
 )
 def test_only_https_or_loopback_endpoints_and_base62_organizations(base, org):
@@ -128,18 +141,8 @@ def test_only_https_or_loopback_endpoints_and_base62_organizations(base, org):
         SyncClient(base, org, token=lambda: "t")
 
 
-def test_local_development_endpoint_is_allowed():
-    client = SyncClient("http://127.0.0.1:8090/v1/sync", "Or5tG7hJ9kL1zX3c", token=lambda: "t")
-    assert client.base == "http://127.0.0.1:8090/v1/sync/organizations/Or5tG7hJ9kL1zX3c"
-
-
-@pytest.mark.parametrize("base", [
-    "https://appapi.voicestudio.sh/v1/sync",
-    "https://dev-appapi.voicestudio.sh/v1/sync",
-    "http://127.0.0.1:8090/v1/sync",
-])
-def test_the_known_sync_endpoints_are_accepted(base):
-    assert SyncClient(base, "Or1", token=lambda: "t").base.startswith(base + "/organizations/")
+def test_the_configured_sync_endpoint_is_accepted():
+    assert SyncClient(BASE, "Or1", token=lambda: "t").base.startswith(BASE + "/organizations/")
 
 
 def test_any_other_https_host_is_refused():

@@ -6,8 +6,8 @@
 # token is a write-only client key with "no access to your private data" —
 # it ships in every release binary and every official PostHog SDK snippet.
 # It is NOT a credential. Personal keys (`phx_`) remain fully banned.
-# `tests/test_no_committed_analytics_token.py` separately pins the literal to
-# exactly two canonical files and requires both to carry the same value.
+# Fork: analytics removed; tests/test_fork_no_analytics.py now forbids the
+# literal anywhere in tracked files (it is allowlisted here only for history).
 #
 # Rotating the token? The old value stays in git history, so the weekly
 # full-history scan flags it. Add those findings' fingerprints to

@@ -1,13 +1,13 @@
-# VoiceStudio on your phone (iOS and Android)
+# VoiceStudioRed on your phone (iOS and Android)
 
-The iOS and Android apps run VoiceStudio **on your phone**: speech, voice
+The iOS and Android apps run VoiceStudioRed **on your phone**: speech, voice
 cloning, dictation and dubbing work offline once their models are downloaded,
-with no computer, account or cloud service. If you also run VoiceStudio on a
+with no computer, account or cloud service. If you also run VoiceStudioRed on a
 computer (desktop app, Docker or a server), you can pair the phone with it and
 choose, per task, to run on **This phone** or **My computer**.
 
 > **Preview.** The apps aren't in the App Store or Google Play yet. Download them
-> from [Releases](https://github.com/debpalash/VoiceStudio/releases/latest)
+> from [Releases](https://github.com/redacid/VoiceStudioRed/releases/latest)
 > ([Install](#install)) or build them from source (below).
 
 | | iOS | Android |
@@ -18,7 +18,7 @@ choose, per task, to run on **This phone** or **My computer**.
 ## Install
 
 Each release attaches the phone apps next to the desktop installers on the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest).
+[Releases page](https://github.com/redacid/VoiceStudioRed/releases/latest).
 
 - **Android:** download `VoiceStudio-<version>-android.apk` on the phone, open
   it and allow installs from that source when Android asks.
@@ -191,7 +191,7 @@ upload, not a multipart upload. `POST /v1/text/translations` accepts
 `{"input":"Hello","language":"fr"}`; language codes must be supported by the
 selected model. Both return `{"text":"…"}`. MCP `transcribe` takes `audio`;
 `translate` takes `text` and `language`. Requests never download models, select
-an unapproved voice or open a file/URL. Keep VoiceStudio active on this screen.
+an unapproved voice or open a file/URL. Keep VoiceStudioRed active on this screen.
 
 ## On-device models
 
@@ -218,7 +218,7 @@ run are shown greyed out with the reason.
 
 ## Pair a computer (optional)
 
-1. On the computer, open VoiceStudio, click the **Local** pill in the footer
+1. On the computer, open VoiceStudioRed, click the **Local** pill in the footer
    and choose **Network** ([how sharing works](sharing.md)). On a different network, use
    [Tailscale](sharing.md) or an HTTPS address instead.
 2. In the app, tap **Scan QR code** and scan the code the panel shows. Or tap
@@ -236,13 +236,13 @@ Every generated result (a Speak take, a cloned voice, a finished dub) has a
 **Report** action. Pick what's wrong, optionally add a note or the text you
 typed, and tap **Send report**. It sends only the reason, your note, that text
 if you ticked it, the app version and the model that made the result to the
-VoiceStudio team; no audio, account or device ID. Nothing is sent until you tap
+VoiceStudioRed team; no audio, account or device ID. Nothing is sent until you tap
 Send, and reports are deleted after 180 days.
 
 ## If something doesn't work
 
 - **"Accept the licence on your computer"**: some models need their licence
-  accepted first. Open VoiceStudio on the computer → **Model Catalogue** and
+  accepted first. Open VoiceStudioRed on the computer → **Model Catalogue** and
   accept it there for the **My computer** route. For **This phone**, review and
   accept the licence in the phone’s **Models** screen.
 - **Computer engine shown as unavailable**: install it on the paired computer.

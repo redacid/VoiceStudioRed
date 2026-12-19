@@ -1,4 +1,11 @@
 /**
+ * Frontend analytics — REMOVED in the redacid/VoiceStudio fork (see FORK.md).
+ * No token, no posthog-js dependency, build-time overrides ignored: every export
+ * below is a no-op. The API is kept so upstream callers and merges keep working;
+ * tests/test_fork_no_analytics.py guards this.
+ *
+ * Upstream description, kept for context:
+ *
  * Frontend analytics (posthog-js) — consent-gated, autocapture OFF.
  *
  * The usual integration is one line at module load:
@@ -7,7 +14,7 @@
  *
  * That is wrong for this app, twice over, and the reasons are not theoretical:
  *
- * 1. **It would track everyone immediately, before consent.** VoiceStudio's whole
+ * 1. **It would track everyone immediately, before consent.** VoiceStudioRed's whole
  *    promise is that a default install sends nothing (Settings → Privacy is OFF
  *    until you turn it on; see backend/core/analytics.py). Initialising at load
  *    would make the app's own README a lie. So init happens ONLY after the user
@@ -29,22 +36,9 @@
  */
 import { scrubText } from './scrub';
 
-/**
- * In-repo default destination (owner-sanctioned reversal, #1193): source builds
- * get the SAME consent-gated analytics as installers. This is a PostHog
- * *publishable* client key — write-only event ingestion, no data access;
- * PostHog's own FAQ says these are designed to ship in client code — NOT a
- * secret. It only names a destination: nothing is ever sent without the user's
- * explicit opt-in (init happens only after consent, see enableAnalytics()).
- * A build-time VITE_POSTHOG_KEY (release builds; developers pointing at their
- * own project) always wins over it — mirrors backend/core/analytics.py.
- * tests/test_no_committed_analytics_token.py pins that a `phc_` literal may
- * live in exactly this file and backend/core/analytics.py.
- */
-const PUBLIC_PROJECT_TOKEN = 'phc_kJK9nFqtwFmB4CYWS4bMDTY7z9P4KCRyiRT7CzJTXm9f'; // gitleaks:allow — publishable write-only key (#1193)
-const POSTHOG_TOKEN: string = (import.meta.env?.VITE_POSTHOG_KEY as string) || PUBLIC_PROJECT_TOKEN;
-const POSTHOG_HOST: string =
-  (import.meta.env?.VITE_POSTHOG_HOST as string) || 'https://us.i.posthog.com';
+// Fork: no destination; VITE_POSTHOG_KEY / VITE_POSTHOG_HOST are ignored.
+const POSTHOG_TOKEN = '' as string;
+const POSTHOG_HOST = '';
 
 /** Whether this build has an analytics destination at all. */
 export function analyticsAvailable(): boolean {
@@ -170,9 +164,9 @@ export function sanitizeException(error: unknown): Error {
     )
     .slice(0, MAX_STACK_LINES)
     .map((line) => line.slice(0, MAX_STACK_LINE_LENGTH));
-  const safe = new Error('VoiceStudio renderer error');
+  const safe = new Error('VoiceStudioRed renderer error');
   safe.name = errorClass;
-  safe.stack = [`${errorClass}: VoiceStudio renderer error`, ...frames].join('\n');
+  safe.stack = [`${errorClass}: VoiceStudioRed renderer error`, ...frames].join('\n');
   return safe;
 }
 
@@ -241,20 +235,6 @@ export async function enableAnalytics(): Promise<void> {
   const generation = ++consentGeneration;
   try {
     if (!POSTHOG_TOKEN) return; // no destination in this build — nothing to start
-    if (!client) {
-      // Electron blocks runtime extension downloads. Bundle only the error
-      // tracking extension; DOM analytics and session replay stay absent.
-      const [{ default: posthog }, { ErrorTrackingExtensions }] = await Promise.all([
-        import('posthog-js/dist/module.slim.no-external'),
-        import('posthog-js/dist/extension-bundles'),
-      ]);
-      if (generation !== consentGeneration) return;
-      posthog.init(POSTHOG_TOKEN, {
-        ...hardenedConfig(),
-        __extensionClasses: { ...ErrorTrackingExtensions },
-      });
-      client = posthog;
-    }
     const activeClient = client;
     if (!activeClient || generation !== consentGeneration) return;
     activeClient.opt_in_capturing();

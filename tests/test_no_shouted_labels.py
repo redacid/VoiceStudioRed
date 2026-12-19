@@ -22,7 +22,7 @@ _ALLOWED_KEYS = {
     "settings.uninstall_confirm_word",  # the word the user must type
     "settings.reset_confirm_word",
 }
-_ALLOWED_PREFIXES = ("proPage.",)  # styled kicker labels on the Pro page
+_ALLOWED_PREFIXES: tuple[str, ...] = ()  # VoiceStudioRed: the Pro page is gone
 
 
 def _strings(node: dict, prefix: str = ""):

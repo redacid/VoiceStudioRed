@@ -41,7 +41,7 @@
 #   :sha-xxxx-cuda-arm64 — specific commit SHA
 # The un-suffixed and `-rocm` tags stay linux/amd64 only.
 #
-# Images land at: ghcr.io/debpalash/voicestudio, the legacy GHCR alias
+# Images land at: ghcr.io/redacid/voicestudiored, the legacy GHCR alias
 # ghcr.io/debpalash/omnivoice-studio, and docker.io/palashdeb/omnivoice-studio
 # (Docker Hub push gated on the DOCKERHUB_USERNAME/DOCKERHUB_TOKEN secrets;
 # if unset the build still pushes to GHCR.)
@@ -49,7 +49,7 @@
 # On main pushes the Docker Hub repository overview is also synced from
 # deploy/dockerhub-overview.md (source of truth for the hub.docker.com page).
 #
-# NOTE: the Docker image is the headless web-server build of VoiceStudio (FastAPI
+# NOTE: the Docker image is the headless web-server build of VoiceStudioRed (FastAPI
 # backend + pre-built React frontend served over HTTP).  The desktop
 # auto-updater and its update-channel toggle are desktop-only features; they do
 # NOT apply to the Docker image.
@@ -100,9 +100,9 @@ concurrency:
 
 env:
   REGISTRY: ghcr.io
-  # Keep registry coordinates explicit. VoiceStudio is the canonical GHCR
+  # Keep registry coordinates explicit. VoiceStudioRed is the canonical GHCR
   # path; the old path remains a compatibility alias during the migration.
-  IMAGE_NAME: debpalash/voicestudio
+  IMAGE_NAME: redacid/voicestudiored
   # Compatibility alias: keep existing deployments on the same tag stream.
   LEGACY_IMAGE_NAME: debpalash/omnivoice-studio
   DOCKERHUB_IMAGE: palashdeb/omnivoice-studio

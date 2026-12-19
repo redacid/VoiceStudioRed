@@ -1,6 +1,6 @@
-# VoiceStudio on WSL2 with an AMD GPU (ROCm, no Docker)
+# VoiceStudioRed on WSL2 with an AMD GPU (ROCm, no Docker)
 
-Community-tested path for running VoiceStudio's PyTorch engines on a **Radeon
+Community-tested path for running VoiceStudioRed's PyTorch engines on a **Radeon
 GPU from Windows**, inside a WSL2 distro, with reusable disk images so the
 setup can be wiped and restored in under a minute.
 
@@ -27,7 +27,7 @@ setup can be wiped and restored in under a minute.
 | ROCm | 7.2.4 from `repo.radeon.com` (no DKMS) |
 | WSL bridge | `librocdxg` 1.2.0 (`rocdxg-roct` .deb) |
 | PyTorch | `torch 2.8.0+rocm7.2.4` / `torchaudio 2.8.0` / `torchvision 0.23.0` from `repo.radeon.com` |
-| VoiceStudio | tag `v0.5.6` validated, run from source; steps target `v0.5.7` (Electron web UI) |
+| VoiceStudioRed | tag `v0.5.6` validated, run from source; steps target `v0.5.7` (Electron web UI) |
 
 **Verified:**
 
@@ -57,8 +57,8 @@ names only Ubuntu 22.04 and 24.04 as supported WSL distros.
 
 PyTorch comes from AMD's `repo.radeon.com` wheels rather than pytorch.org,
 for two reasons. AMD recommends them for Radeon cards, and they publish
-exactly the `torch==2.8.0` that VoiceStudio pins. The pytorch.org `rocm6.4`
-index that VoiceStudio's own `OMNIVOICE_TORCH_VARIANT=rocm` switch uses
+exactly the `torch==2.8.0` that VoiceStudioRed pins. The pytorch.org `rocm6.4`
+index that VoiceStudioRed's own `OMNIVOICE_TORCH_VARIANT=rocm` switch uses
 predates ROCDXG.
 
 ## Layout: two reusable images
@@ -66,9 +66,9 @@ predates ROCDXG.
 | Image | Contents | Rebuild time |
 |---|---|---|
 | `vs-rocm-base.vhdx` | Ubuntu 24.04, ROCm 7.2.4 libraries, librocdxg, user `vs` | ~15 min |
-| `vs-0.5.7-ready.vhdx` | base + VoiceStudio `v0.5.7`, Python deps, ROCm torch (no models) | ~10 min on top of base |
+| `vs-0.5.7-ready.vhdx` | base + VoiceStudioRed `v0.5.7`, Python deps, ROCm torch (no models) | ~10 min on top of base |
 
-The working distro (`VoiceStudio`) is always a **copy** of one of these
+The working distro (`VoiceStudioRed`) is always a **copy** of one of these
 (`wsl --import --vhd` copies the file), so breaking it costs nothing: reset and
 you are back. The examples use `G:\WSL`; change `$Root` in the scripts for
 another drive. Budget **~60 GB** free: ROCm alone is ~14 GB, because rocBLAS,
@@ -78,7 +78,7 @@ MIOpen and hipBLASLt ship kernels for every GPU architecture.
 G:\WSL\
   images\vs-rocm-base.vhdx       # layer 1
   images\vs-0.5.7-ready.vhdx     # layer 2
-  VoiceStudio\                   # the live distro's disk (a copy)
+  VoiceStudioRed\                   # the live distro's disk (a copy)
   scripts\provision-base.sh      # builds layer 1
   scripts\provision-voicestudio.sh  # builds layer 2
   scripts\verify-gpu.sh          # GPU check
@@ -208,13 +208,13 @@ wsl --export VSBase G:\WSL\images\vs-rocm-base.vhdx --format vhd
 if ($LASTEXITCODE -eq 0) { wsl --unregister VSBase; Remove-Item -Recurse G:\WSL\build }
 ```
 
-## Step 2 — install VoiceStudio and build the ready image
+## Step 2 — install VoiceStudioRed and build the ready image
 
 Save as `G:\WSL\scripts\provision-voicestudio.sh`:
 
 ```bash
 #!/usr/bin/env bash
-# Layer 2: VoiceStudio v0.5.7 from source + PyTorch 2.8.0 for ROCm 7.2.4.
+# Layer 2: VoiceStudioRed v0.5.7 from source + PyTorch 2.8.0 for ROCm 7.2.4.
 # Run as the default user (vs) inside a distro imported from the base image.
 set -euxo pipefail
 source /etc/profile.d/rocm-wsl.sh
@@ -228,7 +228,7 @@ command -v uv  >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 command -v bun >/dev/null || curl -fsSL https://bun.sh/install | bash
 export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
 
-[ -d "$VS_DIR/.git" ] || git clone --branch "$VS_TAG" --depth 1 https://github.com/debpalash/VoiceStudio.git "$VS_DIR"
+[ -d "$VS_DIR/.git" ] || git clone --branch "$VS_TAG" --depth 1 https://github.com/redacid/VoiceStudioRed.git "$VS_DIR"
 cd "$VS_DIR"
 git -c advice.detachedHead=false checkout "$VS_TAG"
 
@@ -285,7 +285,7 @@ Save `G:\WSL\scripts\verify-gpu.sh`:
 
 ```bash
 #!/usr/bin/env bash
-# GPU sanity check for the VoiceStudio venv: device, arch list, and a real matmul.
+# GPU sanity check for the VoiceStudioRed venv: device, arch list, and a real matmul.
 source /etc/profile.d/rocm-wsl.sh
 export PATH="$HOME/.local/bin:$PATH"
 cd ~/VoiceStudio
@@ -313,10 +313,10 @@ image:
 [sparse VHDX warning](#sparse-vhd-warning).
 
 ```powershell
-wsl --import VoiceStudio G:\WSL\VoiceStudio G:\WSL\images\vs-rocm-base.vhdx --vhd
-wsl --manage VoiceStudio --set-sparse true --allow-unsafe
-wsl -d VoiceStudio -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/provision-voicestudio.sh | bash"
-wsl -d VoiceStudio -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/verify-gpu.sh | bash"
+wsl --import VoiceStudioRed G:\WSL\VoiceStudioRed G:\WSL\images\vs-rocm-base.vhdx --vhd
+wsl --manage VoiceStudioRed --set-sparse true --allow-unsafe
+wsl -d VoiceStudioRed -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/provision-voicestudio.sh | bash"
+wsl -d VoiceStudioRed -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/verify-gpu.sh | bash"
 ```
 
 Expected output:
@@ -331,9 +331,9 @@ Then reclaim space and save. `uv cache clean` is safe: the venv keeps its
 hard-linked files.
 
 ```powershell
-wsl -d VoiceStudio -- bash -lc 'export PATH=$HOME/.local/bin:$PATH; uv cache clean; rm -rf ~/.bun/install/cache; sudo fstrim -av'
+wsl -d VoiceStudioRed -- bash -lc 'export PATH=$HOME/.local/bin:$PATH; uv cache clean; rm -rf ~/.bun/install/cache; sudo fstrim -av'
 wsl --shutdown
-wsl --export VoiceStudio G:\WSL\images\vs-0.5.7-ready.vhdx --format vhd
+wsl --export VoiceStudioRed G:\WSL\images\vs-0.5.7-ready.vhdx --format vhd
 ```
 
 ## Day to day: `vs-wsl.ps1`
@@ -343,10 +343,10 @@ Save as `G:\WSL\scripts\vs-wsl.ps1`:
 ```powershell
 # VoiceStudio-on-WSL2 image manager (ROCm 7.2.4 + librocdxg).
 #
-#   .\vs-wsl.ps1 reset            # wipe "VoiceStudio" and re-import the ready image (fast)
-#   .\vs-wsl.ps1 reset -From base # re-import the ROCm-only base and reinstall VoiceStudio v0.5.7
-#   .\vs-wsl.ps1 start            # launch VoiceStudio, then open http://127.0.0.1:3901
-#   .\vs-wsl.ps1 save             # snapshot the current "VoiceStudio" as the new ready image
+#   .\vs-wsl.ps1 reset            # wipe "VoiceStudioRed" and re-import the ready image (fast)
+#   .\vs-wsl.ps1 reset -From base # re-import the ROCm-only base and reinstall VoiceStudioRed v0.5.7
+#   .\vs-wsl.ps1 start            # launch VoiceStudioRed, then open http://127.0.0.1:3901
+#   .\vs-wsl.ps1 save             # snapshot the current "VoiceStudioRed" as the new ready image
 #   .\vs-wsl.ps1 check            # GPU check (rocminfo + torch)
 param(
     [Parameter(Mandatory)][ValidateSet('reset', 'start', 'save', 'check')][string]$Action,
@@ -354,7 +354,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $Root    = Split-Path $PSScriptRoot          # the folder above scripts\, e.g. G:\WSL
-$Distro  = 'VoiceStudio'
+$Distro  = 'VoiceStudioRed'
 $Images  = @{ base = "$Root\images\vs-rocm-base.vhdx"; ready = "$Root\images\vs-0.5.7-ready.vhdx" }
 $Install = "$Root\$Distro"
 # Windows path of scripts\ as seen from WSL, e.g. G:\WSL\scripts -> /mnt/g/WSL/scripts
@@ -425,7 +425,7 @@ scripts above.
 
 ### 1. Docs say "no ROCm on Windows" and the Docker WSL path is unverified
 
-When this guide was written, VoiceStudio's [windows.md](windows.md#gpu-support)
+When this guide was written, VoiceStudioRed's [windows.md](windows.md#gpu-support)
 said PyTorch engines run on CPU on Radeon (the native
 [Windows ROCm guide](windows-rocm.md) came later). [docker.md](docker.md#amd-gpu-on-wsl2) documents a Docker plus
 ROCDXG route marked *Unverified*. Research for this guide found:
@@ -563,7 +563,7 @@ cache is kept in the ready image.
 
 ### 9. Smaller slips worth avoiding
 
-- **The first VoiceStudio install stopped partway** because of error 5
+- **The first VoiceStudioRed install stopped partway** because of error 5
   (`set -e`), so `~/start-voicestudio.sh` was never written. Re-running the
   whole script is safe and fast: the clone is skipped and uv reuses its cache.
 - **Do not remove every `nvidia-*` package.** An early `grep '^nvidia-'` also

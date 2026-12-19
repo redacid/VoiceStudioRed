@@ -46,7 +46,7 @@ it('previews the official website only when the title is clicked', () => {
   browser.open.mockClear();
   render(<HomePage />);
   const title = screen.getByRole('link', { name: 'homeUi.title' });
-  expect(en.homeUi.title).toBe('VoiceStudio.sh Open Source');
+  expect(en.homeUi.title).toBe('VoiceStudioRed.sh Open Source');
   expect(title).toHaveAttribute('href', 'https://voicestudio.sh');
   fireEvent.mouseEnter(title);
   expect(browser.open).not.toHaveBeenCalled();
@@ -79,11 +79,11 @@ it('credits qualifying contributors and opens their GitHub profiles externally',
   const all = screen.getByRole('link', { name: 'homeUi.allContributors' });
   expect(all).toHaveAttribute(
     'href',
-    'https://github.com/debpalash/VoiceStudio/graphs/contributors',
+    'https://github.com/redacid/VoiceStudioRed/graphs/contributors',
   );
   fireEvent.click(all);
   expect(files.openExternal).toHaveBeenCalledWith(
-    'https://github.com/debpalash/VoiceStudio/graphs/contributors',
+    'https://github.com/redacid/VoiceStudioRed/graphs/contributors',
   );
   for (const { login } of homeContributors) {
     if (login === 'debpalash' || login === 'velixio') continue;

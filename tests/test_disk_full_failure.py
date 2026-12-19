@@ -2,7 +2,7 @@
 
 Driving the real app on a full disk, uploading audio on the Transcriptions page
 returned HTTP 500 from ``POST /transcribe`` with ``error_class: DISK_FULL`` (the
-error journal knew) but only the generic "VoiceStudio hit an internal error"
+error journal knew) but only the generic "VoiceStudioRed hit an internal error"
 detail: ``failure.classify`` had no DISK_FULL class, so the global 500 handler,
 the streaming generate frame, ``build_failure`` (dub/batch events) and the dub
 transcription stream all fell back to their floor messages.
@@ -111,7 +111,7 @@ def test_it_is_a_context_free_class_with_a_voicestudio_hint(failure):
 
 def test_the_500_payload_names_the_class_and_hint(public):
     payload = public.public_exception_response(
-        ENOSPC, fallback="VoiceStudio hit an internal error; check the backend log for details."
+        ENOSPC, fallback="VoiceStudioRed hit an internal error; check the backend log for details."
     )
     assert payload["docs_topic"] == "DISK_FULL"
     assert "disk is full" in payload["hint"].lower()

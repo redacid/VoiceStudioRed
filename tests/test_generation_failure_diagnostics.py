@@ -53,7 +53,7 @@ def test_stream_frame_names_the_cause_and_stops_retries():
 def test_response_hint_is_owned_text():
     resp = public_exception_response(
         ModuleNotFoundError("No module named 'C:/Users/someone/m'"),
-        fallback="VoiceStudio hit an internal error.",
+        fallback="VoiceStudioRed hit an internal error.",
     )
     assert resp["docs_topic"] == "ENGINE_DEPENDENCY_MISSING"
     assert "someone" not in str(resp)

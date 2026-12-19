@@ -10,7 +10,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-	<string>VoiceStudio</string>
+	<string>VoiceStudioRed</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

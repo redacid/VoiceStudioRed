@@ -17,7 +17,7 @@ export interface RunPodSaved {
 
 export function defaultSettings(version: string): RunPodSettings {
   return {
-    image: `redacid/voicestudio:${version}-gpu`,
+    image: `redacid/voicestudiored:${version}-gpu`,
     gpu: 'NVIDIA GeForce RTX 4090',
     cloud: 'SECURE',
     dataCenter: '',

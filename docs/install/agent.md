@@ -1,7 +1,7 @@
 # Install with a coding agent
 
 Instructions for a coding agent (Claude Code, Codex, Cursor, …) asked to install
-VoiceStudio. The short prompt in the [README](../../README.md#get-started)
+VoiceStudioRed. The short prompt in the [README](../../README.md#get-started)
 points here. Complete the setup, not just a plan.
 
 ## Rules
@@ -18,9 +18,9 @@ points here. Complete the setup, not just a plan.
    [Windows](windows.md) · [Linux](linux.md); [Docker](docker.md) is a headless backend, not the desktop app),
    [performance](../performance.md) and
    [`skills/voicestudio/SKILL.md`](../../skills/voicestudio/SKILL.md). If your agent
-   supports skills, install it with `npx skills add debpalash/VoiceStudio`.
+   supports skills, install it with `npx skills add redacid/VoiceStudioRed`.
 2. **Inspect the device.** OS, CPU architecture, GPU, RAM/VRAM, free disk, and any
-   existing VoiceStudio install, backend or downloaded models.
+   existing VoiceStudioRed install, backend or downloaded models.
 3. **Install.**
    - Default: the latest stable release asset named `VoiceStudio-<version>-*` for this
      OS and architecture (`VoiceStudio-Electron-*` up to v0.5.7-beta.3) (macOS `.dmg`, Windows `.exe`, Linux `.AppImage` or `.deb`),

@@ -32,7 +32,7 @@ describe('podBody', () => {
 
   it('exposes the backend port, asks for CUDA 12.8 and mounts the data folder', () => {
     const body = podBody(spec);
-    expect(body.image).toBe('redacid/voicestudio:1.2.3-gpu');
+    expect(body.image).toBe('redacid/voicestudiored:1.2.3-gpu');
     expect(body.ports).toEqual(['3900/http']);
     expect(body.gpu).toEqual({ id: 'NVIDIA GeForce RTX 4090', count: 1, minCudaVersion: MIN_CUDA });
     expect(body.mounts).toEqual({ persistent: { size: 50, path: DATA_PATH } });
@@ -208,7 +208,7 @@ describe('RunPodController', () => {
     expect(key.length).toBeGreaterThan(20);
     expect(api.create).toHaveBeenCalledWith(
       expect.objectContaining({
-        image: 'redacid/voicestudio:1.0.0-gpu',
+        image: 'redacid/voicestudiored:1.0.0-gpu',
         env: { OMNIVOICE_API_KEY: key },
       }),
     );

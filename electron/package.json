@@ -2,12 +2,12 @@
   "name": "voicestudio-electron",
   "version": "0.0.0-electron",
   "private": true,
-  "description": "VoiceStudio desktop shell (Electron) - local voice cloning, no cloud.",
-  "homepage": "https://github.com/debpalash/VoiceStudio",
+  "description": "VoiceStudioRed desktop shell (Electron) - local voice cloning, no cloud.",
+  "homepage": "https://github.com/redacid/VoiceStudioRed",
   "license": "AGPL-3.0-only",
   "author": {
-    "name": "VoiceStudio contributors",
-    "email": "hi@voicestudio.sh"
+    "name": "VoiceStudioRed contributors",
+    "email": "redacid@users.noreply.github.com"
   },
   "type": "module",
   "main": "./out/main/index.js",
@@ -75,7 +75,6 @@
     "i18next": "^26.4.2",
     "i18next-browser-languagedetector": "^8.2.1",
     "lucide-react": "^1.46.0",
-    "posthog-js": "^1.434.14",
     "proxy-agent": "6.5.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.0",

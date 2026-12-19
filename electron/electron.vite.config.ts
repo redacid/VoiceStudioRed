@@ -24,12 +24,15 @@ const define = {
   __BUILD_COMMIT__: JSON.stringify(buildCommit()),
   __DISTRIBUTION_TARGET__: JSON.stringify(DISTRIBUTION_TARGET),
   __WEB_DEPLOYMENT__: false,
+  // Package-managed builds (local deb/rpm, see Makefile `make deb`/`make rpm`) bake
+  // the updater off: apt/dnf own updates, and the in-app feed is upstream's.
+  __UPDATER_DISABLED__: JSON.stringify(process.env.VOICESTUDIO_DISABLE_UPDATER === '1'),
   // Keep the renderer and its managed Python backend on one analytics project.
   __POSTHOG_PROJECT_TOKEN__: JSON.stringify(
     process.env.VITE_POSTHOG_KEY ?? process.env.POSTHOG_PROJECT_TOKEN ?? '',
   ),
   __POSTHOG_HOST__: JSON.stringify(process.env.VITE_POSTHOG_HOST ?? process.env.POSTHOG_HOST ?? ''),
-  // VoiceStudio Cloud sign-in ships dark in packaged builds until the vssaas production API is live.
+  // VoiceStudioRed Cloud sign-in ships dark in packaged builds until the vssaas production API is live.
   __CLOUD_ACCOUNTS__: JSON.stringify(process.env.VOICESTUDIO_CLOUD_ACCOUNTS === '1'),
   // The production Zitadel client ID of this app (vssaas assigns it); packaged builds need it to sign in.
   __CLOUD_CLIENT_ID__: JSON.stringify(process.env.VOICESTUDIO_CLOUD_CLIENT_ID ?? ''),

@@ -141,7 +141,7 @@ try {
     route.fulfill({ json: { pairs: [] } }),
   );
   await page.route('**/api/glossary/fixture', (route) =>
-    route.fulfill({ json: [{ source: 'VoiceStudio', target: 'VoiceStudio' }] }),
+    route.fulfill({ json: [{ source: 'VoiceStudioRed', target: 'VoiceStudioRed' }] }),
   );
   await page.route('**/api/settings/llm-skills', (route) =>
     route.fulfill({
@@ -415,7 +415,7 @@ try {
   // deliberate choice wins over the transcript's detected 'en' (#3442).
   assert.equal(agentRequest.sourceLanguage, 'fr');
   assert.equal(agentRequest.targetLanguage, 'Spanish');
-  assert.deepEqual(agentRequest.glossary, [{ source: 'VoiceStudio', target: 'VoiceStudio' }]);
+  assert.deepEqual(agentRequest.glossary, [{ source: 'VoiceStudioRed', target: 'VoiceStudioRed' }]);
   assert.deepEqual(agentRequest.segments, [
     {
       id: '1',

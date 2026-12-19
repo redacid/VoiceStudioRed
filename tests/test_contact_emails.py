@@ -1,4 +1,4 @@
-"""VoiceStudio publishes exactly three contact addresses (owner-set 2026-10-02).
+"""VoiceStudioRed publishes exactly three contact addresses (owner-set 2026-10-02).
 
     hi@voicestudio.sh        general, business, licensing, collaboration
     partner@voicestudio.sh   brand and company partnerships

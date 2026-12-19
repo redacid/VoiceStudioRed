@@ -1,5 +1,5 @@
 """The official ``openai`` SDK — and the OpenAI Agents SDK voice pipeline built
-on it — must work against VoiceStudio's /v1 routes unmodified.
+on it — must work against VoiceStudioRed's /v1 routes unmodified.
 
 Drives the routes through the real SDK: its HTTP client uses a transport
 that hands each request to Starlette's TestClient, so what is tested is the
@@ -368,7 +368,7 @@ def test_transcription_errors_are_openai_shaped(client, monkeypatch):
 
 
 def test_asr_engine_id_must_be_the_engine_that_serves(client, monkeypatch):
-    """A concrete VoiceStudio ASR id is never silently served by another engine."""
+    """A concrete VoiceStudioRed ASR id is never silently served by another engine."""
     from services import asr_backend
 
     fake = _WhisperLike()

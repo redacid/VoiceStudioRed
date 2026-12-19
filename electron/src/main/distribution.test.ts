@@ -22,7 +22,7 @@ describe('distribution contract', () => {
     expect(resolveDistributionTarget('')).toBe('direct');
     expect(resolveDistributionTarget(' snap-store ')).toBe('snap-store');
     expect(() => resolveDistributionTarget('unknown')).toThrow(
-      'Unsupported VoiceStudio distribution',
+      'Unsupported VoiceStudioRed distribution',
     );
   });
 
@@ -69,5 +69,34 @@ describe('distribution contract', () => {
     expect(runtimeSetupSupported('microsoft-store')).toBe(true);
     expect(runtimeSetupSupported('snap-store')).toBe(true);
     expect(runtimeSetupSupported('mac-app-store')).toBe(false);
+  });
+});
+
+describe('package-managed builds (make deb / make rpm)', () => {
+  test('a build-time updater-off flag disables updates even without the env var', async () => {
+    vi.resetModules();
+    vi.stubGlobal('__UPDATER_DISABLED__', true);
+    vi.stubEnv('VOICESTUDIO_DISABLE_UPDATER', '');
+    try {
+      const fresh = await import('./distribution');
+      expect(fresh.applicationUpdatesUnsupportedReason(true, 'direct')).toBe('package-manager');
+      expect(fresh.applicationUpdatesSupported(true, 'direct')).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
+
+  test('ordinary builds keep the updater', async () => {
+    vi.resetModules();
+    vi.stubEnv('VOICESTUDIO_DISABLE_UPDATER', '');
+    try {
+      const fresh = await import('./distribution');
+      expect(fresh.applicationUpdatesUnsupportedReason(true, 'direct')).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
   });
 });

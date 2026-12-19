@@ -1,12 +1,12 @@
-# VoiceStudio — IndexTTS 2.5
+# VoiceStudioRed — IndexTTS 2.5
 
 IndexTTS 2.5 is an optional, multilingual voice-cloning engine for dubbing
 and expressive speech. It supports Chinese, English, Japanese, Spanish, and
 Arabic, with reference-audio cloning, emotion references, emotion vectors,
 and text-directed emotion.
 
-VoiceStudio runs IndexTTS in a dedicated subprocess and Python environment.
-This keeps its `transformers<5` dependency isolated from VoiceStudio's
+VoiceStudioRed runs IndexTTS in a dedicated subprocess and Python environment.
+This keeps its `transformers<5` dependency isolated from VoiceStudioRed's
 runtime. Existing user-managed IndexTTS-2 environments remain supported.
 
 ## Install
@@ -16,7 +16,7 @@ require substantial disk space.
 
 1. Open **Model Catalogue**.
 2. Expand **IndexTTS 2.5** and select **Install**.
-3. Keep VoiceStudio open while source, dependencies, and weights download.
+3. Keep VoiceStudioRed open while source, dependencies, and weights download.
 
 The installer:
 
@@ -31,7 +31,7 @@ The installer:
 - saves `OMNIVOICE_INDEXTTS_DIR` and activates the engine without a restart.
 
 An app-managed IndexTTS-2 checkout remains intact while 2.5 installs into a
-separate directory. VoiceStudio switches to 2.5 only after the new source,
+separate directory. VoiceStudioRed switches to 2.5 only after the new source,
 environment, and weights pass verification. User-managed clones are never
 modified or removed; their legacy
 `indextts.infer_v2` entry point remains supported.
@@ -43,7 +43,7 @@ if their interpreter cannot be checked, the installer reports how to recover.
 
 ## Manual install
 
-Use a separate checkout and venv. Do not install IndexTTS into VoiceStudio's
+Use a separate checkout and venv. Do not install IndexTTS into VoiceStudioRed's
 root environment.
 
 ```bash
@@ -69,7 +69,7 @@ export OMNIVOICE_INDEXTTS_DIR=/path/to/index-tts
 )
 ```
 
-Restart VoiceStudio after setting a persistent environment variable outside
+Restart VoiceStudioRed after setting a persistent environment variable outside
 the app.
 
 On an AMD ROCm host, swap the venv's torch for a ROCm build after the install
@@ -98,7 +98,7 @@ WebSocket `/ws/tts` API additionally supports an emotion reference clip
 
 ## Compatibility
 
-VoiceStudio probes these locations in order:
+VoiceStudioRed probes these locations in order:
 
 1. `${OMNIVOICE_INDEXTTS_DIR}/.venv/`;
 2. `backend/engines/indextts/.venv/`;
@@ -118,11 +118,11 @@ synthesis from a wedged one, and waits up to 900 seconds for a sidecar that has
 gone genuinely silent. Set `OMNIVOICE_INDEXTTS_RECV_TIMEOUT_S` (minimum 30) to
 tune that ceiling.
 
-IndexTTS 2.5 requires a language token. VoiceStudio maps locale codes and
+IndexTTS 2.5 requires a language token. VoiceStudioRed maps locale codes and
 language names to the five supported languages and detects Chinese, Japanese,
 or Arabic script for Auto requests. Ambiguous Latin text defaults to English.
 
-IndexTTS 2.5 uses `duration_factor` for native duration guidance. VoiceStudio's
+IndexTTS 2.5 uses `duration_factor` for native duration guidance. VoiceStudioRed's
 dubbing fit stage remains responsible for exact segment timing. Legacy
 IndexTTS-2 installations continue receiving their `target_tokens` control.
 
@@ -155,7 +155,7 @@ reinstall.
 
 Some pinned configs name checkpoints on the upstream authors' training cluster.
 When a configured absolute `gpt_checkpoint` or `s2mel_checkpoint` is missing,
-VoiceStudio uses the installed `gpt.pth` or `s2mel.pth` if present. This also
+VoiceStudioRed uses the installed `gpt.pth` or `s2mel.pth` if present. This also
 handles Windows paths on other operating systems. Existing valid custom paths
 and relative paths remain unchanged.
 
@@ -172,7 +172,7 @@ v0.5.5 the shell located that binary but never passed it on, and because the
 packaged `uv` sits in the app's own resources directory — on nobody's `PATH`,
 and a GUI launch inherits no shell `PATH` additions either — preflight reported
 it missing while the binary was right there
-([#2215](https://github.com/debpalash/VoiceStudio/issues/2215)).
+([#2215](https://github.com/redacid/VoiceStudioRed/issues/2215)).
 
 Running from source, install `uv` from <https://docs.astral.sh/uv/>, or set
 `OMNIVOICE_BUNDLED_UV` to the absolute path of a `uv` binary to pin one
@@ -203,7 +203,7 @@ derivative-work, prohibited-use, attribution, and compliance obligations.
 Review the [official license](https://huggingface.co/IndexTeam/IndexTTS-2.5/blob/main/LICENSE)
 before installing or using the model.
 
-This model is not covered by VoiceStudio's blanket commercial-use statement.
+This model is not covered by VoiceStudioRed's blanket commercial-use statement.
 Organizations above either threshold must obtain Bilibili's separate written
 license before installing or using IndexTTS 2.5. Other engines remain available
 without enabling this optional sidecar.

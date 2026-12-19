@@ -65,8 +65,8 @@ class ContentReportUiTest {
         // Debug builds default to production too; only a deliberate override changes it.
         org.junit.Assume.assumeFalse(overridden)
         assertTrue(BuildConfig.DEBUG)
-        assertEquals("https://appapi.voicestudio.sh",BuildConfig.CONTENT_REPORTS_URL)
-        assertEquals("https://appapi.voicestudio.sh/v1/content-reports",contentReportClient().endpoint.toString())
+        assertEquals("https://reports.disabled.invalid",BuildConfig.CONTENT_REPORTS_URL)
+        assertEquals("https://reports.disabled.invalid/v1/content-reports",contentReportClient().endpoint.toString())
         val script=File(root,"app/build.gradle.kts").readText()
         assertTrue("one URL for every build type",Regex("""buildConfigField\("String", "CONTENT_REPORTS_URL"""").findAll(script).count()==1)
     }

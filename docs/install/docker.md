@@ -1,4 +1,4 @@
-# VoiceStudio — Install with Docker
+# VoiceStudioRed — Install with Docker
 
 For headless servers, dedicated GPUs, or "I want one command" deployments.
 The docker image bundles the backend; the UI is served over HTTP and you open
@@ -6,13 +6,10 @@ it in a normal browser. It is built from the same maintained renderer as the
 Electron desktop app; controls that require native desktop access are hidden.
 
 Inference runs inside the container. Nothing is sent off the machine without
-your explicit yes: product analytics are opt-in (PostHog, content-free usage
-metadata only) behind the same first-run consent prompt as the desktop app,
-and declining or skipping it keeps them off. Set
-`-e OMNIVOICE_ANALYTICS_DISABLED=1` to switch analytics off entirely. Model
-weights download from Hugging Face when you install a model.
+your explicit yes. This fork has no product analytics at all (see
+[FORK.md](../../FORK.md)). Model weights download from Hugging Face when you install a model.
 
-**Official images:** [`ghcr.io/debpalash/voicestudio`](https://github.com/debpalash/VoiceStudio/pkgs/container/voicestudio)
+**Official images:** [`ghcr.io/redacid/voicestudiored`](https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudio)
 and [`palashdeb/omnivoice-studio` on Docker Hub](https://hub.docker.com/r/palashdeb/omnivoice-studio) — same images, same tags.
 The former `ghcr.io/debpalash/omnivoice-studio` path remains a compatible alias.
 
@@ -80,13 +77,13 @@ master key.
 ## Pull and run (CPU)
 
 ```bash
-docker pull ghcr.io/debpalash/voicestudio:stable
+docker pull ghcr.io/redacid/voicestudiored:stable
 
 docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/redacid/voicestudiored:stable
 ```
 
 > **Docker Hub mirror:** the same images are published to
@@ -105,7 +102,7 @@ docker run -d --name omnivoice --gpus all \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/redacid/voicestudiored:stable
 ```
 
 GPU mode requires the
@@ -124,7 +121,7 @@ docker run -d --name omnivoice --gpus all \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-cuda-arm64
+  ghcr.io/redacid/voicestudiored:stable-cuda-arm64
 ```
 
 It needs the NVIDIA Container Toolkit and a driver that supports CUDA 12.9.
@@ -155,8 +152,8 @@ minutes:
 
 | Image | Built from | Tag |
 |---|---|---|
-| CPU base | `deploy/Dockerfile.base`, `FLAVOR=cpu` | `redacid/voicestudio:base-cpu` |
-| GPU base (CUDA 12.8) | `deploy/Dockerfile.base`, `FLAVOR=cuda` | `redacid/voicestudio:base-gpu` |
+| CPU base | `deploy/Dockerfile.base`, `FLAVOR=cpu` | `redacid/voicestudiored:base-cpu` |
+| GPU base (CUDA 12.8) | `deploy/Dockerfile.base`, `FLAVOR=cuda` | `redacid/voicestudiored:base-gpu` |
 | App | `deploy/Dockerfile.app` on a base | `:<version>-cpu` / `:<version>-gpu`, plus `:latest-cpu` / `:latest-gpu` |
 
 ```bash
@@ -193,7 +190,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-rocm
+  ghcr.io/redacid/voicestudiored:stable-rocm
 ```
 
 ### AMD GPU on WSL2
@@ -217,7 +214,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable-rocm
+  ghcr.io/redacid/voicestudiored:stable-rocm
 ```
 
 The image currently uses ROCm 7.2.x, so `HSA_ENABLE_DXG_DETECTION=1` is
@@ -229,12 +226,12 @@ for the driver/runtime compatibility matrix.
 
 #### WSL2 architecture compatibility matrix
 
-VoiceStudio classifies the architecture result separately from device-node
+VoiceStudioRed classifies the architecture result separately from device-node
 visibility. `/dev/dxg` alone is not proof of acceleration; a supported claim
 also needs the runtime probe, application routing, a completed workload, and
 GPU-utilization evidence.
 
-| Classification | Evidence required | VoiceStudio behavior |
+| Classification | Evidence required | VoiceStudioRed behavior |
 |---|---|---|
 | **Supported** | The native GFX tag is in the shipped PyTorch architecture list, and the named hardware has a published successful workload with GPU-utilization evidence. | Report the measured provider and device from Settings and diagnostics. |
 | **Best-effort override** | The native tag is absent, a mapped target is present in the PyTorch build, and `HSA_OVERRIDE_GFX_VERSION` is applied. No hardware validation is implied. | Attempt the mapped kernels; capture execution evidence and treat failures as unsupported for that host. |
@@ -243,15 +240,15 @@ GPU-utilization evidence.
 
 | Hardware / architecture | Current classification | Detail |
 |---|---|---|
-| AMD Radeon RX 6700 XT / `gfx1031` through WSL2 ROCDXG | **Unverified** | VoiceStudio can map `gfx1031` to `gfx1030` when that target exists in the PyTorch build, but no RX 6700 XT end-to-end validation has been published. |
+| AMD Radeon RX 6700 XT / `gfx1031` through WSL2 ROCDXG | **Unverified** | VoiceStudioRed can map `gfx1031` to `gfx1030` when that target exists in the PyTorch build, but no RX 6700 XT end-to-end validation has been published. |
 
 For an RX 6700 XT result to move out of **Unverified**, record the Windows AMD
 driver, WSL kernel/distribution, image and ROCDXG/ROCm versions,
 `torch.version.hip`, device name/count and compiled architecture list, effective
-HSA override, `rocminfo`, VoiceStudio self-check and engine-routing output, and
+HSA override, `rocminfo`, VoiceStudioRed self-check and engine-routing output, and
 one successful PyTorch TTS and ASR workload with utilization plus cold/warm
 latency. Record whether either workload fell back to CPU and, when it did, the
-CPU fallback stage and reason reported by VoiceStudio. A CPU-only completion
+CPU fallback stage and reason reported by VoiceStudioRed. A CPU-only completion
 does not qualify as successful GPU validation.
 
 The same flags work with **Podman** (`podman run --device /dev/kfd
@@ -260,7 +257,7 @@ The same flags work with **Podman** (`podman run --device /dev/kfd
 ```ini
 # ~/.config/containers/systemd/omnivoice.container
 [Container]
-Image=ghcr.io/debpalash/voicestudio:stable-rocm
+Image=ghcr.io/redacid/voicestudiored:stable-rocm
 AddDevice=/dev/kfd
 AddDevice=/dev/dri
 PublishPort=127.0.0.1:3900:3900
@@ -302,7 +299,7 @@ ROCm container `omnivoice-studio-rocm` (CPU: `omnivoice-studio`, NVIDIA:
 
 (ROCm-built PyTorch reports through `torch.cuda.*` — `True` plus your card's
 name means torch can see the GPU.) That check alone isn't proof the app is
-using it: **Settings → Performance & Device** shows the device VoiceStudio
+using it: **Settings → Performance & Device** shows the device VoiceStudioRed
 actually resolved.
 **Model Catalogue** should report both `omnivoice` and
 `omnivoice-subprocess` as accelerated on ROCm, rather than a CPU-fallback
@@ -310,7 +307,7 @@ warning.
 If it reads `cpu` while the command above prints `True`, the backend log line
 starting `Falling back to CPU:` names the architecture mismatch it hit.
 
-The image installs and launches VoiceStudio through that same `python3`
+The image installs and launches VoiceStudioRed through that same `python3`
 interpreter. To verify this invariant on an older or custom image, compare
 `docker exec <container> python3 -c "import sys, torch; print(sys.executable,
 torch.version.hip)"` with `docker exec <container> sh -c 'tr "\\0" " "
@@ -391,7 +388,7 @@ enforces loopback-only.
 
 <a id="lan-access"></a>
 
-To expose VoiceStudio on your LAN (e.g. you're running it on a homelab box and
+To expose VoiceStudioRed on your LAN (e.g. you're running it on a homelab box and
 opening the UI from a laptop), change the host port mapping:
 
 ```yaml
@@ -402,7 +399,7 @@ services:
       - "0.0.0.0:3900:3900"   # ← was 127.0.0.1:3900:3900
 ```
 
-The VoiceStudio frontend defaults to the **same origin** the page was served
+The VoiceStudioRed frontend defaults to the **same origin** the page was served
 from, so opening the UI from `http://<lan-ip>:3900` Just Works for both the
 page load *and* the API/media requests it makes afterwards.
 
@@ -417,7 +414,7 @@ docker run -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_PUBLIC_API_BASE=https://api.your-host.example \
   -e OMNIVOICE_ALLOWED_ORIGINS=https://ui.your-host.example \
   -p 0.0.0.0:3900:3900 \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/redacid/voicestudiored:stable
 ```
 
 List the UI's origin in `OMNIVOICE_ALLOWED_ORIGINS` so the API accepts its
@@ -455,7 +452,7 @@ docker run -d -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_TRUST_HOST_LOOPBACK=1 \
   -v voicestudio_data:/app/omnivoice_data \
-  ghcr.io/debpalash/voicestudio:stable
+  ghcr.io/redacid/voicestudiored:stable
 ```
 
 With `OMNIVOICE_TRUST_HOST_LOOPBACK=1`, requests whose socket address is
@@ -520,7 +517,7 @@ as root, so files it adds there are root-owned on the host.
   to stay local) plus authentication. If you front
   the container with your own auth proxy on loopback, set `OMNIVOICE_SERVER_MODE=0`
   to re-enable the strict gate.
-- **"Request refused: VoiceStudio was addressed by an unrecognized host name":**
+- **"Request refused: VoiceStudioRed was addressed by an unrecognized host name":**
   without an API key, the backend answers only to `localhost`, IP addresses and
   configured names, so another website cannot rebind its domain onto it. Open
   it by IP address, sign in with the API key, or add the name with

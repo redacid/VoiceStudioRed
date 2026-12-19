@@ -1,13 +1,13 @@
 # CosyVoice 3 GGUF on Vulkan
 
-VoiceStudio has an optional native CosyVoice 3 backend for machines where the
+VoiceStudioRed has an optional native CosyVoice 3 backend for machines where the
 official Python/PyTorch route is not a good fit. It runs the community
 [`Lourdle/cosyvoice.cpp`](https://github.com/Lourdle/cosyvoice.cpp) GGML port as
 a local server. The tested AMD route is a Radeon RX 6700 XT using Vulkan. This
 confirms that card and build; it is not a guarantee for every AMD GPU.
 
 This is a separate engine named **CosyVoice 3 GGUF**. The existing Python
-**CosyVoice 3** engine and VoiceStudio default do not change. It requires a
+**CosyVoice 3** engine and VoiceStudioRed default do not change. It requires a
 reference recording and its transcript, supports CosyVoice 3's nine languages,
 and passes free-form instructions such as “soft, warm, and breathy” to the
 model. The native route also accepts speaking-speed and seed controls. It returns 24 kHz speech. It does not provide text-only voice design or
@@ -16,7 +16,7 @@ lines; review the upstream model card and listen to the actual renders.
 
 ## Build the native runtime
 
-The executable is not bundled or downloaded by VoiceStudio. Build the pinned
+The executable is not bundled or downloaded by VoiceStudioRed. Build the pinned
 community source yourself and retain its notices and all GGML/Vulkan/ONNX
 Runtime notices. On Windows, install Git, CMake, Visual Studio C++ build tools,
 and the Vulkan SDK, then from a Developer PowerShell:
@@ -69,7 +69,7 @@ another engine.
 
 ## Model and runtime terms
 
-The upstream model card reports Apache-2.0. VoiceStudio records the model as
+The upstream model card reports Apache-2.0. VoiceStudioRed records the model as
 unreviewed: component provenance, commercial inference, output terms, and
 redistribution obligations have not been cleared. The runtime is an unofficial
 community port; retain its MIT and bundled third-party notices. These notices

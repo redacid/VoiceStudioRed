@@ -217,7 +217,7 @@ test('settings: theme and language survive restart, user data stays in the profi
     });
     const dark = page.getByRole('group', { name: 'Dark', exact: true });
     // Studio is the default palette, so pick the other one to make the change observable.
-    const original = dark.getByRole('button', { name: 'VoiceStudio Original', exact: true });
+    const original = dark.getByRole('button', { name: 'VoiceStudioRed Original', exact: true });
     await original.click();
     await original.and(page.locator('[aria-pressed="true"]')).waitFor();
 
@@ -291,12 +291,12 @@ test('dialogs: open and save round-trip through the main process', async (t) => 
     await stub('showSaveDialog', { canceled: false, filePath: output });
     const saved = await page.evaluate(() =>
       window.voicestudio.files.saveData({
-        data: new TextEncoder().encode('VoiceStudio desktop test'),
+        data: new TextEncoder().encode('VoiceStudioRed desktop test'),
         suggestedName: 'dialog-test.txt',
       }),
     );
     assert.deepEqual(saved, { canceled: false, path: output });
-    assert.equal(readFileSync(output, 'utf8'), 'VoiceStudio desktop test');
+    assert.equal(readFileSync(output, 'utf8'), 'VoiceStudioRed desktop test');
 
     rmSync(output);
     await stub('showSaveDialog', { canceled: true });

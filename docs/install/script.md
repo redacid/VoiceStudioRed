@@ -3,7 +3,7 @@
 The shell installer supports macOS (Apple Silicon and Intel) and Linux x64.
 On Windows, download the `VoiceStudio-…-win-x64.exe` installer (or
 `…-win-arm64.exe` on a Snapdragon/ARM PC) from
-[Releases](https://github.com/debpalash/VoiceStudio/releases).
+[Releases](https://github.com/redacid/VoiceStudioRed/releases).
 
 Or use PowerShell. Use the `.ps1` URL: the bare `/install` URL is not guaranteed to detect PowerShell and can return the shell script (#2973):
 
@@ -43,7 +43,7 @@ If `voicestudio.sh/install` is unreachable or returns 404, run the same script
 straight from the repository, or clone it and run `scripts/install.sh`:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/debpalash/VoiceStudio/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 Requires curl and `shasum` (included on macOS) or `sha256sum`. The installer
@@ -53,11 +53,11 @@ Missing packages, missing checksums, and checksum mismatches stop installation.
 The frozen `latest.json` Tauri updater feed is not used. Releases without an
 Electron package cannot be installed through this script.
 
-Quit VoiceStudio completely before replacing it (Command-Q on macOS). The shell
+Quit VoiceStudioRed completely before replacing it (Command-Q on macOS). The shell
 installer refuses to replace or uninstall a running app when `pgrep` is available,
 and checks again before replacing files. macOS refreshes the installed app's
 Launch Services registration so Launchpad can find the new version.
-macOS installs `VoiceStudio.app` in
+macOS installs `VoiceStudioRed.app` in
 `/Applications`, or `~/Applications` if `/Applications` is not writable.
 On macOS the installer also clears the `com.apple.quarantine` flag and, when
 `codesign --verify --deep --strict` fails (releases shipped before the build
@@ -78,7 +78,7 @@ installation directory; it must be an absolute, existing, writable directory. In
 
 ## Uninstall
 
-Quit VoiceStudio, then run:
+Quit VoiceStudioRed, then run:
 
 ```sh
 curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall
@@ -102,7 +102,7 @@ $env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://voicestudio.sh/install.ps
 Windows skips archived Tauri registry entries and opens one verified Electron uninstall wizard.
 Use `-Silent` for unattended Windows install/uninstall (for example, CI); interactive setup remains the default. All platforms preserve
 settings, projects, backend environments and models. To delete app data, use
-VoiceStudio's in-app data-removal confirmation **before** uninstalling; the CLI
+VoiceStudioRed's in-app data-removal confirmation **before** uninstalling; the CLI
 does not guess custom storage locations or delete shared model caches.
 
 ## Building main

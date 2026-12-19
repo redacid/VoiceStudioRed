@@ -76,7 +76,7 @@ try {
     workspace.style.cssText = 'position:fixed;left:220px;top:60px;right:0;bottom:40px';
     const anchor = document.createElement('button');
     anchor.id = 'smoke-anchor';
-    anchor.textContent = 'VoiceStudio.sh Open Source';
+    anchor.textContent = 'VoiceStudioRed.sh Open Source';
     anchor.style.cssText = 'position:absolute;left:24px;top:24px;height:32px';
     const draft = document.createElement('input');
     draft.id = 'smoke-draft';
@@ -198,7 +198,7 @@ try {
     await toolbar.evaluate(() => window.voicestudio.browser.navigate('https://voicestudio.sh/'));
     let live = await state();
     for (let attempt = 0; attempt < 120; attempt++) {
-      if (live.error || (!live.loading && live.title.includes('VoiceStudio'))) break;
+      if (live.error || (!live.loading && live.title.includes('VoiceStudioRed'))) break;
       await toolbar.waitForTimeout(250);
       live = await state();
     }

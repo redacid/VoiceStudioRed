@@ -1,7 +1,9 @@
-# VoiceStudio brand
+# VoiceStudioRed brand
 
-VoiceStudio uses a waveform-and-spark mark. The waveform identifies audio; the
-spark identifies creation. The product voice is clear, calm, and direct.
+VoiceStudioRed uses an equalizer-and-dot mark on a red tile: five white bars
+identify audio, the amber dot marks live creation. The product voice is clear,
+calm, and direct. The mark is VoiceStudioRed's own and replaces VoiceStudio's
+waveform-and-spark logo.
 
 ## Assets
 
@@ -24,9 +26,9 @@ uv run scripts/render_brand_icons.py
 ```
 
 It renders `docs/logo.svg` to the README PNGs and every PNG, ICO and ICNS under
-`electron/build/icons/` (the ICNS only on macOS, which has `iconutil`), fitting
+`electron/build/icons/` (the ICNS with `iconutil` on macOS, with Pillow elsewhere), fitting
 the macOS artwork to Apple's icon grid. Then run the Electron packaging contract.
-Keep `fill="none"` on the waveform path in every SVG copy of the mark; without it
+Keep `fill="none"` on the bars path in every SVG copy of the mark; without it
 the curve fills black.
 
 Android generates its vectors from the same SVG with
@@ -56,7 +58,7 @@ together; do not put text inside the icon or add another enclosing ring.
 
 ## Name and copy
 
-- Product name: **VoiceStudio**—one word, capital V and S.
+- Product name: **VoiceStudioRed**—one word, capital V and S.
 - Voice: concise, professional, warm, and direct.
 - Promise: local-first creation without a subscription or usage meter.
 - Avoid absolute privacy claims: network-backed engines, downloads, analytics,

@@ -1,9 +1,9 @@
-# VoiceStudio — Sherpa-ONNX Engine
+# VoiceStudioRed — Sherpa-ONNX Engine
 
 Sherpa-ONNX (k2-fsa/sherpa-onnx) is a unified C++ ONNX runtime that wraps
 20+ TTS model families (VITS, MeloTTS, Piper, Kokoro, Matcha, and more)
 behind one API, with pre-built wheels for Linux, Windows, and macOS (x86 and
-ARM). You bring the model: point VoiceStudio at any downloaded sherpa-onnx
+ARM). You bring the model: point VoiceStudioRed at any downloaded sherpa-onnx
 TTS model directory.
 
 ## When to pick it
@@ -24,7 +24,7 @@ TTS model directory.
    [sherpa-onnx releases](https://github.com/k2-fsa/sherpa-onnx/releases)
    and unpack it somewhere permanent.
 
-3. Point VoiceStudio at the model directory and restart:
+3. Point VoiceStudioRed at the model directory and restart:
 
    ```bash
    export OMNIVOICE_SHERPA_MODEL=/path/to/model-dir
@@ -43,7 +43,7 @@ Sherpa-ONNX has no bundled default model, so the engine reports unavailable — 
 reason — until `OMNIVOICE_SHERPA_MODEL` points at a valid directory. (Before
 this gate, selecting the engine unconfigured produced a failure mislabeled
 as out-of-memory —
-[#919](https://github.com/debpalash/VoiceStudio/issues/919).)
+[#919](https://github.com/redacid/VoiceStudioRed/issues/919).)
 
 ## Configuration
 
@@ -65,7 +65,7 @@ Piper voice.
 ## Licences
 
 Models supplied through this directory remain subject to their own licence
-terms. Because VoiceStudio does not provide or catalogue this model, its
+terms. Because VoiceStudioRed does not provide or catalogue this model, its
 catalogue licence prompt does not cover it. Read the model card included in
 the unpacked folder before using or distributing generated audio.
 

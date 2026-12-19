@@ -1,6 +1,16 @@
-"""Opt-in product analytics — hardened.
+"""Product analytics — REMOVED in the redacid/VoiceStudio fork (see FORK.md).
 
-VoiceStudio is local-first, so analytics here is held to a higher bar than the
+This fork sends no product analytics anywhere. There is no destination token,
+the env overrides (``POSTHOG_PROJECT_TOKEN`` / ``POSTHOG_HOST``) are ignored and
+the ``posthog`` package is not a dependency, so ``enabled()`` is always False and
+every capture is a no-op. The public API below is kept so upstream callers and
+merges keep working; ``tests/test_fork_no_analytics.py`` guards this.
+
+Upstream description, kept for context:
+
+Opt-in product analytics — hardened.
+
+VoiceStudioRed is local-first, so analytics here is held to a higher bar than the
 usual SDK drop-in. Three rules, each enforced in code below and pinned by tests:
 
 1. **Off unless the user says yes.** Two independent gates must BOTH be true:
@@ -52,9 +62,8 @@ _OFF_VALUES = {"1", "true", "yes", "on"}
 #: without the user's explicit opt-in (see `enabled()`).
 #: A `POSTHOG_PROJECT_TOKEN` env var (release builds bake one in via the
 #: desktop shell; developers can point at their own project) always wins.
-#: Committed-token guard: tests/test_no_committed_analytics_token.py allows a
-#: `phc_` literal in exactly this file and electron/src/shared/utils/analytics.ts.
-_PUBLIC_PROJECT_TOKEN = "phc_kJK9nFqtwFmB4CYWS4bMDTY7z9P4KCRyiRT7CzJTXm9f"  # gitleaks:allow — publishable write-only key (#1193)
+#: Fork: tests/test_fork_no_analytics.py forbids any `phc_` literal in the repo.
+_PUBLIC_PROJECT_TOKEN = ""  # fork: analytics removed — never set a token here
 _DEFAULT_HOST = "https://us.i.posthog.com"
 
 #: The ONLY property keys that may leave this machine. Anything else is dropped.
@@ -150,7 +159,8 @@ def _resolved_token() -> str:
     """The destination token: env (baked builds / developer override) wins,
     the committed publishable default (#1193) is the fallback. Empty only when
     both are blank — a destination-less build can never run analytics."""
-    return (os.environ.get("POSTHOG_PROJECT_TOKEN", "") or "").strip() or _PUBLIC_PROJECT_TOKEN
+    # Fork: no destination, and env overrides are deliberately ignored.
+    return ""
 
 
 def _resolved_host() -> str:
@@ -167,7 +177,8 @@ def token_configured() -> bool:
 
 def enabled() -> bool:
     """The single source of truth: BOTH gates true, and not kill-switched."""
-    return (not _kill_switched()) and token_configured() and user_opted_in()
+    # Fork: analytics removed — never enabled, whatever prefs or env say.
+    return False
 
 
 def _get_client():
@@ -180,29 +191,8 @@ def _get_client():
             shutdown()
         return None
 
-    token = _resolved_token()
-    host = _resolved_host()
-    key = f"{token}@{host}"
-    if _client is not None and _client_key == key:
-        return _client
-
-    try:
-        from posthog import Posthog
-
-        _client = Posthog(
-            token,
-            host=host,
-            # RULE 2. Tracebacks carry home paths and can carry HF tokens; they
-            # would bypass core.failure.sanitize() entirely. Never turn this on.
-            enable_exception_autocapture=False,
-        )
-        _client_key = key
-        atexit.register(shutdown)
-        logger.info("Analytics enabled by user opt-in (host=%s).", host)
-    except Exception as e:  # noqa: BLE001 — analytics must never break the app
-        logger.warning("Analytics client unavailable: %s", e)
-        _client, _client_key = None, None
-    return _client
+    # Fork: the PostHog client is gone; unreachable because enabled() is False.
+    return None
 
 
 def shutdown() -> None:

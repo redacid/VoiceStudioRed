@@ -1,9 +1,9 @@
-# VoiceStudio — audio.cpp Engines (Breeze-TTS-2, dots.tts)
+# VoiceStudioRed — audio.cpp Engines (Breeze-TTS-2, dots.tts)
 
 [audio.cpp](https://github.com/0xShug0/audio.cpp) is a pure-C++ ggml audio
 inference framework with prebuilt binaries for Windows, macOS, and Linux and
-no Python dependency. VoiceStudio discovers the compute providers compiled
-into the installed binary and selects the best available device. VoiceStudio drives its
+no Python dependency. VoiceStudioRed discovers the compute providers compiled
+into the installed binary and selects the best available device. VoiceStudioRed drives its
 `audiocpp_server` over loopback HTTP. Two engines share one runtime:
 
 - **`audiocpp`** — the **`breeze_tts`** family: **Breeze-TTS-2** (BreezeBlue,
@@ -35,7 +35,7 @@ into the installed binary and selects the best available device. VoiceStudio dri
 | macOS x64 | upstream `metal` archive (Metal disabled by upstream) | CPU |
 | Linux aarch64 | none upstream | unavailable in v1 |
 
-VoiceStudio runs `audiocpp_server --list-devices` once per installed binary,
+VoiceStudioRed runs `audiocpp_server --list-devices` once per installed binary,
 prefers CUDA, ROCm, Metal, then a discrete Vulkan GPU, and keeps CPU as a safe
 fallback. Device numbers are local to each backend registry. The Q8_0 GGUF is
 approximately 4.73 GiB, plus runtime memory.
@@ -48,7 +48,7 @@ instead of that dedicated-VRAM floor.
 
 On a supported desktop, install the model from **Settings → Models**, then use
 **Install** on the audio.cpp engine row (the TTS rows and the Sortformer
-diarisation row install the same shared runtime). VoiceStudio fetches
+diarisation row install the same shared runtime). VoiceStudioRed fetches
 the pinned archive, verifies its published size and SHA-256, rejects unsafe
 archive paths, probes its device list, and installs it under the update-surviving
 app-data engine directory. The action is explicit; generation never downloads
@@ -93,7 +93,7 @@ For a user-managed runtime:
    ```
 
    Alternatively set `OMNIVOICE_AUDIOCPP_DIR` to the directory containing it.
-3. Restart VoiceStudio, open **Model Catalogue (TTS tab → the engine's Weights)**, find
+3. Restart VoiceStudioRed, open **Model Catalogue (TTS tab → the engine's Weights)**, find
    **Breeze-TTS-2 Q8_0 for audio.cpp**, review its research/non-commercial
    license note, and click **Install**. Generation never starts this ~4.73 GiB
    download automatically.
@@ -105,7 +105,7 @@ For a user-managed runtime:
 
 `audiocpp-dots` runs dots.tts SOAR on the same runtime, so it works on Windows
 as well as macOS and Linux — unlike the Python [dots.tts engine](dots-tts.md),
-which has no Windows install path ([#2665](https://github.com/debpalash/VoiceStudio/issues/2665)).
+which has no Windows install path ([#2665](https://github.com/redacid/VoiceStudioRed/issues/2665)).
 
 1. Install the runtime as above.
 2. In **Model Catalogue (TTS tab → audio.cpp · dots.tts → Weights)**, install
@@ -166,7 +166,7 @@ exact release URL and SHA for your platform.
 
 The managed loopback port may be taken. Check `server.log` next to
 `server.json` in the app data `audiocpp/` directory, or set a different
-`OMNIVOICE_AUDIOCPP_PORT` and restart VoiceStudio.
+`OMNIVOICE_AUDIOCPP_PORT` and restart VoiceStudioRed.
 
 ### `Breeze-TTS-2 ... not installed`, `dots.tts ... not installed` or `package ... not completely installed`
 

@@ -107,7 +107,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(`electron-stable-${process.platform}-${process.arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/latest/download',
+      url: 'https://github.com/redacid/VoiceStudioRed/releases/latest/download',
       channel: `electron-stable-${process.platform}-${process.arch}`,
     });
 
@@ -150,7 +150,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(channel);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.7',
+      url: 'https://github.com/redacid/VoiceStudioRed/releases/download/v0.5.7',
       channel,
     });
   });
@@ -208,7 +208,7 @@ describe('DesktopUpdater', () => {
     emit('update-available', {
       version: '0.5.3',
       releaseNotes: null,
-      files: [{ url: 'VoiceStudio.exe', sha512: 'hash', size: 1_000 }],
+      files: [{ url: 'VoiceStudioRed.exe', sha512: 'hash', size: 1_000 }],
     });
     emit('download-progress', {
       percent: 25,
@@ -264,7 +264,7 @@ describe('DesktopUpdater', () => {
     expect(mocks.autoUpdater.channel).toBe(`electron-beta-${platform}-${arch}`);
     expect(mocks.autoUpdater.setFeedURL).toHaveBeenLastCalledWith({
       provider: 'generic',
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9-beta.10',
+      url: 'https://github.com/redacid/VoiceStudioRed/releases/download/v0.5.9-beta.10',
       channel: `electron-beta-${platform}-${arch}`,
     });
   });
@@ -287,7 +287,7 @@ describe('DesktopUpdater', () => {
       ),
     );
     expect(feed).toEqual({
-      url: 'https://github.com/debpalash/VoiceStudio/releases/download/v0.5.9',
+      url: 'https://github.com/redacid/VoiceStudioRed/releases/download/v0.5.9',
       channel: `electron-stable-${process.platform}-${process.arch}`,
     });
   });
@@ -467,7 +467,7 @@ describe('DesktopUpdater', () => {
         JSON.stringify([
           {
             tag_name: 'v0.5.2',
-            name: 'VoiceStudio 0.5.2',
+            name: 'VoiceStudioRed 0.5.2',
             published_at: '2026-09-12T12:00:00Z',
             prerelease: false,
             body: 'Ready',
@@ -475,7 +475,7 @@ describe('DesktopUpdater', () => {
           { name: 'missing tag' },
           {
             tag_name: 'mobile-v0.5.7-beta.2',
-            name: 'mobile-v0.5.7-beta.2 — VoiceStudio mobile',
+            name: 'mobile-v0.5.7-beta.2 — VoiceStudioRed mobile',
             published_at: '2026-10-24T14:00:00Z',
             prerelease: true,
             body: 'Phone apps',
@@ -488,16 +488,16 @@ describe('DesktopUpdater', () => {
     await expect(listDesktopReleases(fetcher)).resolves.toEqual([
       {
         version: '0.5.2',
-        name: 'VoiceStudio 0.5.2',
+        name: 'VoiceStudioRed 0.5.2',
         date: '2026-09-12T12:00:00Z',
         prerelease: false,
         notes: 'Ready',
       },
     ]);
     expect(fetcher).toHaveBeenCalledWith(
-      expect.stringContaining('/debpalash/VoiceStudio/releases?per_page=30'),
+      expect.stringContaining('/redacid/VoiceStudioRed/releases?per_page=30'),
       expect.objectContaining({
-        headers: expect.objectContaining({ 'User-Agent': 'VoiceStudio' }),
+        headers: expect.objectContaining({ 'User-Agent': 'VoiceStudioRed' }),
         signal: expect.any(AbortSignal),
       }),
     );

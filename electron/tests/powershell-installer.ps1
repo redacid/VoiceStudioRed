@@ -35,7 +35,7 @@ function Invoke-WebRequest($Uri, $OutFile, [switch]$UseBasicParsing) {
     $script:urls.Add($Uri)
     if ($script:noArmAsset -and $Uri -like '*win-arm64*') { throw '404 Not Found' }
     if ($Uri.EndsWith('/latest')) {
-        $target = [uri]'https://github.com/debpalash/VoiceStudio/releases/tag/v1.2.3'
+        $target = [uri]'https://github.com/redacid/VoiceStudioRed/releases/tag/v1.2.3'
         if ($script:legacyResponse) { return @{ BaseResponse = @{ ResponseUri = $target } } }
         return @{ BaseResponse = @{ RequestMessage = @{ RequestUri = $target } } }
     }
@@ -65,11 +65,11 @@ foreach ($version in @('', 'v1.0.0')) {
     if (Test-Path $script:downloaded) { throw 'Temporary installer not cleaned up' }
 }
 # Releases up to v0.5.7-beta.3 named their installers VoiceStudio-Electron-*.
-foreach ($case in @(@('0.5.6', 'VoiceStudio-Electron'), @('0.5.7-beta.3', 'VoiceStudio-Electron'), @('0.5.7-beta.4', 'VoiceStudio'), @('0.5.7', 'VoiceStudio'))) {
+foreach ($case in @(@('0.5.6', 'VoiceStudio-Electron'), @('0.5.7-beta.3', 'VoiceStudio-Electron'), @('0.5.7-beta.4', 'VoiceStudioRed'), @('0.5.7', 'VoiceStudioRed'))) {
     $script:urls.Clear(); $script:launched = $false
     & $installer -Version $case[0]
     if (-not $script:launched) { throw "Setup was not launched for $($case[0])" }
-    if (-not ($script:urls -contains "https://github.com/debpalash/VoiceStudio/releases/download/v$($case[0])/$($case[1])-$($case[0])-win-x64.exe")) { throw "Wrong package name for $($case[0])" }
+    if (-not ($script:urls -contains "https://github.com/redacid/VoiceStudioRed/releases/download/v$($case[0])/$($case[1])-$($case[0])-win-x64.exe")) { throw "Wrong package name for $($case[0])" }
 }
 # Windows on ARM prefers the native build and falls back to x64 (emulated) when a
 # release has no ARM64 installer. PROCESSOR_ARCHITEW6432 covers an emulated x64
@@ -110,23 +110,23 @@ try { & $installer -Version '1.2.3'; throw 'Cancellation accepted' } catch {
 Write-Output 'PASS: PowerShell latest, pinned version, checksum refusal, cancellation, and cleanup'
 $uninstallRoot = Join-Path ([IO.Path]::GetTempPath()) ('vs-uninstall-test-' + [Guid]::NewGuid())
 New-Item -ItemType Directory -Path $uninstallRoot | Out-Null
-$script:uninstaller = Join-Path $uninstallRoot 'Uninstall VoiceStudio.exe'
+$script:uninstaller = Join-Path $uninstallRoot 'Uninstall VoiceStudioRed.exe'
 [IO.File]::WriteAllText($script:uninstaller, 'fixture')
 function Get-ItemProperty($Path, $ErrorAction) {
     return @(
-        @{ DisplayName = 'VoiceStudio'; UninstallString = 'MsiExec.exe /X{legacy-tauri}' },
+        @{ DisplayName = 'VoiceStudioRed'; UninstallString = 'MsiExec.exe /X{legacy-tauri}' },
         @{ DisplayName = $script:displayName; UninstallString = '"' + $script:uninstaller + '" /currentuser' },
         @{ DisplayName = $script:displayName; UninstallString = '"' + $script:uninstaller + '" /allusers' },
-        @{ DisplayName = 'VoiceStudio'; UninstallString = 'MsiExec.exe /X{other-legacy}' }
+        @{ DisplayName = 'VoiceStudioRed'; UninstallString = 'MsiExec.exe /X{other-legacy}' }
     )
 }
 try {
-    $script:displayName = 'VoiceStudio 0.5.4'
+    $script:displayName = 'VoiceStudioRed 0.5.4'
     $script:cancel = $false; $script:launched = $false; $script:urls.Clear(); $script:launchCount = 0
     & $installer -Uninstall -Silent
     if ($script:launchCount -ne 1 -or $script:lastArguments -notcontains '/S' -or $script:lastArguments -notcontains '/currentuser') { throw 'Expected exactly one silent Electron uninstall' }
     if (-not $script:launched -or $script:urls.Count) { throw 'Uninstall must launch registered setup without downloading' }
-    $script:displayName = 'VoiceStudio'
+    $script:displayName = 'VoiceStudioRed'
     $script:cancel = $true
     try { & $installer -Uninstall; throw 'Uninstall cancellation accepted' } catch {
         if ($_.Exception.Message -notmatch 'cancelled') { throw }

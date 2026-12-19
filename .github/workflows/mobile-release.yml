@@ -184,7 +184,7 @@ jobs:
       - name: Unsigned iPhone build for sideloading
         run: |
           xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
-            -scheme VoiceStudio -configuration Release -sdk iphoneos \
+            -scheme VoiceStudioRed -configuration Release -sdk iphoneos \
             -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p "$RUNNER_TEMP/unsigned/Payload"
@@ -218,7 +218,7 @@ jobs:
           VOICESTUDIO_IOS_BUILD_NUMBER: ${{ github.run_number }}.${{ github.run_attempt }}
         run: |
           xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
-            -scheme VoiceStudio -configuration Release \
+            -scheme VoiceStudioRed -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/VoiceStudio.xcarchive" \
             -allowProvisioningUpdates \
@@ -290,7 +290,7 @@ jobs:
           cp assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "out/VoiceStudio-${TAG}-unsigned.ipa"
           (cd out && sha256sum * > SHA256SUMS.txt)
           cat > notes.md <<NOTES
-          VoiceStudio phone apps ${TAG}. Preview builds; they run models on the phone.
+          VoiceStudioRed phone apps ${TAG}. Preview builds; they run models on the phone.
 
           | File | Use |
           |---|---|
@@ -305,5 +305,5 @@ jobs:
             test "$(gh release view "$TAG" --repo "$REPO" --json isDraft --jq .isDraft)" = true || { echo "Refusing to replace a published release"; exit 1; }
             gh release upload "$TAG" out/* --repo "$REPO" --clobber
           else
-            gh release create "$TAG" out/* --repo "$REPO" --verify-tag --draft --prerelease --title "$TAG — VoiceStudio mobile" --notes-file notes.md
+            gh release create "$TAG" out/* --repo "$REPO" --verify-tag --draft --prerelease --title "$TAG — VoiceStudioRed mobile" --notes-file notes.md
           fi

@@ -94,7 +94,7 @@ export function VoiceExportButton({ profile }: { profile: { id: string; name: st
   );
 }
 
-/** Adds a voice from a .ovsvoice (or legacy .omnivoice) bundle exported by any VoiceStudio. */
+/** Adds a voice from a .ovsvoice (or legacy .omnivoice) bundle exported by any VoiceStudioRed. */
 export function VoiceImportButton() {
   const { t } = useTranslation();
   const client = useQueryClient();

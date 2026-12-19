@@ -1,4 +1,4 @@
-# Desktop release plan — VoiceStudio
+# Desktop release plan — VoiceStudioRed
 
 > **Historical/manual-only Tauri plan.** Everything below is retained solely to
 > audit or manually reconstruct the final v0.5.3 Tauri release. Its build,
@@ -23,7 +23,7 @@ Stack: Tauri v2 + FastAPI sidecar + PyInstaller. Target: ~500 MB signed + notari
 | Frontend bundle | React/Vite build in `.app/Contents/Resources/dist/` | Yes |
 | **FastAPI sidecar binary** | **PyInstaller-frozen** `omnivoice-backend` with Python + torch + mlx + soundfile + demucs + yt_dlp + omnivoice TTS | Yes (~400–500 MB bundle) |
 | ffmpeg | arm64 binary in `.app/Contents/Resources/bin/` | Yes (~20 MB) |
-| Model weights (VoiceStudio TTS, MLX Whisper) | `~/Library/Application Support/OmniVoice/models/` | **No — first-run download** |
+| Model weights (VoiceStudioRed TTS, MLX Whisper) | `~/Library/Application Support/OmniVoice/models/` | **No — first-run download** |
 | Optional engine packs (VoxCPM2 CUDA, pyannote, MOSS-TTS) | Separate `.tar.gz` via GitHub Releases manifest | **No — first-run download if user opts in** |
 
 Target DMG size: **~500 MB**.

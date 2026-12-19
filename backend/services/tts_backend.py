@@ -1778,7 +1778,7 @@ class OmniVoiceBackend(TTSBackend):
     """
 
     id = "omnivoice"
-    display_name = "VoiceStudio (k2-fsa/OmniVoice, 600+ languages)"
+    display_name = "VoiceStudioRed (k2-fsa/OmniVoice, 600+ languages)"
     instruct_vocabulary = "tags"
     inline_tags = OMNIVOICE_INLINE_TAGS
     supports_voice_design = True
@@ -2771,7 +2771,7 @@ def _ensure_melotts_text_frontend() -> None:
         raise RuntimeError(
             "MeloTTS English needs the optional 'g2p_en' text package. "
             "Pick another MLX-Audio model or install it explicitly into "
-            "VoiceStudio's Python environment (uv pip install g2p_en)."
+            "VoiceStudioRed's Python environment (uv pip install g2p_en)."
         )
     import nltk
     from core.config import DATA_DIR
@@ -2785,7 +2785,7 @@ def _ensure_melotts_text_frontend() -> None:
         except LookupError as exc:
             raise RuntimeError(
                 f"MeloTTS needs the local NLTK '{package}' data. "
-                "Install its resources explicitly in VoiceStudio's Python "
+                "Install its resources explicitly in VoiceStudioRed's Python "
                 "environment: python -m nltk.downloader "
                 "averaged_perceptron_tagger averaged_perceptron_tagger_eng cmudict. "
                 "Generation does not download these resources."
@@ -3561,7 +3561,7 @@ class GPTSoVITSBackend(TTSBackend):
             "ref_audio_path": clip,
             "prompt_text": transcript or "",
             "prompt_lang": prompt_lang,
-            # VoiceStudio already chunks long text; ask the server not to
+            # VoiceStudioRed already chunks long text; ask the server not to
             # re-split it into short fragments.
             "text_split_method": "cut0",
             "media_type": "wav",
@@ -3652,7 +3652,7 @@ class SherpaOnnxBackend(TTSBackend):
       • Android / iOS
       • WebAssembly (browser)
 
-    This is the bridge to browser-based VoiceStudio: the same engine runs natively
+    This is the bridge to browser-based VoiceStudioRed: the same engine runs natively
     on desktop and compiles to WASM for the web UI.
 
     Install: pip install sherpa-onnx
@@ -3698,7 +3698,7 @@ class SherpaOnnxBackend(TTSBackend):
             return False, (
                 "OMNIVOICE_SHERPA_MODEL not set. Point it to a sherpa-onnx TTS "
                 "model directory (containing model.onnx + tokens.txt), then "
-                "restart VoiceStudio. Download models from "
+                "restart VoiceStudioRed. Download models from "
                 "https://github.com/k2-fsa/sherpa-onnx/releases"
             )
         if _sherpa_model_file(model_dir) is None:

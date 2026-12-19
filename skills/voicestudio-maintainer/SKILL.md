@@ -1,9 +1,9 @@
 ---
 name: voicestudio-maintainer
-description: Triage GitHub issues, review contributor pull requests, diagnose CI, and prepare explicitly requested releases for VoiceStudio's Electron desktop app and Python backend. Use for repository maintenance work, not ordinary VoiceStudio audio generation.
+description: Triage GitHub issues, review contributor pull requests, diagnose CI, and prepare explicitly requested releases for VoiceStudioRed's Electron desktop app and Python backend. Use for repository maintenance work, not ordinary VoiceStudioRed audio generation.
 ---
 
-# VoiceStudio maintenance
+# VoiceStudioRed maintenance
 
 Read the target repository's AGENTS.md, CLAUDE.md, contribution guide, and release documentation first. Their policies override this general workflow. Installing this skill does not authorize merges, releases, issue closures, or messages to contributors.
 
@@ -34,7 +34,7 @@ Lead with the outcome and evidence. Credit concrete contributor work. Do not clo
 
 ## VoiceStudio-specific routing
 
-When maintaining debpalash/VoiceStudio, consult its current rules rather than old architecture assumptions:
+When maintaining redacid/VoiceStudioRed, consult its current rules rather than old architecture assumptions:
 - Electron development and packaging: `electron/README.md`, `electron/package.json`, and `.github/workflows/`.
 - Backend contracts: running `/openapi.json`, `backend/api/`, and targeted tests.
 - Release channels and version ownership: `docs/RELEASING.md` and CLAUDE.md. Never infer a version bump from a fix request.

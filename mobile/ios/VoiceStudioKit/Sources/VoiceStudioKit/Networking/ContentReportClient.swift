@@ -11,7 +11,8 @@ public enum AppVersion {
 /// `POST /v1/content-reports` on VoiceStudio's app API. Deliberately separate from
 /// `APIClient`: it never carries the paired host's PIN, session or any `Authorization`.
 public struct ContentReportClient: Sendable {
-    public static let productionBaseURL = URL(string: "https://appapi.voicestudio.sh")!
+    // VoiceStudioRed: upstream's app API is not used; `.invalid` never resolves (FORK.md).
+    public static let productionBaseURL = URL(string: "https://reports.disabled.invalid")!
     /// Info.plist key holding the root `package.json` version (written by prepare_resources.py).
     public static let appVersionInfoKey = "VoiceStudioAppVersion"
     /// Info.plist key holding a build's `VOICESTUDIO_CONTENT_REPORTS_URL` override (written by prepare_resources.py).

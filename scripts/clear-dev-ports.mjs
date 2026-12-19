@@ -76,7 +76,7 @@ function normalized(value, windows = process.platform === "win32") {
 // The retired Tauri shell's reverse-DNS identifier. A backend a final Tauri
 // install spawned lives under a per-app directory named after it —
 // `…/com.debpalash.omnivoice-studio/project/.venv/…` — so its path names
-// VoiceStudio as unambiguously as the checkout path does, just from the other
+// VoiceStudioRed as unambiguously as the checkout path does, just from the other
 // direction. The Electron app's managed runtime is matched by
 // ELECTRON_RUNTIME_VENV below.
 //
@@ -91,8 +91,8 @@ function normalized(value, windows = process.platform === "win32") {
 export const APP_BUNDLE_ID = "com.debpalash.omnivoice-studio";
 
 // The Electron app's managed runtime venv: `<userData>/runtime/project/.venv`
-// where userData is the `VoiceStudio` app folder, or a custom runtime location,
-// which the app always roots in a folder named `VoiceStudio`
+// where userData is the `VoiceStudioRed` app folder, or a custom runtime location,
+// which the app always roots in a folder named `VoiceStudioRed`
 // (electron/src/main/backend.ts defaultRuntimeRoot / selectedRuntimeRoot).
 export const ELECTRON_RUNTIME_VENV = /[\\/]voicestudio[\\/](?:runtime[\\/])?project[\\/]\.venv[\\/]/i;
 
@@ -277,7 +277,7 @@ export async function clearDevPortsWith(ports, ops) {
     if (!first.owned) throw new Error(`Refusing to stop unrelated process ${pid}`);
     if (ops.canStop === false) {
       throw new Error(
-        `VoiceStudio process ${pid} is using a development port; stop it in Task Manager and retry`,
+        `VoiceStudioRed process ${pid} is using a development port; stop it in Task Manager and retry`,
       );
     }
 

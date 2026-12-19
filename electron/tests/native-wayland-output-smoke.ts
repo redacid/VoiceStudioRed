@@ -16,7 +16,7 @@ try {
   assert(Number.isSafeInteger(session) && session > 0);
   await helper.request({ method: 'activate', session });
   assert.equal(
-    await helper.request({ method: 'deliver', session, text: 'VoiceStudio Wayland smoke' }),
+    await helper.request({ method: 'deliver', session, text: 'VoiceStudioRed Wayland smoke' }),
     'copied',
   );
   await assert.rejects(

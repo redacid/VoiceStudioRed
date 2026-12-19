@@ -5,12 +5,12 @@ Every folder has a single job. Every file at the root earns its place.
 ## Layout
 
 ```
-VoiceStudio/
+VoiceStudioRed/
 │
 ├── README.md ⟵ user-facing overview (translations: docs/readme/README_*.md)
 ├── CHANGELOG.md                 ⟵ release history; Electron releases use the tagged section
 ├── CLAUDE.md / AGENTS.md        ⟵ matching copies of the agent operating rules
-├── LICENSE / LICENSE-NOTICE.md / SPONSORS.md   ⟵ legal terms, required notices, supporters
+├── LICENSE / LICENSE-NOTICE.md / FORK.md      ⟵ legal terms, required notices, origin
 │
 ├── pyproject.toml               ⟵ Python metadata plus the pytest and lint settings
 ├── uv.lock                      ⟵ Python lockfile
@@ -196,7 +196,7 @@ Removed in the 2026-07-12 cleanup pass (all preserved in git history):
 The current flat layout works fine for the current size. If the project grows to include additional apps (a mobile companion, a plugin SDK, multiple backends), migrate to a Turborepo-style monorepo:
 
 ```
-VoiceStudio/
+VoiceStudioRed/
 ├── apps/
 │   ├── api/                 ← was backend/
 │   └── desktop/             ← was electron/ (desktop + browser UI)

@@ -11,6 +11,7 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 	docker-base docker-base-cpu docker-base-gpu docker-app docker-app-cpu docker-app-gpu \
 	docker-build docker-push-base docker-push-app docker-push \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
+	deb rpm linux-packages linux-packages-check \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
 
 .DEFAULT_GOAL := help
@@ -20,12 +21,12 @@ PYTHON ?= python3
 # ── Docker image settings (override on the command line) ─────────────────
 # Two layers: a base image per flavor (system + Python deps, rebuilt rarely)
 # and an app image for the current version on top of it.
-#   redacid/voicestudio:base-cpu      redacid/voicestudio:base-gpu
-#   redacid/voicestudio:<version>-cpu redacid/voicestudio:<version>-gpu
+#   redacid/voicestudiored:base-cpu      redacid/voicestudiored:base-gpu
+#   redacid/voicestudiored:<version>-cpu redacid/voicestudiored:<version>-gpu
 #   (+ latest-cpu / latest-gpu)
 VERSION      := $(shell sed -nE 's/^[[:space:]]*"version":[[:space:]]*"([^"]+)".*/\1/p' package.json | head -n1)
 BUILD_COMMIT ?= $(shell git rev-parse HEAD 2>/dev/null || echo unknown)
-IMAGE        ?= redacid/voicestudio
+IMAGE        ?= redacid/voicestudiored
 IMAGE_TAG    ?= $(VERSION)
 # GPU clouds run x86-64; pin it so Apple Silicon hosts build the same image.
 PLATFORM     ?= linux/amd64
@@ -34,6 +35,14 @@ DOCKER_BUILD_ARGS ?=
 BASE_FROM_cpu ?= python:3.12-slim-bookworm
 BASE_FROM_gpu ?= pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
 FLAVORS      := cpu gpu
+# AGPL-3.0 §6: every image names its licence and the exact source commit (FORK.md).
+SOURCE_URL   ?= https://github.com/redacid/VoiceStudioRed
+OCI_LABELS    = --label org.opencontainers.image.licenses=AGPL-3.0-only \
+		--label org.opencontainers.image.source=$(SOURCE_URL) \
+		--label org.opencontainers.image.revision=$(BUILD_COMMIT) \
+		--label org.opencontainers.image.version=$(VERSION) \
+		--label org.opencontainers.image.title="VoiceStudioRed" \
+		--label org.opencontainers.image.description="Based on github.com/debpalash/VoiceStudio (AGPL-3.0); see FORK.md"
 # Dockerfile.base's torch flavor for each image flavor.
 torch_flavor = $(if $(filter gpu,$(1)),cuda,cpu)
 
@@ -69,14 +78,14 @@ docker-base: $(addprefix docker-base-,$(FLAVORS)) ## Build both base images (cpu
 docker-base-cpu docker-base-gpu: docker-base-%: ## Build one base image: IMAGE:base-cpu / base-gpu
 	$(DOCKER) build -f deploy/Dockerfile.base --platform $(PLATFORM) \
 		--build-arg BASE_IMAGE=$(BASE_FROM_$*) --build-arg FLAVOR=$(call torch_flavor,$*) \
-		$(DOCKER_BUILD_ARGS) -t $(IMAGE):base-$* .
+		$(OCI_LABELS) $(DOCKER_BUILD_ARGS) -t $(IMAGE):base-$* .
 
 docker-app: $(addprefix docker-app-,$(FLAVORS)) ## Build both app images for the current version
 
 docker-app-cpu docker-app-gpu: docker-app-%: ## Build one app image on IMAGE:base-*: IMAGE:<version>-cpu / -gpu
 	$(DOCKER) build -f deploy/Dockerfile.app --platform $(PLATFORM) \
 		--build-arg BASE_IMAGE=$(IMAGE):base-$* \
-		--build-arg BUILD_COMMIT=$(BUILD_COMMIT) $(DOCKER_BUILD_ARGS) \
+		--build-arg BUILD_COMMIT=$(BUILD_COMMIT) $(OCI_LABELS) $(DOCKER_BUILD_ARGS) \
 		-t $(IMAGE):$(IMAGE_TAG)-$* -t $(IMAGE):latest-$* .
 
 docker-build: docker-base docker-app ## Build everything: both bases, then both app images
@@ -111,19 +120,63 @@ docker-run: docker-run-$(FLAVOR) ## Run the local app image in the foreground: m
 
 docker-run-cpu docker-run-gpu: docker-run-%: ## Run the local cpu / gpu app image in the foreground (Ctrl+C stops)
 	$(ensure_api_key)
-	@echo "VoiceStudio: http://localhost:$(PORT)"
+	@echo "VoiceStudioRed: http://localhost:$(PORT)"
 	$(subst --rm ,--rm -it ,$(call docker_run,$*)) $(DOCKER_RUN_ARGS)
 
 docker-up: ## Start the local app image in the background: make docker-up [FLAVOR=cpu|gpu]
 	$(ensure_api_key)
 	$(subst --rm ,--rm -d ,$(call docker_run,$(FLAVOR))) $(DOCKER_RUN_ARGS)
-	@echo "VoiceStudio: http://localhost:$(PORT)  (make docker-logs / make docker-stop)"
+	@echo "VoiceStudioRed: http://localhost:$(PORT)  (make docker-logs / make docker-stop)"
 
 docker-logs: ## Follow logs of the background container
 	$(DOCKER) logs -f $(CONTAINER)
 
 docker-stop: ## Stop the background container (data volume is kept)
 	$(DOCKER) stop $(CONTAINER)
+
+# ── Linux packages (local build) ─────────────────────────────────────────
+# Builds the Electron desktop app as .deb / .rpm into electron/release/.
+# Host needs: bun, uv, cargo (native helper), dpkg-deb + fakeroot (deb),
+# rpmbuild (rpm). The host's uv is bundled, as the release workflow does.
+# The in-app updater is baked OFF: apt/dnf own updates, and the built-in feed
+# is upstream's (it would replace this fork with an upstream build).
+LINUX_PKG_TARGETS ?= deb rpm
+LINUX_PKG_ENV = VOICESTUDIO_DISABLE_UPDATER=1 \
+	VOICESTUDIO_BUNDLED_UV="$$(command -v uv)" \
+	VOICESTUDIO_UPDATE_CHANNEL=electron-stable-linux-x64
+
+linux-packages-check: ## Check the host tools needed for make deb / rpm
+	@test "$$(uname -s)-$$(uname -m)" = Linux-x86_64 || { echo "deb/rpm builds need a Linux x86_64 host"; exit 2; }
+	@missing=""; \
+	for t in uv cargo $(if $(filter deb,$(LINUX_PKG_TARGETS)),dpkg-deb fakeroot) $(if $(filter rpm,$(LINUX_PKG_TARGETS)),rpmbuild); do \
+		command -v $$t >/dev/null 2>&1 || missing="$$missing $$t"; \
+	done; \
+	test -x "$(BUN_BIN)" || missing="$$missing bun"; \
+	command -v pkg-config >/dev/null 2>&1 || missing="$$missing pkg-config"; \
+	for p in alsa x11 xtst xkbcommon wayland-client openssl; do \
+		pkg-config --exists $$p 2>/dev/null || missing="$$missing lib:$$p"; \
+	done; \
+	test -f /usr/include/xdo.h || missing="$$missing lib:xdo"; \
+	if [ -n "$$missing" ]; then \
+		echo "missing tools/libraries:$$missing"; \
+		echo "  Debian/Ubuntu: sudo apt install dpkg-dev fakeroot rpm pkg-config libasound2-dev libxdo-dev libxtst-dev libx11-dev libxkbcommon-dev libwayland-dev libssl-dev"; \
+		echo "  Fedora:        sudo dnf install rpm-build dpkg fakeroot pkgconf alsa-lib-devel libxdo-devel libXtst-devel libX11-devel libxkbcommon-devel wayland-devel openssl-devel"; \
+		exit 2; \
+	fi
+
+deb: LINUX_PKG_TARGETS = deb
+rpm: LINUX_PKG_TARGETS = rpm
+deb: linux-packages ## Build a local .deb into electron/release/ (updater off)
+rpm: linux-packages ## Build a local .rpm into electron/release/ (updater off)
+
+linux-packages: linux-packages-check ## Build local .deb and .rpm into electron/release/ (updater off)
+	"$(BUN_BIN)" install --frozen-lockfile
+	cd electron && $(LINUX_PKG_ENV) "$(BUN_BIN)" run build:web
+	cd electron && $(LINUX_PKG_ENV) "$(BUN_BIN)" x electron-vite build
+	cd electron && $(LINUX_PKG_ENV) node tests/packaging-contract.mjs
+	cd electron && $(LINUX_PKG_ENV) "$(BUN_BIN)" x electron-builder --config electron-builder.config.mjs \
+		--linux $(LINUX_PKG_TARGETS) --x64 --publish never
+	@ls -1 electron/release/*.deb electron/release/*.rpm 2>/dev/null || true
 
 # ── RunPod (GPU pod with the app image; settings in .env, see scripts/runpod.mjs)
 

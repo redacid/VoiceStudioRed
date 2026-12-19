@@ -7,7 +7,7 @@ import type {
 } from '../../preload/index.d';
 
 // A small client for RunPod's REST API v2: the one GPU pod that runs the
-// VoiceStudio image. https://docs.runpod.io/api-reference-v2/overview
+// VoiceStudioRed image. https://docs.runpod.io/api-reference-v2/overview
 // Nothing here runs until the user enters a RunPod API key and acts in
 // Settings > Sharing > RunPod.
 

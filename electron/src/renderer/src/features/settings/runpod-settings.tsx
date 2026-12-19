@@ -64,7 +64,7 @@ function GpuOption({ gpu, name }: { gpu: Gpu | undefined; name: string }) {
   );
 }
 
-/** Rent a RunPod GPU pod running the VoiceStudio image and use it as the backend. */
+/** Rent a RunPod GPU pod running the VoiceStudioRed image and use it as the backend. */
 export function RunPodSettings({
   reload = () => window.location.reload(),
 }: {

@@ -113,7 +113,7 @@ test('signs the runtime with the same codesign options osx-sign uses', () => {
 });
 
 test('default signing skips the pre-signed runtime and keeps other ignores', async () => {
-  const app = mkdtempSync(join(tmpdir(), 'VoiceStudio-')) + `${sep}VoiceStudio.app`;
+  const app = mkdtempSync(join(tmpdir(), 'VoiceStudio-')) + `${sep}VoiceStudioRed.app`;
   const bin = join(app, 'Contents', 'Resources', 'bin');
   mkdirSync(bin, { recursive: true });
   // Not Mach-O, so nothing is passed to codesign here; the manifest still refreshes.
@@ -132,5 +132,5 @@ test('default signing skips the pre-signed runtime and keeps other ignores', asy
   assert.equal(forwarded.identity.name, '-');
   assert(forwarded.opts.ignore(join(bin, 'omnivoice-tts-darwin-arm64')));
   assert(forwarded.opts.ignore('/x/driver.kext'));
-  assert(!forwarded.opts.ignore(join(app, 'Contents', 'MacOS', 'VoiceStudio')));
+  assert(!forwarded.opts.ignore(join(app, 'Contents', 'MacOS', 'VoiceStudioRed')));
 });

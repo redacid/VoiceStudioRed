@@ -1,6 +1,6 @@
-# VoiceStudio for iOS
+# VoiceStudioRed for iOS
 
-Native SwiftUI app for iOS 17+, iPhone and iPad. Speak, voice cloning, Dictate and dubbing run downloaded models on the phone, offline. Pairing a VoiceStudio computer is optional and adds its engines. Every task remembers its own phone/computer choice; the segmented control appears only while paired. All five tabs work without pairing. Settings contains Connect and Models.
+Native SwiftUI app for iOS 17+, iPhone and iPad. Speak, voice cloning, Dictate and dubbing run downloaded models on the phone, offline. Pairing a VoiceStudioRed computer is optional and adds its engines. Every task remembers its own phone/computer choice; the segmented control appears only while paired. All five tabs work without pairing. Settings contains Connect and Models.
 ## Build and checks
 
 Swift 6 Command Line Tools, Python 3.9+ and CMake run the macOS package checks. XcodeGen 2.46 generates the app project. Full Xcode with the iOS SDK is required for the app, native xcframeworks and UI tests. Device signing uses your own development team. The app and Share extension need the `group.sh.voicestudio.mobile` App Group enabled in Signing & Capabilities; use a group registered to your team when customizing the bundle IDs. Both targets must use the same group in their entitlements and `PhoneInbox`/`ShareViewController`. Background GPU continuation also needs the `com.apple.developer.background-tasks.continued-processing.gpu` entitlement in the signed app profile on supported iOS26+ hardware; scheduler approval, not a source entitlement file, determines availability. CPU fallback is explicit and preserves checkpoints. The root `package.json` supplies the app version; there is no mobile version mirror.
@@ -44,10 +44,10 @@ mobile/ios/scripts/check-swift.sh test
 mobile/native/ios/build.sh ios
 xcodegen generate --spec mobile/ios/VoiceStudio/project.yml
 xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
-  -scheme VoiceStudio -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -scheme VoiceStudioRed -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
   CODE_SIGNING_ALLOWED=NO build
 xcodebuild -project mobile/ios/VoiceStudio/VoiceStudio.xcodeproj \
-  -scheme VoiceStudio -destination 'platform=iOS Simulator,name=iPhone 16' test
+  -scheme VoiceStudioRed -destination 'platform=iOS Simulator,name=iPhone 16' test
 ```
 
 Choose an installed simulator name. The native build verifies pinned artifacts, builds missing simulator slices and exposes the frameworks expected by `project.yml`; see `mobile/native/ios/README.md` for integrity details and transitive checksum limits. No native libraries or model binaries are committed.
@@ -141,7 +141,7 @@ Desktop-only workspaces are not advertised as available mobile features.
 
 The app supports iOS 17 and later, using system navigation and tab-bar materials, semantic system
 text styles, native capsule buttons, grouped Settings/Models forms and platform
-sheet geometry. The Home wordmark and bundled Electron artwork retain VoiceStudio's
+sheet geometry. The Home wordmark and bundled Electron artwork retain VoiceStudioRed's
 identity and generated palette choices. Content scrolls behind native chrome;
 All five tabs use compact leading navigation titles, with Home aligned opposite
 Projects, and a smaller, Dynamic Type-aware Home wordmark.
@@ -177,7 +177,7 @@ References: [Apple's Liquid Glass adoption guide](https://developer.apple.com/do
 
 ## Home and Dub
 
-Home leads with the "VoiceStudio.sh Open Source" title and Electron's tapered cluster of
+Home leads with the "VoiceStudioRed.sh Open Source" title and Electron's tapered cluster of
 GitHub contributor avatars (more than 10 commits, ending with "All"). The avatars are
 bundled in `Resources/Contributors.xcassets`, mirror
 `electron/src/renderer/src/features/home/home-contributors-data.ts` (guarded by

@@ -104,7 +104,7 @@ def test_archive_check_matches_automatic_signing():
     assert verify["env"]["TEAM_ID"] == "${{ secrets.APPLE_TEAM_ID }}"
 
 
-IOS = ROOT / "mobile" / "ios" / "VoiceStudio"
+IOS = ROOT / "mobile" / "ios" / "VoiceStudioRed"
 
 
 def test_app_store_validation_requirements():
@@ -121,7 +121,7 @@ def test_app_store_validation_requirements():
         "UIInterfaceOrientationLandscapeRight",
     }
     project = yaml.safe_load((IOS / "project.yml").read_text(encoding="utf-8"))
-    assert project["targets"]["VoiceStudio"]["settings"]["base"]["ASSETCATALOG_COMPILER_APPICON_NAME"] == "AppIcon"
+    assert project["targets"]["VoiceStudioRed"]["settings"]["base"]["ASSETCATALOG_COMPILER_APPICON_NAME"] == "AppIcon"
 
 
 def test_app_icon_is_an_opaque_1024_png():
@@ -188,7 +188,7 @@ def test_upload_checks_every_embedded_framework_version():
 
 def test_content_reports_go_to_production_unless_overridden(tmp_path):
     dotenv = tmp_path / ".env"
-    assert prepare_resources.content_reports_url({}, dotenv) == "https://appapi.voicestudio.sh"
+    assert prepare_resources.content_reports_url({}, dotenv) == "https://reports.disabled.invalid"  # VoiceStudioRed: no upstream API
     dotenv.write_text("# local\nexport VOICESTUDIO_CONTENT_REPORTS_URL='https://dev-appapi.voicestudio.sh/'\n", encoding="utf-8")
     assert prepare_resources.content_reports_url({}, dotenv) == "https://dev-appapi.voicestudio.sh"
     env = {"VOICESTUDIO_CONTENT_REPORTS_URL": "https://staging.example:8443"}

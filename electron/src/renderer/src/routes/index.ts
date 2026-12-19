@@ -52,7 +52,6 @@ const SettingsPage = lazyRouteComponent(
   () => import('@/features/settings/settings-page'),
   'SettingsPage',
 );
-const ProPage = lazyRouteComponent(() => import('@/features/pro/pro-page'), 'ProPage');
 
 export const rootRoute = createRootRoute({ component: AppShell });
 
@@ -246,18 +245,7 @@ export const storageRoute = createRoute({
 export const supportRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/settings/support',
-  validateSearch: (search: Record<string, unknown>): { compare?: boolean } => ({
-    compare: search.compare === true || search.compare === 'true' ? true : undefined,
-  }),
-  beforeLoad: ({ search }) => {
-    if (search.compare) throw redirect({ to: '/pro' });
-  },
   component: SettingsPage,
-});
-export const proRoute = createRoute({
-  getParentRoute: () => rootRoute,
-  path: '/pro',
-  component: ProPage,
 });
 export const updatesRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -279,7 +267,6 @@ export const routeTree = rootRoute.addChildren([
   openApiRoute,
   updatesRoute,
   supportRoute,
-  proRoute,
   storageRoute,
   privacyRoute,
   accountRoute,

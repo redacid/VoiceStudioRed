@@ -6,13 +6,18 @@ import tomllib
 
 
 ROOT = Path(__file__).resolve().parents[1]
-_POSTHOG_TOKEN = re.search(
-    r"phc_[A-Za-z0-9]{20,}",
-    (ROOT / "backend/core/analytics.py").read_text(encoding="utf-8"),
-)
-assert _POSTHOG_TOKEN is not None
+# Fork (see FORK.md): analytics removed, so the former publishable PostHog token
+# lives in no tracked source file any more. It stays allowlisted only because the
+# weekly full-history scan still reads it; pin it by hash, not by literal.
+_FORMER_POSTHOG_TOKEN_SHA256 = "20b808bcff907f1afac896c5b835a04415a4b914c4314477314397f0f3f6fc38"
+_POSTHOG_ALLOW = [
+    r for r in tomllib.loads((ROOT / ".gitleaks.toml").read_text(encoding="utf-8"))["allowlist"]["regexes"]
+    if r.startswith("^phc_")
+]
+assert len(_POSTHOG_ALLOW) == 1
+assert hashlib.sha256(_POSTHOG_ALLOW[0][1:-1].encode()).hexdigest() == _FORMER_POSTHOG_TOKEN_SHA256
 EXPECTED_EXACT_REGEXES = {
-    f"^{_POSTHOG_TOKEN.group(0)}$",
+    _POSTHOG_ALLOW[0],
     "^528e871c2a26c4f0f7773b9754e2e1acae20899d$",
     "^hf_abcdefghijklmnopqrstuvwxyz01234567890abcd$",
     "^hf_abcdefghijklmnopqrstuvwxyz0123456789ABCDEF$",

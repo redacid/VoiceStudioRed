@@ -209,7 +209,7 @@ test("an Electron-managed runtime backend is recognised as ours", () => {
   const custom = "/mnt/fast/VoiceStudio/project/.venv/bin/python";
   assert.equal(belongsToCheckout("", "", custom, false, root), true);
   const sep = String.fromCharCode(92);
-  const win = ["C:", "Users", "x", "AppData", "Roaming", "VoiceStudio", "runtime", "project", ".venv", "Scripts", "python.exe"].join(sep);
+  const win = ["C:", "Users", "x", "AppData", "Roaming", "VoiceStudioRed", "runtime", "project", ".venv", "Scripts", "python.exe"].join(sep);
   assert.equal(belongsToCheckout("", "", win, true, ["C:", "repo"].join(sep)), true);
   // Another project's venv in a folder that merely mentions the name is not ours.
   assert.equal(belongsToCheckout("", "", "/srv/voicestudio-clone/.venv/bin/python", false, root), false);

@@ -100,7 +100,7 @@ fn exact_managed_layout(path: &Path, home: Option<&Path>) -> bool {
     const APP_NAMES: [&str; 4] = [
         "OmniVoice",
         ".omnivoice",
-        "VoiceStudio",
+        "VoiceStudioRed",
         "com.debpalash.omnivoice-studio",
     ];
     const CHILDREN: [&str; 9] = [
@@ -318,7 +318,7 @@ mod tests {
     #[test]
     fn validation_rejects_lookalike_ancestors_and_model_markers_for_app_targets() {
         let root = std::env::temp_dir().join(format!("native-validation-{}", std::process::id()));
-        let lookalike = root.join("VoiceStudio").join("personal").join("documents");
+        let lookalike = root.join("VoiceStudioRed").join("personal").join("documents");
         let cache = root.join("external-cache");
         fs::create_dir_all(&lookalike).unwrap();
         fs::create_dir_all(cache.join("models--owner--model")).unwrap();
@@ -343,8 +343,8 @@ mod tests {
     #[test]
     fn bare_app_named_directory_needs_an_app_parent_or_a_signature() {
         let root = std::env::temp_dir().join(format!("native-app-parent-{}", std::process::id()));
-        let personal = root.join("Documents").join("VoiceStudio");
-        let installed = root.join(".config").join("VoiceStudio");
+        let personal = root.join("Documents").join("VoiceStudioRed");
+        let installed = root.join(".config").join("VoiceStudioRed");
         let shared = root.join(".local").join("share").join("OmniVoice");
         let stray_share = root.join("share").join("OmniVoice");
         for dir in [&personal, &installed, &shared, &stray_share] {

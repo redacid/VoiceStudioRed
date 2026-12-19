@@ -6,7 +6,7 @@
 
 Run after changing the mark: uv run scripts/render_brand_icons.py
 resvg rasterizes the SVG on any OS; the macOS ICNS needs iconutil, so it is
-rebuilt only on macOS.
+rebuilt with Pillow elsewhere.
 """
 import io
 import pathlib
@@ -77,7 +77,9 @@ def main():
         with tempfile.TemporaryDirectory() as tmp:
             icns(mac, pathlib.Path(tmp), ICONS / "icon.icns")
     else:
-        print("Skipped icon.icns: rebuild it on macOS (iconutil)")
+        # Pillow writes ICNS on any OS (ic07–ic10 PNG chunks); iconutil stays
+        # preferred on macOS because it also emits the legacy small sizes.
+        scaled(mac, 1024).save(ICONS / "icon.icns", format="ICNS")
 
 
 if __name__ == "__main__":

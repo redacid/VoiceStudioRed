@@ -22,7 +22,7 @@ plugs:
     allow-sandbox: false
 name: voicestudio
 version: 0.5.7
-title: VoiceStudio
+title: VoiceStudioRed
 summary: ${metadata.listing.shortDescription}
 description: ${metadata.listing.description}
 apps:
@@ -121,7 +121,7 @@ for (const nested of [true, false]) test(
     const workDir = mkdtempSync(resolve(tmpdir(), 'voicestudio-snap-repair-test-'));
     const source = resolve(workDir, 'source');
     const template = resolve(workDir, 'template');
-    const artifact = resolve(workDir, 'VoiceStudio.snap');
+    const artifact = resolve(workDir, 'VoiceStudioRed.snap');
     const repaired = resolve(workDir, 'repaired');
     try {
       mkdirSync(source);

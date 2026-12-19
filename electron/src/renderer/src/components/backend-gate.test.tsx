@@ -15,7 +15,7 @@ const { backendStatus, platform, bridgeStub } = vi.hoisted(() => ({
     remote: false,
     elapsedMs: 0,
     logTail: [],
-    runtimePath: 'C:\\VoiceStudio\\runtime',
+    runtimePath: 'C:\\VoiceStudioRed\\runtime',
     runtimeInterrupted: true,
     runtimeRegion: 'auto',
   } as BackendStatus,
@@ -307,11 +307,11 @@ it('explains unsupported Windows proxy bypass rules before retrying setup', () =
   );
   expect(screen.getByText(i18n.t('backend.proxy_bypass_help'))).toBeVisible();
   expect(i18n.t('backend.proxy_bypass_help')).toMatch(
-    /quit VoiceStudio.*launch VoiceStudio from that terminal/,
+    /quit VoiceStudioRed.*launch VoiceStudioRed from that terminal/,
   );
 });
 
-const RELEASES_URL = 'https://github.com/debpalash/VoiceStudio/releases/latest';
+const RELEASES_URL = 'https://github.com/redacid/VoiceStudioRed/releases/latest';
 it('sends Apple Silicon users on the Intel build to the arm64 download (#2598)', () => {
   backendStatus.setupIssue = 'wrong_architecture';
   render(
@@ -422,7 +422,7 @@ it('shows the effective install path with free space before setup starts', () =>
   backendStatus.runtimeFreeGib = 120;
   renderGate('setup_required');
 
-  expect(screen.getByText('C:\\VoiceStudio\\runtime')).toBeInTheDocument();
+  expect(screen.getByText('C:\\VoiceStudioRed\\runtime')).toBeInTheDocument();
   expect(screen.getByTestId('setup-free-space')).toHaveTextContent(
     i18n.t('firstrun.free_space', { free: 120, needed: 9 }),
   );
@@ -453,7 +453,7 @@ it('offers Choose another folder for a missing Python environment', async () => 
   const chooseRuntimeLocation = vi.fn().mockResolvedValue({ path: 'D:\\vs' });
   const restart = vi.fn().mockResolvedValue(undefined);
   bridgeStub.current = { backend: { chooseRuntimeLocation, restart } };
-  backendStatus.message = 'The Python environment in C:\\VoiceStudio is missing or incomplete.';
+  backendStatus.message = 'The Python environment in C:\\VoiceStudioRed is missing or incomplete.';
 
   renderGate('failed');
 
@@ -470,7 +470,7 @@ it('gives a source checkout Retry, not a folder picker it cannot use (#3480)', (
   delete backendStatus.runtimePath;
   try {
     backendStatus.message =
-      "The Python environment in C:\\Users\\me\\VoiceStudio is incomplete: ModuleNotFoundError: No module named 'fastapi'.";
+      "The Python environment in C:\\Users\\me\\VoiceStudioRed is incomplete: ModuleNotFoundError: No module named 'fastapi'.";
 
     renderGate('failed');
 

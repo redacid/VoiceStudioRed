@@ -37,7 +37,7 @@ try {
   await page.waitForFunction(() => Boolean(window.voicestudio?.repair));
   const state = await page.evaluate(() => window.voicestudio.repair.getState());
   assert.equal(state.workspaceAvailable, true);
-  assert.ok(state.workspacePath?.endsWith('VoiceStudio'));
+  assert.ok(state.workspacePath?.endsWith('VoiceStudioRed'));
 
   const agents = await page.evaluate(() => window.voicestudio.repair.list());
   assert.deepEqual(
@@ -49,7 +49,7 @@ try {
   await page.evaluate(() => {
     window.location.hash = '/settings/updates';
   });
-  const launcher = page.getByRole('button', { name: 'Ask VoiceStudio Agent' });
+  const launcher = page.getByRole('button', { name: 'Ask VoiceStudioRed Agent' });
   const launcherBounds = await launcher.boundingBox();
   const viewport = await page.evaluate(() => ({
     width: window.innerWidth,
@@ -60,7 +60,7 @@ try {
   assert.ok(viewport.width - launcherBounds.x - launcherBounds.width >= 12);
   assert.ok(viewport.width - launcherBounds.x - launcherBounds.width <= 20);
   await launcher.click();
-  await page.getByRole('region', { name: 'Ask VoiceStudio Agent' }).waitFor();
+  await page.getByRole('region', { name: 'Ask VoiceStudioRed Agent' }).waitFor();
   for (const agent of agents) {
     const choice = page.getByRole('button', { name: agent.label, exact: true });
     await choice.waitFor();

@@ -1,6 +1,6 @@
 # Remote GPU backend
 
-Run the VoiceStudio backend on one machine (a GPU box, a home server) and drive
+Run the VoiceStudioRed backend on one machine (a GPU box, a home server) and drive
 it from the desktop app or a browser on another — over your tailnet, with the
 inference staying on the powerful machine.
 
@@ -21,7 +21,7 @@ loopback-only exactly as before.
 ```
 ┌──────────────┐     tailnet (WireGuard)      ┌─────────────────────┐
 │ laptop        │  ws/https to MagicDNS URL   │ gpu-box              │
-│ VoiceStudio UI  │ ──────────────────────────▶ │ VoiceStudio backend    │
+│ VoiceStudioRed UI  │ ──────────────────────────▶ │ VoiceStudioRed backend    │
 │ (thin client) │  short-lived session/ticket │ OMNIVOICE_API_KEY set │
 └──────────────┘                              └─────────────────────┘
 ```
@@ -134,7 +134,7 @@ you enter your RunPod API key, and only when you act there.
 
 1. Build and push the GPU image to a registry RunPod can pull from
    (`make docker-app-gpu && make docker-push-app`, see [Docker](install/docker.md)),
-   giving `redacid/voicestudio:<version>-gpu`.
+   giving `redacid/voicestudiored:<version>-gpu`.
 2. Create an API key with **All** permissions on runpod.io (Settings > API Keys)
    and paste it under **RunPod API key**. It is stored encrypted with the OS
    keychain; without a usable keychain it is kept only until the app quits.
@@ -192,7 +192,7 @@ other backend, and use **Import voice** at the top of **Saved voices**.
   the access control for those too (the short share PIN is consumption-only and
   does not gate admin) — see the credential rule below.
 - **Trust a LAN or reverse proxy with `OMNIVOICE_TRUSTED_NETWORKS`.** If you run
-  VoiceStudio behind a reverse proxy (nginx, Caddy, NPM) or only expose it on a
+  VoiceStudioRed behind a reverse proxy (nginx, Caddy, NPM) or only expose it on a
   trusted LAN/Tailnet, set `OMNIVOICE_TRUSTED_NETWORKS` to a comma-separated list
   of CIDRs (e.g. `192.168.1.0/24,10.0.0.0/8`); clients from those networks are
   then treated as trusted by the **consumption** gates (share PIN, API key,

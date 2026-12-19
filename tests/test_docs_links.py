@@ -1,6 +1,6 @@
 """Relative links in the Markdown docs must point at a file and heading that exist.
 
-Renames (OmniVoice -> VoiceStudio, moved guides, reworded headings) silently
+Renames (OmniVoice -> VoiceStudioRed, moved guides, reworded headings) silently
 break in-repo links; this keeps every relative link and anchor resolvable.
 """
 import re
@@ -46,7 +46,7 @@ def _anchors(path: Path) -> frozenset[str]:
 
 
 def test_slug_matches_github():
-    assert _slug("7. Fact-check: the pyvideotrans ↔ VoiceStudio integration") == (
+    assert _slug("7. Fact-check: the pyvideotrans ↔ VoiceStudioRed integration") == (
         "7-fact-check-the-pyvideotrans--voicestudio-integration"
     )
     assert _slug("License & responsible use") == "license--responsible-use"

@@ -895,7 +895,7 @@
      },
      "model": {
       "default": "whisper-1",
-      "description": "ASR model. OpenAI ids ('whisper-1', 'gpt-4o-transcribe', 'gpt-4o-mini-transcribe') are served by the active engine; a VoiceStudio ASR engine id must name the active engine (400 otherwise).",
+      "description": "ASR model. OpenAI ids ('whisper-1', 'gpt-4o-transcribe', 'gpt-4o-mini-transcribe') are served by the active engine; a VoiceStudioRed ASR engine id must name the active engine (400 otherwise).",
       "title": "Model",
       "type": "string"
      },
@@ -987,7 +987,7 @@
      },
      "model": {
       "default": "whisper-1",
-      "description": "ASR model. OpenAI ids ('whisper-1', 'gpt-4o-transcribe', 'gpt-4o-mini-transcribe') are served by the active engine; a VoiceStudio ASR engine id must name the active engine (400 otherwise).",
+      "description": "ASR model. OpenAI ids ('whisper-1', 'gpt-4o-transcribe', 'gpt-4o-mini-transcribe') are served by the active engine; a VoiceStudioRed ASR engine id must name the active engine (400 otherwise).",
       "title": "Model",
       "type": "string"
      },
@@ -4025,7 +4025,7 @@
       "type": "string"
      },
      "service": {
-      "default": "VoiceStudio",
+      "default": "VoiceStudioRed",
       "title": "Service",
       "type": "string"
      },
@@ -4133,7 +4133,7 @@
      },
      "denoise": {
       "default": true,
-      "description": "Set false to skip the denoise step on engines that offer one. Outside the OpenAI spec; VoiceStudio only.",
+      "description": "Set false to skip the denoise step on engines that offer one. Outside the OpenAI spec; VoiceStudioRed only.",
       "title": "Denoise",
       "type": "boolean"
      },
@@ -4159,7 +4159,7 @@
         "type": "null"
        }
       ],
-      "description": "Aim for this many seconds of audio (seconds, must be positive). Outside the OpenAI spec; used by VoiceStudio engines that can honour it.",
+      "description": "Aim for this many seconds of audio (seconds, must be positive). Outside the OpenAI spec; used by VoiceStudioRed engines that can honour it.",
       "title": "Duration"
      },
      "guidance_scale": {
@@ -4173,7 +4173,7 @@
         "type": "null"
        }
       ],
-      "description": "VoiceStudio extension: classifier-free guidance scale (app default 2.0).",
+      "description": "VoiceStudioRed extension: classifier-free guidance scale (app default 2.0).",
       "title": "Guidance Scale"
      },
      "input": {
@@ -4204,7 +4204,7 @@
         "type": "null"
        }
       ],
-      "description": "OpenAI's voice-style instructions, forwarded as the engine's style instruction (OmniVoice keeps only its voice-design tags). VoiceStudio's `instruct` wins when both are sent.",
+      "description": "OpenAI's voice-style instructions, forwarded as the engine's style instruction (OmniVoice keeps only its voice-design tags). VoiceStudioRed's `instruct` wins when both are sent.",
       "title": "Instructions"
      },
      "language": {
@@ -4221,7 +4221,7 @@
      },
      "model": {
       "default": "omnivoice",
-      "description": "TTS model to use. Maps to VoiceStudio engine IDs: 'omnivoice', 'voxcpm2', 'cosyvoice', 'mlx-audio', 'kittentts', 'moss-tts-nano'. OpenAI model ids ('tts-1', 'tts-1-hd', 'gpt-4o-mini-tts', dated snapshots) are aliases for the active engine.",
+      "description": "TTS model to use. Maps to VoiceStudioRed engine IDs: 'omnivoice', 'voxcpm2', 'cosyvoice', 'mlx-audio', 'kittentts', 'moss-tts-nano'. OpenAI model ids ('tts-1', 'tts-1-hd', 'gpt-4o-mini-tts', dated snapshots) are aliases for the active engine.",
       "title": "Model",
       "type": "string"
      },
@@ -4236,12 +4236,12 @@
         "type": "null"
        }
       ],
-      "description": "VoiceStudio extension: iterative unmasking steps (app default 16; 32 = the model's documented quality preset).",
+      "description": "VoiceStudioRed extension: iterative unmasking steps (app default 16; 32 = the model's documented quality preset).",
       "title": "Num Step"
      },
      "preprocess_prompt": {
       "default": true,
-      "description": "Set false to use the reference clip untouched instead of preprocessing it, where the engine supports that. Outside the OpenAI spec; VoiceStudio only.",
+      "description": "Set false to use the reference clip untouched instead of preprocessing it, where the engine supports that. Outside the OpenAI spec; VoiceStudioRed only.",
       "title": "Preprocess Prompt",
       "type": "boolean"
      },
@@ -4268,7 +4268,7 @@
         "type": "null"
        }
       ],
-      "description": "Fixes the random seed so the same request can be reproduced. Outside the OpenAI spec; VoiceStudio only.",
+      "description": "Fixes the random seed so the same request can be reproduced. Outside the OpenAI spec; VoiceStudioRed only.",
       "title": "Seed"
      },
      "speed": {
@@ -4306,7 +4306,7 @@
        }
       ],
       "default": "default",
-      "description": "Voice to use. For VoiceStudio: pass a voice profile ID, a voice profile name (case-insensitive; an ID wins, and a name shared by several profiles is a 409 listing their IDs), 'default', or a KittenTTS preset name (also accepted as OpenAI's {\"id\": ...} object). OpenAI voice names (alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse, marin, cedar) are accepted and mapped to the engine default.",
+      "description": "Voice to use. For VoiceStudioRed: pass a voice profile ID, a voice profile name (case-insensitive; an ID wins, and a name shared by several profiles is a 409 listing their IDs), 'default', or a KittenTTS preset name (also accepted as OpenAI's {\"id\": ...} object). OpenAI voice names (alloy, ash, ballad, coral, echo, fable, nova, onyx, sage, shimmer, verse, marin, cedar) are accepted and mapped to the engine default.",
       "title": "Voice"
      }
     },
@@ -6126,7 +6126,7 @@
   }
  },
  "info": {
-  "title": "VoiceStudio API",
+  "title": "VoiceStudioRed API",
   "version": "0.0.0"
  },
  "openapi": "3.1.0",
@@ -13328,7 +13328,7 @@
   },
   "/engines/sonitranslate/dub": {
    "post": {
-    "description": "Run full dubbing pipeline via SoniTranslate.\n\nTranscribes, translates, generates TTS, and mixes audio.\nReturns the path to the dubbed output video.\n\nKNOWN PROVENANCE GAP (#1169, documented \u2014 not silently ignored): the\ndubbed audio is synthesized and muxed entirely inside the external\nSoniTranslate sidecar (its own venv + gradio pipeline, Edge-TTS voices),\nwhich hands back a finished video file. VoiceStudio's tensor-stage\nmark_synthetic chokepoint never sees that audio; marking it would require\na demux \u2192 embed \u2192 re-mux post-pass on the sidecar's output, which is a\nlossy re-encode of a pipeline we don't control. This opt-in engine\n(explicit install + start) is therefore NOT covered by the invisible\nAudioSeal provenance mark that every built-in synthesis path carries.",
+    "description": "Run full dubbing pipeline via SoniTranslate.\n\nTranscribes, translates, generates TTS, and mixes audio.\nReturns the path to the dubbed output video.\n\nKNOWN PROVENANCE GAP (#1169, documented \u2014 not silently ignored): the\ndubbed audio is synthesized and muxed entirely inside the external\nSoniTranslate sidecar (its own venv + gradio pipeline, Edge-TTS voices),\nwhich hands back a finished video file. VoiceStudioRed's tensor-stage\nmark_synthetic chokepoint never sees that audio; marking it would require\na demux \u2192 embed \u2192 re-mux post-pass on the sidecar's output, which is a\nlossy re-encode of a pipeline we don't control. This opt-in engine\n(explicit install + start) is therefore NOT covered by the invisible\nAudioSeal provenance mark that every built-in synthesis path carries.",
     "operationId": "sonitranslate_dub_engines_sonitranslate_dub_post",
     "requestBody": {
      "content": {
@@ -15486,7 +15486,7 @@
   },
   "/marketplace/publish/{profile_id}": {
    "post": {
-    "description": "Publish a voice profile to the local marketplace directory.\n\nThis saves a .omnivoice bundle to the marketplace folder so other\nVoiceStudio instances on the same machine (or shared network drive)\ncan discover and import it.",
+    "description": "Publish a voice profile to the local marketplace directory.\n\nThis saves a .omnivoice bundle to the marketplace folder so other\nVoiceStudioRed instances on the same machine (or shared network drive)\ncan discover and import it.",
     "operationId": "publish_to_marketplace_marketplace_publish__profile_id__post",
     "parameters": [
      {
@@ -18039,7 +18039,7 @@
   },
   "/stories/encode": {
    "post": {
-    "description": "Transcode an uploaded WAV to MP3/M4B/OGG and return the encoded bytes.\n\nProvenance note (#1169): this endpoint is a pure TRANSCODER, not a\nsynthesis producer \u2014 it never calls a TTS engine, so it must not call\nmark_synthetic (the upload may be arbitrary user audio, and marking human\nspeech as synthetic would be wrong). Audio the Stories Editor stitched\nfrom VoiceStudio generations is already marked at its producing route, and\nthe AudioSeal mark survives the lossy encode here.",
+    "description": "Transcode an uploaded WAV to MP3/M4B/OGG and return the encoded bytes.\n\nProvenance note (#1169): this endpoint is a pure TRANSCODER, not a\nsynthesis producer \u2014 it never calls a TTS engine, so it must not call\nmark_synthetic (the upload may be arbitrary user audio, and marking human\nspeech as synthetic would be wrong). Audio the Stories Editor stitched\nfrom VoiceStudioRed generations is already marked at its producing route, and\nthe AudioSeal mark survives the lossy encode here.",
     "operationId": "stories_encode_stories_encode_post",
     "requestBody": {
      "content": {
@@ -19243,7 +19243,7 @@
   },
   "/v1/audio/voices": {
    "get": {
-    "description": "List available voices. VoiceStudio extension to the OpenAI API.",
+    "description": "List available voices. VoiceStudioRed extension to the OpenAI API.",
     "operationId": "list_voices_v1_audio_voices_get",
     "responses": {
      "200": {
@@ -19324,7 +19324,7 @@
   },
   "/watermark/detect": {
    "post": {
-    "description": "Upload an audio file and check whether it contains a VoiceStudio watermark.\n\nReturns confidence score, decoded message, and source attribution.",
+    "description": "Upload an audio file and check whether it contains a VoiceStudioRed watermark.\n\nReturns confidence score, decoded message, and source attribution.",
     "operationId": "detect_audio_watermark_watermark_detect_post",
     "requestBody": {
      "content": {

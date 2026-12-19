@@ -42,9 +42,9 @@ try {
         sourceLanguage: 'English',
         targetLanguage: 'Spanish',
         dialect: 'es-MX',
-        glossary: [{ source: 'VoiceStudio', target: 'VoiceStudio' }],
+        glossary: [{ source: 'VoiceStudioRed', target: 'VoiceStudioRed' }],
         segments: [
-          { id: 'intro', sourceText: 'Welcome to VoiceStudio.', start: 0, end: 1.5 },
+          { id: 'intro', sourceText: 'Welcome to VoiceStudioRed.', start: 0, end: 1.5 },
           { id: 'next', sourceText: 'Your project is ready.', start: 1.5, end: 3.5 },
         ],
       }),

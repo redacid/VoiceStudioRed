@@ -130,6 +130,7 @@ const APP_NAMES = new Set([
   'omnivoice',
   '.omnivoice',
   'voicestudio',
+  'voicestudiored', // the profile under the VoiceStudioRed product name
   'com.debpalash.omnivoice-studio',
 ]);
 const MANAGED_CHILDREN = new Set([

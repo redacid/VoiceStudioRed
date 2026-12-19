@@ -1,4 +1,4 @@
-export const REPO_URL = 'https://github.com/debpalash/VoiceStudio';
+export const REPO_URL = 'https://github.com/redacid/VoiceStudioRed';
 export const ISSUES_URL = `${REPO_URL}/issues`;
 export const DISCORD_URL = 'https://discord.gg/bzQavDfVV9';
 // GitHub Security Advisories = the private "report a vulnerability" flow that
@@ -10,5 +10,5 @@ export const X_URL = 'https://x.com/idebpalash';
 
 export const LICENSE_EMAIL = 'hi@voicestudio.sh';
 export const LICENSE_MAILTO =
-  'mailto:hi@voicestudio.sh?subject=VoiceStudio Commercial License Inquiry' +
-  '&body=Hi Palash,%0A%0AI%27d like to talk about a commercial license for VoiceStudio.%0A%0AOrganization:%0ATeam size:%0AUse case:%0A';
+  'mailto:hi@voicestudio.sh?subject=VoiceStudioRed Commercial License Inquiry' +
+  '&body=Hi Palash,%0A%0AI%27d like to talk about a commercial license for VoiceStudioRed.%0A%0AOrganization:%0ATeam size:%0AUse case:%0A';

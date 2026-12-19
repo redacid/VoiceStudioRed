@@ -42,7 +42,7 @@ export function electronExecutable() {
 }
 
 /** Latin non-ASCII plus a space, so path-encoding bugs in user-data handling surface per OS. */
-export const makeProfile = () => mkdtempSync(join(tmpdir(), 'VoiceStudio Tëst '));
+export const makeProfile = () => mkdtempSync(join(tmpdir(), 'VoiceStudioRed Tëst '));
 
 /** A loopback port with nothing listening on it. */
 export const freePort = () =>

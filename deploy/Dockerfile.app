@@ -1,12 +1,12 @@
 # ──────────────────────────────────────────────────────────────
-#  VoiceStudio — app image for the current version
+#  VoiceStudioRed — app image for the current version
 #
 #  Built on top of a base image from deploy/Dockerfile.base:
 #    make docker-build-app FLAVOR=cpu|cuda
 #  Adds the browser UI, backend and omnivoice sources; dependencies come from
 #  the base, so this rebuilds in minutes.
 # ──────────────────────────────────────────────────────────────
-ARG BASE_IMAGE=redacid/voicestudio:base-cpu
+ARG BASE_IMAGE=redacid/voicestudiored:base-cpu
 
 # Keep in lockstep with package.json packageManager (tests/test_bun_toolchain_pins.py).
 FROM oven/bun:1.4.2-alpine AS frontend-builder
@@ -34,6 +34,8 @@ RUN uv pip install --python "$(command -v python3)" --no-cache --no-deps .
 COPY backend/ ./backend/
 COPY config/ ./config/
 COPY alembic.ini ./
+# AGPL-3.0 §4/§6: ship the licence, notices and where the source lives (FORK.md).
+COPY LICENSE LICENSE-NOTICE.md FORK.md ./
 COPY --from=frontend-builder /app/frontend/dist ./frontend/dist
 
 EXPOSE 3900

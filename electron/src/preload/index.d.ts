@@ -436,7 +436,7 @@ export interface RunPodPublicState {
 }
 
 export interface VoiceStudioBridge {
-  /** VoiceStudio Cloud account; never carries a token. */
+  /** VoiceStudioRed Cloud account; never carries a token. */
   account: {
     get(): Promise<AccountPublicState>;
     signIn(): Promise<void>;

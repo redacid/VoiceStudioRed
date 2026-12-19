@@ -48,7 +48,7 @@ try {
     )
     if ($install.ExitCode -ne 0) { throw "standard-user install exited $($install.ExitCode)" }
 
-    $root = "C:\Users\$user\AppData\Local\VoiceStudio (Current User)"
+    $root = "C:\Users\$user\AppData\Local\VoiceStudioRed (Current User)"
     if (-not (Test-Path "$root\omnivoice-studio.exe")) { throw "per-user shell missing at $root" }
     if (-not (Test-Path "$root\uv.exe")) { throw "per-user uv sidecar missing at $root" }
 

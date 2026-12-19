@@ -1,5 +1,5 @@
 /**
- * VoiceStudio Cloud endpoints (vssaas docs/specs/desktop-account-client.md). One block per
+ * VoiceStudioRed Cloud endpoints (vssaas docs/specs/desktop-account-client.md). One block per
  * environment. Sign-in is Zitadel on its own host (vssaas ADR 0093); the app discovers the
  * endpoints from `${issuer}/.well-known/openid-configuration`.
  */
@@ -20,21 +20,21 @@ const ENVIRONMENTS: Record<
   CloudEnvName,
   Omit<CloudEnvironment, 'name' | 'clientId' | 'signedInPage'> & { clientId: () => string }
 > = {
+  // VoiceStudioRed: upstream's VoiceStudioRed Cloud is not used. `.invalid` never
+  // resolves, and cloudAccountsAvailable() is always false, so nothing connects.
   prod: {
-    issuer: 'https://id.voicestudio.sh',
-    accountApi: 'https://appapi.voicestudio.sh/v1/account',
-    syncApi: 'https://appapi.voicestudio.sh/v1/sync',
-    dashboard: 'https://app.voicestudio.sh',
-    // Assigned by Zitadel when the production app is registered; injected at build time.
-    clientId: () => (typeof __CLOUD_CLIENT_ID__ === 'string' ? __CLOUD_CLIENT_ID__ : ''),
+    issuer: 'https://id.cloud-disabled.invalid',
+    accountApi: 'https://api.cloud-disabled.invalid/v1/account',
+    syncApi: 'https://api.cloud-disabled.invalid/v1/sync',
+    dashboard: 'https://app.cloud-disabled.invalid',
+    clientId: () => '',
   },
   dev: {
-    issuer: 'https://dev-id.voicestudio.sh',
-    accountApi: 'https://dev-appapi.voicestudio.sh/v1/account',
-    syncApi: 'https://dev-appapi.voicestudio.sh/v1/sync',
-    dashboard: 'https://dev-app.voicestudio.sh',
-    // The desktop (native, public) client registered on the dev Zitadel.
-    clientId: () => '396555644615786670',
+    issuer: 'https://id.cloud-disabled.invalid',
+    accountApi: 'https://api.cloud-disabled.invalid/v1/account',
+    syncApi: 'https://api.cloud-disabled.invalid/v1/sync',
+    dashboard: 'https://app.cloud-disabled.invalid',
+    clientId: () => '',
   },
   local: {
     issuer: 'http://localhost:8092',
@@ -87,12 +87,7 @@ export function dashboardLinks(env: CloudEnvironment): { profile: string; plan: 
  * client ID (VOICESTUDIO_CLOUD_CLIENT_ID) at build time, so releases ship it dark until the
  * vssaas production API launches.
  */
-export function cloudAccountsAvailable(packaged: boolean): boolean {
-  if (!packaged) return true;
-  return (
-    typeof __CLOUD_ACCOUNTS__ === 'boolean' &&
-    __CLOUD_ACCOUNTS__ &&
-    typeof __CLOUD_CLIENT_ID__ === 'string' &&
-    __CLOUD_CLIENT_ID__ !== ''
-  );
+export function cloudAccountsAvailable(_packaged: boolean): boolean {
+  // VoiceStudioRed: cloud accounts and settings sync are removed (FORK.md).
+  return false;
 }

@@ -1,4 +1,4 @@
-"""Local + CI pipeline for VoiceStudio.
+"""Local + CI pipeline for VoiceStudioRed.
 
 Mirrors the checks in .github/workflows/ci.yml so they run identically on a
 laptop and in CI. Every step is content-addressed: unchanged inputs are a cache

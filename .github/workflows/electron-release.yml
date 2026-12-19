@@ -241,7 +241,7 @@ jobs:
       - name: Verify macOS signing and notarization before publication
         if: inputs.publish == true && inputs.allow_unsigned != true && matrix.platform == 'darwin'
         run: |
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
+          APP=$(find electron/release -maxdepth 2 -name VoiceStudioRed.app -type d -print -quit)
           test -n "$APP"
           codesign --verify --deep --strict "$APP"
           spctl --assess --type execute --verbose=2 "$APP"
@@ -263,8 +263,8 @@ jobs:
         env:
           HAS_CREDENTIALS: ${{ secrets.ELECTRON_MACOS_CSC_LINK != '' }}
         run: |
-          APP=$(find electron/release -maxdepth 2 -name VoiceStudio.app -type d -print -quit)
-          test -n "$APP" || { echo "No VoiceStudio.app to verify"; exit 1; }
+          APP=$(find electron/release -maxdepth 2 -name VoiceStudioRed.app -type d -print -quit)
+          test -n "$APP" || { echo "No VoiceStudioRed.app to verify"; exit 1; }
           # An invalid bundle signature makes browser downloads open as "damaged".
           codesign --verify --deep --strict "$APP" || { echo "macOS bundle signature is invalid"; exit 1; }
           # stapler validate reaches Apple over the network; retry so a dropped
@@ -419,7 +419,7 @@ jobs:
           PRERELEASE=false
           if [ "$CHANNEL" = beta ]; then PRERELEASE=true; fi
           if ! gh release view "$TAG" >/dev/null 2>&1; then
-            gh release create "$TAG" --verify-tag --draft --prerelease="$PRERELEASE" --title "$TAG — VoiceStudio" --notes-file release-assets/RELEASE_NOTES.md
+            gh release create "$TAG" --verify-tag --draft --prerelease="$PRERELEASE" --title "$TAG — VoiceStudioRed" --notes-file release-assets/RELEASE_NOTES.md
           fi
           test "$(gh release view "$TAG" --json isDraft --jq .isDraft)" = true || { echo "Refusing to replace a published release"; exit 1; }
           gh release edit "$TAG" --prerelease="$PRERELEASE" --notes-file release-assets/RELEASE_NOTES.md

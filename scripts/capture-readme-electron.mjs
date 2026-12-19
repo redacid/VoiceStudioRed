@@ -15,7 +15,7 @@ const context = await browser.newContext({ viewport: { width: 1440, height: 960 
 await context.addInitScript(() => {
   localStorage.setItem('voicestudio.setup.complete.v1', '1');
   localStorage.setItem('voicestudio.theme.v2', JSON.stringify({mode:'dark',light:'signal',dark:'signal'}));
-  localStorage.setItem('voicestudio.clone.settings.v1', JSON.stringify({selectedProfileId:'demo0001',text:'Every voice has a story. Bring yours to life with VoiceStudio — created on your machine, in your own way.'}));
+  localStorage.setItem('voicestudio.clone.settings.v1', JSON.stringify({selectedProfileId:'demo0001',text:'Every voice has a story. Bring yours to life with VoiceStudioRed — created on your machine, in your own way.'}));
   localStorage.setItem('omnivoice.demoClonePrompted', '1');
   localStorage.setItem('voicestudio.appearance', JSON.stringify({font:'inter',scale:100,glass:true}));
 });

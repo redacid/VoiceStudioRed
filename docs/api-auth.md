@@ -1,9 +1,9 @@
 # Authenticating the local API
 
-For an application backend consuming a pinned, private VoiceStudio deployment,
+For an application backend consuming a pinned, private VoiceStudioRed deployment,
 start with the [production private API pattern](production-private-api.md).
 
-VoiceStudio's backend is **loopback-only and unauthenticated by default** — a
+VoiceStudioRed's backend is **loopback-only and unauthenticated by default** — a
 script running on the same machine as `http://localhost:3900` needs no key, no
 PIN, no header. Everything on this page only matters once you reach the backend
 from **another device** (a phone on your LAN, a laptop over Tailscale, a client
@@ -21,7 +21,7 @@ env var that exempts trusted callers:
 Loopback traffic (`127.0.0.1`, `::1`, `localhost`) is **never** gated — local
 tools keep working unchanged whichever gate is set.
 
-> VoiceStudio separates **consumption** (TTS, dictation, voices) from
+> VoiceStudioRed separates **consumption** (TTS, dictation, voices) from
 > **administration** (`/system/*`, `/api/settings/*` — RCE-class). The PIN and
 > trusted networks are *consumption* credentials; the **admin surface is only
 > ever reached from loopback or with the API key**. Host-path capabilities stay
@@ -371,7 +371,7 @@ TLS-terminating proxies must establish the effective scheme at the ASGI server
 boundary. Uvicorn's proxy-header handling trusts loopback by default, which
 covers Tailscale Serve; a custom proxy on another address must be listed with
 `--forwarded-allow-ips=<proxy-ip>` (and proxy headers must remain enabled).
-VoiceStudio deliberately does not trust a raw `X-Forwarded-Proto` header inside
+VoiceStudioRed deliberately does not trust a raw `X-Forwarded-Proto` header inside
 the application: once Uvicorn accepts a trusted proxy, the resolved ASGI scheme
 drives exact-Origin checks and the session cookie's `Secure` attribute.
 For a public path prefix such as `/studio`, either strip that prefix before
@@ -433,7 +433,7 @@ The packaged desktop app has no Settings field for this. Add the same line
 without `export` (`OMNIVOICE_ALLOWED_HOSTS=nas.lan`) to the user env file —
 `~/.config/omnivoice/env` on macOS and Linux,
 `%USERPROFILE%\.config\omnivoice\env` on Windows, or the file named by
-`OMNIVOICE_ENV_FILE` — and restart VoiceStudio. Docker takes it as
+`OMNIVOICE_ENV_FILE` — and restart VoiceStudioRed. Docker takes it as
 `-e OMNIVOICE_ALLOWED_HOSTS=...`.
 
 `OMNIVOICE_ALLOWED_HOSTS=*` turns the host check off; use it only behind a
@@ -456,5 +456,5 @@ call the API directly need their origin in `OMNIVOICE_ALLOWED_ORIGINS`.
   Tailscale, with the API key.
 - [docs/sharing.md](sharing.md) — the in-app LAN share + PIN flow.
 - [docs/agentic-voice.md](agentic-voice.md) — pointing OpenAI-compatible agent
-  frameworks at VoiceStudio.
+  frameworks at VoiceStudioRed.
 - [docs/mcp.md](mcp.md) — the MCP server for AI agents.

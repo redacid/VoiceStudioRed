@@ -152,13 +152,13 @@ jobs:
           $installer = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-${{ matrix.arch }}.exe)[0]
           $result = Start-Process -FilePath $installer.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Silent install failed: $($result.ExitCode)" }
-          $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudio')
-          if ($entry.Count -ne 1) { throw "Expected one VoiceStudio uninstall entry, found $($entry.Count)" }
+          $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudioRed')
+          if ($entry.Count -ne 1) { throw "Expected one VoiceStudioRed uninstall entry, found $($entry.Count)" }
           $metadata = Get-Content store/metadata.json | ConvertFrom-Json
           $version = (Get-Content package.json | ConvertFrom-Json).version
           if ($entry[0].Publisher -ne $metadata.identity.publisherLegalName) { throw "Unexpected uninstall publisher: $($entry[0].Publisher)" }
           if ($entry[0].DisplayVersion -ne $version) { throw "Unexpected installed version: $($entry[0].DisplayVersion)" }
-          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudio\VoiceStudio.exe'
+          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudioRed\VoiceStudioRed.exe'
           if (-not (Test-Path $executable)) { throw "Installed executable is missing: $executable" }
           $env:VOICESTUDIO_PACKAGED_EXE = $executable
           Push-Location electron
@@ -195,12 +195,12 @@ jobs:
           $storeInstaller = @(Get-ChildItem electron/release/VoiceStudio-MicrosoftStore-*-win-x64.exe)[0]
           $result = Start-Process -FilePath $storeInstaller.FullName -ArgumentList '/S' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Store upgrade failed: $($result.ExitCode)" }
-          $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudio')
-          if ($entry.Count -ne 1) { throw "Upgrade left $($entry.Count) VoiceStudio uninstall entries" }
+          $entry = @(Get-ItemProperty HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\* | Where-Object DisplayName -eq 'VoiceStudioRed')
+          if ($entry.Count -ne 1) { throw "Upgrade left $($entry.Count) VoiceStudioRed uninstall entries" }
           if ([version]$entry[0].DisplayVersion -ne $currentVersion) { throw "Upgrade retained version $($entry[0].DisplayVersion)" }
           $publisher = (Get-Content store/metadata.json | ConvertFrom-Json).identity.publisherLegalName
           if ($entry[0].Publisher -ne $publisher) { throw "Upgrade retained publisher $($entry[0].Publisher)" }
-          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudio\VoiceStudio.exe'
+          $executable = Join-Path $env:LOCALAPPDATA 'Programs\VoiceStudioRed\VoiceStudioRed.exe'
           $env:VOICESTUDIO_PACKAGED_EXE = $executable
           Push-Location electron
           node tests/packaged-smoke.mjs --setup

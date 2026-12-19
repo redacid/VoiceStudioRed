@@ -256,8 +256,8 @@ const platformIcons = {
   linux: 'build/icons/icon.png',
 };
 for (const [platform, icon] of Object.entries(platformIcons)) {
-  assert.equal(config[platform].icon, icon, `${platform} uses the shared VoiceStudio icon`);
-  assert(existsSync(resolve(root, icon)), `${platform} VoiceStudio icon exists`);
+  assert.equal(config[platform].icon, icon, `${platform} uses the shared VoiceStudioRed icon`);
+  assert(existsSync(resolve(root, icon)), `${platform} VoiceStudioRed icon exists`);
 }
 for (const icon of [
   'brand/icon.png',
@@ -291,7 +291,7 @@ if (artifactRequested) {
   if (process.platform === 'linux') {
     await verifyLinuxLibraries(resolve(artifactResources, 'native/voicestudio-desktop-bridge'));
   }
-  assert(existsSync(artifactExecutable), 'Packaged VoiceStudio executable');
+  assert(existsSync(artifactExecutable), 'Packaged VoiceStudioRed executable');
   assert(
     existsSync(
       resolve(

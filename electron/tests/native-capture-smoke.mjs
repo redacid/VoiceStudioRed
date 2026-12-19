@@ -45,7 +45,7 @@ try {
   });
   await main.evaluate(() =>
     window.voicestudio.capture.labels({
-      show: 'Show VoiceStudio',
+      show: 'Show VoiceStudioRed',
       start: 'Start dictation',
       stop: 'Stop recording',
       settings: 'Settings',

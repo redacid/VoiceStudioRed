@@ -20,7 +20,7 @@ val mobileDotenv = repository.resolve("mobile/.env").takeIf { it.isFile }?.readL
     .mapNotNull { Regex("""\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*""").matchEntire(it)?.destructured }
     .associate { (key, value) -> key to value.trim('"', '\'') }
 val contentReportsUrl = (providers.environmentVariable("VOICESTUDIO_CONTENT_REPORTS_URL").orNull?.takeIf { it.isNotBlank() }
-    ?: mobileDotenv["VOICESTUDIO_CONTENT_REPORTS_URL"]).orEmpty().trim().trimEnd('/').ifEmpty { "https://appapi.voicestudio.sh" }
+    ?: mobileDotenv["VOICESTUDIO_CONTENT_REPORTS_URL"]).orEmpty().trim().trimEnd('/').ifEmpty { "https://reports.disabled.invalid" } // VoiceStudioRed: upstream API not used
 require(Regex("""https://[A-Za-z0-9.-]+(?::\d+)?(?:/[A-Za-z0-9._~/-]*)?""").matches(contentReportsUrl)) {
     "VOICESTUDIO_CONTENT_REPORTS_URL must be an https URL, got $contentReportsUrl"
 }

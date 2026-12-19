@@ -1,6 +1,6 @@
 # Production private API service
 
-For a private application backend calling VoiceStudio, run the versioned Docker
+For a private application backend calling VoiceStudioRed, run the versioned Docker
 image as an internal service. Do not expose port 3900 directly to the public
 internet.
 
@@ -9,7 +9,7 @@ internet.
 ```yaml
 services:
   voicestudio:
-    image: ghcr.io/debpalash/voicestudio:0.5.6
+    image: ghcr.io/redacid/voicestudiored:0.5.6
     restart: unless-stopped
     environment:
       OMNIVOICE_API_KEY: ${OMNIVOICE_API_KEY:?set a long random key}
@@ -48,7 +48,7 @@ matching `:0.5.6-rocm` image and the device mapping documented in
 
 ## Network boundary
 
-Prefer a private container network with no published VoiceStudio port when the
+Prefer a private container network with no published VoiceStudioRed port when the
 calling backend runs in the same Compose or Kubernetes deployment. Otherwise,
 keep the published port on `127.0.0.1` when a reverse proxy runs on the same
 host. For cross-host access through Tailscale or another encrypted overlay,
@@ -63,18 +63,18 @@ If a reverse proxy is used:
 
 - forward the `Authorization` header;
 - disable response buffering for streaming generation;
-- set its read timeout above VoiceStudio's generation timeout;
+- set its read timeout above VoiceStudioRed's generation timeout;
 - discard client-supplied `Forwarded` and `X-Forwarded-*` headers, then set
   forwarding headers from the proxy's observed connection;
-- configure VoiceStudio/Uvicorn to trust forwarding headers only from that
+- configure VoiceStudioRed/Uvicorn to trust forwarding headers only from that
   proxy's exact address. Never make authorization decisions from an untrusted
   forwarded address: a same-host proxy otherwise lets a remote caller appear
   loopback-local and bypass the key gate;
 - set `OMNIVOICE_ALLOWED_ORIGINS` only when a browser on another origin must
-  call VoiceStudio directly.
+  call VoiceStudioRed directly.
 
 For example, if the proxy has the fixed container address `172.30.0.2`, add
-this to VoiceStudio's environment:
+this to VoiceStudioRed's environment:
 
 ```yaml
 FORWARDED_ALLOW_IPS: 172.30.0.2
@@ -89,7 +89,7 @@ both halves, keep proxy-header trust disabled; a spoofed forwarded loopback
 address can otherwise receive loopback privileges.
 
 InterviewAce's browser should normally call the InterviewAce backend, which
-then calls VoiceStudio. This keeps the VoiceStudio credential and API surface
+then calls VoiceStudioRed. This keeps the VoiceStudioRed credential and API surface
 out of the customer browser.
 
 ## Validate the integration
@@ -135,13 +135,13 @@ More SDK and authentication examples are in [API authentication](api-auth.md).
   diagnostic bundle before restarting.
 
 Rotate the root key as a coordinated deployment: drain requests, update the
-secret store, recreate VoiceStudio with the new key, update InterviewAce's
+secret store, recreate VoiceStudioRed with the new key, update InterviewAce's
 secret, validate an authenticated request through InterviewAce, then restore
 traffic. The service accepts one configured root key, so changing only one side
 temporarily produces `401 Unauthorized`.
 
 The API key also authorizes server-mode administration. If the calling
-application should have consumption access only, use a separate VoiceStudio
+application should have consumption access only, use a separate VoiceStudioRed
 instance or a route-aware reverse proxy with a default-deny allowlist limited
 to the required speech routes. L3/L4 network policy alone cannot distinguish
 generation from administration. The current API key is a root credential, not
@@ -151,7 +151,7 @@ trusted-network, admin-route, and CORS behavior is in
 
 ## Engine and model obligations
 
-Deploying VoiceStudio does not settle the licenses of optional engines or model
+Deploying VoiceStudioRed does not settle the licenses of optional engines or model
 weights. Record the exact engine, model revision, and accepted terms alongside
 the deployment, and review generated-output restrictions for that combination.
 See the [engine guides](engines/README.md) and the [model licence inventory](licensing/model-inventory.md) before enabling an engine.

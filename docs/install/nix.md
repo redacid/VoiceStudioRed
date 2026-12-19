@@ -1,6 +1,6 @@
-# VoiceStudio — Running and Developing with Nix / NixOS
+# VoiceStudioRed — Running and Developing with Nix / NixOS
 
-The repository includes a community-maintained Nix flake (`flake.nix`) with development shells and, on Linux, an FHS environment that provides the native libraries VoiceStudio needs. It is a way to build and run from source; it is not exercised by CI, and the release installers remain the supported install path.
+The repository includes a community-maintained Nix flake (`flake.nix`) with development shells and, on Linux, an FHS environment that provides the native libraries VoiceStudioRed needs. It is a way to build and run from source; it is not exercised by CI, and the release installers remain the supported install path.
 
 ## Prerequisites
 
@@ -14,8 +14,8 @@ On NixOS, dynamically loaded Python packages (such as the PyTorch and WhisperX w
 
 ```bash
 # Clone the repository
-git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+git clone https://github.com/redacid/VoiceStudioRed.git
+cd VoiceStudioRed
 
 # Enter the FHS development environment
 nix develop .#fhs
@@ -34,8 +34,8 @@ If you are developing on macOS or Linux with `nix-ld` configured:
 
 ```bash
 # Clone the repository
-git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+git clone https://github.com/redacid/VoiceStudioRed.git
+cd VoiceStudioRed
 
 # Enter the standard development shell
 nix develop

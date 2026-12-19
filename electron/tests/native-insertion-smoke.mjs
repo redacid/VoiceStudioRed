@@ -32,7 +32,7 @@ try {
   });
   await main.evaluate(() =>
     window.voicestudio.capture.labels({
-      show: 'Show VoiceStudio',
+      show: 'Show VoiceStudioRed',
       start: 'Start dictation',
       stop: 'Stop',
       settings: 'Settings',
@@ -61,7 +61,7 @@ try {
           ),
       ),
     );
-    await clipboard.writeText('VoiceStudio isolated clipboard verification');
+    await clipboard.writeText('VoiceStudioRed isolated clipboard verification');
   });
   await target.evaluate(({ BrowserWindow }) => {
     const win = BrowserWindow.getAllWindows()[0];
@@ -145,7 +145,7 @@ print(u.GetForegroundWindow())`,
     });
   const restored = await target.evaluate(async ({ clipboard }) => {
     for (let i = 0; i < 100; i++) {
-      if ((await clipboard.readText()) === 'VoiceStudio isolated clipboard verification')
+      if ((await clipboard.readText()) === 'VoiceStudioRed isolated clipboard verification')
         return true;
       await new Promise((resolve) => setTimeout(resolve, 30));
     }

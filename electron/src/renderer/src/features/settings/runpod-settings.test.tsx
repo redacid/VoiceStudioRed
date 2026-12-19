@@ -48,7 +48,7 @@ afterEach(() => {
 function state(over: Partial<RunPodPublicState> = {}): RunPodPublicState {
   return {
     settings: {
-      image: 'redacid/voicestudio:1.0.0-gpu',
+      image: 'redacid/voicestudiored:1.0.0-gpu',
       gpu: 'NVIDIA GeForce RTX 4090',
       cloud: 'SECURE',
       dataCenter: '',

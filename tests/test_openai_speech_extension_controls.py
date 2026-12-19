@@ -1,4 +1,4 @@
-"""/v1/audio/speech forwards the VoiceStudio extension controls to the engine."""
+"""/v1/audio/speech forwards the VoiceStudioRed extension controls to the engine."""
 from __future__ import annotations
 
 import importlib

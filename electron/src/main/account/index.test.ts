@@ -37,6 +37,12 @@ vi.mock('electron', () => ({
 }));
 vi.mock('../backend', () => ({ setBackendOnlyEnv: h.setBackendOnlyEnv }));
 vi.mock('../ipc', () => ({ assertTrustedMainFrame: vi.fn() }));
+// VoiceStudioRed ships cloud accounts off (cloud-config.test.ts pins that); these
+// tests exercise the dormant wiring as if a developer build offered them.
+vi.mock('./cloud-config', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('./cloud-config')>()),
+  cloudAccountsAvailable: (packaged: boolean) => !packaged,
+}));
 
 import { startAccount } from './index';
 

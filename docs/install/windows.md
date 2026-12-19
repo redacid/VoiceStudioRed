@@ -1,6 +1,6 @@
-# VoiceStudio — Install on Windows
+# VoiceStudioRed — Install on Windows
 
-VoiceStudio's Windows desktop app is built with Electron. The archived Tauri
+VoiceStudioRed's Windows desktop app is built with Electron. The archived Tauri
 app (MSI installers) is no longer maintained; if you still run it, follow the
 [migration guide](../electron-migration.md).
 
@@ -19,13 +19,13 @@ launch; no toolchain is needed for the installer.
 Engine environments (IndexTTS, CosyVoice, MOSS-TTS and other sidecars, plus the
 audio.cpp runtime) install under `<app data>\engines` and can reach several GB
 each. To place them on another drive, set `OMNIVOICE_ENGINES_DIR` before
-launching VoiceStudio, for example in PowerShell:
+launching VoiceStudioRed, for example in PowerShell:
 
 ```powershell
-[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\VoiceStudio\engines', 'User')
+[Environment]::SetEnvironmentVariable('OMNIVOICE_ENGINES_DIR', 'D:\VoiceStudioRed\engines', 'User')
 ```
 
-Restart VoiceStudio afterwards. Voices, projects and settings stay in the data
+Restart VoiceStudioRed afterwards. Voices, projects and settings stay in the data
 folder (`OMNIVOICE_DATA_DIR` moves that too). Engines already installed under the
 old folder are not moved: reinstall them from Engines, or move the
 `engines\<engine>` folder yourself and delete the old copy.
@@ -33,7 +33,7 @@ old folder are not moved: reinstall them from Engines, or move the
 ## Install
 
 Download the installer matching your PC from the
-[Releases page](https://github.com/debpalash/VoiceStudio/releases/latest):
+[Releases page](https://github.com/redacid/VoiceStudioRed/releases/latest):
 
 | PC | Installer |
 |---|---|
@@ -54,7 +54,7 @@ irm https://voicestudio.sh/install.ps1 | iex
 
 ### PCs without an NVIDIA GPU
 
-VoiceStudio is fully usable without a dedicated GPU: laptops with Intel or AMD
+VoiceStudioRed is fully usable without a dedicated GPU: laptops with Intel or AMD
 integrated graphics, Ryzen/Ryzen AI parts and older desktops all run the whole
 app on the CPU, just slower (integrated graphics are not used for AI work).
 On first run the runtime installer detects that no NVIDIA driver is present and
@@ -97,7 +97,7 @@ drive (for example an external SSD):
 3. An existing installation is never moved. To relocate its data or model cache
    later, use **Settings > Storage**.
 
-The drive must be connected when VoiceStudio starts.
+The drive must be connected when VoiceStudioRed starts.
 
 ## GPU support on Windows
 
@@ -126,12 +126,12 @@ recorded in [wsl-amd-rocm.md](wsl-amd-rocm.md).
 
 **Intel Arc GPUs (XPU) — experimental.** The Windows install does not ship the
 Intel XPU build of PyTorch, so out of the box an Arc card is not used. If you run
-VoiceStudio with a PyTorch `+xpu` build, the main OmniVoice engine and PyTorch
+VoiceStudioRed with a PyTorch `+xpu` build, the main OmniVoice engine and PyTorch
 Whisper ASR run on the card. Engines that install their own PyTorch (CosyVoice,
 VoxCPM2, IndexTTS and similar) still run on the CPU. Two Windows driver quirks
 are handled for you:
 
-- The Arc driver cannot report free GPU memory. VoiceStudio estimates it as total
+- The Arc driver cannot report free GPU memory. VoiceStudioRed estimates it as total
   memory minus what PyTorch has reserved, so model loads no longer fail with
   "doesn't support querying the available free memory".
 - An out-of-memory error (`UR_RESULT_ERROR_OUT_OF_DEVICE_MEMORY` or
@@ -169,8 +169,8 @@ Prerequisites:
   tools on Windows on ARM).
 
 ```powershell
-git clone https://github.com/debpalash/VoiceStudio.git
-cd VoiceStudio
+git clone https://github.com/redacid/VoiceStudioRed.git
+cd VoiceStudioRed
 bun install
 bun run setup:api   # create the Python environment with uv
 bun run dev         # Electron with hot reload; it starts and supervises the backend
@@ -184,7 +184,7 @@ configuration.
 ## HF_TOKEN persistence
 
 The **recommended path** is the in-app **Settings → Credentials** panel: it
-writes the token to VoiceStudio's encrypted SQLite store *and* to the canonical
+writes the token to VoiceStudioRed's encrypted SQLite store *and* to the canonical
 `huggingface_hub` location, so every subprocess the app spawns picks it up.
 
 If you prefer setting an environment variable directly (power-user / CLI runs
@@ -216,7 +216,7 @@ synthesise call. On machines with <16 GB VRAM, that compile step can OOM
 `OutOfMemoryError: CUDA out of memory` or `RuntimeError: Triton compilation
 failed`.
 
-For the built-in remedy, open **Settings → Performance** and turn on **Disable torch.compile**. In-process generation then follows the eager path, while every engine child launched by VoiceStudio receives `TORCH_COMPILE_DISABLE=1`. The tradeoff is a modest loss of maximum throughput.
+For the built-in remedy, open **Settings → Performance** and turn on **Disable torch.compile**. In-process generation then follows the eager path, while every engine child launched by VoiceStudioRed receives `TORCH_COMPILE_DISABLE=1`. The tradeoff is a modest loss of maximum throughput.
 
 **From the CLI / from source:** set the env var manually before launching:
 
@@ -225,7 +225,7 @@ $env:TORCH_COMPILE_DISABLE = "1"
 bun run dev
 ```
 
-Although [#65](https://github.com/debpalash/VoiceStudio/issues/65) describes a Windows-only memory problem, the control is intentionally not restricted to Windows. Other hosts can need the same eager fallback for compiler failures, including the older-NVIDIA crash tracked in [#2135](https://github.com/debpalash/VoiceStudio/issues/2135).
+Although [#65](https://github.com/redacid/VoiceStudioRed/issues/65) describes a Windows-only memory problem, the control is intentionally not restricted to Windows. Other hosts can need the same eager fallback for compiler failures, including the older-NVIDIA crash tracked in [#2135](https://github.com/redacid/VoiceStudioRed/issues/2135).
 
 ## Hugging Face token (optional but recommended)
 

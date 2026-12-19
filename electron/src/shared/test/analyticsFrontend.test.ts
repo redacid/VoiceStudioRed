@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
   disableAnalytics,
   sanitizeException,
@@ -7,6 +7,7 @@ import {
   sanitizeOutgoingEvent,
   hardenedConfig,
   initAnalyticsFromConsent,
+  analyticsAvailable,
 } from '../utils/analytics';
 
 // The usual posthog-js integration is `posthog.init(...)` at module load with
@@ -89,7 +90,7 @@ describe('sanitizeException — error tracking keeps frames, not user data', () 
     ].join('\n');
     const clean = sanitizeException(failure);
     expect(clean.name).toBe('TypeError');
-    expect(clean.message).toBe('VoiceStudio renderer error');
+    expect(clean.message).toBe('VoiceStudioRed renderer error');
     expect(clean.stack).toContain('~/github/VoiceStudio/electron/src/app.tsx:12:3');
     expect(clean.stack).not.toContain('Private script');
     expect(clean.stack).not.toContain('/home/pal');
@@ -161,22 +162,14 @@ describe('initAnalyticsFromConsent — silence is not consent', () => {
     expect(started).toBe(false); // fails CLOSED
   });
 
-  it('starts ONLY when the user opted in and a destination exists', async () => {
-    vi.mock('posthog-js/dist/module.slim.no-external', () => ({
-      default: {
-        init: vi.fn(),
-        opt_in_capturing: vi.fn(),
-        opt_out_capturing: vi.fn(),
-        reset: vi.fn(),
-        has_opted_out_capturing: () => false,
-        capture: vi.fn(),
-      },
-    }));
+  // Fork (see FORK.md): analytics removed — even an opted-in user starts nothing.
+  it('never starts, even when the backend claims opt-in and a destination', async () => {
     const started = await initAnalyticsFromConsent(async () => ({
       available: true,
       opted_in: true,
     }));
-    expect(started).toBe(true);
+    expect(started).toBe(false);
+    expect(analyticsAvailable()).toBe(false);
   });
 });
 

@@ -29,7 +29,7 @@ try {
           backends: [
             {
               id: 'omnivoice',
-              display_name: 'VoiceStudio',
+              display_name: 'VoiceStudioRed',
               available,
               reason: available ? null : 'Model missing',
             },

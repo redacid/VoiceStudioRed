@@ -1,5 +1,5 @@
 {
-  description = "VoiceStudio — Open-source, local-first voice cloning and speech generation studio";
+  description = "VoiceStudioRed — Open-source, local-first voice cloning and speech generation studio";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";

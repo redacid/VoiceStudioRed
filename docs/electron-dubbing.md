@@ -436,7 +436,7 @@ require a separate system FFmpeg installation.
 
 ### Unreadable source file
 
-If preparation says the media file is damaged or incomplete, VoiceStudio could
+If preparation says the media file is damaged or incomplete, VoiceStudioRed could
 not read its container header or FFmpeg rejected the input data. Check that the
 original file plays with sound in a media player. A file can have its expected
 size while its beginning is filled with zeros after an interrupted download or
@@ -449,7 +449,7 @@ damaged file is shown as a note on the file row (for example "No audio track —
 choose a video or audio file with sound") instead of a failure banner: choose
 another file with Change file. Real failures keep the banner with Open docs and
 Copy diagnostic.
-Uploads also check that the data drive has room for the source copy. If the drive fills during a copy, VoiceStudio removes the partial job
+Uploads also check that the data drive has room for the source copy. If the drive fills during a copy, VoiceStudioRed removes the partial job
 file and asks you to free space in Settings → Storage before retrying.
 
 A dub that has segments offers **Create Story**, which carries its speakers and

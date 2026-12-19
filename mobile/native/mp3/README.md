@@ -28,8 +28,8 @@ python3 mobile/native/mp3/verify_source.py
 python3 mobile/native/mp3/verify_source.py --archive /path/to/lame-3.100.tar.gz
 ```
 
-The VoiceStudio application source and build scripts in the same checkout are
-also available at <https://github.com/debpalash/VoiceStudio>. Use the source
+The VoiceStudioRed application source and build scripts in the same checkout are
+also available at <https://github.com/redacid/VoiceStudioRed>. Use the source
 revision corresponding to the app release. You may modify the encoder and
 rebuild/relink the application; no secret application signing key is needed to
 build your own development installation. Deliberate source modifications require
@@ -40,7 +40,7 @@ static target and links it to `VSNative`. After modifying/replacing compatible
 encoder sources, run `swift package clean` followed by `swift test` in
 `mobile/ios/VoiceStudioKit` to rebuild the library and core tests. Build the app
 with the native setup in `docs/mobile.md` and `mobile/native/ios/build.py ios`,
-then run XcodeGen in `mobile/ios/VoiceStudio` and build the `VoiceStudio` scheme
+then run XcodeGen in `mobile/ios/VoiceStudio` and build the `VoiceStudioRed` scheme
 with your own development signing identity. The application is rebuilt from
 source together with the replacement encoder, so the final executable is relinked.
 

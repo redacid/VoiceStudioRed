@@ -28,7 +28,7 @@ listing, support and release lessons are incorporated before the next store.
 Every worker must preserve:
 
 - Electron as the only desktop and UI shell.
-- `com.voicestudio.desktop`, `VoiceStudio` and the legal publisher from
+- `com.voicestudio.desktop`, `VoiceStudioRed` and the legal publisher from
   `store/metadata.json` unless the store forces a documented identifier.
 - The privacy disclosures in `store/privacy.json`.
 - The capability and updater policy in `config/distributions.mjs`.
@@ -71,7 +71,7 @@ Scope:
    reserve the product identity with the owner.
 2. Add a Microsoft Store packaging/submission workflow that sets
    `VOICESTUDIO_DISTRIBUTION=microsoft-store` without affecting direct builds.
-3. Keep VoiceStudio's in-app updater enabled for this EXE distribution on the
+3. Keep VoiceStudioRed's in-app updater enabled for this EXE distribution on the
    dedicated `electron-microsoft-store-stable-*` feed; never publish Store
    packages through the direct-download `electron-stable-*` feed. Store builds
    select the newest GitHub release containing their dedicated feed, so a newer

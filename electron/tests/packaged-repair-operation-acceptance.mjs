@@ -58,7 +58,7 @@ try {
           agent,
           mode: 'fix',
           report:
-            'ACTION_REQUEST: Inspect live VoiceStudio state through the scoped API bridge. Verify that an installed compatible TTS engine is selected and ready. Do not download anything, change settings, or edit files. If it is ready, report the exact selected engine and model.',
+            'ACTION_REQUEST: Inspect live VoiceStudioRed state through the scoped API bridge. Verify that an installed compatible TTS engine is selected and ready. Do not download anything, change settings, or edit files. If it is ready, report the exact selected engine and model.',
           context: JSON.stringify({ route: '/clone', acceptance: true }),
         }),
       agentId,

@@ -1,5 +1,5 @@
 # ──────────────────────────────────────────────────────────────
-#  VoiceStudio — base image (system + Python dependencies only)
+#  VoiceStudioRed — base image (system + Python dependencies only)
 #
 #  Two flavors from one file; `make docker-build-base-cpu` / `-gpu` pass the
 #  right pair:

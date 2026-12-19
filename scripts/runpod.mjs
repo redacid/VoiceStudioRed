@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // ──────────────────────────────────────────────────────────────────────────
 // runpod.mjs — create, start, stop and terminate one RunPod pod that runs the
-// VoiceStudio GPU image, from the command line (`make runpod-*`).
+// VoiceStudioRed GPU image, from the command line (`make runpod-*`).
 //
 // Talks to RunPod's REST API v2 (https://docs.runpod.io/api-reference-v2/overview)
 // with RUNPOD_API_KEY. Nothing is sent anywhere until you run a command.
 //
 // Settings come from the environment or the git-ignored `.env`:
 //   RUNPOD_API_KEY         required; runpod.io > Settings > API Keys (All)
-//   RUNPOD_IMAGE           default redacid/voicestudio:<version>-gpu
+//   RUNPOD_IMAGE           default redacid/voicestudiored:<version>-gpu
 //   RUNPOD_GPU             default "NVIDIA GeForce RTX 4090" (see `gpus`)
 //   RUNPOD_CLOUD           SECURE (default) or COMMUNITY
 //   RUNPOD_DATA_CENTER     e.g. EU-RO-1; empty lets RunPod choose
@@ -74,7 +74,7 @@ export function settings(env = process.env, dotenv = {}) {
   if (cloud !== "SECURE" && cloud !== "COMMUNITY") throw new Error("RUNPOD_CLOUD must be SECURE or COMMUNITY");
   return {
     apiKey: get("RUNPOD_API_KEY"),
-    image: get("RUNPOD_IMAGE") || `redacid/voicestudio:${appVersion()}-gpu`,
+    image: get("RUNPOD_IMAGE") || `redacid/voicestudiored:${appVersion()}-gpu`,
     gpu: get("RUNPOD_GPU", "NVIDIA GeForce RTX 4090"),
     cloud,
     dataCenter: get("RUNPOD_DATA_CENTER"),

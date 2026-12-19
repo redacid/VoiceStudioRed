@@ -1,11 +1,11 @@
-# VoiceStudio — MLX-Audio Engine (Apple Silicon)
+# VoiceStudioRed — MLX-Audio Engine (Apple Silicon)
 
 MLX-Audio (Blaizzy/mlx-audio) wraps 14+ TTS engines — Kokoro, CSM, Dia,
 Qwen3-TTS, Chatterbox, MeloTTS, OuteTTS, and more — behind a single adapter
 that runs on Apple's MLX framework. It is **Apple Silicon only**: the engine
 is not shipped on Linux, Windows, or Intel Macs, and a stray wheel on those
 platforms never reports as available
-([#390](https://github.com/debpalash/VoiceStudio/issues/390)).
+([#390](https://github.com/redacid/VoiceStudioRed/issues/390)).
 
 ## When to pick it
 
@@ -19,7 +19,7 @@ platforms never reports as available
 pip install mlx-audio
 ```
 
-Install the package into the Python environment that runs VoiceStudio's
+Install the package into the Python environment that runs VoiceStudioRed's
 backend. This installs the MLX-Audio adapter, **not the weights for every
 curated model**. An available engine does not mean CSM is downloaded.
 
@@ -42,7 +42,7 @@ One backend hosts many models. The curated set:
 | `voxcpm2` | `mlx-community/VoxCPM2-8bit` | 30 languages, 48 kHz studio output (needs `mlx-audio` 0.4.4+) |
 
 Pick a model in the **Model Catalogue** curated picker
-([#981](https://github.com/debpalash/VoiceStudio/issues/981)) or set
+([#981](https://github.com/redacid/VoiceStudioRed/issues/981)) or set
 `OMNIVOICE_MLX_AUDIO_MODEL` to either a curated key (`kokoro`) or any full
 HF repo id. The env var overrides the persisted UI choice.
 
@@ -53,7 +53,7 @@ voice. Download **Whisper large-v3 Turbo (OuteTTS voice-clone reader,
 mlx-audio)** (`mlx-community/whisper-large-v3-turbo-asr-fp16`) from **Model
 Catalogue** first; without it, generation stops right away and names that entry
 instead of downloading during synthesis
-([#2700](https://github.com/debpalash/VoiceStudio/issues/2700)). The voice
+([#2700](https://github.com/redacid/VoiceStudioRed/issues/2700)). The voice
 built from each clip is kept under `outetts_speakers/` in the data folder, so
 later generations with the same clip skip that step.
 
@@ -98,20 +98,20 @@ app's model download flow rather than installing into an unrelated system Python
   the model's callable signature does not accept them; supported voice,
   reference and language inputs, plus voice-design instructions (`instruct`),
   remain in the same request.
-- Of the curated choices, only `csm` is confirmed to consume a reference clip; the other models disregard reference audio. MLX-Audio therefore advertises cloning only when CSM is selected, and dub and batch jobs use that capability flag. Starting a dub, batch, or voice-conversion job with another model is refused with an error that names the active model and directs you to **CSM (voice cloning)** in Model Catalogue; switching engines remains an alternative. See [#2201](https://github.com/debpalash/VoiceStudio/issues/2201).
+- Of the curated choices, only `csm` is confirmed to consume a reference clip; the other models disregard reference audio. MLX-Audio therefore advertises cloning only when CSM is selected, and dub and batch jobs use that capability flag. Starting a dub, batch, or voice-conversion job with another model is refused with an error that names the active model and directs you to **CSM (voice cloning)** in Model Catalogue; switching engines remains an alternative. See [#2201](https://github.com/redacid/VoiceStudioRed/issues/2201).
 - Voice design (text description → voice) is available through the
   Qwen3-TTS VoiceDesign model.
 - Which languages work depends on the model you load. Kokoro handles about
   eight; the rest vary. If Kokoro is handed a language outside its set, the
   error lists the ones it accepts
-  ([#977](https://github.com/debpalash/VoiceStudio/issues/977)). Pick one of
+  ([#977](https://github.com/redacid/VoiceStudioRed/issues/977)). Pick one of
   those, or run the text through a multilingual engine instead.
 - Setting the picker to Auto does not sidestep a refusal. Auto sends no
   language at all, so a selected voice profile supplies its own saved one
-  ([#533](https://github.com/debpalash/VoiceStudio/issues/533)). A profile
+  ([#533](https://github.com/redacid/VoiceStudioRed/issues/533)). A profile
   stored as Persian would still be passed to Kokoro and rejected, and the
   message now points at the profile as the origin
-  ([#2156](https://github.com/debpalash/VoiceStudio/issues/2156)). Edit the
+  ([#2156](https://github.com/redacid/VoiceStudioRed/issues/2156)). Edit the
   profile's language, or choose a supported language directly for that
   generation.
 
@@ -125,7 +125,7 @@ the reason.
 ## Troubleshooting
 
 - Unavailable on an M-series Mac: `pip install mlx-audio` into
-  VoiceStudio's Python environment; in a packaged app build, MLX's native
+  VoiceStudioRed's Python environment; in a packaged app build, MLX's native
   libraries may fail to load — the engine reports unavailable rather than
   crashing.
 - Other issues: [install/troubleshooting.md](../install/troubleshooting.md).

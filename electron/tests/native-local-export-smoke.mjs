@@ -32,14 +32,14 @@ try {
   }, output);
   const result = await page.evaluate(() =>
     window.voicestudio.files.saveData({
-      data: new TextEncoder().encode('VoiceStudio native file'),
+      data: new TextEncoder().encode('VoiceStudioRed native file'),
       suggestedName: 'transcript.txt',
     }),
   );
   assert.equal(result.canceled, false);
   assert.equal(result.path, output);
   assert.equal(existsSync(output), true);
-  assert.equal(readFileSync(output, 'utf8'), 'VoiceStudio native file');
+  assert.equal(readFileSync(output, 'utf8'), 'VoiceStudioRed native file');
   console.log('Native renderer-generated file Save As passed.');
 } finally {
   if (app) await app.close();

@@ -1,11 +1,11 @@
-# VoiceStudio mobile — app contract
+# VoiceStudioRed mobile — app contract
 
 Both native apps (iOS: Swift/SwiftUI, `mobile/ios/`; Android: Kotlin/Compose,
 `mobile/android/`) implement **exactly this spec**. A feature ships on both or
 on neither (CLAUDE.md → "Default features must work on every platform").
 
 The apps run models **on the phone** and can also drive the user's own
-VoiceStudio computer (desktop app, Docker or server) over LAN, Tailscale or a
+VoiceStudioRed computer (desktop app, Docker or server) over LAN, Tailscale or a
 remote URL. **Phone first:** once its models are downloaded every feature works
 offline with no computer; pairing adds the computer's engines. No cloud relay,
 no accounts. M1 (below) is the computer connection; M2 is on-device inference.
@@ -110,7 +110,7 @@ All tabs work without pairing once on-device models are installed (see M2); the 
    - Scan QR (camera) of the desktop "Network" share panel: URL
      `http(s)://<host>:<port>/?pin=<6 digits>`. Also manual entry: URL + optional
      PIN + optional API key.
-   - Validate with `GET /health` (must be a VoiceStudio response).
+   - Validate with `GET /health` (must be a VoiceStudioRed response).
    - PIN: send `X-OmniVoice-Pin` on every request.
    - API key: exchange once via `POST /api/auth/session` with
      `Authorization: Bearer <key>` and body `{"transport":"bearer"}`; store only
@@ -293,7 +293,7 @@ Settings → Privacy states this.
 ## Reporting generated content
 
 Google Play's AI-generated content policy requires an in-app way to report
-offensive output; both apps ship it. The server is VoiceStudio's app API
+offensive output; both apps ship it. The server is VoiceStudioRed's app API
 (`POST /v1/content-reports`, spec `api/openapi/v1.yaml` in the vssaas
 repository). It needs no sign-in and accepts no audio or identifiers.
 
