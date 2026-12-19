@@ -128,7 +128,8 @@ def near_miss(comment: dict) -> str | None:
         return None
     body = comment.get("body") or ""
     text = " ".join(body.lower().split())
-    if "hereby sign" not in text or "voicestudio cla" not in text:
+    # "voicestudio cla" also covers the upstream wording a contributor may copy.
+    if "hereby sign" not in text or not re.search(r"voicestudio(?:red)? cla", text):
         return None
     if not is_sign_comment(body):
         return "it does not contain the exact line on a line of its own"

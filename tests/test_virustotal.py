@@ -246,13 +246,16 @@ class VirusTotalTests(unittest.TestCase):
         self.assertIn("Upload path must be an existing file", result.stderr)
         self.assertNotIn("private-test-key", result.stdout + result.stderr)
 
-    def test_plain_make_keeps_the_existing_release_default(self):
+    def test_plain_make_only_prints_help(self):
+        # VoiceStudioRed: `make` with no target lists targets; it never cuts a
+        # release or uploads to VirusTotal.
         import shutil
 
         if not shutil.which("make"):
             self.skipTest("Make is unavailable")
         result = subprocess.run(["make", "-n"], cwd=ROOT, capture_output=True, text=True, check=True)
-        self.assertIn("uv run python scripts/release.py", result.stdout)
+        self.assertIn("Makefile", result.stdout)
+        self.assertNotIn("release.py", result.stdout)
         self.assertNotIn("virustotal.py", result.stdout)
 
 

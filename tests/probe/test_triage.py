@@ -70,10 +70,10 @@ def test_build_issue_title_and_table():
 def test_triage_builds_github_url(monkeypatch):
     # Pin detect_repo so the URL is deterministic on every fork: this test
     # exercises URL construction, not the git origin (which is the fork owner on
-    # a contributor's checkout, not the upstream "debpalash").
-    monkeypatch.setattr(T, "detect_repo", lambda cwd=None: ("debpalash", "VoiceStudioRed"))
+    # a contributor's checkout, not the upstream "redacid").
+    monkeypatch.setattr(T, "detect_repo", lambda cwd=None: ("redacid", "VoiceStudioRed"))
     res = T.triage(_failing_report())
-    assert res.owner == "debpalash" and res.repo == "VoiceStudioRed"
+    assert res.owner == "redacid" and res.repo == "VoiceStudioRed"
     assert res.url and res.url.startswith(
         "https://github.com/redacid/VoiceStudioRed/issues/new?"
     )

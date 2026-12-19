@@ -104,7 +104,7 @@ def test_archive_check_matches_automatic_signing():
     assert verify["env"]["TEAM_ID"] == "${{ secrets.APPLE_TEAM_ID }}"
 
 
-IOS = ROOT / "mobile" / "ios" / "VoiceStudioRed"
+IOS = ROOT / "mobile" / "ios" / "VoiceStudio"
 
 
 def test_app_store_validation_requirements():
@@ -121,7 +121,7 @@ def test_app_store_validation_requirements():
         "UIInterfaceOrientationLandscapeRight",
     }
     project = yaml.safe_load((IOS / "project.yml").read_text(encoding="utf-8"))
-    assert project["targets"]["VoiceStudioRed"]["settings"]["base"]["ASSETCATALOG_COMPILER_APPICON_NAME"] == "AppIcon"
+    assert project["targets"]["VoiceStudio"]["settings"]["base"]["ASSETCATALOG_COMPILER_APPICON_NAME"] == "AppIcon"
 
 
 def test_app_icon_is_an_opaque_1024_png():

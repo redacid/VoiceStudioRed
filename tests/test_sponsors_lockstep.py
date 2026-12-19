@@ -1,7 +1,9 @@
-"""The sponsor roster lives in SPONSORS.md, the READMEs and the in-app config; they must agree."""
+"""The sponsor roster lives in the READMEs and the in-app config; they must agree.
+
+VoiceStudioRed has no SPONSORS.md or funding.json (FORK.md), so those checks are gone.
+"""
 from __future__ import annotations
 
-import json
 import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
@@ -41,12 +43,6 @@ def _in_app_tiers() -> list[str]:
     return re.findall(r"'([^']+)'", match.group(1))
 
 
-def _current_sponsors_section() -> str:
-    text = (_ROOT / "SPONSORS.md").read_text(encoding="utf-8")
-    start = text.index("## Current sponsors")
-    return text[start : text.index("<!--", start)]
-
-
 def _logo_links(text: str) -> list[dict[str, str]]:
     return [
         {"url": m["url"], "name": _ALT.search(m["body"])[1], "assets": _ASSET.findall(m["body"])}
@@ -56,13 +52,6 @@ def _logo_links(text: str) -> list[dict[str, str]]:
 
 def _host(url: str) -> str:
     return urlsplit(url).netloc
-
-
-def test_in_app_tiers_match_funding_json():
-    """The in-app tier keys are the funding.json sponsor tiers, highest first."""
-    plans = json.loads((_ROOT / "funding.json").read_text(encoding="utf-8"))["funding"]["plans"]
-    tiers = [p["guid"].removesuffix("-sponsor") for p in plans if p["guid"] != "one-time"]
-    assert _in_app_tiers() == list(reversed(tiers))
 
 
 def test_in_app_config_parses_every_entry():
@@ -79,15 +68,6 @@ def test_in_app_sponsor_uses_a_bundled_logo_and_a_known_tier(sponsor):
     assert imported, f"{sponsor['name']}: {logo} is not imported"
     assert (_CONFIG.parent / imported[1]).resolve().is_file()
     assert parse_qs(urlsplit(sponsor["url"]).query).get("utm_content") == ["in-app-support"]
-
-
-def test_sponsors_md_and_the_app_list_the_same_sponsors():
-    links = _logo_links(_current_sponsors_section())
-    in_app = {(s["name"], _host(s["url"])) for s in _in_app_sponsors()}
-    assert {(s["name"], _host(s["url"])) for s in links} == in_app
-    for link in links:
-        for asset in link["assets"]:
-            assert (_ROOT / asset).is_file(), f"SPONSORS.md: {asset} does not exist"
 
 
 @pytest.mark.parametrize("path", _READMES, ids=lambda p: p.name)

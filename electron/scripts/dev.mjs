@@ -202,7 +202,7 @@ export function pruneOldBundles(cacheRoot, keep, { leaseDirectory } = {}) {
       if (result.status !== 0) return; // Unknown usage is not safe to delete.
       for (const line of result.stdout.split(/\r?\n/)) {
         const command = /^\s*\d+\s+(.*)$/.exec(line)?.[1];
-        const marker = '/VoiceStudio.app/Contents/MacOS/';
+        const marker = `/${APP_NAME}.app/Contents/MacOS/`;
         if (!command?.includes(marker)) continue;
         const end = command.indexOf(' ', command.indexOf(marker) + marker.length);
         const executable = end < 0 ? command : command.slice(0, end);

@@ -28,12 +28,12 @@ def _image(fmt: str, colour: str = "red", size: int = 300) -> bytes:
 
 def test_select_keeps_humans_above_threshold_owner_first():
     rows = [
-        _row("alice", 50), _row("debpalash", 20), _row("bob", 50), _row("Carol", 50),
+        _row("alice", 50), _row("redacid", 20), _row("bob", 50), _row("Carol", 50),
         _row("dependabot[bot]", 900, "Bot"), _row("renovate[bot]", 90), _row("github-actions", 99),
         _row("Copilot", 40), _row("org", 40, "Organization"), _row("edge", 10), _row("over", 11),
     ]
     people = uc.select_contributors(rows)
-    assert [p["login"] for p in people] == ["debpalash", "alice", "bob", "Carol", "over"]
+    assert [p["login"] for p in people] == ["redacid", "alice", "bob", "Carol", "over"]
     assert people[1] == {"login": "alice", "commits": 50, "avatar_url": "https://avatars.example/alice?v=4"}
 
 
@@ -116,7 +116,7 @@ def sandbox(tmp_path, monkeypatch):
 
 
 def test_main_writes_every_target_then_is_idempotent(sandbox):
-    rows = [_row("debpalash", 30), _row("ana", 12), _row("bot[bot]", 99, "Bot")]
+    rows = [_row("redacid", 30), _row("ana", 12), _row("bot[bot]", 99, "Bot")]
 
     def fetch(url: str) -> bytes:
         if url.startswith("https://api.github.com/"):
@@ -125,12 +125,12 @@ def test_main_writes_every_target_then_is_idempotent(sandbox):
 
     assert uc.main(fetch) == 0
     ts = uc.DATA_TS.read_text()
-    assert re.findall(r"login: '([^']+)'", ts) == ["debpalash", "ana"] and "2020-01-01" not in ts
-    assert sorted(p.name for p in uc.AVATARS.iterdir()) == ["ana.png", "debpalash.png"]
-    assert sorted(p.name for p in uc.XCASSETS.iterdir()) == ["contributor-ana.imageset", "contributor-debpalash.imageset"]
-    assert uc.SWIFT.read_text() == 'static let logins = ["debpalash", "ana"]\n'
-    assert uc.KOTLIN.read_text() == 'val logins = listOf("debpalash", "ana")\n'
-    assert "github.com/ana.png" in uc.READMES[0].read_text() and "github.com/debpalash" not in uc.READMES[0].read_text()
+    assert re.findall(r"login: '([^']+)'", ts) == ["redacid", "ana"] and "2020-01-01" not in ts
+    assert sorted(p.name for p in uc.AVATARS.iterdir()) == ["ana.png", "redacid.png"]
+    assert sorted(p.name for p in uc.XCASSETS.iterdir()) == ["contributor-ana.imageset", "contributor-redacid.imageset"]
+    assert uc.SWIFT.read_text() == 'static let logins = ["redacid", "ana"]\n'
+    assert uc.KOTLIN.read_text() == 'val logins = listOf("redacid", "ana")\n'
+    assert "github.com/ana.png" in uc.READMES[0].read_text() and "github.com/redacid" not in uc.READMES[0].read_text()
 
     # Same data on a later day: nothing changes, the snapshot date included.
     people = uc.select_contributors(rows)

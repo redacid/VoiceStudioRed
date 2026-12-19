@@ -57,7 +57,8 @@ def test_brand_mark_is_shared_and_fills_the_icon() -> None:
     logo = (ROOT / "docs/logo.svg").read_text()
     favicon = (ROOT / "electron/public/favicon.svg").read_text()
 
-    signature = "M6 34c4 0 5-7 9-7"
+    # VoiceStudioRed equalizer bars (docs/logo.svg).
+    signature = "M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8"
     assert signature in mark
     assert signature in logo
     assert signature in favicon
@@ -74,8 +75,9 @@ def test_brand_mark_is_shared_and_fills_the_icon() -> None:
 
 def test_waveform_stroke_is_never_filled() -> None:
     # An SVG path fills black unless told otherwise; without fill="none" the
-    # waveform's closed curves painted a black band across every icon.
-    signature = "M6 34c4 0 5-7 9-7"
+    # stroke-only mark painted a black band across every icon.
+    # VoiceStudioRed equalizer bars (docs/logo.svg).
+    signature = "M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8"
     tracked = subprocess.run(["git", "ls-files", "*.svg"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
     svgs = [ROOT / name for name in tracked if signature in (ROOT / name).read_text()]
     assert len(svgs) >= 3
@@ -103,7 +105,7 @@ def test_android_vectors_keep_unpainted_waveform_transparent(tmp_path: Path, nam
     generator["generate"](ROOT, tmp_path)
     android = "{http://schemas.android.com/apk/res/android}"
     vector = ET.parse(tmp_path / f"drawable/{name}.xml").getroot()
-    waveform = next(p for p in vector.iter("path") if p.get(android + "pathData", "").startswith("M6 34c4 0 5-7 9-7"))
+    waveform = next(p for p in vector.iter("path") if p.get(android + "pathData", "").startswith("M14 27v10M23 20v24"))
     # SVG's `none` is not an Android color; monochrome must preserve unpainted areas too.
     assert waveform.get(android + "fillColor") in (None, "#00000000", "@android:color/transparent")
     assert waveform.get(android + "strokeColor") or any(
@@ -150,7 +152,8 @@ def test_compatibility_identifiers_stay_stable() -> None:
     assert package["name"] == "omnivoice-studio-monorepo"
     assert 'name = "omnivoice"' in (ROOT / "pyproject.toml").read_text()
     app_config = json.loads((ROOT / "config/app.json").read_text())
-    assert app_config["appId"] == "com.voicestudio.desktop"
+    # VoiceStudioRed installs side by side with upstream under its own app id.
+    assert app_config["appId"] == "com.voicestudiored.desktop"
 
 
 def test_active_source_launch_is_electron_and_web_ports_clean_quietly() -> None:

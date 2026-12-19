@@ -13,7 +13,7 @@ Everyone who opens a pull request in `debpalash/VoiceStudio`, or authored or
 co-authored a commit in one, accepts this Agreement once by posting this
 comment, on its own line, when the CLA check asks:
 
-> I have read the VoiceStudio CLA 1.0 and I hereby sign it.
+> I have read the VoiceStudioRed CLA 1.0 and I hereby sign it.
 
 The check stores your GitHub username and account ID, the pull request
 number, the ID and time of your comment, and this Agreement's version in the
