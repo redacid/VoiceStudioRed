@@ -1,3 +1,4 @@
+import { PRODUCT_NAME } from '../../config/app-config.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -104,8 +105,8 @@ assert.equal(hashes.sha512, fileSha, 'Update metadata SHA-512 matches artifact b
 const osToken = platform === 'win32' ? 'win' : platform === 'darwin' ? 'mac' : 'linux';
 const artifactBrand =
   process.env.VOICESTUDIO_DISTRIBUTION === 'microsoft-store'
-    ? 'VoiceStudio-MicrosoftStore'
-    : 'VoiceStudioRed';
+    ? `${PRODUCT_NAME}-MicrosoftStore`
+    : PRODUCT_NAME;
 assert(
   fileUrl.startsWith(`${artifactBrand}-${expectedVersion}-${osToken}-${arch}.`),
   'Update artifact preserves the branded version/platform/architecture name',
@@ -134,7 +135,7 @@ if (platform === 'win32') {
   const updateRelease = channel.startsWith('electron-beta-') ? `v${version}` : 'latest';
   assert.equal(
     updateInfo,
-    `gh-releases-zsync|debpalash|VoiceStudioRed|${updateRelease}|VoiceStudio-*-linux-x64.AppImage.zsync`,
+    `gh-releases-zsync|redacid|VoiceStudioRed|${updateRelease}|${artifactBrand}-*-linux-x64.AppImage.zsync`,
     'External AppImage updaters follow the channel their image was built for',
   );
   const control = `${artifactPath}.zsync`;

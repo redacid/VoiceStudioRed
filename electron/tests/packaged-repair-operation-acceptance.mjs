@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { artifactExecutable } from './packaged-paths.mjs';
 
 const agentId = process.argv[2];
 if (!['codex', 'claude', 'opencode', 'pi'].includes(agentId)) {
@@ -12,15 +13,9 @@ if (!['codex', 'claude', 'opencode', 'pi'].includes(agentId)) {
 }
 
 const profile = mkdtempSync(join(tmpdir(), 'voicestudio-agent-acceptance-'));
-const defaultExecutable =
-  process.platform === 'win32'
-    ? resolve('electron/release/win-unpacked/VoiceStudio.exe')
-    : process.platform === 'darwin'
-      ? resolve('electron/release/mac/VoiceStudio.app/Contents/MacOS/VoiceStudio')
-      : resolve('electron/release/linux-unpacked/voicestudio-electron');
 const executablePath = process.env.VOICESTUDIO_PACKAGED_EXE
   ? resolve(process.env.VOICESTUDIO_PACKAGED_EXE)
-  : defaultExecutable;
+  : artifactExecutable;
 assert(existsSync(executablePath), `Packaged executable does not exist: ${executablePath}`);
 const launchArgs = [`--user-data-dir=${profile}`];
 if (process.env.VOICESTUDIO_TEST_WAYLAND === '1') {

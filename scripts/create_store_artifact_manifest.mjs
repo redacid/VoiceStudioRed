@@ -12,6 +12,7 @@ import {
 import { basename, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { PRODUCT_NAME } from "../config/app-config.mjs";
 import { distributionProfile, resolveDistributionTarget } from "../config/distributions.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -33,12 +34,12 @@ function sha256File(path) {
 }
 
 function releaseArtifact(name, distribution) {
-  // Direct and Snap packages are `VoiceStudio-<version>-…`; store builds carry a label.
+  const prefix = `${PRODUCT_NAME}-`;
   const installer =
     {
-      "microsoft-store": /^VoiceStudio-MicrosoftStore-/,
-      "mac-app-store": /^VoiceStudio-MacAppStore-/,
-    }[distribution] ?? /^VoiceStudio-\d/;
+      "microsoft-store": /^MicrosoftStore-/,
+      "mac-app-store": /^MacAppStore-/,
+    }[distribution] ?? /^\d/;
   const updatePrefix =
     distribution === "microsoft-store"
       ? "electron-microsoft-store-stable-"
@@ -46,7 +47,7 @@ function releaseArtifact(name, distribution) {
         ? "electron-stable-"
         : null;
   return (
-    installer.test(name) ||
+    (name.startsWith(prefix) && installer.test(name.slice(prefix.length))) ||
     (updatePrefix !== null && name.startsWith(updatePrefix) && name.endsWith(".yml"))
   );
 }

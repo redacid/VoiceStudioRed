@@ -1,5 +1,6 @@
 // Add AppImageUpdate metadata without repacking the AppImage. Repacking loses
 // electron-updater's embedded blockmap and changes the bundled launcher.
+import { PRODUCT_NAME } from '../../config/app-config.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
@@ -12,7 +13,9 @@ import { inflateRawSync } from 'node:zlib';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const releaseDir = resolve(root, process.argv[2] || 'release');
 const version = JSON.parse(readFileSync(resolve(root, '../package.json'), 'utf8')).version;
-const filename = `VoiceStudioRed-${version}-linux-x64.AppImage`;
+const owner = 'redacid';
+const repository = 'VoiceStudioRed';
+const filename = `${PRODUCT_NAME}-${version}-linux-x64.AppImage`;
 const image = resolve(releaseDir, filename);
 const zsync = `${image}.zsync`;
 const channel = process.env.VOICESTUDIO_UPDATE_CHANNEL || 'electron-stable-linux-x64';
@@ -25,9 +28,9 @@ assert(
 const isBeta = channel === 'electron-beta-linux-x64';
 const releaseTag = `v${version}`;
 const manifestPath = resolve(releaseDir, `${channel}-linux.yml`);
-const updateInfo = `gh-releases-zsync|debpalash|VoiceStudioRed|${
+const updateInfo = `gh-releases-zsync|${owner}|${repository}|${
   isBeta ? releaseTag : 'latest'
-}|VoiceStudioRed-*-linux-x64.AppImage.zsync`;
+}|${PRODUCT_NAME}-*-linux-x64.AppImage.zsync`;
 
 // The pinned electron-builder runtime reserves a fixed-size .upd_info ELF
 // section. Read its actual offset instead of assuming a particular runtime
@@ -93,7 +96,7 @@ const { appendBlockmap } = require(
 const { size, sha512, blockMapSize } = await appendBlockmap(image);
 assert.equal((await stat(image)).size, size);
 
-const url = `https://github.com/redacid/VoiceStudioRed/releases/download/${releaseTag}/${filename}`;
+const url = `https://github.com/${owner}/${repository}/releases/download/${releaseTag}/${filename}`;
 execFileSync('zsyncmake', ['-u', url, '-o', zsync, image], { stdio: 'inherit' });
 
 const manifest = readFileSync(manifestPath, 'utf8');

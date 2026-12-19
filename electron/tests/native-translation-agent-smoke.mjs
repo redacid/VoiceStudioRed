@@ -3,18 +3,13 @@ import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { _electron as electron } from 'playwright';
+import { artifactExecutable } from './packaged-paths.mjs';
 
 const agent = process.argv[2] || 'codex';
 assert.ok(['codex', 'claude', 'opencode', 'pi'].includes(agent));
 const executablePath = process.env.VOICESTUDIO_PACKAGED_EXE
   ? resolve(process.env.VOICESTUDIO_PACKAGED_EXE)
-  : resolve(
-      process.platform === 'win32'
-        ? 'electron/release/win-unpacked/VoiceStudio.exe'
-        : process.platform === 'darwin'
-          ? 'electron/release/mac/VoiceStudio.app/Contents/MacOS/VoiceStudio'
-          : 'electron/release/linux-unpacked/voicestudio-electron',
-    );
+  : artifactExecutable;
 assert.ok(existsSync(executablePath), `Packaged executable does not exist: ${executablePath}`);
 const profile = mkdtempSync(join(tmpdir(), 'voicestudio-translation-agent-'));
 const app = await electron.launch({

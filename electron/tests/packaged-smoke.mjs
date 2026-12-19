@@ -5,40 +5,11 @@ import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import assert from 'node:assert/strict';
 import { createServer } from 'node:net';
+import { artifactArch as targetArch, artifactExecutable } from './packaged-paths.mjs';
+
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const targetArch = process.env.VOICESTUDIO_RUST_TARGET?.startsWith('aarch64')
-  ? 'arm64'
-  : process.env.VOICESTUDIO_RUST_TARGET?.startsWith('x86_64')
-    ? 'x64'
-    : process.arch;
-const defaultExecutableCandidates =
-  process.platform === 'win32'
-    ? targetArch === 'arm64'
-      ? [
-          'electron/release/win-arm64-unpacked/VoiceStudio.exe',
-          'electron/release/win-unpacked/VoiceStudio.exe',
-        ]
-      : ['electron/release/win-unpacked/VoiceStudio.exe']
-    : process.platform === 'darwin'
-      ? targetArch === 'arm64'
-        ? [
-            'electron/release/mac-arm64/VoiceStudio.app/Contents/MacOS/VoiceStudio',
-            'electron/release/mac/VoiceStudio.app/Contents/MacOS/VoiceStudio',
-          ]
-        : [
-            'electron/release/mac/VoiceStudio.app/Contents/MacOS/VoiceStudio',
-            'electron/release/mac-x64/VoiceStudio.app/Contents/MacOS/VoiceStudio',
-          ]
-      : targetArch === 'arm64'
-        ? [
-            'electron/release/linux-arm64-unpacked/voicestudio-electron',
-            'electron/release/linux-unpacked/voicestudio-electron',
-          ]
-        : ['electron/release/linux-unpacked/voicestudio-electron'];
-const defaultExecutable =
-  defaultExecutableCandidates.find((candidate) => existsSync(resolve(repoRoot, candidate))) ??
-  defaultExecutableCandidates[0];
-const executablePath = resolve(repoRoot, process.env.VOICESTUDIO_PACKAGED_EXE || defaultExecutable);
+const executablePath = resolve(repoRoot, process.env.VOICESTUDIO_PACKAGED_EXE || artifactExecutable);
+assert(existsSync(executablePath), `Packaged executable does not exist: ${executablePath}`);
 const existing = process.env.VOICESTUDIO_TEST_PROFILE;
 const profile = existing || mkdtempSync(join(tmpdir(), 'voicestudio-packaged-check-'));
 const keepProfile = process.env.VOICESTUDIO_KEEP_TEST_PROFILE === '1';

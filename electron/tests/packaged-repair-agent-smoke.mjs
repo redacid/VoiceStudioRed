@@ -3,16 +3,11 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { artifactExecutable } from './packaged-paths.mjs';
 
-const executablePath =
-  process.env.VOICESTUDIO_PACKAGED_EXE ||
-  resolve(
-    process.platform === 'win32'
-      ? 'electron/release/win-unpacked/VoiceStudio.exe'
-      : process.platform === 'darwin'
-        ? 'electron/release/mac/VoiceStudio.app/Contents/MacOS/VoiceStudio'
-        : 'electron/release/linux-unpacked/voicestudio-electron',
-  );
+const executablePath = process.env.VOICESTUDIO_PACKAGED_EXE
+  ? resolve(process.env.VOICESTUDIO_PACKAGED_EXE)
+  : artifactExecutable;
 const profile = mkdtempSync(join(tmpdir(), 'voicestudio-packaged-repair-'));
 const app = await electron.launch({
   executablePath,
