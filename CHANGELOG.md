@@ -12,8 +12,13 @@ metadata and the backend fallback mirror it.
 
 **The first VoiceStudioRed release.** An unofficial fork of [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), with no product analytics, no online services of the original project, and the upstream changes since 0.5.7. What differs from upstream is listed in [FORK.md](FORK.md).
 
+**New: rent a cloud GPU on RunPod.** No GPU at home, or a long dub that needs a bigger one? Settings → Sharing & Remote Access → **RunPod GPU pod** creates a pod from the VoiceStudioRed GPU image, switches the app to it and back, and stops it (and its billing) when you are done. It stays off until you enter your own RunPod API key. [Setup guide](docs/remote-gpu.md#runpod-gpu-pod).
+
+![Choosing a RunPod GPU by memory, hourly price and availability](https://raw.githubusercontent.com/redacid/VoiceStudioRed/v0.6.0/docs/media/electron/runpod-gpu-picker.png)
+
 **Highlights**
 
+- Rent a RunPod GPU pod from Settings and use it as the backend; stop it to stop billing
 - Renamed to VoiceStudioRed; existing voices, projects and settings keep working
 - No product analytics at all: the tracking SDK, token and consent prompt are gone
 - `make deps` installs missing build dependencies; the native helper reports how to build it when missing
@@ -47,6 +52,7 @@ metadata and the backend fallback mirror it.
 
 ### Added
 
+- RunPod GPU pod in Settings → Sharing & Remote Access: pick a GPU by memory, price and availability, create, start, stop and terminate the pod, keep data on a network volume; `make runpod-*` drives the same pod from a source checkout
 - `make deps` / `make deps-check` install and check source-build dependencies on apt, dnf, pacman, zypper and Homebrew; the full list is in docs/install/dependencies.md
 - `make native` builds the desktop native helper; a missing helper is reported with build steps and picked up without restarting
 - Docker cpu and gpu images are built in CI and published to Docker Hub and GHCR
@@ -69,6 +75,7 @@ metadata and the backend fallback mirror it.
 
 ### Docs
 
+- The README now covers VoiceStudioRed itself: a RunPod cloud GPU section, a Ukrainian translation in place of the Russian one, and fresh screenshots (#8)
 - New CI workflow map (`docs/ci-workflows.md`)
 - Release, Docker, install and mobile guides follow the new tags, channels and identities
 - The project structure guide counts the current number of backend service modules (#3610)
