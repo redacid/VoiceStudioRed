@@ -116,7 +116,7 @@ def test_disk_fallback_ignores_links_outside_cache(tmp_path, monkeypatch, level)
     assert not models._snapshot_dirs(repo)
 
 
-@pytest.mark.parametrize("repo", [r"org\model", "org/model/extra", "org/../model", "org:bad/name"])
+@pytest.mark.parametrize("repo", [r"org\model", "org/model/extra", "org/../model", "org:bad/name", "x" * 97, "org/model."])
 def test_disk_fallback_rejects_invalid_repo_before_lookup(tmp_path, monkeypatch, repo):
     monkeypatch.setenv("HF_HUB_CACHE", str(tmp_path))
     monkeypatch.setattr(

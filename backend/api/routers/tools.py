@@ -53,12 +53,13 @@ async def probe(req: ProbeReq):
     path = os.path.expanduser(req.path)
     if not Path(path).is_absolute() or "\x00" in path:
         raise HTTPException(400, "Provide an absolute file path.")
-    target = os.path.realpath(path)
-    if not os.path.isfile(target):
-        raise HTTPException(
-            status_code=404,
-            detail="File not found. Provide an absolute path to an existing file.",
-        )
+    try:
+        media = Path(path).resolve(strict=True)
+        if not media.is_file():
+            raise FileNotFoundError
+    except (OSError, RuntimeError, ValueError):
+        raise HTTPException(404, "Provide an existing regular media file.") from None
+    target = str(media)
     ffprobe = find_ffprobe()
     if not ffprobe:
         raise HTTPException(

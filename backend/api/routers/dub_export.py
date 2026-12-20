@@ -1208,19 +1208,22 @@ async def dub_preview_video(
 
     video_path = _dub_artifact(job.get("video_path"), job_id, missing_detail="Source video missing")
 
-    bg_audio = await _preserved_background(job, job_id, lang, prepare=request.method != "HEAD") if preserve_bg else None
-    has_bg = bool(bg_audio)
-
     # A preview belongs to this job, not just any directory under DUB_DIR.
     exports_dir = os.path.join(os.path.realpath(DUB_DIR), os.path.basename(job_dir), "exports")
     if os.path.realpath(exports_dir) != exports_dir:
         raise HTTPException(status_code=400, detail="Invalid export directory")
     os.makedirs(exports_dir, exist_ok=True)
+    bg_audio = await _preserved_background(job, job_id, lang, prepare=request.method != "HEAD") if preserve_bg else None
+    has_bg = bool(bg_audio)
+
     bg_suffix = (
         "surgical_v2_" + Path(bg_audio).stem + _bed_level_tag(bed_level)
         if (preserve_bg and has_bg) else "nobg"
     )
-    preview_path = os.path.join(exports_dir, f"preview_v2_{lang}_{bg_suffix}.mp4")
+    preview_name = f"preview_v2_{lang}_{bg_suffix}.mp4"
+    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", preview_name):
+        raise HTTPException(400, "Invalid preview filename")
+    preview_path = os.path.join(exports_dir, preview_name)
     track_mtime = os.path.getmtime(track_path)
 
     def _cached_size() -> int | None:

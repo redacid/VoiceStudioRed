@@ -1,8 +1,6 @@
 """Local-only usage insights — the privacy-preserving alternative to cloud analytics.
 
-PostHog was proposed and rejected (PR #1110) because a third-party telemetry
-endpoint breaks the product's headline promise ("nothing leaves your machine").
-This feature answers the same question from data the app has *already* written
+Usage summaries use only data the app has already written
 locally. These tests pin the two properties that make that true:
 
   1. it aggregates correctly from the user's own DB, and

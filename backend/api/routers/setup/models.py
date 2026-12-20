@@ -26,7 +26,6 @@ router = APIRouter()
 from services.model_catalogue import (  # noqa: F401 — re-exported API
     KNOWN_MODELS,
     _hub_cache_roots,
-    _repo_dir_name,
     _snapshot_dirs,
     hf_cache_dir,
     model_key,

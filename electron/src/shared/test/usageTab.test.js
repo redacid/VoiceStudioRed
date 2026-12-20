@@ -1,10 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { fmtDuration, fmtDate } from '../components/settings/UsageTab.jsx';
 
-// Settings → Usage is the local-only alternative to cloud analytics (a PostHog
-// integration was rejected in PR #1110). These pin the display helpers; the
-// "never leaks content" guarantee is enforced backend-side in
-// tests/test_local_stats.py, where the data actually comes from.
+// Usage summaries stay on this machine. See tests/test_local_stats.py.
 
 describe('fmtDuration', () => {
   it('scales seconds → minutes → hours', () => {

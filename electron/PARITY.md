@@ -101,7 +101,7 @@ A route or a screenshot alone does not count as parity.
   their diagnostic detail; the focused backend status suite covers both transitions.
 
 - The Electron skeleton now resolves against the current published dependency set:
-  `cn` 0.3, PostHog 1.430.3, JSDOM 30.0.1, TanStack Router
+  `cn` 0.3, JSDOM 30.0.1, TanStack Router
   1.170.36 and React i18next 17.0.14, with Bun 1.4.2 recorded as the workspace
   package manager. `bun outdated --latest` reports only Node 26 typings; the
   project intentionally stays on the current Node 24 typings that match Electron

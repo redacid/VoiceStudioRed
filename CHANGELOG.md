@@ -48,14 +48,14 @@ metadata and the backend fallback mirror it.
 **Highlights**
 
 - Renamed to VoiceStudioRed; existing voices, projects and settings keep working
-- No product analytics at all: the PostHog SDK, token and consent prompt are gone
+- No product analytics at all: the tracking SDK, token and consent prompt are gone
 - `make deps` installs missing build dependencies; the native helper reports how to build it when missing
 - Docker cpu/gpu images built in CI and published to Docker Hub and GHCR
 
 ### Changed
 
 - Renamed to VoiceStudioRed with a new logo; internal identifiers and data directories are unchanged
-- Product analytics removed: no PostHog token, SDK, CSP origin or consent prompt
+- Product analytics removed: no tracking token, SDK, CSP origin or consent prompt
 - Pro upsell, VoiceStudio Cloud sign-in and sync, donation and sponsor links removed
 - Settings → Dictation shortcut shows why a shortcut could not be registered instead of a generic error
 
@@ -1773,7 +1773,7 @@ v0.5.3 is also the final Tauri update. The Tauri updater will not switch you to 
 
 ### Changed
 
-- Tauri 2.11.5 with refreshed plugins (dialog, updater, log, opener, positioner, single-instance), React 19.3, TanStack Query 5.102, lucide 1.43, posthog-js 1.428, and the rest of the npm workspace on current minors; jsdom 30, jest-dom 7, concurrently 10, taze 21 (#1952)
+- Tauri 2.11.5 with refreshed plugins (dialog, updater, log, opener, positioner, single-instance), React 19.3, TanStack Query 5.102, lucide 1.43, and the rest of the npm workspace on current minors; jsdom 30, jest-dom 7, concurrently 10, taze 21 (#1952)
 - eslint ignores `src-tauri/`, so a local Tauri build no longer floods `lint:hooks` with parse errors from generated assets (#1952)
 - Casting uses responsive SVG voice cards and searchable speaker menus that stay above surrounding panels (#1823)
 - Dubbing aligns output settings, brings review status forward, and simplifies transcript and glossary editing; Launchpad files and voices reflow into responsive grids (#1823)

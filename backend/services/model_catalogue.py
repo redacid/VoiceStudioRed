@@ -158,20 +158,28 @@ def snapshot_has_weights(snapshot_path: str) -> bool:
 def _snapshot_dirs(repo_id: str) -> list[str]:
     """Existing snapshot revision dirs for a repo across the candidate cache roots."""
     # A Hub ID is a name or namespace/name, never an OS path.
-    if not re.fullmatch(r"(?:\w[\w.-]*/)?\w[\w.-]*", repo_id) or ".." in repo_id or "--" in repo_id:
+    parts = repo_id.split("/", 2)
+    if len(parts) > 2 or ".." in repo_id or "--" in repo_id:
+        return []
+    if any(not re.fullmatch(r"\w[\w.-]{0,95}", part) or part.endswith((".", "-")) for part in parts):
         return []
     name = _repo_dir_name(repo_id)
     dirs: list[str] = []
     for root in _hub_cache_roots():
         try:
             base = Path(root).resolve()
-            snaps = (base / name / "snapshots").resolve()
-            if base not in snaps.parents:
+            # Use the actual cache entry, never an alias to a different model.
+            with os.scandir(base) as entries:
+                repo = next((e for e in entries if e.name == name), None)
+            if repo is None or not repo.is_dir(follow_symlinks=False):
+                continue
+            snaps = Path(repo.path) / "snapshots"
+            if snaps.resolve() != snaps:
                 continue
             for rev in snaps.iterdir():
                 try:
                     resolved = rev.resolve()
-                    if snaps in resolved.parents and resolved.is_dir():
+                    if resolved == rev and resolved.is_dir():
                         dirs.append(str(resolved))
                 except (OSError, RuntimeError):
                     continue  # Broken or looping link; still try other revisions.

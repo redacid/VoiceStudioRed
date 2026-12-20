@@ -1476,37 +1476,16 @@ def get_db_backup_state():
     }
 
 
-# ── Opt-in product analytics (hardened; default OFF) ───────────────────────
-# Local-first means silence is not consent: analytics runs only when the user
-# explicitly turns it on AND the build ships a destination token. See
-# core/analytics.py for the three rules (opt-in, no exception autocapture,
-# allowlisted metadata only).
-
+# Older clients still query these endpoints. No consent or identifier is stored.
 class _AnalyticsBody(BaseModel):
     enabled: bool = Field(..., description="User's explicit choice. Default is OFF.")
 
 
 @router.get("/analytics")
 def get_analytics():
-    from core import analytics
-
-    return {
-        "enabled": analytics.enabled(),
-        "opted_in": analytics.user_opted_in(),
-        # True for source builds too since #1193 (in-repo default token; env/baked
-        # overrides). False only for a destination-less build, where the UI can
-        # say so instead of offering a toggle that does nothing.
-        "available": analytics.token_configured(),
-        # Whether the user has ever been explicitly asked (first-run consent step
-        # or the one-time banner). The UI uses this to ask exactly once — it never
-        # enables anything by itself.
-        "prompted": analytics.user_prompted(),
-    }
+    return {"enabled": False, "opted_in": False, "available": False, "prompted": True}
 
 
 @router.put("/analytics")
 def set_analytics(body: _AnalyticsBody):
-    from core import analytics
-
-    analytics.set_opted_in(body.enabled)
     return get_analytics()
