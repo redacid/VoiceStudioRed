@@ -23,10 +23,10 @@ def test_ci_cancels_superseded_pr_runs_but_never_main_commits():
     assert concurrency["cancel-in-progress"] == "${{ github.event_name == 'pull_request' }}"
 
 
-def test_docker_cancels_only_older_main_pushes_never_releases_or_backfills():
-    concurrency = _load("docker.yml")["concurrency"]
-    assert "run_id" in concurrency["group"], "release/dispatch runs must get their own group"
-    assert "event_name == 'push'" in concurrency["cancel-in-progress"]
+def test_docker_images_cancel_only_older_main_pushes_never_tag_builds():
+    concurrency = _load("docker-images.yml")["concurrency"]
+    assert "github.ref" in concurrency["group"], "each tag gets its own group"
+    assert concurrency["cancel-in-progress"] == "${{ github.ref == 'refs/heads/main' }}"
 
 
 def test_scam_guard_skips_bots_but_still_checks_every_human():

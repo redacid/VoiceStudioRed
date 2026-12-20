@@ -69,7 +69,7 @@ def test_the_step_uses_the_pipefail_shell():
     ["scripts/release.py", "tests/backend/api/test_x.py"],
     ["mobile/android/app/build.gradle.kts", "mobile/contract/openapi.json"],
     [".github/ISSUE_TEMPLATE/bug.yml", "Makefile"],
-    [".github/workflows/docker.yml", ".github/workflows/mobile.yml"],
+    [".github/workflows/docker-images.yml", ".github/workflows/mobile.yml"],
     [".github/scripts/scam_guard.py", ".github/CONTRIBUTING.md"],
 ])
 def test_python_docs_and_mobile_edits_skip_the_electron_jobs(tmp_path, files):
@@ -296,19 +296,19 @@ def test_security_change_detection_runs_everything_off_pull_requests(tmp_path):
     assert _security_detect("modified\tdocs/a.md", tmp_path, event="push") == "code=true"
 
 
-# --- docker.yml: skip the image build for changes that cannot alter the image -----------
+# --- docker-images.yml: skip the image build for changes that cannot alter the image ----
 
-DOCKER = yaml.safe_load((ROOT / ".github/workflows/docker.yml").read_text(encoding="utf-8"))
+DOCKER = yaml.safe_load((ROOT / ".github/workflows/docker-images.yml").read_text(encoding="utf-8"))
 
 
 def test_docker_main_pushes_skip_only_changes_that_cannot_alter_the_image():
     ignored = set(DOCKER[True]["push"]["paths-ignore"])
     assert {"docs/**", "mobile/**", "changelog.d/**"} <= ignored
     # these reach the image or the Docker Hub page, so they must still rebuild
-    for path in ("deploy/dockerhub-overview.md", "deploy/Dockerfile", "README.md", "backend/main.py",
-                 ".github/workflows/docker.yml", "pyproject.toml"):
+    for path in ("deploy/Dockerfile.base", "deploy/Dockerfile.app", "README.md", "backend/main.py",
+                 ".github/workflows/docker-images.yml", "pyproject.toml", "Makefile"):
         assert not any(_matches(path, pattern) for pattern in ignored), path
-    assert "paths-ignore" not in (DOCKER[True].get("release") or {})
+    assert DOCKER[True]["push"]["tags"] == ["v*"], "path filters never apply to tag pushes"
 
 
 def _matches(path, pattern):

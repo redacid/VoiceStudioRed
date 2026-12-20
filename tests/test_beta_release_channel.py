@@ -111,17 +111,11 @@ def test_a_beta_is_never_published_as_latest():
 
 
 def test_only_stable_moves_the_stable_container_tags():
-    run = next(
-        s["run"]
-        for s in _release_workflow()["jobs"]["release"]["steps"]
-        if s.get("name") == "Publish release container images"
-    )
-    assert 'CHANNEL" = stable' in run and 'promote_stable="$PROMOTE"' in run
-    docker = (WORKFLOWS / "docker.yml").read_text(encoding="utf-8")
-    assert docker.count('test "$PROMOTE_STABLE" != "true"') == 3, "every flavor must refuse"
-    for line in docker.splitlines():
-        if "pattern={{major}}.{{minor}}" in line or "value=stable" in line:
-            assert "!contains(github.ref, '-')" in line, f"beta must not move: {line.strip()}"
+    """docker-images.yml derives the channel from package.json: a `-beta.N`
+    version never sets stable=true, so it never moves :stable-<flavor>."""
+    images = (WORKFLOWS / "docker-images.yml").read_text(encoding="utf-8")
+    assert '[[ "$version" == *-* ]] || stable=true' in images
+    assert 'if [[ "$STABLE" == "true" ]]; then' in images
 
 
 def test_snap_store_skips_beta_tags():

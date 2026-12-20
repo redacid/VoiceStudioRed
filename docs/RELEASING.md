@@ -136,8 +136,9 @@ updates a draft, and uploads:
 - authored CHANGELOG release notes
 - immutable copies of the final Tauri updater feeds for old clients
 
-Tag pushes never publish the Electron GitHub Release, and they do not build
-Docker images (the Snap workflow above uploads tags to `candidate` only). Inspect the
+Tag pushes never publish the Electron GitHub Release (the Snap workflow above
+uploads tags to `candidate` only). A `v*` tag push does build the Docker images
+with `docker-images.yml`; see Publish below. Inspect the
 draft and downloaded installers first.
 
 If the workflow itself needs a fix after tagging, keep the tag immutable. Merge
@@ -161,9 +162,14 @@ Actions variable (comma-separated logins, Settings → Secrets and variables →
 Actions → Variables; only admins can edit it) may also dispatch or re-run an
 unsigned publish. Remove a login to revoke it; an empty variable means owner only.
 
-Publishing the GitHub Release triggers the Docker workflow for that tag. Docker
-release tags are never built from a tag push, and `:latest` only ever tracks
-`main`; a release does not move it.
+Docker images come from `docker-images.yml`, not from the release: the `v*` tag
+push builds `:X.Y.Z-cpu` / `:X.Y.Z-gpu` and moves `:latest-cpu` / `:latest-gpu`;
+a stable tag (no `-beta.N`) also moves `:stable-cpu` / `:stable-gpu`.
+Publishing the release, by a `publish=true` dispatch of `electron-release.yml`
+or by hand (**Edit → Publish release**, or
+`gh release edit vX.Y.Z --draft=false --latest`), builds no images: they
+already exist from the tag push. VoiceStudioRed has no ROCm or arm64 image
+pipeline (the upstream `docker.yml` was removed); users build those from source.
 
 After publication, verify each maintained channel:
 
@@ -171,16 +177,14 @@ After publication, verify each maintained channel:
 | ------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | GitHub Release      | `electron-release.yml`             | Linux x64, Windows x64 (+ ARM64 when its leg passed), macOS arm64 and x64 installers, updater feeds, checksums, CHANGELOG notes, retained v0.5.3 Tauri feeds |
 | Phone downloads     | `electron-release.yml` → `mobile-release.yml` | Signed Android APK/AAB and unsigned iOS sideload IPA from the same tag |
-| GHCR CUDA           | `docker.yml` (release published)   | `:X.Y.Z`, `:X.Y`, `:stable` manifests                                                                                                                        |
-| GHCR ROCm           | `docker.yml` (release published)   | `:X.Y.Z-rocm`, `:X.Y-rocm`, `:stable-rocm` manifests                                                                                                         |
-| GHCR CUDA arm64     | `docker.yml` (release published)   | `:X.Y.Z-cuda-arm64`, `:X.Y-cuda-arm64`, `:stable-cuda-arm64` manifests (`linux/arm64`)                                                                       |
-| Docker Hub          | `docker.yml` (release published)   | Matching CUDA/ROCm/CUDA arm64 tags                                                                                                                           |
-| Docker Hub overview | `docker.yml`                       | Read the `Update Docker Hub description` step log; the step may continue after a 403                                                                         |
-| Rolling containers  | `docker.yml` on `main` pushes only | `:latest`, `:main`, `:rocm` and `:cuda-arm64` timestamps move; a release never moves them                                                                    |
+| GHCR CPU / GPU      | `docker-images.yml` (`v*` tag push) | `ghcr.io/redacid/voicestudiored`: `:X.Y.Z-cpu`, `:X.Y.Z-gpu`, `:stable-cpu`, `:stable-gpu`, `:latest-*` manifests |
+| Docker Hub          | `docker-images.yml` (`v*` tag push) | Same tags on `vars.DOCKERHUB_IMAGE` (default `redacid/voicestudiored`), only when the Docker Hub secrets are set |
+| Docker Hub overview | manual                              | Paste `deploy/dockerhub-overview.md` into the repository overview; no workflow syncs it in the fork |
+| Rolling containers  | `docker-images.yml` on `main` pushes | `:sha-<short>-*` and `:latest-*` move; `:stable-*` never moves without a stable tag |
 
 A missing channel is a release bug. There are no RC tags; the one prerelease is
 the opt-in **Beta** channel (below). Previews between betas are builds from
-`main` (the `electron-build.yml` artifacts or Docker `:latest`), never a side
+`main` (the `electron-build.yml` artifacts or Docker `:latest-cpu`/`:latest-gpu`), never a side
 branch. No Tauri build is maintained.
 
 ## Release helper
@@ -224,8 +228,8 @@ Phone apps build from the same `vX.Y.Z` or `vX.Y.Z-beta.N` tag as desktop.
 Android APK/AAB and unsigned iOS sideload IPA before creating or publishing the
 GitHub Release. All downloads share its version and `SHA256SUMS.txt`. A failed
 phone build blocks publication; do not publish a desktop-only release manually.
-Docker CUDA, ROCm and CUDA arm64 builds are dispatched for that same tag after
-publication; verify their completion before calling the release complete.
+The Docker CPU and GPU images build from the same tag push; verify the
+`docker-images.yml` run for that tag before calling the release complete.
 
 App Store signing and store promotion remain separate from GitHub downloads.
 The unsigned IPA requires signing with the user's own Apple ID to sideload; it
@@ -246,7 +250,7 @@ has no soak period, no side branch and no cherry-picks.
 | Tag and `package.json` version | `vX.Y.Z` | `vX.Y.Z-beta.N` |
 | GitHub Release | full release, becomes `latest` | **prerelease**, never `latest` |
 | Update feed | `electron-stable-<os>-<arch>` | `electron-beta-<os>-<arch>` |
-| Docker | `:X.Y.Z`, `:X.Y`, `:stable` (and `-rocm`, `-cuda-arm64`) | `:beta`, `:X.Y.Z-beta.N` (and `-rocm`, `-cuda-arm64`) |
+| Docker | `:X.Y.Z-*`, `:stable-*` (`-cpu`, `-gpu`) | `:X.Y.Z-beta.N-*` only; `:stable-*` does not move |
 | Snap / Microsoft Store / Mac App Store | yes | no (Stable-only) |
 | Tauri sunset feeds | copied into the release | not copied |
 
@@ -257,15 +261,15 @@ strings), add a
 `## [X.Y.Z-beta.N]` section to `CHANGELOG.md`, tag from `main`, then run
 `electron-release.yml` with `publish`. The workflow derives the channel from
 the version (`prepare_electron_release.py --print-channel`), stamps it into every
-platform feed, publishes with `--prerelease --latest=false`, and dispatches
-Docker with `promote_stable=false`. Any other prerelease shape (`-rc`, `-alpha`)
+platform feed and publishes with `--prerelease --latest=false`;
+`docker-images.yml` sees the `-beta.N` version and leaves `:stable-*` alone. Any other prerelease shape (`-rc`, `-alpha`)
 is rejected.
 
 Promoting to Stable is a normal `vX.Y.Z` release from `main`. Beta users roll
 onto it automatically because the updater compares semver (`X.Y.Z-beta.N` sorts
 below `X.Y.Z`). The verification table above applies to Stable; for a beta also
 confirm the GitHub Release is flagged *Pre-release*, `releases/latest` still
-points at the last stable, and `:stable` and `:X.Y` did not move.
+points at the last stable, and `:stable-cpu` / `:stable-gpu` did not move.
 
 ## Package requirements
 

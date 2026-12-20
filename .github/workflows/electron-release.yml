@@ -355,8 +355,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      # Dispatch docker.yml after publishing: GITHUB_TOKEN releases fire no `release` event.
-      actions: write
     env:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       TAG: ${{ inputs.release_tag || github.ref_name }}
@@ -394,7 +392,8 @@ jobs:
       - name: Preserve the final Tauri updater feeds
         # Archived Tauri clients read `latest/download`, which never serves a
         # prerelease, so only Stable releases carry the sunset feeds.
-        if: env.CHANNEL == 'stable' && github.repository == 'redacid/VoiceStudioRed'
+        # Upstream only: the fork has no v0.5.3 Tauri release to copy from.
+        if: env.CHANNEL == 'stable' && github.repository == 'debpalash/VoiceStudio'
         run: |
           test "$SUNSET_TAG" = "v0.5.3" || { echo "TAURI_SUNSET_TAG must be v0.5.3 before releasing"; exit 1; }
           # Every release carries copies pointing to immutable v0.5.3 payloads
@@ -451,19 +450,3 @@ jobs:
           else
             gh release edit "$TAG" --draft=false --prerelease=false --latest
           fi
-      # docker.yml publishes release images on `release: published`, which a
-      # GITHUB_TOKEN publish cannot trigger; dispatch its release backfill path.
-      # Only Stable moves `:stable`; a beta gets `:beta` and its exact tag.
-      - name: Publish release container images
-        if: github.event_name == 'workflow_dispatch' && inputs.publish == true
-        run: |
-          if [ "$GITHUB_REPOSITORY" != redacid/VoiceStudioRed ]; then
-            # VoiceStudioRed publishes images with docker-images.yml (docker.yml is
-            # upstream-only); a run on the tag builds the version (and stable) tags.
-            gh workflow run docker-images.yml --ref "$TAG"
-            exit 0
-          fi
-          PROMOTE=false
-          if [ "$CHANNEL" = stable ]; then PROMOTE=true; fi
-          gh workflow run docker.yml --ref main \
-            -f backfill_release=true -f release_ref="$TAG" -f promote_stable="$PROMOTE"

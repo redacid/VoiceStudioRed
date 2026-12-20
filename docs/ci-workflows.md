@@ -15,7 +15,6 @@ flowchart LR
     PRT[pull_request_target]
     SCH[schedule]
     ISS[issues / issue_comment]
-    REL[release published]
     WD[workflow_dispatch]
   end
 
@@ -39,7 +38,6 @@ flowchart LR
   subgraph RELG[Release]
     EREL[electron-release.yml<br/>validate→omnivoice-tts→package<br/>validate→mobile<br/>→release]
     DIMG[docker-images.yml<br/>cpu/gpu images: GHCR + Docker Hub]
-    DOCK[docker.yml<br/>upstream only, jobs skip in the fork]
     SNAP[snap-store.yml<br/>package→upload; promote]
   end
 
@@ -60,12 +58,11 @@ flowchart LR
   end
 
   PR --> CI & SEC & MOB & INST & COSY & GAL & TTS
-  PUSH --> CI & SEC & MOB & INST & TTS & DIMG & DOCK
+  PUSH --> CI & SEC & MOB & INST & TTS & DIMG
   MG --> CI & MQ
   PRT --> CID & CANC
   TAG --> EREL & DIMG & SNAP
   MTAG --> MREL
-  REL --> DOCK
   SCH --> SEC & CONTR & DRIFT & EVALS
   ISS --> SCAM
   WD --> EBUILD & MAS & MSS & PLAY & TF & VT
@@ -73,7 +70,6 @@ flowchart LR
   EREL -- uses --> TTS
   EREL -- uses --> MREL
   EBUILD -- uses --> TTS
-  EREL -. "gh workflow run (dispatch publish)" .-> DIMG
 ```
 
 Most workflows also accept `workflow_dispatch`; the diagram shows it only for
@@ -82,10 +78,9 @@ the workflows that run on nothing else.
 ## Fork notes
 
 - **Docker:** `docker-images.yml` publishes `-cpu`/`-gpu` images
-  (`stable-*` on a stable `v*` tag). `docker.yml` is the upstream
-  CUDA/ROCm/arm64 pipeline and runs only in `debpalash/VoiceStudio`. A
-  dispatched `electron-release.yml` publish starts `docker-images.yml` on the
-  release tag. Tags: [install/docker.md](install/docker.md#image-tags).
+  (`stable-*` on a stable `v*` tag) on `main` and `v*` tag pushes; publishing
+  a release builds nothing. The upstream CUDA/ROCm/arm64 `docker.yml` was
+  removed. Tags: [install/docker.md](install/docker.md#image-tags).
 - **Phone apps:** `electron-release.yml` builds them through
   `mobile-release.yml` only when the `MOBILE_RELEASE` variable is `true`; iOS
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).

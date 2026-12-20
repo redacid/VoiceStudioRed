@@ -1,4 +1,4 @@
-"""Keep the canonical and compatibility GHCR coordinates in one tag stream."""
+"""Keep the published image coordinates and the docs that name them in step."""
 
 import os
 
@@ -7,59 +7,23 @@ import pytest
 yaml = pytest.importorskip("yaml")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WORKFLOW = os.path.join(ROOT, ".github", "workflows", "docker.yml")
-# CUDA amd64, ROCm amd64 and CUDA arm64 (#2831) image jobs.
-FLAVORS = 3
+WORKFLOW = os.path.join(ROOT, ".github", "workflows", "docker-images.yml")
+CANONICAL = "ghcr.io/redacid/voicestudiored"
 
 
-def _env():
+def _plan_env():
     with open(WORKFLOW, encoding="utf-8") as fh:
-        return yaml.safe_load(fh)["env"]
+        steps = yaml.safe_load(fh)["jobs"]["image"]["steps"]
+    return next(s for s in steps if s.get("name") == "Resolve image names and tags")
 
 
-def test_the_ghcr_paths_are_explicit_and_keep_the_legacy_alias():
-    env = _env()
-    assert env["IMAGE_NAME"] == "redacid/voicestudiored"
-    assert env["LEGACY_IMAGE_NAME"] == "debpalash/omnivoice-studio"
-    assert "github.repository" not in str(env)
-
-
-def test_release_backfills_require_an_actual_git_tag():
-    workflow = open(WORKFLOW, encoding="utf-8").read()
-    assert workflow.count('git rev-parse "refs/tags/${RELEASE_REF}^{commit}"') == FLAVORS
-    assert 'git rev-parse "${RELEASE_REF}^{commit}"' not in workflow
-
-
-def test_both_ghcr_paths_are_published_by_every_build():
-    text = open(WORKFLOW, encoding="utf-8").read()
-    assert text.count("${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}") == FLAVORS
-    assert text.count("${{ env.REGISTRY }}/${{ env.LEGACY_IMAGE_NAME }}") == FLAVORS
-
-
-def test_current_release_tags_are_backfilled_for_every_gpu_flavor():
-    text = open(WORKFLOW, encoding="utf-8").read()
-    assert text.count('[[ "$RELEASE_REF" =~ ^v[0-9]+\\.[0-9]+\\.[0-9]+(-beta\\.[0-9]+)?$ ]]') == FLAVORS
-    assert text.count('${RELEASE_REF}^{commit}') == FLAVORS
-    assert text.count('VERSION="${RELEASE_REF#v}"') == 2 * FLAVORS
-    assert text.count("test \"$PACKAGE_VERSION\" = '1.0.0'") == FLAVORS
-    assert text.count('test "$PACKAGE_VERSION" = "$TAG_VERSION"') == FLAVORS
-    assert text.count('if [[ "$PROMOTE_STABLE" == "true" ]]') == FLAVORS
-    assert text.count("docker buildx imagetools create") == 2 * FLAVORS
-
-
-def test_sha_tags_follow_the_checked_out_source_commit():
-    text = open(WORKFLOW, encoding="utf-8").read()
-    assert text.count("git rev-parse --short=7 HEAD") == FLAVORS
-    assert "type=sha" not in text
-    assert "GITHUB_SHA::7" not in text
-
-
-def test_docker_hub_keeps_its_existing_coordinate():
-    assert _env()["DOCKERHUB_IMAGE"] == "palashdeb/omnivoice-studio"
+def test_images_publish_to_the_fork_coordinates():
+    plan = _plan_env()
+    assert plan["env"]["DOCKERHUB_IMAGE"] == "${{ vars.DOCKERHUB_IMAGE || 'redacid/voicestudiored' }}"
+    assert 'ghcr="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/voicestudiored"' in plan["run"]
 
 
 def test_active_templates_use_the_canonical_public_path():
-    canonical = "ghcr.io/redacid/voicestudiored"
     for rel in (
         "deploy/docker-compose.yml",
         "docs/integration-directory.md",
@@ -67,13 +31,12 @@ def test_active_templates_use_the_canonical_public_path():
         "electron/src/renderer/src/features/integrations/setup-registry.ts",
     ):
         text = open(os.path.join(ROOT, rel), encoding="utf-8").read()
-        assert canonical in text, f"{rel} does not use the canonical GHCR path"
+        assert CANONICAL in text, f"{rel} does not use the canonical GHCR path"
 
 
 def test_the_docs_name_the_path_that_is_actually_published():
     """Docs drift here is invisible: a wrong pull command fails only for users."""
-    env = _env()
-    published = f"ghcr.io/{env['IMAGE_NAME']}"
+    published = CANONICAL
     for rel in ("docs/install/docker.md", "deploy/dockerhub-overview.md"):
         path = os.path.join(ROOT, rel)
         if not os.path.isfile(path):
