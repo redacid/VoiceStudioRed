@@ -120,6 +120,14 @@ class TestDubExportUniqueness:
         assert response.headers["accept-ranges"] == "bytes"
         assert response.content == b""
 
+    def test_preview_keys_are_distinct_bare_filenames(self):
+        from api.routers.dub_export import _preview_filename
+
+        keys = [("es", "nobg"), ("es", "a/b"), ("fr", "nobg"), ("es_a", "b")]
+        names = {_preview_filename(*key) for key in keys}
+        assert len(names) == len(keys)
+        assert all(Path(name).name == name and name.endswith(".mp4") for name in names)
+
     def test_preview_head_does_not_start_mux(self, app_client):
         client, dc, dx, tmp = app_client
         job_id, job_dir = _seed_job_with_tracks(dc, tmp)
@@ -132,7 +140,46 @@ class TestDubExportUniqueness:
         assert response.headers["accept-ranges"] == "bytes"
         assert response.content == b""
         run_ffmpeg.assert_not_called()
-        assert not (job_dir / "exports" / "preview_v2_es_surgical_v2_no_vocals.mp4").exists()
+        assert not (job_dir / "exports" / dx._preview_filename("es", "surgical_v2_no_vocals")).exists()
+
+    def test_preview_rejects_redirected_job_directory(self, app_client):
+        client, dc, dx, tmp = app_client
+        job_id, job_dir = _seed_job_with_tracks(dc, tmp)
+        other = job_dir.rename(job_dir.parent / "other")
+        try:
+            job_dir.symlink_to(other, target_is_directory=True)
+        except OSError as exc:
+            pytest.skip(f"Directory symlinks unavailable: {exc}")
+        response = client.head(f"/dub/preview-video/{job_id}", params={"lang": "es"})
+        assert response.status_code == 404
+
+    @pytest.mark.parametrize("link_exports", [True, False])
+    @pytest.mark.parametrize("method", ["HEAD", "GET"])
+    def test_preview_rejects_links_to_another_job(self, app_client, link_exports, method):
+        client, dc, dx, tmp = app_client
+        job_id, job_dir = _seed_job_with_tracks(dc, tmp)
+        exports = job_dir / "exports"
+        other = job_dir.parent / "other" / "exports"
+        other.mkdir(parents=True)
+        name = dx._preview_filename("es", "nobg")
+        (other / name).write_bytes(b"other preview")
+        if not link_exports:
+            exports.mkdir(exist_ok=True)
+        try:
+            if link_exports:
+                exports.symlink_to(other, target_is_directory=True)
+            else:
+                (exports / name).symlink_to(other / name)
+        except OSError as exc:
+            pytest.skip(f"Symlinks unavailable: {exc}")
+
+        with patch.object(dx, "run_ffmpeg") as run_ffmpeg:
+            response = client.request(
+                method, f"/dub/preview-video/{job_id}",
+                params={"lang": "es", "preserve_bg": "false"},
+            )
+        assert response.status_code == 400
+        run_ffmpeg.assert_not_called()
 
     def test_preview_is_faststart_and_reuses_immutable_cache(self, app_client):
         client, dc, dx, tmp = app_client
@@ -154,10 +201,12 @@ class TestDubExportUniqueness:
         assert first.status_code == 200, first.text
         assert second.status_code == 200, second.text
         assert len(commands) == 1
+        head = client.head(f"/dub/preview-video/{job_id}", params={"lang": "es"})
+        assert head.headers["content-length"] == str(len(first.content))
         assert commands[0][commands[0].index("-movflags") + 1] == "+faststart"
         assert first.headers["cache-control"] == "private, max-age=31536000, immutable"
         assert first.headers["accept-ranges"] == "bytes"
-        assert (job_dir / "exports" / "preview_v2_es_surgical_v2_no_vocals.mp4").is_file()
+        assert (job_dir / "exports" / dx._preview_filename("es", "surgical_v2_no_vocals")).is_file()
 
     def test_original_only_resolves_stale_default_before_retime(self, app_client):
         client, dc, dx, tmp = app_client

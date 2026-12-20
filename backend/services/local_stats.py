@@ -1,7 +1,6 @@
 """Local-only usage insights — the privacy-preserving answer to "how am I using this?".
 
-The alternative to cloud analytics (PostHog was proposed and rejected, PR #1110):
-this collects **nothing new** and transmits **nothing anywhere**. It simply
+This collects nothing new and transmits nothing. It simply
 aggregates the rows the app has *already* written to the user's own SQLite
 database in the course of doing its job — generation history, voice profiles,
 dubs, exports — and hands back counts and totals for the user's own eyes.

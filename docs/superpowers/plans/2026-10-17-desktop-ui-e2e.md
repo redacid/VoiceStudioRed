@@ -67,7 +67,7 @@
 
 - [ ] **Step 1: Write failing table test.**
   - Allowed: `app://-/index.html`, `file:///x`, `data:,x`, `blob:app://-/u`, `devtools://devtools/x`, `http://127.0.0.1:3900/health`, `http://localhost:49306/api`, `http://[::1]:1/`
-  - Rejected: `https://api.github.com/repos/redacid/VoiceStudioRed` (stubbed, not allowed), `https://us.i.posthog.com/e`, `https://huggingface.co/`, `http://127.0.0.1.evil.com/`, `http://localhost.evil.com/`, `ws://example.com`
+  - Rejected: `https://api.github.com/repos/redacid/VoiceStudioRed` (stubbed, not allowed), `https://analytics.example.invalid/e`, `https://huggingface.co/`, `http://127.0.0.1.evil.com/`, `http://localhost.evil.com/`, `ws://example.com`
 - [ ] **Step 2: Run** `node --test electron/tests/local-first.test.mjs`. Expected: FAIL (module missing).
 - [ ] **Step 3: Implement** the function. Parse with `new URL`. Compare `hostname` exactly; no substring or prefix matching.
 - [ ] **Step 4: Run**; expect PASS.

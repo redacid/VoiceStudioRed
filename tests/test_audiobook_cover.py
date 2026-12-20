@@ -12,7 +12,7 @@ import os
 import pytest
 from fastapi import HTTPException, UploadFile
 
-from api.routers.audiobook import audiobook_cover
+from api.routers.audiobook import _safe_cover_path, audiobook_cover
 
 
 def _upload(name: str, data: bytes) -> UploadFile:
@@ -25,6 +25,7 @@ def test_cover_upload_saves(tmp_path, monkeypatch):
     res = asyncio.run(audiobook_cover(_upload("cover.jpg", b"\xff\xd8\xff" + b"x" * 50)))
     assert res["path"].endswith(".jpg")
     assert os.path.isfile(res["path"])
+    assert _safe_cover_path(res["path"]) == res["path"]
     assert res["path"].startswith(str(tmp_path))
 
 

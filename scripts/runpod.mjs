@@ -20,8 +20,8 @@
 //
 // The pod gets a newly generated OMNIVOICE_API_KEY. Its id and that key are kept
 // in the git-ignored `.runpod.json` (mode 0600), so later commands know the pod.
-// Connect the app to it under Settings > Remote backend with the URL and key that
-// `make runpod-status` prints.
+// Under Settings > Remote backend use the URL from `make runpod-status` and
+// copy apiKey from .runpod.json (or RUNPOD_STATE_FILE) in a private editor.
 // ──────────────────────────────────────────────────────────────────────────
 
 import { randomBytes } from "node:crypto";
@@ -67,11 +67,11 @@ export function settings(env = process.env, dotenv = {}) {
   const get = (key, fallback = "") => (env[key] ?? dotenv[key] ?? fallback).trim();
   const number = (key, fallback) => {
     const value = Number.parseInt(get(key, String(fallback)), 10);
-    if (!Number.isInteger(value) || value <= 0) throw new Error(`${key} must be a positive number of GB`);
+    if (!Number.isInteger(value) || value <= 0) throw new RunPodError(`${key} must be a positive number of GB`);
     return value;
   };
   const cloud = get("RUNPOD_CLOUD", "SECURE").toUpperCase();
-  if (cloud !== "SECURE" && cloud !== "COMMUNITY") throw new Error("RUNPOD_CLOUD must be SECURE or COMMUNITY");
+  if (cloud !== "SECURE" && cloud !== "COMMUNITY") throw new RunPodError("RUNPOD_CLOUD must be SECURE or COMMUNITY");
   return {
     apiKey: get("RUNPOD_API_KEY"),
     image: get("RUNPOD_IMAGE") || `redacid/voicestudiored:${appVersion()}-gpu`,
@@ -162,26 +162,26 @@ export class RunPod {
         body: body === undefined ? undefined : JSON.stringify(body),
         signal: AbortSignal.timeout(30_000),
       });
-    } catch (error) {
-      throw new RunPodError(`RunPod is not reachable: ${error.message}`);
-    }
-    const text = await response.text();
-    let data = {};
-    try {
-      data = text ? JSON.parse(text) : {};
     } catch {
-      // Not JSON: the text itself is the message.
+      throw new RunPodError("RunPod is not reachable. Check the API URL and network connection.");
     }
+    // Error bodies can echo the Authorization header or submitted pod environment.
     if (!response.ok) {
+      await response.body?.cancel().catch(() => {});
       if (response.status === 401 || response.status === 403)
         throw new RunPodError("RunPod refused RUNPOD_API_KEY: it needs All permissions");
       if (response.status === 404 && route.startsWith("/pods/"))
         throw new PodGone(`The pod ${decodeURIComponent(route.split("/")[2])} is not on RunPod any more`);
-      const errors = Array.isArray(data.errors) ? data.errors.map((e) => JSON.stringify(e)).join("; ") : "";
-      const detail = [data.title, data.detail, errors].filter(Boolean).join(": ") || text || response.statusText;
-      throw new RunPodError(`RunPod: ${detail} (HTTP ${response.status})`);
+      throw new RunPodError(`RunPod request failed (HTTP ${response.status})`);
     }
-    return data;
+    const text = await response.text();
+    if (!text) return {};
+    try {
+      return JSON.parse(text);
+    } catch {
+      // Successful actions may return plain text. Never echo it.
+      return {};
+    }
   }
 }
 
@@ -236,7 +236,12 @@ export async function waitReady(runpod, podId, { env = process.env, timeoutMs = 
   }
 }
 
-function describe(pod, state, env) {
+function displayUrl(value) {
+  const url = new URL(value);
+  return url.origin + url.pathname;
+}
+
+function describe(pod, env) {
   const gpu = pod.gpu?.id ? `${pod.gpu.count > 1 ? `${pod.gpu.count} × ` : ""}${pod.gpu.id}` : "-";
   return [
     `Pod:      ${pod.id} (${pod.name ?? ""})`,
@@ -244,8 +249,8 @@ function describe(pod, state, env) {
     `Image:    ${pod.image ?? "-"}`,
     `GPU:      ${gpu}${pod.dataCenterId ? ` in ${pod.dataCenterId}` : ""}`,
     ...(typeof pod.cost === "number" ? [`Cost:     $${pod.cost.toFixed(3)}/h while running`] : []),
-    `URL:      ${backendUrl(pod.id, env)}`,
-    `API key:  ${state?.apiKey ?? "(not created here)"}`,
+    `URL:      ${displayUrl(backendUrl(pod.id, env))}`,
+    `API key:  see apiKey in ${env.RUNPOD_STATE_FILE ? "RUNPOD_STATE_FILE" : ".runpod.json"}`,
   ].join("\n");
 }
 
@@ -269,7 +274,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
       const backendKey = randomBytes(24).toString("base64url");
       const body = podBody(spec, backendKey);
       if (flags.has("--dry-run")) {
-        print(`POST ${apiUrl(env)}/pods`);
+        print(`POST ${displayUrl(apiUrl(env))}/pods`);
         print(JSON.stringify(redacted(body), null, 2));
         return;
       }
@@ -279,7 +284,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
       saveState(file, { podId: String(pod.id), apiKey: backendKey, image: spec.image, createdAt: new Date().toISOString() });
       print(`Created pod ${pod.id}`);
       if (!flags.has("--no-wait")) await waitReady(runpod, String(pod.id), { env, print });
-      print(describe(await runpod.pod(String(pod.id)), { apiKey: backendKey }, env));
+      print(describe(await runpod.pod(String(pod.id)), env));
       return;
     }
     case "start": {
@@ -291,7 +296,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
         await runpod.action(id, "start");
       }
       if (!flags.has("--no-wait")) await waitReady(runpod, id, { env, print });
-      print(describe(await runpod.pod(id), state, env));
+      print(describe(await runpod.pod(id), env));
       return;
     }
     case "stop": {
@@ -314,7 +319,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
     case "status": {
       const id = needPod();
       try {
-        print(describe(await new RunPod(spec.apiKey, env).pod(id), state, env));
+        print(describe(await new RunPod(spec.apiKey, env).pod(id), env));
       } catch (error) {
         if (error instanceof PodGone) rmSync(file, { force: true });
         throw error;
@@ -336,7 +341,7 @@ export async function main(argv = process.argv.slice(2), env = process.env, prin
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((error) => {
-    console.error(error instanceof RunPodError ? error.message : error);
+    console.error(error instanceof RunPodError ? error.message : "RunPod command failed. Check the configuration and state file.");
     process.exitCode = 1;
   });
 }

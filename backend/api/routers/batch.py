@@ -946,6 +946,26 @@ async def retry_batch_job(job_id: str):
         _job_reservations.discard(job_id)
 
 
+def _batch_output_directory(job_id: str) -> str | None:
+    """Select a direct child by exact name, never a link to another job."""
+    root = os.path.join(os.path.realpath(DATA_DIR), "batch")
+    if os.path.realpath(root) != root:
+        raise HTTPException(400, "Invalid batch directory")
+    try:
+        with os.scandir(root) as entries:
+            for entry in entries:
+                if entry.name != job_id:
+                    continue
+                if not entry.is_dir(follow_symlinks=False) or os.path.realpath(entry.path) != entry.path:
+                    raise HTTPException(400, "Invalid batch job path")
+                return entry.path
+    except FileNotFoundError:
+        pass  # Jobs that failed early can have no outputs.
+    except OSError as exc:
+        raise HTTPException(500, "Could not inspect the batch output files.") from exc
+    return None
+
+
 async def _admit_retry(job_id: str, job: dict):
     if not os.path.isfile(job.get("video_path") or ""):
         raise HTTPException(409, "The original batch input is no longer available")
@@ -983,12 +1003,9 @@ async def _admit_retry(job_id: str, job: dict):
         if any(not pair["installed"] for pair in status["pairs"]):
             raise HTTPException(409, "Install the required Argos language packs before retrying")
 
-    batch_root = os.path.realpath(os.path.join(DATA_DIR, "batch"))
-    output_dir = os.path.realpath(os.path.join(batch_root, job_id))
-    if os.path.dirname(output_dir) != batch_root:
-        raise HTTPException(status_code=400, detail="Invalid batch job path")
     try:
-        if os.path.isdir(output_dir):
+        output_dir = _batch_output_directory(job_id)
+        if output_dir is not None:
             await asyncio.to_thread(shutil.rmtree, output_dir)
     except OSError as exc:
         raise HTTPException(
@@ -1048,6 +1065,7 @@ def delete_batch_job(job_id: str):
 
 
 def _delete_job_files(job_id: str, job: dict):
+    output_dir = _batch_output_directory(job_id)
     if job.get("video_path"):
         try:
             unlink_if_present(job["video_path"])
@@ -1056,12 +1074,8 @@ def _delete_job_files(job_id: str, job: dict):
                 status_code=500,
                 detail="Could not delete the batch video file. Close any app using it and retry.",
             ) from exc
-    batch_root = os.path.realpath(os.path.join(DATA_DIR, "batch"))
-    output_dir = os.path.realpath(os.path.join(batch_root, job_id))
-    if os.path.dirname(output_dir) != batch_root:
-        raise HTTPException(status_code=400, detail="Invalid batch job path")
     try:
-        if os.path.isdir(output_dir):
+        if output_dir is not None:
             shutil.rmtree(output_dir)
     except OSError as exc:
         raise HTTPException(

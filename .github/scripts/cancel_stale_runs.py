@@ -24,12 +24,49 @@ import argparse
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
 API = "https://api.github.com"
 UNFINISHED = ("queued", "in_progress", "waiting", "pending", "requested")
 PR_EVENTS = {"pull_request", "pull_request_target"}
+
+
+# GitHub answers 429/5xx during incidents; one blip must not fail a required check.
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+RETRY_ATTEMPTS = 4
+
+
+def _retry_delay(attempt: int, retry_after: str | None) -> float:
+    try:
+        return min(float(retry_after), 30.0) if retry_after else float(2 ** attempt)
+    except ValueError:
+        return float(2 ** attempt)
+
+
+def urlopen_with_retry(request, timeout: int = 30):
+    """``urlopen`` that retries transient GitHub failures with backoff.
+
+    429/503 mean the request was not processed, so every method retries them;
+    500/502/504 and network errors retry only for GET, which is safe to repeat.
+    """
+    for attempt in range(RETRY_ATTEMPTS):
+        last = attempt == RETRY_ATTEMPTS - 1
+        try:
+            return urllib.request.urlopen(request, timeout=timeout)
+        except urllib.error.HTTPError as error:
+            safe = error.code in (429, 503) or request.get_method() == "GET"
+            if last or error.code not in RETRY_STATUSES or not safe:
+                raise
+            delay = _retry_delay(attempt, error.headers.get("Retry-After") if error.headers else None)
+        except urllib.error.URLError:
+            if last or request.get_method() != "GET":
+                raise
+            delay = _retry_delay(attempt, None)
+        print(f"GitHub API {request.get_method()} failed transiently; retrying in {delay:.0f}s", file=sys.stderr)
+        time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 def api(method: str, path: str, token: str, data: dict | None = None):
@@ -45,7 +82,7 @@ def api(method: str, path: str, token: str, data: dict | None = None):
         },
     )
     try:
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with urlopen_with_retry(request) as response:
             body = response.read()
     except urllib.error.HTTPError as error:
         if error.code == 409:  # already finished or being cancelled

@@ -1,11 +1,6 @@
 /**
  * Settings → Usage — local-only insights.
  *
- * The privacy-preserving answer to "how am I using this?" — and the deliberate
- * alternative to cloud analytics (a PostHog integration was proposed and
- * rejected, PR #1110, because a third-party telemetry endpoint would break the
- * product's headline promise that nothing leaves your machine).
- *
  * Everything here is computed from the history the app has ALREADY written to
  * your own database in the course of doing its job. It collects nothing new,
  * stores nothing new, and sends nothing anywhere: the numbers are aggregates

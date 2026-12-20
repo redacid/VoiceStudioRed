@@ -1,21 +1,4 @@
-/**
- * Settings → Privacy → "Help improve VoiceStudioRed" — the opt-in analytics control.
- *
- * Local-first means **silence is not consent**: this is OFF until the user turns
- * it on, so a default install still transmits nothing. The panel tells the truth
- * in the UI rather than burying it in a policy nobody opens:
- *
- *   - exactly what IS sent (counts, durations, which engine, error TYPE),
- *   - exactly what is NEVER sent (the text you type, your audio, filenames,
- *     voice names, and any identity),
- *   - and that it can be turned off again at any time.
- *
- * When the build ships no analytics destination (rare since #1193 — the in-repo
- * default token covers source builds too), the toggle is not offered at all —
- * an inert switch would be a lie. See
- * backend/core/analytics.py for the enforcement (allowlist + no exception
- * autocapture) that makes the promises above true rather than aspirational.
- */
+// Legacy shared UI. The fork reports analytics as unavailable.
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import toast from 'react-hot-toast';
@@ -50,9 +33,6 @@ export default function AnalyticsOptIn() {
         body: JSON.stringify({ enabled: next }),
       }).then((r) => r.json());
       setState(d);
-      // Consent gates the FRONTEND SDK too: posthog-js is only initialised once
-      // the user says yes, and torn down the moment they say no. It is never
-      // started at app load — that would track people before they consented.
       if (next) await enableAnalytics();
       else disableAnalytics();
       toast.success(

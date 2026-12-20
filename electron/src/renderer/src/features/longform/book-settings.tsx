@@ -15,6 +15,27 @@ import { PipelineFailure } from '@/components/pipeline-failure';
 import { apiJson, describeError } from '@/lib/api/client';
 import { metadataFields, duplicateWords } from './book-options';
 import type { Draft } from './longform-session';
+
+// Never expose an object URL for the original upload to the renderer.
+async function coverPreview(file: File): Promise<string> {
+  if (file.size > 8 * 1024 * 1024) return ''; // Match /audiobook/cover before decoding.
+  if (file.type !== 'image/png' && file.type !== 'image/jpeg') return '';
+  const bitmap = await createImageBitmap(file).catch(() => null);
+  if (!bitmap) return '';
+  try {
+    const canvas = document.createElement('canvas');
+    const scale = Math.min(1, 256 / Math.max(bitmap.width, bitmap.height));
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const context = canvas.getContext('2d');
+    if (!context) return '';
+    context.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    return canvas.toDataURL('image/png');
+  } finally {
+    bitmap.close();
+  }
+}
+
 export function BookSettings({
   draft,
   disabled,
@@ -34,12 +55,6 @@ export function BookSettings({
   const [preview, setPreview] = useState('');
   const [error, setError] = useState<string | null>(null);
   useEffect(() => () => controller.current?.abort(), []);
-  useEffect(
-    () => () => {
-      if (preview) URL.revokeObjectURL(preview);
-    },
-    [preview],
-  );
   const upload = async (file: File) => {
     if (disabled || controller.current) return;
     const current = new AbortController();
@@ -47,6 +62,12 @@ export function BookSettings({
     onBusy(true);
     setError(null);
     try {
+      const thumbnail = await coverPreview(file);
+      if (current.signal.aborted) return;
+      if (!thumbnail) {
+        setError(t('failureClass.invalid_media_file'));
+        return;
+      }
       const body = new FormData();
       body.set('cover', file);
       const result = await apiJson<{ path: string }>('/audiobook/cover', {
@@ -56,7 +77,7 @@ export function BookSettings({
       });
       if (!current.signal.aborted) {
         onChange({ cover: { path: result.path, name: file.name } });
-        setPreview(URL.createObjectURL(file));
+        setPreview(thumbnail);
       }
     } catch (cause) {
       if (!current.signal.aborted) setError(describeError(cause));

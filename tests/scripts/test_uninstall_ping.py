@@ -1,23 +1,8 @@
-"""The uninstall scripts' opt-in `app_uninstalled` ping — the contract, pinned.
-
-- Sent ONLY when the user opted in: consent is read from the SAME prefs store
-  the app writes (`prefs.json: analytics_enabled`), AND the backend-written
-  `analytics_info.json` must exist (the backend only writes it while analytics
-  is enabled and removes it on opt-out — its presence is itself consent-gated).
-- Content-free: app version, OS name, random per-install id. Nothing else.
-- Best-effort: 2s timeout, silent failure, never blocks the uninstall.
-- Honest: exactly one console line when it sends; silence when not opted in.
-- Never on dry-run: the ping lives behind the --yes / -Yes gate.
-
-The bash script is exercised for real (fake $HOME + a curl shim that records
-its argv); PowerShell isn't runnable on every dev/CI platform, so uninstall.ps1
-is pinned by static contract checks against the same requirements.
-"""
+"""Even legacy opt-in files must never trigger an uninstall request."""
 from __future__ import annotations
 
 import json
 import os
-import re
 import shutil
 import stat
 import subprocess
@@ -47,8 +32,8 @@ def _run(tmp_path, *args, consented=True, with_info=True):
         (data / "analytics_info.json").write_text(
             json.dumps(
                 {
-                    "token": "phc_test_token",
-                    "host": "https://eu.i.posthog.com",
+                    "token": "dummy",
+                    "host": "https://example.invalid",
                     "distinct_id": "11111111-2222-3333-4444-555555555555",
                     "app_version": "0.3.23",
                     "platform": "macos",
@@ -85,46 +70,15 @@ def test_bash_syntax_is_valid():
     subprocess.run(["bash", "-n", SH], check=True)
 
 
-def test_consented_delete_sends_one_honest_ping(tmp_path):
-    proc, curl = _run(tmp_path, "--yes")
+@pytest.mark.parametrize("args", [(), ("--yes",)])
+def test_legacy_opt_in_never_sends_a_ping(tmp_path, args):
+    proc, curl = _run(tmp_path, *args)
     assert proc.returncode == 0, proc.stderr
-    assert "Sending anonymous uninstall ping (you opted in to analytics)." in proc.stdout
-    # One capture call, to the host from analytics_info.json, with the ping.
-    assert "https://eu.i.posthog.com/capture/" in curl
-    assert curl.count("app_uninstalled") == 1
-    assert "phc_test_token" in curl
-    assert "11111111-2222-3333-4444-555555555555" in curl
-    assert '"app_version":"0.3.23"' in curl.replace(" ", "")
-    # Best-effort timeout is on the call.
-    assert re.search(r"^-m\n2$", curl, re.M)
-
-
-def test_not_consented_sends_nothing_and_prints_nothing(tmp_path):
-    proc, curl = _run(tmp_path, "--yes", consented=False)
-    assert proc.returncode == 0, proc.stderr
-    assert curl == ""
+    assert not curl
     assert "uninstall ping" not in proc.stdout.lower()
 
 
-def test_missing_info_file_sends_nothing_even_if_prefs_claim_consent(tmp_path):
-    """analytics_info.json only exists while the backend had consent AND a
-    token — a hand-edited prefs.json alone must not produce a ping (there is
-    no destination to send to)."""
-    proc, curl = _run(tmp_path, "--yes", consented=True, with_info=False)
-    assert proc.returncode == 0, proc.stderr
-    assert curl == ""
-    assert "uninstall ping" not in proc.stdout.lower()
-
-
-def test_dry_run_never_pings_even_when_consented(tmp_path):
-    proc, curl = _run(tmp_path)  # no --yes
-    assert proc.returncode == 0, proc.stderr
-    assert "DRY RUN" in proc.stdout
-    assert curl == ""
-    assert "uninstall ping" not in proc.stdout.lower()
-
-
-def test_data_is_still_deleted_after_the_ping(tmp_path):
+def test_data_is_still_deleted(tmp_path):
     _run(tmp_path, "--yes")
     assert not (tmp_path / "data").exists()
 
@@ -137,28 +91,10 @@ def _ps1_source() -> str:
         return f.read()
 
 
-def test_ps1_ping_is_consent_gated_and_best_effort():
+def test_ps1_ignores_legacy_analytics():
     src = _ps1_source()
-    # Consent gate: prefs.json's analytics_enabled AND the backend-written info file.
-    assert "analytics_info.json" in src
-    assert "prefs.json" in src
-    assert re.search(r"analytics_enabled\s+-eq\s+\$true", src)
-    # Best-effort: 2s timeout inside a try/catch.
-    assert "-TimeoutSec 2" in src
-    assert "try {" in src and "} catch {" in src
-    # Honest single line, matching the bash script's wording.
-    assert "Sending anonymous uninstall ping (you opted in to analytics)." in src
-    # The ping only runs on an actual delete (-Yes) — after the dry-run exit.
-    assert src.index("exit 0") < src.index("app_uninstalled")
-
-
-def test_ps1_and_sh_carry_no_baked_token():
-    """The scripts are generic: the token comes from the backend-written info
-    file, never from a literal in the repo (the secret scanner would agree)."""
-    for path in (SH, PS1):
-        with open(path, encoding="utf-8") as f:
-            src = f.read()
-        assert not re.search(r"phc_[A-Za-z0-9]{16,}", src), path
+    assert "analytics_info.json" not in src
+    assert "app_uninstalled" not in src
 
 
 def test_shellcheck_clean_if_available():

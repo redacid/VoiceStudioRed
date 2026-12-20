@@ -43,7 +43,7 @@ _REF_REQUIRED_SECTIONS = {"Added", "Fixed"}
 _REF_ALLOWLIST = (
     # VoiceStudioRed fork changes committed straight to main (no PR); see FORK.md
     "Renamed to VoiceStudioRed with a new logo",
-    "Product analytics removed: no PostHog token",
+    "Product analytics removed: no tracking token",
     "Pro upsell, VoiceStudio Cloud sign-in and sync",
     "Settings → Dictation shortcut shows why a shortcut",
     "`make deps` / `make deps-check` install and check",

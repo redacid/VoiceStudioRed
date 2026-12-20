@@ -128,7 +128,7 @@ if (platform === 'win32') {
   const updateRelease = channel.startsWith('electron-beta-') ? `v${version}` : 'latest';
   assert.equal(
     updateInfo,
-    `gh-releases-zsync|redacid|VoiceStudioRed|${updateRelease}|${artifactBrand}-*-linux-x64.AppImage.zsync`,
+    `gh-releases-zsync|redacid|VoiceStudioRed|${updateRelease}|${PRODUCT_NAME}-*-linux-x64.AppImage.zsync`,
     'External AppImage updaters follow the channel their image was built for',
   );
   const control = `${artifactPath}.zsync`;

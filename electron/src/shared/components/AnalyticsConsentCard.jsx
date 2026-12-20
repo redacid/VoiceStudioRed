@@ -1,21 +1,4 @@
-/**
- * AnalyticsConsentCard — the ONE place the app asks for analytics consent.
- *
- * Used by the first-run wizard (SetupWizard consent step) and by the one-time
- * banner existing installs see (AnalyticsConsentBanner). The rules it embodies:
- *
- *   - Two equal-weight buttons. Neither is visually "the default" — the app
- *     never nudges toward yes, and there is no pre-checked anything.
- *   - EITHER choice is persisted via PUT /api/settings/analytics, which also
- *     marks the user as prompted (backend: analytics.set_opted_in), so the
- *     question is asked exactly once.
- *   - Not answering (skipping the wizard, dismissing nothing) = not prompted =
- *     analytics stays OFF. Silence is not consent.
- *   - The copy is honest about what IS sent (engine names, durations, error
- *     types — content-free metadata behind an allowlist) and what NEVER is
- *     (your text, audio, files, identity). See backend/core/analytics.py for
- *     the enforcement that makes this true rather than aspirational.
- */
+// Legacy shared UI. The fork reports analytics as unavailable.
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { apiFetch } from '../api/client';
@@ -35,8 +18,6 @@ export async function chooseAnalyticsConsent(enabled) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ enabled }),
     });
-    // Consent gates the FRONTEND SDK too: posthog-js is only initialised once
-    // the user says yes, and torn down the moment they say no.
     if (enabled) await enableAnalytics();
     else disableAnalytics();
     return true;

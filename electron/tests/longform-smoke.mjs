@@ -100,7 +100,15 @@ try {
   await page.getByLabel('Author', { exact: true }).fill('Test author');
   await page
     .locator('input[accept="image/png,image/jpeg"]')
-    .setInputFiles({ name: 'cover.png', mimeType: 'image/png', buffer: Buffer.from('fixture') });
+    .setInputFiles({
+      name: 'cover.png',
+      mimeType: 'image/png',
+      // The cover picker decodes the image before upload, so this must be a real PNG (1×1).
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
+        'base64',
+      ),
+    });
   await page.getByText('cover.png', { exact: true }).waitFor();
   await page.getByText('Loudness', { exact: true }).click();
   await page.getByRole('button', { name: 'Normalize (ACX)', exact: true }).click();

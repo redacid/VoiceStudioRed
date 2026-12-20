@@ -1652,10 +1652,7 @@ async def tailscale_disable():
 # the app has ALREADY written to their own database. It collects nothing new,
 # stores nothing new, and transmits nothing anywhere: the only consumer is the
 # user's own UI over loopback. Read-only, content-free (counts and totals,
-# never the text of a take). Product analytics for the PROJECT is a separate,
-# consent-gated path (core/analytics.py: opt-in PostHog behind the first-run
-# prompt, allowlisted content-free metadata only) — this endpoint stays local
-# regardless of that consent.
+# never the text of a take).
 @router.get("/stats/usage")
 def stats_usage():
     from services.local_stats import usage_summary

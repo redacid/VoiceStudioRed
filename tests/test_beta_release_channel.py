@@ -141,3 +141,5 @@ def test_appimage_update_info_contract_matches_the_embed_script():
     assert "isBeta ? releaseTag : 'latest'" in embed
     assert "channel.startsWith('electron-beta-') ? `v${version}` : 'latest'" in contract
     assert "|latest|VoiceStudio-" not in contract, "contract must not hardcode latest"
+    for script in (embed, contract):
+        assert "|${PRODUCT_NAME}-*-linux-x64.AppImage.zsync" in script
