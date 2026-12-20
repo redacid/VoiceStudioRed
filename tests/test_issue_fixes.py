@@ -1,7 +1,7 @@
 """Tests for the batch issue fixes (PR #47).
 
 Covers:
-  #46 — Discord invite link replacement
+  #46 — Discord invite links (now: no upstream-only links in the fork)
   #43 — Docker / sys.path fix in backend/main.py
   #42 — IndexTTS is_available() graceful conflict detection
   #45 — install_hint field in list_backends()
@@ -27,24 +27,29 @@ _REPO = pathlib.Path(__file__).resolve().parent.parent
 # ── #46 — Discord link ──────────────────────────────────────────────────────
 
 OLD_DISCORD = "discord.gg/aRRdVj3de7"
-NEW_DISCORD = "discord.gg/bzQavDfVV9"
 
-_LINK_FILES = [
+# VoiceStudioRed is a fork: the parent project's Discord, Trendshift ranking and
+# Supermetry sponsor/view counter belong to VoiceStudio, not to this project, so
+# nothing the fork publishes may link them (README.md, FORK.md).
+_UPSTREAM_ONLY = ("discord.gg/", "discord.com/invite", "trendshift.io", "supermetry.com")
+_PUBLISHED = [
     "README.md",
     ".github/CONTRIBUTING.md",
-    "electron/src/shared/pages/EnterprisePage.jsx",
+    ".github/SUPPORT.md",
+    ".github/ISSUE_TEMPLATE/config.yml",
+    "deploy/dockerhub-overview.md",
+    "electron/src/shared/utils/contactLinks.js",
 ]
 
 
-@pytest.mark.parametrize("relpath", _LINK_FILES)
-def test_discord_link_updated(relpath):
-    """Expired Discord invite must not appear anywhere we publish links."""
-    filepath = _REPO / relpath
-    if not filepath.exists():
-        pytest.skip(f"{relpath} not found")
-    content = filepath.read_text(encoding="utf-8")
-    assert OLD_DISCORD not in content, f"{relpath} still contains expired link {OLD_DISCORD}"
-    assert NEW_DISCORD in content, f"{relpath} missing new link {NEW_DISCORD}"
+@pytest.mark.parametrize(
+    "relpath",
+    _PUBLISHED + [str(p.relative_to(_REPO)) for p in sorted((_REPO / "docs").rglob("*.md"))],
+)
+def test_published_files_carry_no_upstream_only_links(relpath):
+    content = (_REPO / relpath).read_text(encoding="utf-8")
+    for marker in _UPSTREAM_ONLY:
+        assert marker not in content, f"{relpath} still links {marker}"
 
 
 def test_no_old_discord_link_anywhere():

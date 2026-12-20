@@ -6,31 +6,22 @@
 <div align="center">
   <img src="docs/logo.png" alt="VoiceStudioRed" width="88" />
   <h1>VoiceStudioRed</h1>
-  <p>
-    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="VoiceStudioRed ranking on Trendshift" width="220" height="48" /></a>
-  </p>
   <p><strong>The local voice studio: clone, design, dub, dictate, transcribe and narrate in 646 languages.</strong><br />
   Runs on your own computer and phone. No accounts, no API keys, and nothing leaves your device unless you say yes.</p>
   <p>
-    <a href="https://github.com/redacid/VoiceStudioRed">Website</a> ·
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest">Download</a> ·
     <a href="#get-started">Get started</a> ·
+    <a href="#rent-a-cloud-gpu-on-runpod">RunPod</a> ·
     <a href="#documentation">Docs</a> ·
-    <a href="https://discord.gg/bzQavDfVV9">Discord</a> ·
     <a href="docs/readme/README_CN.md">简体中文</a> ·
     <a href="docs/readme/README_JA.md">日本語</a> ·
     <a href="docs/readme/README_KO.md">한국어</a> ·
-    <a href="docs/readme/README_RU.md">Русский</a>
+    <a href="docs/readme/README_UK.md">Українська</a>
   </p>
   <p>
     <a href="https://github.com/redacid/VoiceStudioRed/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/redacid/VoiceStudioRed/ci.yml?branch=main" alt="CI" /></a>
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest"><img src="https://img.shields.io/github/v/release/redacid/VoiceStudioRed" alt="Latest release" /></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudioRed&style=stats" alt="views" /></a>
-  </p>
-  <p>
-    <sub>Strategic sponsor</sub><br />
-    <a href="https://supermetry.com/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/sponsors/supermetry-dark.svg" /><img src="docs/sponsors/supermetry.svg" alt="Supermetry" height="48" /></picture></a>
   </p>
 </div>
 
@@ -62,6 +53,25 @@ Start with **VoiceStudioRed** (default, powered by k2-fsa/OmniVoice), or pick fr
 </table>
 
 </details>
+
+## Rent a cloud GPU on RunPod
+
+New in VoiceStudioRed: no GPU at home, or need a bigger one for a long dub? Rent one on [RunPod](https://www.runpod.io/) straight from the app and use it as the backend. **Settings → Sharing & Remote Access → RunPod GPU pod**:
+
+- **Pick a GPU** by memory, hourly price and current availability (NVIDIA, CUDA 12.8+).
+- **Create pod**: it runs the VoiceStudioRed GPU image; the app waits until it answers, then switches to it and shows the device it reports, e.g. `cuda (NVIDIA GeForce RTX 4090)`.
+- **Stop pod** halts billing and returns to the local backend; **Start and connect** resumes it. By default the pod also stops when you quit the app.
+- Keep voices and models on a **network volume** so they outlive the pod.
+
+It is opt-in: RunPod is contacted only after you enter your own RunPod API key, and only when you act there. The key is stored encrypted with the OS keychain and never reaches the pod. RunPod bills you directly. Setup, images and the `make runpod-*` CLI: [RunPod GPU pod guide](docs/remote-gpu.md#runpod-gpu-pod).
+
+<table>
+  <tr>
+    <td><img src="docs/media/electron/runpod-gpu-picker.png" alt="RunPod GPU picker with memory, hourly price and availability" width="100%" /></td>
+    <td><img src="docs/media/electron/runpod-connected.png" alt="A running RunPod pod used as the app's backend" width="100%" /></td>
+  </tr>
+  <tr><td align="center">Choose a GPU</td><td align="center">The pod is the app's backend</td></tr>
+</table>
 
 ## Platforms
 
@@ -127,8 +137,6 @@ See [Dependencies](docs/install/dependencies.md) and [Electron setup](electron/R
 Install the VoiceStudioRed app on this device and verify it works, following
 https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/agent.md
 ```
-
-Upgrading from 0.5.3 or older (the Tauri app)? [Install the new app separately](docs/electron-migration.md).
 
 </details>
 

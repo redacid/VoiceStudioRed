@@ -1,31 +1,22 @@
 <div align="center">
   <img src="../../docs/logo.png" alt="VoiceStudioRed" width="88" />
   <h1>VoiceStudioRed</h1>
-  <p>
-    <a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift의 VoiceStudioRed 순위" width="220" height="48" /></a>
-  </p>
   <p><strong>내 기기에서 돌아가는 보이스 스튜디오: 646개 언어로 음성 복제, 보이스 디자인, 더빙, 받아쓰기, 음성 전사, 내레이션.</strong><br />
   내 컴퓨터와 휴대폰에서 실행됩니다. 계정도 API 키도 필요 없으며, 사용자가 허락하지 않는 한 어떤 데이터도 기기 밖으로 나가지 않습니다.</p>
   <p>
-    <a href="https://github.com/redacid/VoiceStudioRed">웹사이트</a> ·
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest">다운로드</a> ·
     <a href="#시작하기">시작하기</a> ·
+    <a href="#runpod에서-클라우드-gpu-빌리기">RunPod</a> ·
     <a href="#문서">문서</a> ·
-    <a href="https://discord.gg/bzQavDfVV9">Discord</a> ·
     <a href="../../README.md">English</a> ·
     <a href="README_CN.md">简体中文</a> ·
     <a href="README_JA.md">日本語</a> ·
-    <a href="README_RU.md">Русский</a>
+    <a href="README_UK.md">Українська</a>
   </p>
   <p>
     <a href="https://github.com/redacid/VoiceStudioRed/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/redacid/VoiceStudioRed/ci.yml?branch=main" alt="CI" /></a>
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest"><img src="https://img.shields.io/github/v/release/redacid/VoiceStudioRed" alt="최신 릴리스" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudioRed&style=stats" alt="조회수" /></a>
-  </p>
-  <p>
-    <sub>전략 스폰서</sub><br />
-    <a href="https://supermetry.com/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/sponsors/supermetry-dark.svg" /><img src="../../docs/sponsors/supermetry.svg" alt="Supermetry" height="48" /></picture></a>
   </p>
 </div>
 
@@ -57,6 +48,25 @@
 </table>
 
 </details>
+
+## RunPod에서 클라우드 GPU 빌리기
+
+VoiceStudioRed의 새 기능: 집에 GPU가 없거나 긴 더빙에 더 강력한 GPU가 필요하다면, 앱에서 바로 [RunPod](https://www.runpod.io/) GPU를 빌려 백엔드로 사용할 수 있습니다. **설정 → Sharing & Remote Access → RunPod GPU pod**:
+
+- **GPU 선택**: 메모리, 시간당 가격, 현재 가용성으로 고릅니다(NVIDIA, CUDA 12.8 이상).
+- **Create pod**: Pod는 VoiceStudioRed GPU 이미지를 실행합니다. 앱은 응답을 기다린 뒤 전환하고, Pod가 보고하는 장치(예: `cuda (NVIDIA GeForce RTX 4090)`)를 표시합니다.
+- **Stop pod**는 과금을 멈추고 로컬 백엔드로 돌아가며, **Start and connect**로 다시 시작합니다. 기본적으로 앱을 종료하면 Pod도 멈춥니다.
+- 음성과 모델을 **네트워크 볼륨**에 두면 Pod를 삭제해도 남아 있습니다.
+
+이 기능은 직접 켜야 합니다. 본인의 RunPod API 키를 입력한 뒤, 여기서 작업할 때만 RunPod에 연결합니다. 키는 OS 키체인으로 암호화되어 저장되며 Pod로 전송되지 않습니다. 요금은 RunPod가 직접 청구합니다. 설정, 이미지, `make runpod-*` CLI: [RunPod GPU pod 가이드](../../docs/remote-gpu.md#runpod-gpu-pod)(영어).
+
+<table>
+  <tr>
+    <td><img src="../../docs/media/electron/runpod-gpu-picker.png" alt="메모리, 시간당 가격, 가용성을 보여 주는 RunPod GPU 선택" width="100%" /></td>
+    <td><img src="../../docs/media/electron/runpod-connected.png" alt="앱의 백엔드로 실행 중인 RunPod Pod" width="100%" /></td>
+  </tr>
+  <tr><td align="center">GPU 선택</td><td align="center">Pod가 앱의 백엔드</td></tr>
+</table>
 
 ## 지원 플랫폼
 
@@ -121,8 +131,6 @@ bun run dev
 Install the VoiceStudioRed app on this device and verify it works, following
 https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/agent.md
 ```
-
-0.5.3 이하 버전(Tauri 앱)에서 업그레이드하나요? [새 앱을 별도로 설치](../../docs/electron-migration.md)하세요.
 
 </details>
 
