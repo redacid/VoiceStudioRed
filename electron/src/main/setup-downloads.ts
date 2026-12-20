@@ -36,9 +36,16 @@ export function lockArtifactHosts(lockText: string): Map<string, string[]> {
       continue;
     }
     if (!current) continue;
-    for (const match of line.matchAll(/\burl = "https:\/\/([^/"]+)\//g)) {
+    for (const match of line.matchAll(/\burl = "([^"]+)"/g)) {
+      let url: URL;
+      try {
+        url = new URL(match[1]!);
+      } catch {
+        continue; // A malformed lock entry must not break progress reporting.
+      }
+      if (url.protocol !== 'https:') continue;
       const list = hosts.get(current) ?? [];
-      if (!list.includes(match[1]!)) list.push(match[1]!);
+      if (!list.includes(url.host)) list.push(url.host);
       hosts.set(current, list);
     }
   }
@@ -56,15 +63,10 @@ export function setupDownloadHosts(
 ): Map<string, string> {
   const resolved = new Map<string, string>();
   for (const [name, hosts] of lockArtifactHosts(lockText)) {
-    const off = hosts.filter((host) => host !== PYPI_FILES);
-    const pick =
-      hosts.length === 1
-        ? hosts[0]
-        : options.pytorchIndex
-          ? (off[0] ?? hosts[0])
-          : hosts.includes(PYPI_FILES)
-            ? PYPI_FILES
-            : hosts[0];
+    const preferred = options.pytorchIndex
+      ? hosts.find((host) => host !== PYPI_FILES)
+      : hosts.find((host) => host === PYPI_FILES);
+    const pick = preferred ?? hosts[0];
     if (pick) resolved.set(name, pick);
   }
   for (const [name, host] of Object.entries(options.overrides ?? {})) resolved.set(name, host);

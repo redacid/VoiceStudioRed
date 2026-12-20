@@ -61,6 +61,29 @@ describe('download hosts from uv.lock', () => {
     expect(hosts.get('en-core-web-sm')).toEqual(['github.com']);
   });
 
+  it('uses the parsed HTTPS host without credentials, query strings or fragments', () => {
+    const lock = `
+[[package]]
+name = "demo"
+wheels = [
+    { url = "https://user:fixture@mirror.example.org:8443/file.whl" },
+    { url = "https://mirror.example.org:8443?next=/file" },
+    { url = "https://files.pythonhosted.org.example.org/file.whl" },
+    { url = "https://mirror.invalid:bad/file.whl" },
+    { url = "http://files.pythonhosted.org/file.whl" },
+    { url = "https://FILES.PYTHONHOSTED.ORG:443/file.whl" },
+]
+`;
+    expect(lockArtifactHosts(lock).get('demo')).toEqual([
+      'mirror.example.org:8443',
+      'files.pythonhosted.org.example.org',
+      'files.pythonhosted.org',
+    ]);
+    expect(setupDownloadHosts(lock, { pytorchIndex: false }).get('demo')).toBe(
+      'files.pythonhosted.org',
+    );
+  });
+
   it('picks PyTorch’s index for torch only where the lock uses it', () => {
     const cuda = setupDownloadHosts(LOCK, { pytorchIndex: true });
     expect(cuda.get('torch')).toBe('download-r2.pytorch.org');

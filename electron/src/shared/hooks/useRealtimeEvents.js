@@ -6,7 +6,7 @@ import { authenticatedWsUrl } from '../api/authSession';
 // export-history changes arrive as { kind, action, id }; ping frames only keep
 // the connection alive.
 export default function useRealtimeEvents(handlers) {
-  const handlersRef = useRef(handlers);
+  const handlersRef = useRef(null);
   const socketRef = useRef(null);
   const reconnectTimerRef = useRef(null);
   const retryCountRef = useRef(0);
@@ -15,7 +15,16 @@ export default function useRealtimeEvents(handlers) {
   // Only committed props reach the socket: a render React discards must not
   // swap in its handlers.
   useLayoutEffect(() => {
-    handlersRef.current = handlers;
+    // Register functions from own data properties only. A frame must never
+    // read an accessor or select a method on the handlers object itself.
+    const callbacks = new Map();
+    const descriptors = Object.getOwnPropertyDescriptors(handlers ?? {});
+    for (const [kind, descriptor] of Object.entries(descriptors)) {
+      if (Object.hasOwn(descriptor, 'value') && typeof descriptor.value === 'function') {
+        callbacks.set(kind, descriptor.value);
+      }
+    }
+    handlersRef.current = callbacks;
   });
 
   useEffect(() => {
@@ -67,14 +76,8 @@ export default function useRealtimeEvents(handlers) {
             return;
           }
           if (event.kind === 'ping' || typeof event.kind !== 'string') return;
-          const currentHandlers = handlersRef.current;
-          if (
-            currentHandlers &&
-            Object.prototype.hasOwnProperty.call(currentHandlers, event.kind) &&
-            typeof currentHandlers[event.kind] === 'function'
-          ) {
-            currentHandlers[event.kind](event);
-          }
+          const callback = handlersRef.current.get(event.kind);
+          if (callback) callback(event);
         };
         socket.onclose = (closeEvent) => {
           if (socketRef.current === socket) socketRef.current = null;

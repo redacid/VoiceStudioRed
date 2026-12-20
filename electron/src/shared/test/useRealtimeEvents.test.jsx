@@ -168,6 +168,33 @@ describe('useRealtimeEvents cold-start health probe', () => {
     expect(inheritedToString).not.toHaveBeenCalled();
   });
 
+  it('ignores accessors and non-functions and uses the latest committed callbacks', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    const first = vi.fn();
+    const second = vi.fn();
+    const getter = vi.fn(() => first);
+    const handlers = Object.defineProperty({ projects: first, profiles: 1 }, 'unexpected', {
+      enumerable: true,
+      get: getter,
+    });
+    const { rerender } = render(<Harness handlers={handlers} />);
+    await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
+    const send = (kind) => FakeWebSocket.instances[0].onmessage({ data: JSON.stringify({ kind }) });
+    send('unexpected');
+    send('profiles');
+    send('constructor');
+    expect(getter).not.toHaveBeenCalled();
+    expect(first).not.toHaveBeenCalled();
+    send('projects');
+    expect(first).toHaveBeenCalledOnce();
+    rerender(<Harness handlers={{ projects: second }} />);
+    send('projects');
+    expect(second).toHaveBeenCalledWith({ kind: 'projects' });
+    rerender(<Harness handlers={{}} />);
+    send('projects');
+    expect(second).toHaveBeenCalledOnce();
+  });
+
   it('does NOT open the WebSocket while the backend is unreachable', async () => {
     const fetchMock = vi.fn().mockRejectedValue(new Error('ECONNREFUSED'));
     vi.stubGlobal('fetch', fetchMock);

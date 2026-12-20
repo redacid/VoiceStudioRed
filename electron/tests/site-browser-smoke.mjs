@@ -10,16 +10,29 @@ import { createRequire } from 'node:module';
 
 const require = createRequire(import.meta.url);
 const scratch = mkdtempSync(join(tmpdir(), 'voicestudio-site-browser-'));
+const pages = new Map(
+  ['/one', '/two', '/typed'].map((label) => [
+    label,
+    `<title>${label}</title><h1>${label}</h1><a href="/two" target="_blank">Next page</a>`,
+  ]),
+);
 const server = createServer((req, res) => {
-  res.setHeader('Content-Type', 'text/html');
-  res.end(
-    `<title>${req.url}</title><h1>${req.url}</h1><a href="/two" target="_blank">Next page</a>`,
-  );
+  const page = pages.get(req.url);
+  if (!page) {
+    res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Not found');
+    return;
+  }
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
+  res.end(page);
 });
 let app;
 try {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
+  const unknown = await fetch(origin + '/unknown?label=untrusted');
+  assert.equal(unknown.status, 404);
+  assert.equal(await unknown.text(), 'Not found');
   mkdirSync(join(scratch, 'main'));
   mkdirSync(join(scratch, 'preload'));
   copyFileSync(resolve('out/preload/index.mjs'), join(scratch, 'preload/index.mjs'));

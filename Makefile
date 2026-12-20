@@ -235,7 +235,7 @@ runpod-gpus: ## List RunPod GPUs that can run the image, with prices
 runpod-create: ## Create a pod from IMAGE:<version>-gpu and wait until it answers (DRY_RUN=1 shows the request)
 	$(RUNPOD) create $(if $(DRY_RUN),--dry-run)
 
-runpod-status: ## Show the pod, its backend URL and API key
+runpod-status: ## Show the pod, backend URL and where to find the key
 	$(RUNPOD) status
 
 runpod-start: ## Start the stopped pod and wait until it answers
