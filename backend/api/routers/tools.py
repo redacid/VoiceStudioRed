@@ -51,15 +51,16 @@ async def probe(req: ProbeReq):
     # Native users can select media anywhere, but never implicitly relative
     # to the backend process or via a device or directory.
     path = os.path.expanduser(req.path)
-    if not Path(path).is_absolute() or "\x00" in path:
-        raise HTTPException(400, "Provide an absolute file path.")
-    try:
-        media = Path(path).resolve(strict=True)
-        if not media.is_file():
-            raise FileNotFoundError
-    except (OSError, RuntimeError, ValueError):
-        raise HTTPException(404, "Provide an existing regular media file.") from None
-    target = str(media)
+    if not Path(path).is_absolute() or "\x00" in path or ".." in Path(path).parts:
+        raise HTTPException(400, "Provide an absolute file path without traversal.")
+    # Accept mounted volumes and user-selected directories. The selected
+    # file must resolve inside its selected directory, even through a link.
+    directory = os.path.realpath(os.path.dirname(path)).rstrip(os.sep)
+    target = os.path.realpath(path)
+    if not target.startswith(directory + os.sep):
+        raise HTTPException(400, "File resolves outside the selected directory.")
+    if not os.path.isfile(target):
+        raise HTTPException(404, "Provide an existing regular media file.")
     ffprobe = find_ffprobe()
     if not ffprobe:
         raise HTTPException(

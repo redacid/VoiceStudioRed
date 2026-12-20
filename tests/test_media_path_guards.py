@@ -69,10 +69,27 @@ async def test_probe_only_accepts_explicit_files(tmp_path, monkeypatch):
     spawn = AsyncMock(return_value=proc)
     monkeypatch.setattr(tools, "find_ffprobe", lambda: "ffprobe")
     monkeypatch.setattr(tools, "spawn_subprocess", spawn)
-    for path in (media.name, str(tmp_path), str(tmp_path / "missing.wav"), "bad\x00path"):
+    child = tmp_path / "child"
+    child.mkdir()
+    for path in (str(child / ".." / media.name), media.name, str(tmp_path), str(tmp_path / "missing.wav"), "bad\x00path"):
         with pytest.raises(HTTPException) as error:
             await tools.probe(tools.ProbeReq(path=path))
         assert error.value.status_code in (400, 404)
     spawn.assert_not_called()
     assert await tools.probe(tools.ProbeReq(path=str(media))) == {}
     assert spawn.await_args.args[-1] == str(media.resolve())
+
+
+@pytest.mark.asyncio
+async def test_probe_rejects_link_outside_selected_directory(tmp_path):
+    from api.routers import tools
+
+    directory = tmp_path / "selected"
+    directory.mkdir()
+    media = tmp_path / "media.wav"
+    media.touch()
+    link = directory / "linked.wav"
+    _link(link, media)
+    with pytest.raises(HTTPException) as error:
+        await tools.probe(tools.ProbeReq(path=str(link)))
+    assert error.value.status_code == 400

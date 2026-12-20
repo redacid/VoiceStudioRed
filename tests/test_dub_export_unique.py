@@ -120,6 +120,14 @@ class TestDubExportUniqueness:
         assert response.headers["accept-ranges"] == "bytes"
         assert response.content == b""
 
+    def test_preview_keys_are_distinct_bare_filenames(self):
+        from api.routers.dub_export import _preview_filename
+
+        keys = [("es", "nobg"), ("es", "a/b"), ("fr", "nobg"), ("es_a", "b")]
+        names = {_preview_filename(*key) for key in keys}
+        assert len(names) == len(keys)
+        assert all(Path(name).name == name and name.endswith(".mp4") for name in names)
+
     def test_preview_head_does_not_start_mux(self, app_client):
         client, dc, dx, tmp = app_client
         job_id, job_dir = _seed_job_with_tracks(dc, tmp)
@@ -132,7 +140,7 @@ class TestDubExportUniqueness:
         assert response.headers["accept-ranges"] == "bytes"
         assert response.content == b""
         run_ffmpeg.assert_not_called()
-        assert not (job_dir / "exports" / "preview_v2_es_surgical_v2_no_vocals.mp4").exists()
+        assert not (job_dir / "exports" / dx._preview_filename("es", "surgical_v2_no_vocals")).exists()
 
     def test_preview_rejects_redirected_job_directory(self, app_client):
         client, dc, dx, tmp = app_client
@@ -153,7 +161,7 @@ class TestDubExportUniqueness:
         exports = job_dir / "exports"
         other = job_dir.parent / "other" / "exports"
         other.mkdir(parents=True)
-        name = "preview_v2_es_nobg.mp4"
+        name = dx._preview_filename("es", "nobg")
         (other / name).write_bytes(b"other preview")
         if not link_exports:
             exports.mkdir(exist_ok=True)
@@ -198,7 +206,7 @@ class TestDubExportUniqueness:
         assert commands[0][commands[0].index("-movflags") + 1] == "+faststart"
         assert first.headers["cache-control"] == "private, max-age=31536000, immutable"
         assert first.headers["accept-ranges"] == "bytes"
-        assert (job_dir / "exports" / "preview_v2_es_surgical_v2_no_vocals.mp4").is_file()
+        assert (job_dir / "exports" / dx._preview_filename("es", "surgical_v2_no_vocals")).is_file()
 
     def test_original_only_resolves_stale_default_before_retime(self, app_client):
         client, dc, dx, tmp = app_client

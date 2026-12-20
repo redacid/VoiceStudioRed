@@ -1,4 +1,5 @@
 import asyncio
+import hashlib
 import io
 import json
 import logging
@@ -1180,6 +1181,12 @@ def _preview_lock(path: str) -> asyncio.Lock:
     return lock
 
 
+def _preview_filename(lang: str, background: str) -> str:
+    """Only a fixed-size digest of the cache key reaches the filesystem."""
+    key = json.dumps([lang, background], separators=(",", ":")).encode()
+    return f"preview_v3_{hashlib.sha256(key).hexdigest()}.mp4"
+
+
 @router.api_route("/dub/preview-video/{job_id}", methods=["GET", "HEAD"], dependencies=[Depends(reject_cross_site_get)])
 async def dub_preview_video(
     request: Request,
@@ -1190,7 +1197,7 @@ async def dub_preview_video(
 ):
     """Return an inline-playable MP4 with the chosen dubbed track as sole audio.
 
-    Caches per lang+preserve_bg combination under exports/preview_{lang}_{bg}.mp4.
+    Caches by language and background mix under exports/preview_v3_<digest>.mp4.
     Cache is invalidated when the underlying dubbed track mtime is newer than the cache.
     """
     job_dir = _existing_job_dir_or_404(job_id)
@@ -1220,10 +1227,7 @@ async def dub_preview_video(
         "surgical_v2_" + Path(bg_audio).stem + _bed_level_tag(bed_level)
         if (preserve_bg and has_bg) else "nobg"
     )
-    preview_name = f"preview_v2_{lang}_{bg_suffix}.mp4"
-    if not re.fullmatch(r"[a-zA-Z0-9_.-]+", preview_name):
-        raise HTTPException(400, "Invalid preview filename")
-    preview_path = os.path.join(exports_dir, preview_name)
+    preview_path = os.path.join(exports_dir, _preview_filename(lang, bg_suffix))
     track_mtime = os.path.getmtime(track_path)
 
     def _cached_size() -> int | None:
@@ -1823,7 +1827,6 @@ async def _mixed_dub_audio(
     The returned path is leased: the caller must ``_release_mix`` it once
     served, and pruning defers a leased mix until its last reader is done.
     """
-    import hashlib
 
     _base = os.path.realpath(DUB_DIR)
     exports = os.path.realpath(exports_dir)
