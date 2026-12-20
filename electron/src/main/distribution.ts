@@ -38,7 +38,3 @@ export function applicationUpdatesSupported(
 ): boolean {
   return applicationUpdatesUnsupportedReason(packaged, target, disabledByEnvironment) === null;
 }
-
-export function runtimeSetupSupported(target: DistributionTarget = CURRENT_DISTRIBUTION): boolean {
-  return DISTRIBUTION_PROFILES[target].runtimeCode === 'user-initiated-download';
-}

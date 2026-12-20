@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "ElevenLabs’a açık kaynaklı, tamamen yerel alternatifiniz — 646 dilde ses klonlayıp tasarlayın, videolara dublaj yapın, dikte edin, yazıya dökün ve sesli kitaplar oluşturun.",
+    "basedOn": "{{project}} tabanlı",
     "brand_by": "{{brand}} geliştiricisi",
-    "all": "Tümü",
-    "allContributors": "Tüm katkıda bulunanlar",
-    "coreMaintainer": "Ana bakım sorumlusu",
-    "title": "VoiceStudioRed.sh Açık Kaynak",
+    "title": "VoiceStudioRed Açık Kaynak",
     "design": "Bir açıklamadan ses tasarlayın.",
     "dub": "Ses veya videoyu çevirip dublaj yapın.",
     "stories": "Birden fazla sesle sahneler oluşturun.",
     "audiobook": "Bölümlü sesli kitaplar oluşturun.",
     "transcribe": "Kayıtları metne dönüştürün.",
-    "creatorCoreTeam": "Yaratıcı ve çekirdek ekip",
-    "coreTeam": "Çekirdek ekip",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Takip et",
-    "website": "Web sitesi"
+    "coreTeam": "Çekirdek ekip"
   },
   "twilioIntegration": {
     "exposureWarning": "Bunu açmak, tünelinizin internette yayımladığı ayrı bir yerel bağlantı noktası açar. Yalnızca Twilio Auth Token'ınızla imzalanan istekler kabul edilir; VoiceStudioRed'nun geri kalanı gizli kalır.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Katmanlar ve fiyatlandırma henüz kesinleşme aşamasındadır.",
     "pricing_detail": "Herkese açık hale gelene kadar her ticari dağıtım ayrı ayrı fiyatlandırılır, böylece ekibinize ve iş yükünüze göre doğru boyutu belirleyebiliriz.",
     "request_quote": "Fiyat teklifi isteyin",
-    "footer_email": "Sorunuz mu var? hi@voicestudio.sh adresinden bize ulaşın",
+    "footer_email": "Sorunuz mu var? sr@ios.in.ua adresinden bize ulaşın",
     "footer_discord": "Topluluk desteği için Discord'umuza katılın.",
     "benefit_ip": "Uygulama lisansı",
     "benefit_ip_desc": "Lisansımız VoiceStudioRed kodunu kapsar. Modeller ve üretilen çıktılar üzerindeki haklar, seçilen modellere ve bunların koşullarına bağlıdır.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "ElevenLabs’a açık kaynaklı, tamamen yerel alternatifiniz — 646 dilde ses klonlayıp tasarlayın, videolara dublaj yapın, dikte edin, yazıya dökün ve sesli kitaplar oluşturun.",
-      "brought_by": "Sizlere sunanlar"
+      "subtitle": "ElevenLabs’a açık kaynaklı, tamamen yerel alternatifiniz — 646 dilde ses klonlayıp tasarlayın, videolara dublaj yapın, dikte edin, yazıya dökün ve sesli kitaplar oluşturun."
     },
     "tabs": {
       "speak": "Konuş",

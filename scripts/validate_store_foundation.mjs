@@ -21,12 +21,6 @@ const distribution = resolveDistributionTarget(
 );
 const profile = distributionProfile(distribution);
 
-export function bundledOnlyRuntimeBlockers(components) {
-  return components.filter(
-    (component) => component.delivery === "runtime-download" && component.status !== "not-bundled",
-  );
-}
-
 assert.equal(metadata.schemaVersion, 1);
 assert.equal(metadata.identity.productName, PRODUCT_NAME);
 assert.equal(metadata.identity.applicationId, APP_ID);
@@ -53,14 +47,6 @@ const allowedStatuses = new Set(compliance.statuses);
 for (const component of compliance.components) {
   assert(component.id && component.delivery && component.license && component.evidence);
   assert(allowedStatuses.has(component.status), `Invalid status for ${component.id}`);
-}
-if (profile.runtimeCode === "bundled-only") {
-  const unresolvedRuntime = bundledOnlyRuntimeBlockers(compliance.components);
-  assert.equal(
-    unresolvedRuntime.length,
-    0,
-    `Bundled-only ${distribution} has unresolved runtime components: ${unresolvedRuntime.map((item) => item.id).join(", ")}`,
-  );
 }
 
 assert.equal(assets.schemaVersion, 1);

@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "La tua alternativa a ElevenLabs, open source e completamente locale: clona e crea voci, doppia video, detta, trascrivi e crea audiolibri in 646 lingue.",
+    "basedOn": "Basato su {{project}}",
     "brand_by": "{{brand}} di",
-    "all": "Tutti",
-    "allContributors": "Tutti i collaboratori",
-    "coreMaintainer": "Manutentore principale",
-    "title": "VoiceStudioRed.sh Codice aperto",
+    "title": "VoiceStudioRed Codice aperto",
     "design": "Crea una voce da una descrizione.",
     "dub": "Traduci e doppia audio o video.",
     "stories": "Crea scene con più voci.",
     "audiobook": "Crea audiolibri con capitoli.",
     "transcribe": "Trasforma le registrazioni in testo.",
-    "creatorCoreTeam": "Creatore e team principale",
-    "coreTeam": "Team principale",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Segui",
-    "website": "Sito web"
+    "coreTeam": "Team principale"
   },
   "twilioIntegration": {
     "exposureWarning": "Attivandolo si apre una porta locale separata che il tuo tunnel pubblica su internet. Sono accettate solo richieste firmate con il tuo Auth Token Twilio; il resto di VoiceStudioRed resta privato.",
@@ -2629,7 +2622,7 @@
     "pricing_desc": "Livelli e prezzi sono ancora in fase di definizione.",
     "pricing_detail": "Fino a quando non saranno pubbliche, ogni implementazione commerciale verrà quotata individualmente in modo da poter dimensionare correttamente il tuo team e il tuo carico di lavoro.",
     "request_quote": "Richiedi un preventivo",
-    "footer_email": "Domande? Contatta hi@voicestudio.sh",
+    "footer_email": "Domande? Contatta sr@ios.in.ua",
     "footer_discord": "Unisciti al nostro Discord per il supporto della comunità.",
     "benefit_ip": "Licenza dell’applicazione",
     "benefit_ip_desc": "La nostra licenza copre il codice di VoiceStudioRed. I diritti sui modelli e sui contenuti generati dipendono dai modelli scelti e dalle relative condizioni.",
@@ -3649,8 +3642,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "La tua alternativa a ElevenLabs, open source e completamente locale: clona e crea voci, doppia video, detta, trascrivi e crea audiolibri in 646 lingue.",
-      "brought_by": "Offerto da"
+      "subtitle": "La tua alternativa a ElevenLabs, open source e completamente locale: clona e crea voci, doppia video, detta, trascrivi e crea audiolibri in 646 lingue."
     },
     "tabs": {
       "speak": "Parla",

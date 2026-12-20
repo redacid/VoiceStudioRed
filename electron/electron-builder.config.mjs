@@ -16,28 +16,15 @@ import { DISTRIBUTION_PROFILE, DISTRIBUTION_TARGET } from '../config/distributio
 const here = dirname(fileURLToPath(import.meta.url));
 const { version } = JSON.parse(readFileSync(resolve(here, '../package.json'), 'utf-8'));
 const storeMetadata = JSON.parse(readFileSync(resolve(here, '../store/metadata.json'), 'utf-8'));
-const storeIdentity = storeMetadata.identity;
-const isMacAppStore = DISTRIBUTION_TARGET === 'mac-app-store';
-// Direct downloads are `VoiceStudio-<version>-<os>-<arch>.<ext>`; store builds
-// keep a label so they never collide with them. Releases up to v0.5.7-beta.3
-// used `VoiceStudio-Electron-*`; the installers still resolve those names.
-const artifactLabel = {
-  'microsoft-store': 'MicrosoftStore',
-  'mac-app-store': 'MacAppStore',
-}[DISTRIBUTION_TARGET];
-const artifactPrefix = [PRODUCT_NAME.replace(/[^A-Za-z0-9]+/g, '-'), artifactLabel]
-  .filter(Boolean)
-  .join('-');
+// Downloads are `VoiceStudio-<version>-<os>-<arch>.<ext>`. Releases up to
+// v0.5.7-beta.3 used `VoiceStudio-Electron-*`; the installers still resolve those names.
+const artifactPrefix = PRODUCT_NAME.replace(/[^A-Za-z0-9]+/g, '-');
 // Stable and Beta are the Electron update feeds (Beta = `-beta.N` prereleases,
 // stamped by electron-release.yml). Packaging rehearsals from main are stamped
 // stable; they are review artifacts and are never published.
 const updateChannel =
   process.env.VOICESTUDIO_UPDATE_CHANNEL || `electron-stable-${process.platform}-${process.arch}`;
-if (
-  !/^electron-(?:(?:microsoft-store-)?stable|beta)-(?:win32|darwin|linux)-(?:x64|arm64)$/.test(
-    updateChannel,
-  )
-) {
+if (!/^electron-(?:stable|beta)-(?:win32|darwin|linux)-(?:x64|arm64)$/.test(updateChannel)) {
   throw new Error(`Unsupported Electron update channel: ${updateChannel}`);
 }
 const updateUrl = 'https://github.com/redacid/VoiceStudioRed/releases/latest/download';
@@ -113,22 +100,20 @@ const bundledUvResources =
     ? [{ from: uvSource, to: `tools/uv${uvExtension}` }]
     : [];
 // OmniVoice GGUF runtime, staged by the release workflows (#2780).
-const bundledOmnivoiceTtsResources = isMacAppStore ? [] : omnivoiceTtsResources();
-const notarizeMac =
-  !isMacAppStore &&
-  Boolean(
-    process.env.CSC_LINK &&
-    process.env.CSC_KEY_PASSWORD &&
-    process.env.APPLE_ID &&
-    process.env.APPLE_APP_SPECIFIC_PASSWORD &&
-    process.env.APPLE_TEAM_ID,
-  );
+const bundledOmnivoiceTtsResources = omnivoiceTtsResources();
+const notarizeMac = Boolean(
+  process.env.CSC_LINK &&
+  process.env.CSC_KEY_PASSWORD &&
+  process.env.APPLE_ID &&
+  process.env.APPLE_APP_SPECIFIC_PASSWORD &&
+  process.env.APPLE_TEAM_ID,
+);
 
 // electron-builder never signs ad hoc on its own when no certificate exists, so
 // the bundle keeps Electron's original signature while its contents change. That
 // signature is invalid, and quarantined downloads then fail as "damaged"
 // (#2763, #2829, #2681). Sign ad hoc explicitly when no Developer ID is supplied.
-const adhocSignMac = !isMacAppStore && !process.env.CSC_LINK;
+const adhocSignMac = !process.env.CSC_LINK;
 
 /** @type {import('electron-builder').Configuration} */
 export default {
@@ -140,9 +125,6 @@ export default {
     desktopName: PRODUCT_NAME,
     voicestudioDistribution: DISTRIBUTION_TARGET,
     voicestudioUpdateOwner: DISTRIBUTION_PROFILE.applicationUpdates,
-    ...(DISTRIBUTION_TARGET === 'microsoft-store'
-      ? { author: { name: storeIdentity.publisherLegalName, email: 'hi@voicestudio.sh' } }
-      : {}),
   },
   directories: { output: 'release', buildResources: 'build' },
   artifactName: `${artifactPrefix}-\${version}-\${os}-\${arch}.\${ext}`,
@@ -220,7 +202,7 @@ export default {
     entitlementsInherit: 'build/entitlements.mac.plist',
     // Keep unsigned artifact rehearsals at their existing signing defaults;
     // a Developer ID certificate and Apple credentials enable both together.
-    hardenedRuntime: isMacAppStore ? false : notarizeMac,
+    hardenedRuntime: notarizeMac,
     ...(adhocSignMac ? { identity: '-' } : {}),
     // Signs the bundled GGUF runtime and refreshes its checksum manifest
     // before the bundle seal (electron/omnivoice-tts-bundle.mjs).
@@ -232,15 +214,8 @@ export default {
         .replaceAll('__APP_PRODUCT_NAME__', PRODUCT_NAME),
     },
     // The CLI matrix selects one architecture per runner and updater feed.
-    target: isMacAppStore ? ['mas'] : ['dmg', 'zip'],
+    target: ['dmg', 'zip'],
     category: 'public.app-category.productivity',
-  },
-  mas: {
-    entitlements: 'build/entitlements.mas.plist',
-    entitlementsInherit: 'build/entitlements.mas.inherit.plist',
-    ...(process.env.VOICESTUDIO_MAS_PROVISIONING_PROFILE
-      ? { provisioningProfile: process.env.VOICESTUDIO_MAS_PROVISIONING_PROFILE }
-      : {}),
   },
   linux: {
     // Linux targets rewrite ${arch} to x86_64/amd64; feeds use Node's x64.

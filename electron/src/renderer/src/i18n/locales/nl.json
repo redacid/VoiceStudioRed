@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Jouw open-source, volledig lokale alternatief voor ElevenLabs — kloon en ontwerp stemmen, dub video’s, dicteer, transcribeer en maak luisterboeken in 646 talen.",
+    "basedOn": "Gebaseerd op {{project}}",
     "brand_by": "{{brand}} door",
-    "all": "Allen",
-    "allContributors": "Alle bijdragers",
-    "coreMaintainer": "Kernbeheerder",
-    "title": "VoiceStudioRed.sh Open source",
+    "title": "VoiceStudioRed Open source",
     "design": "Ontwerp een stem op basis van een beschrijving.",
     "dub": "Vertaal en dub audio of video.",
     "stories": "Maak scènes met meerdere stemmen.",
     "audiobook": "Maak luisterboeken met hoofdstukken.",
     "transcribe": "Zet opnamen om in tekst.",
-    "creatorCoreTeam": "Maker en kernteam",
-    "coreTeam": "Kernteam",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Volgen",
-    "website": "Website"
+    "coreTeam": "Kernteam"
   },
   "twilioIntegration": {
     "exposureWarning": "Inschakelen opent een aparte lokale poort die je tunnel op internet publiceert. Alleen verzoeken die met je Twilio Auth Token zijn ondertekend worden geaccepteerd; de rest van VoiceStudioRed blijft privé.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Niveaus en prijzen worden nog afgerond.",
     "pricing_detail": "Totdat ze openbaar zijn, wordt elke commerciële implementatie afzonderlijk geciteerd, zodat we de juiste maat kunnen vinden voor uw team en werklast.",
     "request_quote": "Vraag een offerte aan",
-    "footer_email": "Vragen? Neem contact op met hi@voicestudio.sh",
+    "footer_email": "Vragen? Neem contact op met sr@ios.in.ua",
     "footer_discord": "Sluit je aan bij onze Discord voor community-ondersteuning.",
     "benefit_ip": "Applicatielicentie",
     "benefit_ip_desc": "Onze licentie geldt voor de code van VoiceStudioRed. Rechten op modellen en gegenereerde uitvoer hangen af van de gekozen modellen en hun voorwaarden.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Jouw open-source, volledig lokale alternatief voor ElevenLabs — kloon en ontwerp stemmen, dub video’s, dicteer, transcribeer en maak luisterboeken in 646 talen.",
-      "brought_by": "Mogelijk gemaakt door"
+      "subtitle": "Jouw open-source, volledig lokale alternatief voor ElevenLabs — kloon en ontwerp stemmen, dub video’s, dicteer, transcribeer en maak luisterboeken in 646 talen."
     },
     "tabs": {
       "speak": "Spreken",

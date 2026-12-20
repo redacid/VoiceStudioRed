@@ -12,7 +12,6 @@ afterEach(() => {
   else delete (process as { resourcesPath?: string }).resourcesPath;
 });
 vi.mock('electron', () => ({ app: { isPackaged: true, getPath: () => host.data } }));
-vi.mock('./distribution', () => ({ runtimeSetupSupported: () => true }));
 import { BackendSupervisor } from './backend';
 
 async function prepared() {

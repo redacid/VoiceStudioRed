@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "오픈 소스로 완전히 로컬에서 실행되는 ElevenLabs의 대안 — 646개 언어로 목소리를 복제하고 디자인하며, 영상 더빙, 받아쓰기, 전사, 오디오북 제작까지.",
+    "basedOn": "{{project}} 기반",
     "brand_by": "{{brand}} 제작자",
-    "all": "전체",
-    "allContributors": "모든 기여자",
-    "coreMaintainer": "핵심 관리자",
-    "title": "VoiceStudioRed.sh 오픈 소스",
+    "title": "VoiceStudioRed 오픈 소스",
     "design": "설명으로 목소리를 디자인하세요.",
     "dub": "오디오나 영상을 번역하고 더빙하세요.",
     "stories": "여러 목소리로 장면을 만드세요.",
     "audiobook": "챕터가 있는 오디오북을 만드세요.",
     "transcribe": "녹음을 텍스트로 변환하세요.",
-    "creatorCoreTeam": "제작자 · 코어 팀",
-    "coreTeam": "코어 팀",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "팔로우",
-    "website": "웹사이트"
+    "coreTeam": "코어 팀"
   },
   "twilioIntegration": {
     "exposureWarning": "켜면 터널이 인터넷에 공개하는 별도의 로컬 포트가 열립니다. Twilio Auth Token으로 서명된 요청만 허용되며 VoiceStudioRed의 나머지 부분은 비공개로 유지됩니다.",
@@ -2625,7 +2618,7 @@
     "pricing_desc": "등급과 가격은 아직 확정 중입니다.",
     "pricing_detail": "공개될 때까지 모든 상용 배포는 개별적으로 견적이 나오므로 귀하의 팀과 작업량에 맞게 규모를 조정할 수 있습니다.",
     "request_quote": "견적 요청",
-    "footer_email": "질문이 있으신가요? hi@voicestudio.sh로 문의하세요.",
+    "footer_email": "질문이 있으신가요? sr@ios.in.ua로 문의하세요.",
     "footer_discord": "커뮤니티 지원을 위해 Discord에 참여하세요.",
     "benefit_ip": "앱 라이선스",
     "benefit_ip_desc": "당사 라이선스는 VoiceStudioRed 코드에 적용됩니다. 모델과 생성된 출력에 대한 권리는 선택한 모델과 해당 이용 약관에 따라 달라집니다.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "오픈 소스로 완전히 로컬에서 실행되는 ElevenLabs의 대안 — 646개 언어로 목소리를 복제하고 디자인하며, 영상 더빙, 받아쓰기, 전사, 오디오북 제작까지.",
-      "brought_by": "제공"
+      "subtitle": "오픈 소스로 완전히 로컬에서 실행되는 ElevenLabs의 대안 — 646개 언어로 목소리를 복제하고 디자인하며, 영상 더빙, 받아쓰기, 전사, 오디오북 제작까지."
     },
     "tabs": {
       "speak": "말하기",

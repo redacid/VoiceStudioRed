@@ -49,10 +49,7 @@ const channel = option(
   process.env.VOICESTUDIO_UPDATE_CHANNEL || `electron-stable-${platform}-${arch}`,
 );
 const releaseDir = resolve(electronRoot, option('release', 'release'));
-const expectedChannels =
-  process.env.VOICESTUDIO_DISTRIBUTION === 'microsoft-store'
-    ? [`electron-microsoft-store-stable-${platform}-${arch}`]
-    : [`electron-stable-${platform}-${arch}`, `electron-beta-${platform}-${arch}`];
+const expectedChannels = [`electron-stable-${platform}-${arch}`, `electron-beta-${platform}-${arch}`];
 assert(expectedChannels.includes(channel), 'Distribution uses its dedicated update channel');
 
 assert(['win32', 'darwin', 'linux'].includes(platform), `Supported platform: ${platform}`);
@@ -103,12 +100,8 @@ const hashes = await fileHashes(artifactPath, platform === 'linux');
 assert.equal(hashes.sha512, fileSha, 'Update metadata SHA-512 matches artifact bytes');
 
 const osToken = platform === 'win32' ? 'win' : platform === 'darwin' ? 'mac' : 'linux';
-const artifactBrand =
-  process.env.VOICESTUDIO_DISTRIBUTION === 'microsoft-store'
-    ? `${PRODUCT_NAME}-MicrosoftStore`
-    : PRODUCT_NAME;
 assert(
-  fileUrl.startsWith(`${artifactBrand}-${expectedVersion}-${osToken}-${arch}.`),
+  fileUrl.startsWith(`${PRODUCT_NAME}-${expectedVersion}-${osToken}-${arch}.`),
   'Update artifact preserves the branded version/platform/architecture name',
 );
 

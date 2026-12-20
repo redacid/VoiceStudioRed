@@ -35,20 +35,9 @@ function sha256File(path) {
 
 function releaseArtifact(name, distribution) {
   const prefix = `${PRODUCT_NAME}-`;
-  const installer =
-    {
-      "microsoft-store": /^MicrosoftStore-/,
-      "mac-app-store": /^MacAppStore-/,
-    }[distribution] ?? /^\d/;
-  const updatePrefix =
-    distribution === "microsoft-store"
-      ? "electron-microsoft-store-stable-"
-      : distribution === "direct"
-        ? "electron-stable-"
-        : null;
   return (
-    (name.startsWith(prefix) && installer.test(name.slice(prefix.length))) ||
-    (updatePrefix !== null && name.startsWith(updatePrefix) && name.endsWith(".yml"))
+    (name.startsWith(prefix) && /^\d/.test(name.slice(prefix.length))) ||
+    (distribution === "direct" && name.startsWith("electron-stable-") && name.endsWith(".yml"))
   );
 }
 
@@ -87,7 +76,6 @@ export function createArtifactManifest({
     distribution: {
       target,
       applicationUpdates: profile.applicationUpdates,
-      runtimeCode: profile.runtimeCode,
       fileAccess: profile.fileAccess,
       signingPolicy: profile.signing,
     },

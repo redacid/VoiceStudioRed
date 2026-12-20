@@ -57,9 +57,10 @@ def test_home_keeps_creation_actions_with_open_source_heading():
     assert "t('nav.home')" in home
     assert "t('homeUi.title')" in home
     assert "t('homeUi.subtitle')" in home
-    assert "<HomeContributors />" in home
+    assert "HomeContributors" not in home, "VoiceStudioRed credits the upstream project, not portraits"
+    assert "t('homeUi.basedOn'" in home
     assert "group.map(" in home
-    assert "browser.open('https://voicestudio.sh')" in home
+    assert "browser.open(REPO_URL)" in home
     assert "PanelLeftOpenIcon" not in home
 
 

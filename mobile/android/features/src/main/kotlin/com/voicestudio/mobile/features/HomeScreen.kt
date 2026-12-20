@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
@@ -164,18 +165,9 @@ private val destinations = listOf(
 }
 
 
-/** Keep the wordmark and credits parallel; accessibility text can use the full width. */
+/** The wordmark, subtitle and the credit to the original project. */
 @Composable fun HomeHero(modifier: Modifier = Modifier) {
-    BoxWithConstraints(modifier.testTag("home.hero")) {
-        val stacked = LocalDensity.current.fontScale >= 1.6f || maxWidth < 260.dp
-        if(stacked) Column(verticalArrangement=Arrangement.spacedBy(8.dp)) {
-            HomeHeroText(Modifier.fillMaxWidth())
-            Box(Modifier.fillMaxWidth(),contentAlignment=Alignment.CenterEnd) { ContributorStrip() }
-        } else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(12.dp),verticalAlignment=Alignment.CenterVertically) {
-            HomeHeroText(Modifier.weight(1f))
-            ContributorStrip()
-        }
-    }
+    HomeHeroText(modifier.fillMaxWidth().testTag("home.hero"))
 }
 
 @Composable private fun HomeHeroText(modifier: Modifier = Modifier) {
@@ -183,5 +175,12 @@ private val destinations = listOf(
         Text(tr("app.name"),style=MaterialTheme.typography.headlineSmall,fontWeight=FontWeight.SemiBold,
             modifier=Modifier.semantics {heading()})
         Text(tr("mobile.home.subtitle"),style=MaterialTheme.typography.bodyMedium,color=role("textMuted"))
+        // VoiceStudioRed is a fork: credit the original project (README, FORK.md).
+        val uri = LocalUriHandler.current
+        TextButton(onClick={uri.openUri(UPSTREAM_URL)},contentPadding=PaddingValues(0.dp),modifier=Modifier.testTag("home.upstream")) {
+            Text(tr("homeUi.basedOn",mapOf("project" to "VoiceStudio")),style=MaterialTheme.typography.labelMedium,color=role("messageAction"))
+        }
     }
 }
+
+const val UPSTREAM_URL = "https://github.com/debpalash/VoiceStudio"

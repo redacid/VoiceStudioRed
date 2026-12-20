@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Your open-source, fully local alternative to ElevenLabs — clone and design voices, dub videos, dictate, transcribe, and create audiobooks in 646 languages.",
+    "basedOn": "Based on {{project}}",
     "brand_by": "{{brand}} by",
-    "all": "All",
-    "allContributors": "All contributors",
-    "coreMaintainer": "Core maintainer",
-    "title": "VoiceStudioRed.sh Open Source",
+    "title": "VoiceStudioRed Open Source",
     "design": "Design a voice from a description.",
     "dub": "Translate and dub audio or video.",
     "stories": "Create scenes with multiple voices.",
     "audiobook": "Build audiobooks with chapters.",
     "transcribe": "Turn recordings into text.",
-    "creatorCoreTeam": "Creator and Core Team",
-    "coreTeam": "Core Team",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Follow",
-    "website": "Website"
+    "coreTeam": "Core Team"
   },
   "twilioIntegration": {
     "exposureWarning": "Turning this on opens a separate local port that your tunnel publishes to the internet. Only requests signed with your Twilio Auth Token are accepted; the rest of VoiceStudioRed stays private.",
@@ -2697,7 +2690,7 @@
     "pricing_desc": "Plans and pricing are still being finalized.",
     "pricing_detail": "Until they’re public, every commercial deployment is being quoted individually so we can right-size for your team and workload.",
     "request_quote": "Request pricing",
-    "footer_email": "Questions? Reach out at hi@voicestudio.sh",
+    "footer_email": "Questions? Reach out at sr@ios.in.ua",
     "footer_discord": "Get help from the community on our Discord.",
     "benefit_ip": "Application licence",
     "benefit_ip_desc": "Our licence covers VoiceStudioRed code. Rights to models and generated output depend on the selected models and their terms.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Open Source fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
-      "brought_by": "Brought to you by"
+      "subtitle": "Open Source fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
     },
     "tabs": {
       "speak": "Speak",

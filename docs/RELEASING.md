@@ -3,10 +3,12 @@
 Electron is the only maintained desktop distribution. Tauri ended at v0.5.3;
 its signed updater feeds and installers are immutable compatibility assets.
 
-Shared store inputs and platform handoffs are defined in
-[`STORE-PUBLISHING.md`](STORE-PUBLISHING.md). Microsoft Store, Snap Store and
-Mac App Store are not maintained release channels until each has completed its
-first verified production publication.
+Shared store inputs (`store/*.json`, `config/distributions.mjs`) feed the
+Snap package; `direct` and `snap-store` are the only distribution profiles.
+VoiceStudioRed does not publish to the Microsoft Store, the Mac App Store, the
+App Store (TestFlight) or Google Play; those workflows and build profiles were
+removed (FORK.md). The Snap Store is not a maintained release channel until it has
+completed its first verified production publication.
 
 Snap Store packaging runs through `.github/workflows/snap-store.yml`. Each
 `v*` tag builds the strict Snap and uploads it to the Store's `candidate`
@@ -18,45 +20,23 @@ candidate verification, evidence and rollback. Do not add a Snap to the
 maintained-channel table below until its stable listing is independently
 install-verified.
 
-Microsoft Store EXE preparation uses the owner-dispatched
-`microsoft-store.yml` workflow and the
-[`Microsoft Store runbook`](store/microsoft-store.md). It builds a distinct
-Store installer without changing direct-download artifacts. Staging its
-immutable versioned URL requires owner approval; Partner Center submission and
-publication remain manual owner actions.
-
-Mac App Store preparation uses the manual, private `mac-app-store.yml` workflow
-and the [`Mac App Store runbook`](../store/mac-app-store.md). The workflow cannot
-build while the bundled-runtime compliance gate is unresolved and never uploads
-to App Store Connect. MAS packages use App Store updates; direct macOS packages
-keep the existing application updater and Developer ID notarization path.
-
 ## Credentials
 
 Electron publication uses these GitHub Actions secrets:
 
 - `ELECTRON_MACOS_CSC_LINK` and `ELECTRON_MACOS_CSC_KEY_PASSWORD` for the
   Developer ID Application `.p12` certificate and its password.
-- `ELECTRON_MAC_APP_STORE_CSC_LINK`,
-  `ELECTRON_MAC_APP_STORE_CSC_KEY_PASSWORD`,
-  `ELECTRON_MAC_APP_STORE_INSTALLER_LINK`,
-  `ELECTRON_MAC_APP_STORE_INSTALLER_KEY_PASSWORD` and
-  `ELECTRON_MAC_APP_STORE_PROVISIONING_PROFILE` for private MAS packaging.
-  These are separate from Developer ID credentials and do not authorize upload
-  or publication.
 - `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` (not the Apple ID login password)
   and `APPLE_TEAM_ID` for macOS notarization and stapling.
 - `ELECTRON_WINDOWS_CSC_LINK` and `ELECTRON_WINDOWS_CSC_KEY_PASSWORD` for
   Windows Authenticode signing. The macOS certificate cannot sign Windows apps.
-- `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID` and
-  `APP_STORE_CONNECT_API_KEY` in the `app-store-connect` environment for the
-  iOS TestFlight upload ([`mobile.md`](mobile.md#testflight-maintainers)).
-  TestFlight is not a release channel.
 - `ANDROID_UPLOAD_KEYSTORE`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,
-  `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD` and
-  `GOOGLE_PLAY_SERVICE_ACCOUNT_JSON` in the `google-play` environment for the
-  Play internal testing upload ([`mobile.md`](mobile.md#play-internal-testing-maintainers)).
-  Play internal testing is not a release channel either.
+  `ANDROID_UPLOAD_KEY_ALIAS` and `ANDROID_UPLOAD_KEY_PASSWORD` in the
+  `mobile-release` environment to sign the Android APK/AAB attached to the
+  GitHub Release.
+- Optional `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID`,
+  `APP_STORE_CONNECT_API_KEY` and `APPLE_TEAM_ID` let `mobile-release.yml` also
+  sign an iOS IPA (`signed_ios=true`); nothing is uploaded to App Store Connect.
 - The repository `GITHUB_TOKEN` for draft creation and asset uploads.
 - `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` for the Docker Hub mirror.
 - `POSTHOG_PROJECT_TOKEN` (secret) and `POSTHOG_HOST` (repository variable),
@@ -251,7 +231,7 @@ has no soak period, no side branch and no cherry-picks.
 | GitHub Release | full release, becomes `latest` | **prerelease**, never `latest` |
 | Update feed | `electron-stable-<os>-<arch>` | `electron-beta-<os>-<arch>` |
 | Docker | `:X.Y.Z-*`, `:stable-*` (`-cpu`, `-gpu`) | `:X.Y.Z-beta.N-*` only; `:stable-*` does not move |
-| Snap / Microsoft Store / Mac App Store | yes | no (Stable-only) |
+| Snap Store | yes | no (Stable-only) |
 | Tauri sunset feeds | copied into the release | not copied |
 
 Cutting a beta: with owner approval of the version, bump `package.json`,

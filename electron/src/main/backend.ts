@@ -18,7 +18,6 @@ import {
   type RuntimeRegion,
 } from './runtime-project';
 import { collectHostSnapshot, freeGb, type HostSnapshot } from './host-snapshot';
-import { runtimeSetupSupported } from './distribution';
 import { asciiSafePthFiles } from './pth-ascii';
 import { devProbeStamped, writeDevProbeStamp } from './dev-probe-stamp';
 import { CrashJournal } from './crash-journal';
@@ -1114,7 +1113,6 @@ export class BackendSupervisor extends EventEmitter<{
   /** Explicit first-run action. Installation never happens in start()/restart(). */
   async setupRuntime(): Promise<void> {
     if (
-      !runtimeSetupSupported() ||
       !app.isPackaged ||
       this.installation ||
       this.cleaningRuntime ||
@@ -1360,7 +1358,6 @@ export class BackendSupervisor extends EventEmitter<{
   /** Remove only an Electron-owned Python project, then perform a fresh install. */
   async cleanSetupRuntime(): Promise<void> {
     if (
-      !runtimeSetupSupported() ||
       !app.isPackaged ||
       this.installation ||
       this.cleaningRuntime ||
@@ -1860,7 +1857,6 @@ export class BackendSupervisor extends EventEmitter<{
   private canRepairRuntime(): boolean {
     return (
       app.isPackaged &&
-      runtimeSetupSupported() &&
       !parseBackendCmdOverride(process.env.OMNIVOICE_BACKEND_CMD) &&
       !isUnsupportedPlatform() &&
       this.ownsRuntimeProject() &&

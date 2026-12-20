@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Alternatif ElevenLabs Anda yang sumber terbuka dan sepenuhnya lokal — kloning dan rancang suara, sulihsuarakan video, dikte, transkripsikan, dan buat buku audio dalam 646 bahasa.",
+    "basedOn": "Berdasarkan {{project}}",
     "brand_by": "{{brand}} oleh",
-    "all": "Semua",
-    "allContributors": "Semua kontributor",
-    "coreMaintainer": "Pemelihara inti",
-    "title": "VoiceStudioRed.sh Sumber Terbuka",
+    "title": "VoiceStudioRed Sumber Terbuka",
     "design": "Rancang suara dari deskripsi.",
     "dub": "Terjemahkan dan sulihsuarakan audio atau video.",
     "stories": "Buat adegan dengan beberapa suara.",
     "audiobook": "Buat buku audio dengan bab.",
     "transcribe": "Ubah rekaman menjadi teks.",
-    "creatorCoreTeam": "Pembuat dan Tim Inti",
-    "coreTeam": "Tim Inti",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Ikuti",
-    "website": "Situs web"
+    "coreTeam": "Tim Inti"
   },
   "twilioIntegration": {
     "exposureWarning": "Mengaktifkan ini membuka port lokal terpisah yang dipublikasikan tunnel Anda ke internet. Hanya permintaan yang ditandatangani dengan Auth Token Twilio Anda yang diterima; bagian lain VoiceStudioRed tetap privat.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Tingkatan dan harga masih dalam tahap penyelesaian.",
     "pricing_detail": "Sebelum dipublikasikan, setiap penerapan komersial akan dikutip satu per satu sehingga kami dapat menyesuaikan ukurannya untuk tim dan beban kerja Anda.",
     "request_quote": "Minta penawaran",
-    "footer_email": "Pertanyaan? Hubungi hi@voicestudio.sh",
+    "footer_email": "Pertanyaan? Hubungi sr@ios.in.ua",
     "footer_discord": "Bergabunglah dengan Discord kami untuk mendapatkan dukungan komunitas.",
     "benefit_ip": "Lisensi aplikasi",
     "benefit_ip_desc": "Lisensi kami mencakup kode VoiceStudioRed. Hak atas model dan keluaran yang dihasilkan bergantung pada model yang dipilih beserta ketentuannya.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Alternatif ElevenLabs Anda yang sumber terbuka dan sepenuhnya lokal — kloning dan rancang suara, sulihsuarakan video, dikte, transkripsikan, dan buat buku audio dalam 646 bahasa.",
-      "brought_by": "Dipersembahkan oleh"
+      "subtitle": "Alternatif ElevenLabs Anda yang sumber terbuka dan sepenuhnya lokal — kloning dan rancang suara, sulihsuarakan video, dikte, transkripsikan, dan buat buku audio dalam 646 bahasa."
     },
     "tabs": {
       "speak": "Bicara",

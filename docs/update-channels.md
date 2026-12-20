@@ -20,8 +20,8 @@ It is locked while an update is downloading or waiting to restart.
 - **Switching back to Stable never downgrades.** If your beta is newer than the
   latest stable, you stay on it until the next stable release.
 - Beta builds are GitHub *prereleases*: they never become the `latest` release
-  and Stable users never see them. Microsoft Store, Snap Store and Mac App
-  Store builds are Stable-only.
+  and Stable users never see them. Snap Store builds are
+  Stable-only.
 - Beta Linux AppImages update through the in-app updater, not AppImageUpdate.
 
 There is no separate preview desktop feed. To try changes between betas:

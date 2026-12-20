@@ -21,8 +21,8 @@
     ]
   },
   "urls": {
-    "website": "https://voicestudio.sh",
-    "privacyPolicy": "https://voicestudio.sh/privacy",
+    "website": "https://github.com/redacid/VoiceStudioRed",
+    "privacyPolicy": "https://github.com/redacid/VoiceStudioRed/blob/main/docs/electron-privacy.md",
     "support": "https://github.com/redacid/VoiceStudioRed/issues",
     "source": "https://github.com/redacid/VoiceStudioRed"
   },
@@ -52,8 +52,6 @@
     "publicUserContentHosting": false
   },
   "categories": {
-    "microsoft-store": "Music",
-    "snap-store": "Audio & Video",
-    "mac-app-store": "Productivity"
+    "snap-store": "Audio & Video"
   }
 }

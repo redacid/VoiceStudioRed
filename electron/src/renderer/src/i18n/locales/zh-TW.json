@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "你的開源、完全本機執行的 ElevenLabs 替代方案——複製與設計聲音、影片配音、語音輸入、轉錄和有聲書製作，支援 646 種語言。",
+    "basedOn": "基於 {{project}}",
     "brand_by": "{{brand}} 作者",
-    "all": "全部",
-    "allContributors": "所有貢獻者",
-    "coreMaintainer": "核心維護者",
-    "title": "VoiceStudioRed.sh 開源",
+    "title": "VoiceStudioRed 開源",
     "design": "根據描述設計聲音。",
     "dub": "翻譯並配音音訊或影片。",
     "stories": "用多種聲音創作場景。",
     "audiobook": "製作分章節的有聲書。",
     "transcribe": "將錄音轉成文字。",
-    "creatorCoreTeam": "創作者 · 核心團隊",
-    "coreTeam": "核心團隊",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "追蹤",
-    "website": "網站"
+    "coreTeam": "核心團隊"
   },
   "twilioIntegration": {
     "exposureWarning": "開啟後會開啟一個獨立的本機連接埠，由你的通道發布到網際網路。只接受以你的 Twilio Auth Token 簽署的請求；VoiceStudioRed 的其餘部分維持私密。",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "等級和定價仍在最終確定中。",
     "pricing_detail": "在公開之前，每個商業部署都會單獨報價，以便我們可以根據您的團隊和工作負載調整規模。",
     "request_quote": "索取報價",
-    "footer_email": "有問題嗎？請透過 hi@voicestudio.sh 聯繫",
+    "footer_email": "有問題嗎？請透過 sr@ios.in.ua 聯繫",
     "footer_discord": "加入我們的 Discord 以獲得社群支持。",
     "benefit_ip": "應用程式授權",
     "benefit_ip_desc": "我們的授權適用於 VoiceStudioRed 程式碼。模型與生成內容的相關權利取決於所選模型及其條款。",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "你的開源、完全本機執行的 ElevenLabs 替代方案——複製與設計聲音、影片配音、語音輸入、轉錄和有聲書製作，支援 646 種語言。",
-      "brought_by": "由以下開發者為你呈現"
+      "subtitle": "你的開源、完全本機執行的 ElevenLabs 替代方案——複製與設計聲音、影片配音、語音輸入、轉錄和有聲書製作，支援 646 種語言。"
     },
     "tabs": {
       "speak": "朗讀",

@@ -480,9 +480,7 @@ Desktop-only workspaces are not advertised as available mobile features.
 
 ## Home, Dub and dock
 
-Home marks debpalash and velixio with a small core-maintainer star; TalkBack announces the role.
-Home shows Electron's contributor avatars (`HomeContributors.kt`; the Gradle catalog task copies the
-images from `electron/.../home/contributors` into the APK assets, nothing is fetched at runtime and
-`tests/test_mobile_contract.py` guards the list; `scripts/update_contributors.py` regenerates it). Dub opens with a dashed source card and the animated
+Home shows the wordmark, the subtitle and a "Based on VoiceStudio" link to the original project
+(opened only on tap; `tests/test_mobile_contract.py` guards it). Dub opens with a dashed source card and the animated
 `DubGlyph`. The compact dock uses an accessible icon for each workspace, with 48 dp touch targets and native Tab selection semantics.
 

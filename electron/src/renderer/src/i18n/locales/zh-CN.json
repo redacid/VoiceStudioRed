@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "你的开源、完全本地运行的 ElevenLabs 替代方案——克隆与设计声音、视频配音、语音输入、转录和有声书制作，支持 646 种语言。",
+    "basedOn": "基于 {{project}}",
     "brand_by": "{{brand}} 作者",
-    "all": "全部",
-    "allContributors": "所有贡献者",
-    "coreMaintainer": "核心维护者",
-    "title": "VoiceStudioRed.sh 开源",
+    "title": "VoiceStudioRed 开源",
     "design": "根据描述设计声音。",
     "dub": "翻译并配音音频或视频。",
     "stories": "用多种声音创作场景。",
     "audiobook": "制作分章节的有声书。",
     "transcribe": "将录音转成文字。",
-    "creatorCoreTeam": "创建者 · 核心团队",
-    "coreTeam": "核心团队",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "关注",
-    "website": "网站"
+    "coreTeam": "核心团队"
   },
   "twilioIntegration": {
     "exposureWarning": "开启后会打开一个单独的本地端口，由你的隧道发布到互联网。只接受使用你的 Twilio Auth Token 签名的请求；VoiceStudioRed 的其余部分保持私密。",
@@ -2616,7 +2609,7 @@
     "hero_title": "将 AI 声音投入生产",
     "hero_desc": "VoiceStudioRed 是基于 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）的自由开源软件——可免费使用，包括商业用途和企业内部用途。只有当您希望在不承担 AGPL-3.0 著佐权（copyleft）义务的情况下，将 VoiceStudioRed 嵌入闭源或专有产品/服务时，才需要商业许可证。 我们的许可适用于 VoiceStudioRed 代码。模型和生成内容的相关权利取决于所选模型及其条款。",
     "pricing_desc": "方案和价格仍在最终确定中。",
-    "footer_email": "有问题？请联系 hi@voicestudio.sh",
+    "footer_email": "有问题？请联系 sr@ios.in.ua",
     "benefit_ip": "应用许可",
     "benefit_ip_desc": "我们的许可适用于 VoiceStudioRed 代码。模型和生成内容的相关权利取决于所选模型及其条款。",
     "benefit_cost_desc": "在自有硬件上运行，无需承担 API 账单或意外超额费用。",
@@ -3643,8 +3636,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "你的开源、完全本地运行的 ElevenLabs 替代方案——克隆与设计声音、视频配音、语音输入、转录和有声书制作，支持 646 种语言。",
-      "brought_by": "由以下开发者为你呈现"
+      "subtitle": "你的开源、完全本地运行的 ElevenLabs 替代方案——克隆与设计声音、视频配音、语音输入、转录和有声书制作，支持 646 种语言。"
     },
     "tabs": {
       "speak": "朗读",

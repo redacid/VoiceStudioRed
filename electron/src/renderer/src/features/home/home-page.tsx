@@ -2,7 +2,7 @@ import { HomeFeatureIcon } from './home-feature-icon';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
 import { getBridge } from '@/components/bridge';
 import { runRendererTask } from '@/lib/global-error-recovery';
-import { HomeContributors } from './home-contributors';
+import { REPO_URL, UPSTREAM_URL } from '@shared/utils/contactLinks';
 import './home-page.css';
 import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
 import { ProfileAvatar } from '@/components/profile-avatar';
@@ -219,7 +219,7 @@ export function HomePage() {
                       <TooltipTrigger
                         render={
                           <a
-                            href="https://voicestudio.sh"
+                            href={REPO_URL}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="rounded-md transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
@@ -229,7 +229,7 @@ export function HomePage() {
                               event.preventDefault();
                               event.currentTarget.focus();
                               runRendererTask('Preview official website', () =>
-                                browser.open('https://voicestudio.sh'),
+                                browser.open(REPO_URL),
                               );
                             }}
                           />
@@ -245,8 +245,25 @@ export function HomePage() {
                   <p className="mt-3 max-w-[80ch] text-sm leading-relaxed text-foreground/65">
                     {t('homeUi.subtitle')}
                   </p>
+                  <p className="mt-2 text-xs text-foreground/55">
+                    <a
+                      href={UPSTREAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline-offset-2 hover:text-primary hover:underline"
+                      onClick={(event) => {
+                        const bridge = getBridge();
+                        if (!bridge) return;
+                        event.preventDefault();
+                        runRendererTask('Open upstream project', () =>
+                          bridge.files.openExternal(UPSTREAM_URL),
+                        );
+                      }}
+                    >
+                      {t('homeUi.basedOn', { project: 'VoiceStudio' })}
+                    </a>
+                  </p>
                 </div>
-                <HomeContributors />
               </div>
             </div>
             {[destinations.slice(0, 3), destinations.slice(3)].map((group, groupIndex) => (

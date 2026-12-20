@@ -23,7 +23,7 @@ download, and never run executables bundled with model archives.
 Instead, report them privately via one of these channels:
 
 1. **GitHub Security Advisories** (preferred) — [Report a vulnerability](https://github.com/redacid/VoiceStudioRed/security/advisories/new)
-2. **Email** — Send details to **security@voicestudio.sh**
+2. **Email** — Send details to **security@ios.in.ua**
 
 ### What to include
 

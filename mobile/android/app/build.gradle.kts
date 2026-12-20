@@ -65,8 +65,7 @@ val bundleCatalogs by tasks.registering {
     inputs.file(repository.resolve("electron/public/signal-field.webp"))
     inputs.file(repository.resolve("electron/src/shared/languages.json"))
     inputs.file(repository.resolve("LICENSE"))
-    inputs.dir(repository.resolve("electron/src/renderer/src/features/home/contributors"))
-    inputs.files(fileTree(contracts) { include("strings*.en.json", "tokens.json", "openapi.json", "models.json", "design.json", "maintainer-cards.json") })
+    inputs.files(fileTree(contracts) { include("strings*.en.json", "tokens.json", "openapi.json", "models.json", "design.json") })
     outputs.dir(layout.buildDirectory.dir("generated/catalogs"))
     outputs.dir(layout.buildDirectory.dir("generated/catalogResources"))
     doLast {
@@ -75,8 +74,6 @@ val bundleCatalogs by tasks.registering {
         assets.mkdirs()
         repository.resolve("electron/public/signal-field.webp").copyTo(assets.resolve("signal-field.webp"), overwrite=true)
         repository.resolve("electron/src/shared/languages.json").copyTo(assets.resolve("languages.json"), overwrite=true)
-        val avatars = repository.resolve("electron/src/renderer/src/features/home/contributors")
-        avatars.listFiles()!!.forEach { it.copyTo(assets.resolve("contributors/" + it.name).apply { parentFile.mkdirs() }, overwrite=true) }
         val out = assets.resolve("locales").apply { mkdirs() }
         assets.resolve("licenses").mkdirs()
         repository.resolve("LICENSE").copyTo(assets.resolve("licenses/VoiceStudio-AGPL-3.0.txt"), overwrite=true)
@@ -84,7 +81,6 @@ val bundleCatalogs by tasks.registering {
         contracts.listFiles()!!.filter { it.name.startsWith("strings") && it.name.endsWith(".en.json") }.forEach { it.copyTo(assets.resolve(it.name), overwrite = true) }
         contracts.resolve("models.json").copyTo(assets.resolve("models.json"), overwrite = true)
         contracts.resolve("design.json").copyTo(assets.resolve("design.json"), overwrite = true)
-        contracts.resolve("maintainer-cards.json").copyTo(assets.resolve("maintainer-cards.json"), overwrite = true)
         contracts.resolve("tokens.json").copyTo(assets.resolve("tokens.json"), overwrite = true)
         val en = JsonSlurper().parse(catalogs.resolve("en.json")) as Map<*, *>
         val label = (en["app"] as Map<*, *>)["name"].toString()
@@ -157,9 +153,7 @@ tasks.named("preBuild") { dependsOn(buildNativeRuntimes) }
 
 val generateBrandResources by tasks.registering(Exec::class) {
     val generator = rootDir.resolve("scripts/generate_brand_resources.py")
-    inputs.files(generator, repository.resolve("docs/logo.svg"), repository.resolve("mobile/contract/tokens.json"),
-        repository.resolve("scripts/prepare_mobile_contributors.py"),
-        repository.resolve("electron/src/renderer/src/components/brand-icons.tsx"))
+    inputs.files(generator, repository.resolve("docs/logo.svg"), repository.resolve("mobile/contract/tokens.json"))
     outputs.dir(layout.buildDirectory.dir("generated/brandResources"))
     commandLine("python3", generator, "--output", layout.buildDirectory.dir("generated/brandResources").get().asFile)
 }

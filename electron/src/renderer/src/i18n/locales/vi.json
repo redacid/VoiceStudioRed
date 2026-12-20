@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Giải pháp thay thế ElevenLabs mã nguồn mở, chạy hoàn toàn trên máy — nhân bản và thiết kế giọng nói, lồng tiếng video, nhập liệu bằng giọng nói, phiên âm và tạo sách nói bằng 646 ngôn ngữ.",
+    "basedOn": "Dựa trên {{project}}",
     "brand_by": "{{brand}} bởi",
-    "all": "Tất cả",
-    "allContributors": "Tất cả người đóng góp",
-    "coreMaintainer": "Người bảo trì cốt lõi",
-    "title": "VoiceStudioRed.sh Mã nguồn mở",
+    "title": "VoiceStudioRed Mã nguồn mở",
     "design": "Thiết kế giọng nói từ mô tả.",
     "dub": "Dịch và lồng tiếng âm thanh hoặc video.",
     "stories": "Tạo cảnh với nhiều giọng nói.",
     "audiobook": "Tạo sách nói có chương.",
     "transcribe": "Chuyển bản ghi âm thành văn bản.",
-    "creatorCoreTeam": "Người tạo và nhóm cốt lõi",
-    "coreTeam": "Nhóm cốt lõi",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Theo dõi",
-    "website": "Trang web"
+    "coreTeam": "Nhóm cốt lõi"
   },
   "twilioIntegration": {
     "exposureWarning": "Bật tính năng này sẽ mở một cổng cục bộ riêng mà đường hầm của bạn công bố ra internet. Chỉ các yêu cầu được ký bằng Auth Token Twilio của bạn mới được chấp nhận; phần còn lại của VoiceStudioRed vẫn riêng tư.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Các cấp độ và giá cả vẫn đang được hoàn thiện.",
     "pricing_detail": "Cho đến khi chúng được công khai, mọi hoạt động triển khai thương mại đều được báo giá riêng lẻ để chúng tôi có thể điều chỉnh quy mô phù hợp với nhóm và khối lượng công việc của bạn.",
     "request_quote": "Yêu cầu báo giá",
-    "footer_email": "Câu hỏi? Hãy liên hệ tại hi@voicestudio.sh",
+    "footer_email": "Câu hỏi? Hãy liên hệ tại sr@ios.in.ua",
     "footer_discord": "Tham gia Discord của chúng tôi để được hỗ trợ cộng đồng.",
     "benefit_ip": "Giấy phép ứng dụng",
     "benefit_ip_desc": "Giấy phép của chúng tôi áp dụng cho mã nguồn VoiceStudioRed. Quyền đối với mô hình và đầu ra được tạo phụ thuộc vào mô hình đã chọn và các điều khoản của chúng.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Giải pháp thay thế ElevenLabs mã nguồn mở, chạy hoàn toàn trên máy — nhân bản và thiết kế giọng nói, lồng tiếng video, nhập liệu bằng giọng nói, phiên âm và tạo sách nói bằng 646 ngôn ngữ.",
-      "brought_by": "Được mang đến bởi"
+      "subtitle": "Giải pháp thay thế ElevenLabs mã nguồn mở, chạy hoàn toàn trên máy — nhân bản và thiết kế giọng nói, lồng tiếng video, nhập liệu bằng giọng nói, phiên âm và tạo sách nói bằng 646 ngôn ngữ."
     },
     "tabs": {
       "speak": "Nói",

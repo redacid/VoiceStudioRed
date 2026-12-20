@@ -10,25 +10,7 @@ struct HomeView: View {
     var body: some View {
         Page {
             VStack(alignment: .leading, spacing: VSTokens.spacingGap * 2) {
-                Group {
-                    if typeSize.isAccessibilitySize {
-                        VStack(alignment: .leading, spacing: 12) {
-                            heroText
-                            ContributorCluster().frame(maxWidth: .infinity, alignment: .trailing)
-                        }
-                    } else {
-                        ViewThatFits(in: .horizontal) {
-                            HStack(alignment: .center, spacing: 12) {
-                                heroText.frame(minWidth: 140, idealWidth: 180, maxWidth: .infinity, alignment: .leading)
-                                ContributorCluster()
-                            }
-                            VStack(alignment: .leading, spacing: 12) {
-                                heroText
-                                ContributorCluster().frame(maxWidth: .infinity, alignment: .trailing)
-                            }
-                        }
-                    }
-                }
+                heroText
                 .frame(maxWidth: .infinity, alignment: .leading).padding(Theme.compactInset)
                 .background(alignment: .trailing) {
                     GeometryReader { geometry in
@@ -112,8 +94,13 @@ struct HomeView: View {
                 .foregroundStyle(theme.color("textMuted"))
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("home.subtitle")
+            // VoiceStudioRed is a fork: credit the original project (README, FORK.md).
+            Link(model.t("homeUi.basedOn", ["project": "VoiceStudio"]), destination: Self.upstream)
+                .font(.caption.weight(.medium)).foregroundStyle(theme.color("messageAction"))
+                .accessibilityIdentifier("home.upstream")
         }
     }
+    static let upstream = URL(string: "https://github.com/debpalash/VoiceStudio")!
     private func destination<Content: View>(_ id: String, title: String, detail: String, icon: String, primary: Bool = false, @ViewBuilder content: () -> Content) -> some View {
         NavigationLink(destination: content()) {
             VStack(alignment: .leading, spacing: VSTokens.spacingGap) {

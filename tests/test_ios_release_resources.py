@@ -8,14 +8,10 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github" / "workflows" / "ios-testflight.yml"
+IOS = ROOT / "mobile" / "ios" / "VoiceStudio"
 SPEC = importlib.util.spec_from_file_location("prepare_resources", ROOT / "mobile/ios/scripts/prepare_resources.py")
 prepare_resources = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(prepare_resources)
-
-
-def load_workflow():
-    return yaml.load(WORKFLOW.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
 
 
 @pytest.mark.parametrize(("version", "expected"), [("0.5.7", "0.5.7"), ("0.5.8-beta.2", "0.5.8")])
@@ -61,55 +57,8 @@ def test_build_number_rejects_values_app_store_connect_refuses(value):
         prepare_resources.build_number(value)
 
 
-def test_workflow_is_manual_main_only_and_read_only():
-    workflow = load_workflow()
-    assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert workflow["permissions"] == {"contents": "read"}
-    job = workflow["jobs"]["testflight"]
-    assert job["if"] == "github.ref == 'refs/heads/main'"
-    assert job["environment"] == "app-store-connect"
-    assert "github.run_attempt" in job["env"]["VOICESTUDIO_IOS_BUILD_NUMBER"]
-
-
-def test_workflow_signs_verifies_and_cleans_up_the_key():
-    steps = load_workflow()["jobs"]["testflight"]["steps"]
-    names = [step.get("name") for step in steps]
-    assert names.index("Verify archive signature and version") < names.index("Upload to TestFlight")
-    cleanup = steps[-1]
-    assert cleanup["name"] == "Remove API key" and cleanup["if"] == "always()"
-    source = WORKFLOW.read_text(encoding="utf-8")
-    assert "CODE_SIGNING_ALLOWED=NO" not in source
-    assert "testFlightInternalTestingOnly bool true" in source
-    # Secrets reach only the steps that need them, never the whole job.
-    assert "secrets." not in yaml.dump(load_workflow()["jobs"]["testflight"].get("env", {}))
-
-
-def test_clean_testflight_runner_prepares_native_dependencies_before_project_generation():
-    steps = load_workflow()["jobs"]["testflight"]["steps"]
-    commands = [step.get("run", "") for step in steps]
-    native = next(i for i, command in enumerate(commands) if "bash mobile/native/ios/build.sh ios" in command)
-    generate = next(i for i, command in enumerate(commands) if "xcodegen generate" in command)
-    archive = next(i for i, command in enumerate(commands) if "-archivePath" in command)
-    assert native < generate < archive
-    assert "if" not in steps[native]  # A cache hit still needs generated headers restored.
-
-
-def test_archive_check_matches_automatic_signing():
-    # The archive carries the development identity until export re-signs it, so
-    # requiring Apple Distribution here failed every run; check the team instead.
-    steps = load_workflow()["jobs"]["testflight"]["steps"]
-    verify = next(step for step in steps if step.get("name") == "Verify archive signature and version")
-    assert "Authority=Apple Distribution" not in verify["run"]
-    assert 'TeamIdentifier=$TEAM_ID' in verify["run"]
-    assert verify["env"]["TEAM_ID"] == "${{ secrets.APPLE_TEAM_ID }}"
-
-
-IOS = ROOT / "mobile" / "ios" / "VoiceStudio"
-
-
 def test_app_store_validation_requirements():
     # Each check mirrors an App Store Connect upload rejection (run 39956020986).
-    assert load_workflow()["jobs"]["testflight"]["runs-on"] == "macos-26"
     info = plistlib.loads((IOS / "Info.plist").read_bytes())
     assert info["CFBundleIconName"] == "AppIcon"
     # Only OS-provided HTTPS and hashing: exempt, so TestFlight skips the per-build question.
@@ -144,13 +93,6 @@ def test_generated_and_bundled_catalogs_have_one_app_icon(tmp_path):
     assert (generated / "LaunchLogo.imageset" / "logo-3x.png").is_file()
 
 
-def test_mobile_ci_builds_ios_with_the_upload_toolchain():
-    mobile = yaml.load((ROOT / ".github/workflows/mobile.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    assert mobile["jobs"]["ios"]["runs-on"] == load_workflow()["jobs"]["testflight"]["runs-on"]
-    release = yaml.load((ROOT / ".github/workflows/mobile-release.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-    assert release["jobs"]["ios"]["runs-on"] == load_workflow()["jobs"]["testflight"]["runs-on"]
-
-
 @pytest.mark.parametrize("filename", ["mobile.yml", "mobile-release.yml"])
 def test_native_runtime_cache_survives_later_app_or_ui_failures(filename):
     workflow = yaml.load((ROOT / ".github/workflows" / filename).read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
@@ -178,12 +120,6 @@ def test_native_frameworks_carry_app_store_version_keys(tmp_path, monkeypatch):
     target = build.framework("OmniVoice", library, [header], tmp_path / "out", "iPhoneOS")
     info = plistlib.loads((target / "Info.plist").read_bytes())
     assert info["CFBundleShortVersionString"] and info["CFBundleVersion"]
-
-
-def test_upload_checks_every_embedded_framework_version():
-    script = next(s["run"] for s in load_workflow()["jobs"]["testflight"]["steps"] if s.get("name") == "Verify archive signature and version")
-    assert 'Frameworks/*.framework/Info.plist' in script
-    assert "CFBundleShortVersionString CFBundleVersion" in script
 
 
 def test_content_reports_go_to_production_unless_overridden(tmp_path):

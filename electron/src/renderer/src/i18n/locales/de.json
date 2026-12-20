@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Deine quelloffene, vollständig lokale Alternative zu ElevenLabs — Stimmen klonen und gestalten, Videos synchronisieren, diktieren, transkribieren und Hörbücher in 646 Sprachen erstellen.",
+    "basedOn": "Basiert auf {{project}}",
     "brand_by": "{{brand}} von",
-    "all": "Alle",
-    "allContributors": "Alle Mitwirkenden",
-    "coreMaintainer": "Hauptbetreuer",
-    "title": "VoiceStudioRed.sh Open Source",
+    "title": "VoiceStudioRed Open Source",
     "design": "Entwirf eine Stimme anhand einer Beschreibung.",
     "dub": "Übersetze und synchronisiere Audio oder Video.",
     "stories": "Erstelle Szenen mit mehreren Stimmen.",
     "audiobook": "Erstelle Hörbücher mit Kapiteln.",
     "transcribe": "Wandle Aufnahmen in Text um.",
-    "creatorCoreTeam": "Gründer und Kernteam",
-    "coreTeam": "Kernteam",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Folgen",
-    "website": "Website"
+    "coreTeam": "Kernteam"
   },
   "twilioIntegration": {
     "exposureWarning": "Beim Einschalten wird ein separater lokaler Port geöffnet, den dein Tunnel im Internet veröffentlicht. Nur mit deinem Twilio Auth Token signierte Anfragen werden akzeptiert; der Rest von VoiceStudioRed bleibt privat.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Stufen und Preise werden noch finalisiert.",
     "pricing_detail": "Bis zur Veröffentlichung wird für jede kommerzielle Bereitstellung ein individuelles Angebot erstellt, damit wir die richtige Größe für Ihr Team und Ihre Arbeitslast festlegen können.",
     "request_quote": "Fordern Sie ein Angebot an",
-    "footer_email": "Fragen? Kontaktieren Sie uns unter hi@voicestudio.sh",
+    "footer_email": "Fragen? Kontaktieren Sie uns unter sr@ios.in.ua",
     "footer_discord": "Treten Sie unserem Discord bei, um Community-Unterstützung zu erhalten.",
     "benefit_ip": "Anwendungslizenz",
     "benefit_ip_desc": "Unsere Lizenz gilt für den Code von VoiceStudioRed. Rechte an Modellen und erzeugten Ausgaben richten sich nach den ausgewählten Modellen und deren Bedingungen.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Deine quelloffene, vollständig lokale Alternative zu ElevenLabs — Stimmen klonen und gestalten, Videos synchronisieren, diktieren, transkribieren und Hörbücher in 646 Sprachen erstellen.",
-      "brought_by": "Bereitgestellt von"
+      "subtitle": "Deine quelloffene, vollständig lokale Alternative zu ElevenLabs — Stimmen klonen und gestalten, Videos synchronisieren, diktieren, transkribieren und Hörbücher in 646 Sprachen erstellen."
     },
     "tabs": {
       "speak": "Sprechen",

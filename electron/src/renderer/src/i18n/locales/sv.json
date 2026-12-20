@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Ditt alternativ till ElevenLabs med öppen källkod, helt lokalt — klona och skapa röster, dubba videor, diktera, transkribera och skapa ljudböcker på 646 språk.",
+    "basedOn": "Baserat på {{project}}",
     "brand_by": "{{brand}} av",
-    "all": "Alla",
-    "allContributors": "Alla bidragsgivare",
-    "coreMaintainer": "Huvudansvarig",
-    "title": "VoiceStudioRed.sh Öppen källkod",
+    "title": "VoiceStudioRed Öppen källkod",
     "design": "Skapa en röst utifrån en beskrivning.",
     "dub": "Översätt och dubba ljud eller video.",
     "stories": "Skapa scener med flera röster.",
     "audiobook": "Skapa ljudböcker med kapitel.",
     "transcribe": "Omvandla inspelningar till text.",
-    "creatorCoreTeam": "Skapare och kärnteam",
-    "coreTeam": "Kärnteam",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Följ",
-    "website": "Webbplats"
+    "coreTeam": "Kärnteam"
   },
   "twilioIntegration": {
     "exposureWarning": "När detta slås på öppnas en separat lokal port som din tunnel publicerar på internet. Endast förfrågningar signerade med din Twilio Auth Token accepteras; resten av VoiceStudioRed förblir privat.",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "Nivåer och prissättning håller fortfarande på att slutföras.",
     "pricing_detail": "Tills de är offentliga citeras varje kommersiell distribution individuellt så att vi kan anpassa storleken för ditt team och din arbetsbelastning.",
     "request_quote": "Begär en offert",
-    "footer_email": "Frågor? Kontakta hi@voicestudio.sh",
+    "footer_email": "Frågor? Kontakta sr@ios.in.ua",
     "footer_discord": "Gå med i vår Discord för samhällsstöd.",
     "benefit_ip": "Programlicens",
     "benefit_ip_desc": "Vår licens omfattar koden i VoiceStudioRed. Rättigheter till modeller och genererat innehåll beror på de valda modellerna och deras villkor.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Ditt alternativ till ElevenLabs med öppen källkod, helt lokalt — klona och skapa röster, dubba videor, diktera, transkribera och skapa ljudböcker på 646 språk.",
-      "brought_by": "Presenteras av"
+      "subtitle": "Ditt alternativ till ElevenLabs med öppen källkod, helt lokalt — klona och skapa röster, dubba videor, diktera, transkribera och skapa ljudböcker på 646 språk."
     },
     "tabs": {
       "speak": "Tala",

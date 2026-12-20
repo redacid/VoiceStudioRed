@@ -1,7 +1,7 @@
 # Phone binaries share the desktop release tag. The reusable workflow produces
 # signed Android APK/AAB and an unsigned iOS IPA for sideloading; optional App
 # Store signing runs afterwards. Legacy mobile-v* tags still draft a prerelease.
-# Store uploads stay in android-play-internal.yml and ios-testflight.yml.
+# VoiceStudioRed does not upload to the App Store or Google Play (FORK.md).
 # Secrets live in the protected mobile-release environment.
 
 name: mobile-release

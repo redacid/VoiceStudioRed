@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "オープンソースで完全ローカルなElevenLabsの代替 — 声のクローンとデザイン、動画の吹き替え、音声入力、文字起こし、オーディオブック制作を646言語で。",
+    "basedOn": "{{project}} をベースにしています",
     "brand_by": "{{brand}} 開発者",
-    "all": "全員",
-    "allContributors": "すべての貢献者",
-    "coreMaintainer": "コアメンテナー",
-    "title": "VoiceStudioRed.sh オープンソース",
+    "title": "VoiceStudioRed オープンソース",
     "design": "説明から声をデザイン。",
     "dub": "音声や動画を翻訳・吹き替え。",
     "stories": "複数の声でシーンを作成。",
     "audiobook": "章立てのオーディオブックを作成。",
     "transcribe": "録音を文字に起こす。",
-    "creatorCoreTeam": "作者・コアチーム",
-    "coreTeam": "コアチーム",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "フォロー",
-    "website": "ウェブサイト"
+    "coreTeam": "コアチーム"
   },
   "twilioIntegration": {
     "exposureWarning": "オンにすると、トンネルがインターネットに公開する別のローカルポートが開きます。Twilio Auth Token で署名されたリクエストのみ受け付け、VoiceStudioRed のその他の部分は非公開のままです。",
@@ -2627,7 +2620,7 @@
     "pricing_desc": "レベルと価格はまだ最終決定中です。",
     "pricing_detail": "公開されるまで、すべての商用展開は個別に見積もられるため、お客様のチームとワークロードに合わせて適切な規模を設定できます。",
     "request_quote": "見積もりを依頼する",
-    "footer_email": "質問がありますか? hi@voicestudio.sh までご連絡ください。",
+    "footer_email": "質問がありますか? sr@ios.in.ua までご連絡ください。",
     "footer_discord": "コミュニティサポートのために Discord に参加してください。",
     "benefit_ip": "アプリのライセンス",
     "benefit_ip_desc": "当社のライセンスは VoiceStudioRed のコードを対象とします。モデルと生成された出力に関する権利は、選択したモデルとその利用条件によって異なります。",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "オープンソースで完全ローカルなElevenLabsの代替 — 声のクローンとデザイン、動画の吹き替え、音声入力、文字起こし、オーディオブック制作を646言語で。",
-      "brought_by": "提供"
+      "subtitle": "オープンソースで完全ローカルなElevenLabsの代替 — 声のクローンとデザイン、動画の吹き替え、音声入力、文字起こし、オーディオブック制作を646言語で。"
     },
     "tabs": {
       "speak": "読み上げ",

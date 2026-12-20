@@ -43,15 +43,10 @@ flowchart LR
 
   subgraph MAN[Manual]
     EBUILD[electron-build.yml]
-    MAS[mac-app-store.yml]
-    MSS[microsoft-store.yml<br/>validate→package→handoff→stage]
-    PLAY[android-play-internal.yml]
-    TF[ios-testflight.yml]
     VT[virustotal.yml]
   end
 
   subgraph CRON[Maintenance]
-    CONTR[contributors-refresh.yml]
     DRIFT[docs-drift.yml]
     EVALS[evals.yml]
     SCAM[scam-guard.yml]
@@ -63,9 +58,9 @@ flowchart LR
   PRT --> CID & CANC
   TAG --> EREL & DIMG & SNAP
   MTAG --> MREL
-  SCH --> SEC & CONTR & DRIFT & EVALS
+  SCH --> SEC & DRIFT & EVALS
   ISS --> SCAM
-  WD --> EBUILD & MAS & MSS & PLAY & TF & VT
+  WD --> EBUILD & VT
 
   EREL -- uses --> TTS
   EREL -- uses --> MREL
@@ -86,3 +81,7 @@ the workflows that run on nothing else.
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).
 - **Store identities:** Snap `voicestudiored`, Android/iOS
   `com.voicestudiored.mobile`, desktop `com.voicestudiored.desktop`.
+- **Stores:** only the Snap Store. The Microsoft Store, Mac App Store,
+  TestFlight and Google Play workflows, their `microsoft-store` and
+  `mac-app-store` build profiles, and the weekly contributors refresh were
+  removed.

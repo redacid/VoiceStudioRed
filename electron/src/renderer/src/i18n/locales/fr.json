@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Votre alternative à ElevenLabs, open source et entièrement locale — clonez et créez des voix, doublez des vidéos, dictez, transcrivez et créez des livres audio dans 646 langues.",
+    "basedOn": "Basé sur {{project}}",
     "brand_by": "{{brand}} par",
-    "all": "Tous",
-    "allContributors": "Tous les contributeurs",
-    "coreMaintainer": "Mainteneur principal",
-    "title": "VoiceStudioRed.sh Code source ouvert",
+    "title": "VoiceStudioRed Code source ouvert",
     "design": "Créez une voix à partir d’une description.",
     "dub": "Traduisez et doublez des fichiers audio ou vidéo.",
     "stories": "Créez des scènes avec plusieurs voix.",
     "audiobook": "Créez des livres audio avec des chapitres.",
     "transcribe": "Transformez des enregistrements en texte.",
-    "creatorCoreTeam": "Créateur et équipe principale",
-    "coreTeam": "Équipe principale",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Suivre",
-    "website": "Site web"
+    "coreTeam": "Équipe principale"
   },
   "twilioIntegration": {
     "exposureWarning": "L'activation ouvre un port local distinct que votre tunnel publie sur internet. Seules les requêtes signées avec votre Auth Token Twilio sont acceptées ; le reste de VoiceStudioRed reste privé.",
@@ -2629,7 +2622,7 @@
     "pricing_desc": "Les niveaux et les tarifs sont encore en cours de finalisation.",
     "pricing_detail": "Jusqu'à ce qu'ils soient publics, chaque déploiement commercial est proposé individuellement afin que nous puissions l'adapter à votre équipe et à votre charge de travail.",
     "request_quote": "Demander un devis",
-    "footer_email": "Des questions ? Contactez hi@voicestudio.sh",
+    "footer_email": "Des questions ? Contactez sr@ios.in.ua",
     "footer_discord": "Rejoignez notre Discord pour le soutien de la communauté.",
     "benefit_ip": "Licence de l’application",
     "benefit_ip_desc": "Notre licence couvre le code de VoiceStudioRed. Les droits sur les modèles et les contenus générés dépendent des modèles choisis et de leurs conditions.",
@@ -3649,8 +3642,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Votre alternative à ElevenLabs, open source et entièrement locale — clonez et créez des voix, doublez des vidéos, dictez, transcrivez et créez des livres audio dans 646 langues.",
-      "brought_by": "Proposé par"
+      "subtitle": "Votre alternative à ElevenLabs, open source et entièrement locale — clonez et créez des voix, doublez des vidéos, dictez, transcrivez et créez des livres audio dans 646 langues."
     },
     "tabs": {
       "speak": "Parler",

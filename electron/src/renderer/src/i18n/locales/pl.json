@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "Twoja otwartoźródłowa, w pełni lokalna alternatywa dla ElevenLabs — klonuj i projektuj głosy, dubbinguj filmy, dyktuj, transkrybuj i twórz audiobooki w 646 językach.",
+    "basedOn": "Na podstawie {{project}}",
     "brand_by": "{{brand}} autorstwa",
-    "all": "Wszyscy",
-    "allContributors": "Wszyscy współtwórcy",
-    "coreMaintainer": "Główny opiekun",
-    "title": "VoiceStudioRed.sh Otwarty kod źródłowy",
+    "title": "VoiceStudioRed Otwarty kod źródłowy",
     "design": "Zaprojektuj głos na podstawie opisu.",
     "dub": "Tłumacz i dubbinguj dźwięk lub wideo.",
     "stories": "Twórz sceny z wieloma głosami.",
     "audiobook": "Twórz audiobooki z rozdziałami.",
     "transcribe": "Zamieniaj nagrania na tekst.",
-    "creatorCoreTeam": "Twórca i zespół główny",
-    "coreTeam": "Zespół główny",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Obserwuj",
-    "website": "Strona"
+    "coreTeam": "Zespół główny"
   },
   "twilioIntegration": {
     "exposureWarning": "Włączenie otwiera osobny port lokalny, który Twój tunel publikuje w internecie. Akceptowane są tylko żądania podpisane Twoim Auth Token Twilio; reszta VoiceStudioRed pozostaje prywatna.",
@@ -2651,7 +2644,7 @@
     "pricing_desc": "Poziomy i ceny są wciąż finalizowane.",
     "pricing_detail": "Dopóki nie zostaną one upublicznione, każde wdrożenie komercyjne jest wyceniane indywidualnie, abyśmy mogli dopasować rozmiar do Twojego zespołu i obciążenia pracą.",
     "request_quote": "Poproś o wycenę",
-    "footer_email": "Pytania? Skontaktuj się z nami pod adresem hi@voicestudio.sh",
+    "footer_email": "Pytania? Skontaktuj się z nami pod adresem sr@ios.in.ua",
     "footer_discord": "Dołącz do naszego Discorda, aby uzyskać wsparcie społeczności.",
     "benefit_ip": "Licencja aplikacji",
     "benefit_ip_desc": "Nasza licencja obejmuje kod VoiceStudioRed. Prawa do modeli i wygenerowanych treści zależą od wybranych modeli i ich warunków.",
@@ -3671,8 +3664,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Twoja otwartoźródłowa, w pełni lokalna alternatywa dla ElevenLabs — klonuj i projektuj głosy, dubbinguj filmy, dyktuj, transkrybuj i twórz audiobooki w 646 językach.",
-      "brought_by": "Przygotowane dla Ciebie przez"
+      "subtitle": "Twoja otwartoźródłowa, w pełni lokalna alternatywa dla ElevenLabs — klonuj i projektuj głosy, dubbinguj filmy, dyktuj, transkrybuj i twórz audiobooki w 646 językach."
     },
     "tabs": {
       "speak": "Mów",

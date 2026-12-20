@@ -33,14 +33,10 @@ const electronPackage = JSON.parse(readFileSync(resolve(root, 'package.json'), '
 assert.match(electronPackage.author?.email ?? '', /@/, 'Linux package declares a maintainer email');
 assert.equal(config.productName, PRODUCT_NAME, 'Builder uses the central product name');
 assert.equal(config.appId, APP_ID, 'Builder uses the central application ID');
-const storeLabel = {
-  'microsoft-store': 'MicrosoftStore-',
-  'mac-app-store': 'MacAppStore-',
-}[DISTRIBUTION_TARGET];
 assert.equal(
   config.artifactName,
-  `${PRODUCT_NAME}-${storeLabel ?? ''}\${version}-\${os}-\${arch}.\${ext}`,
-  'Direct downloads are VoiceStudio-<version>-<os>-<arch>; store packages stay labelled',
+  `${PRODUCT_NAME}-\${version}-\${os}-\${arch}.\${ext}`,
+  'Downloads are VoiceStudio-<version>-<os>-<arch>',
 );
 assert.equal(
   config.extraMetadata.voicestudioDistribution,
@@ -52,19 +48,7 @@ assert.equal(
   DISTRIBUTION_PROFILE.applicationUpdates,
   'Package records who owns application updates',
 );
-if (DISTRIBUTION_TARGET === 'microsoft-store') {
-  assert.equal(
-    config.extraMetadata.author.name,
-    'Yupcha Softwares Private Limited',
-    'Microsoft Store uninstall metadata uses the legal publisher',
-  );
-} else {
-  assert.equal(
-    config.extraMetadata.author,
-    undefined,
-    'Direct package author metadata is unchanged',
-  );
-}
+assert.equal(config.extraMetadata.author, undefined, 'Package author metadata is unchanged');
 assert.equal(
   config.extraMetadata.desktopName,
   PRODUCT_NAME,
@@ -81,44 +65,14 @@ for (const entitlementFile of [config.mac.entitlements, config.mac.entitlementsI
   assert.match(entitlements, /<key>com\.apple\.security\.device\.audio-input<\/key>\s*<true\s*\/>/);
   assert.match(entitlements, /<key>com\.apple\.security\.cs\.allow-jit<\/key>\s*<true\s*\/>/);
 }
-if (DISTRIBUTION_TARGET !== 'mac-app-store') {
-  assert.equal(
-    config.mac.identity,
-    process.env.CSC_LINK ? undefined : '-',
-    'Unsigned macOS builds are signed ad hoc so the bundle signature stays valid',
-  );
-  if (config.mac.identity === '-') assert.equal(config.mac.hardenedRuntime, false);
-}
-if (DISTRIBUTION_TARGET === 'mac-app-store') {
-  assert.deepEqual(config.mac.target, ['mas'], 'Mac App Store builds only the MAS package');
-  assert.equal(config.mac.notarize, false, 'Apple handles Mac App Store notarization');
-  assert.equal(config.mac.hardenedRuntime, false, 'MAS uses App Sandbox instead of Developer ID');
-  assert.equal(config.mas.entitlements, 'build/entitlements.mas.plist');
-  assert.equal(config.mas.entitlementsInherit, 'build/entitlements.mas.inherit.plist');
-  const appEntitlements = readFileSync(resolve(root, config.mas.entitlements), 'utf8');
-  for (const key of [
-    'com.apple.security.app-sandbox',
-    'com.apple.security.cs.allow-jit',
-    'com.apple.security.device.audio-input',
-    'com.apple.security.files.user-selected.read-write',
-    'com.apple.security.network.client',
-    'com.apple.security.network.server',
-  ]) {
-    assert.match(
-      appEntitlements,
-      new RegExp(`<key>${key.replaceAll('.', '\\.')}</key>\\s*<true\\s*/>`),
-    );
-  }
-  const inheritedEntitlements = readFileSync(resolve(root, config.mas.entitlementsInherit), 'utf8');
-  for (const key of ['com.apple.security.app-sandbox', 'com.apple.security.inherit']) {
-    assert.match(
-      inheritedEntitlements,
-      new RegExp(`<key>${key.replaceAll('.', '\\.')}</key>\\s*<true\\s*/>`),
-    );
-  }
-} else {
-  assert.deepEqual(config.mac.target, ['dmg', 'zip'], 'Direct macOS artifacts stay unchanged');
-}
+assert.equal(
+  config.mac.identity,
+  process.env.CSC_LINK ? undefined : '-',
+  'Unsigned macOS builds are signed ad hoc so the bundle signature stays valid',
+);
+if (config.mac.identity === '-') assert.equal(config.mac.hardenedRuntime, false);
+assert.deepEqual(config.mac.target, ['dmg', 'zip'], 'macOS artifacts stay unchanged');
+assert.equal(config.mas, undefined, 'No Mac App Store package is configured');
 const project = readFileSync(resolve(root, '../pyproject.toml'), 'utf8');
 const readme = project.match(/^readme\s*=\s*"([^"]+)"/m)?.[1];
 assert(readme, 'Python project declares a README');
@@ -193,7 +147,9 @@ if (omnivoiceTtsPlatform) {
   }
   if (artifactRequested && process.platform === 'darwin') {
     const packaged = resolve(artifactResources, OMNIVOICE_TTS_RESOURCE_DIR, binary);
-    const verify = spawnSync('codesign', ['--verify', '--strict', packaged], { encoding: 'utf8' });
+    const verify = spawnSync('codesign', ['--verify', '--strict', packaged], {
+      encoding: 'utf8',
+    });
     assert.equal(verify.status, 0, `Packaged GGUF runtime is signed: ${verify.stderr}`);
   }
 }

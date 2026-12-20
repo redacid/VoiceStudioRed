@@ -1,30 +1,13 @@
 const profiles = {
   direct: {
     applicationUpdates: "application",
-    runtimeCode: "user-initiated-download",
     fileAccess: "user-selected",
     signing: "platform",
   },
-  "microsoft-store": {
-    // The first Microsoft Store package is the existing unpackaged NSIS EXE.
-    // Microsoft explicitly leaves updates for existing EXE/MSI users to the
-    // application; change this only if the package format changes to MSIX.
-    applicationUpdates: "application",
-    runtimeCode: "user-initiated-download",
-    fileAccess: "user-selected",
-    signing: "authenticode",
-  },
   "snap-store": {
     applicationUpdates: "store",
-    runtimeCode: "user-initiated-download",
     fileAccess: "confined",
     signing: "store-assertion",
-  },
-  "mac-app-store": {
-    applicationUpdates: "store",
-    runtimeCode: "bundled-only",
-    fileAccess: "sandbox-scoped",
-    signing: "apple-distribution",
   },
 };
 

@@ -10,34 +10,34 @@ import {
   resolveSourceCommit,
 } from "./create_store_artifact_manifest.mjs";
 
-test("records only Mac App Store artifacts and their signing evidence", () => {
-  const directory = mkdtempSync(join(tmpdir(), "voicestudio-mas-manifest-"));
+test("records Snap Store artifacts and their signing evidence without updater metadata", () => {
+  const directory = mkdtempSync(join(tmpdir(), "voicestudio-snap-manifest-"));
   try {
-    const pkg = "VoiceStudioRed-MacAppStore-0.5.6-mac-arm64.pkg";
-    writeFileSync(join(directory, pkg), "signed package");
-    writeFileSync(join(directory, "VoiceStudioRed-0.5.6-mac-arm64.dmg"), "direct package");
-    writeFileSync(join(directory, "apple-signing-arm64.json"), "{}");
+    const snap = "VoiceStudioRed-0.5.6-linux-x64.snap";
+    writeFileSync(join(directory, snap), "snap package");
+    writeFileSync(join(directory, "electron-stable-linux-x64-linux.yml"), "version: 0.5.6\n");
+    writeFileSync(join(directory, "snap-signing-x64.json"), "{}");
     const output = join(directory, "manifest.json");
     const manifest = createArtifactManifest({
       releaseDir: directory,
       output,
-      distribution: "mac-app-store",
-      platform: "darwin",
-      arch: "arm64",
+      distribution: "snap-store",
+      platform: "linux",
+      arch: "x64",
       version: "0.5.6",
       commit: "0123456789abcdef",
       generatedAt: "2026-10-14T00:00:00.000Z",
-      signingVerification: { status: "valid", evidence: "apple-signing-arm64.json" },
+      signingVerification: { status: "valid", evidence: "snap-signing-x64.json" },
     });
     assert.deepEqual(
       manifest.artifacts.map((artifact) => artifact.file),
-      [pkg],
+      [snap],
     );
     assert.deepEqual(manifest.signingVerification, {
       status: "valid",
-      evidence: "apple-signing-arm64.json",
+      evidence: "snap-signing-x64.json",
     });
-    assert.equal(JSON.parse(readFileSync(output, "utf8")).distribution.target, "mac-app-store");
+    assert.equal(JSON.parse(readFileSync(output, "utf8")).distribution.target, "snap-store");
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }
@@ -54,7 +54,7 @@ test("direct manifests include the branded installer alongside updater metadata"
   t.after(() => rmSync(releaseDir, { recursive: true, force: true }));
   const image = "VoiceStudioRed-0.6.0-linux-x64.AppImage";
   const metadata = "electron-stable-linux-x64-linux.yml";
-  for (const name of [image, metadata, "VoiceStudioRed-MacAppStore-0.6.0-mac-arm64.pkg"]) {
+  for (const name of [image, metadata, "VoiceStudioRed-Labelled-0.6.0-mac-arm64.pkg"]) {
     writeFileSync(join(releaseDir, name), name);
   }
   const manifest = createArtifactManifest({

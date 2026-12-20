@@ -5,7 +5,6 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-WORKFLOW = ROOT / ".github" / "workflows" / "android-play-internal.yml"
 GRADLE = ROOT / "mobile" / "android" / "app" / "build.gradle.kts"
 MOBILE = ROOT / ".github" / "workflows" / "mobile.yml"
 
@@ -14,35 +13,10 @@ def load(path):
     return yaml.load(path.read_text(), Loader=yaml.BaseLoader)
 
 
-def test_workflow_is_manual_main_only_and_read_only():
-    workflow = load(WORKFLOW)
-    assert set(workflow["on"]) == {"workflow_dispatch"}
-    assert workflow["permissions"] == {"contents": "read"}
-    job = workflow["jobs"]["play-internal"]
-    assert job["if"] == "github.ref == 'refs/heads/main'"
-    assert job["environment"] == "google-play"
-    assert "env" not in job
-
-
-def test_workflow_uploads_only_a_verified_release_bundle_to_internal():
-    steps = load(WORKFLOW)["jobs"]["play-internal"]["steps"]
-    names = [step.get("name") for step in steps]
-    assert names.index("Verify bundle signature") < names.index("Upload to Play internal testing")
-    upload = steps[names.index("Upload to Play internal testing")]
-    assert upload["with"]["track"] == "internal"
-    assert upload["with"]["packageName"] == "com.voicestudiored.mobile"
-    cleanup = steps[-1]
-    assert cleanup["name"] == "Remove upload keystore" and cleanup["if"] == "always()"
-    build = steps[names.index("Build signed bundle")]
-    assert "scripts/android_version_code.py" in build["run"] and ":app:bundleRelease" in build["run"]
-
-
-def test_signed_android_workflows_share_build_number_source_and_serialization():
-    play = load(WORKFLOW)["jobs"]["play-internal"]
+def test_signed_android_release_uses_the_shared_build_number_and_serializes():
     release = load(ROOT / ".github/workflows/mobile-release.yml")["jobs"]["android"]
-    assert play["concurrency"] == release["concurrency"]
-    assert play["concurrency"]["cancel-in-progress"] == "false"
-    for job in (play, release):
+    assert release["concurrency"]["cancel-in-progress"] == "false"
+    for job in (release,):
         build = next(step for step in job["steps"] if "VOICESTUDIO_ANDROID_VERSION_CODE" in step.get("run", ""))
         assert 'python3 "$GITHUB_WORKSPACE/scripts/android_version_code.py"' in build["run"]
         assert "GITHUB_RUN_NUMBER" not in build["run"]
@@ -101,12 +75,9 @@ def test_mobile_ci_configures_a_beta_version():
     assert "-beta.1" in step["run"] and ":app:printAppVersion" in step["run"]
 
 
-def test_store_app_id_matches_on_both_platforms_and_the_upload():
+def test_app_id_matches_on_both_platforms():
     # The shared mobile contract ships both apps under one store identity.
     ios = load(ROOT / "mobile" / "ios" / "VoiceStudio" / "project.yml")
     bundle_id = ios["targets"]["VoiceStudio"]["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"]
     assert bundle_id == "com.voicestudiored.mobile"
     assert f'applicationId = "{bundle_id}"' in GRADLE.read_text()
-    steps = load(WORKFLOW)["jobs"]["play-internal"]["steps"]
-    upload = next(step for step in steps if step.get("name") == "Upload to Play internal testing")
-    assert upload["with"]["packageName"] == bundle_id

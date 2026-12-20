@@ -24,23 +24,18 @@ const RELEASES_API = 'https://api.github.com/repos/redacid/VoiceStudioRed/releas
 function feedChannelName(
   platform: NodeJS.Platform = process.platform,
   arch: string = process.arch,
-  distribution: DistributionTarget = CURRENT_DISTRIBUTION,
   channel: UpdateChannel = 'stable',
 ): string {
-  // Store builds are stable-only: the Store listing is the beta gate.
-  const prefix =
-    distribution === 'microsoft-store' ? 'electron-microsoft-store-stable' : `electron-${channel}`;
-  return `${prefix}-${platform}-${arch}`;
+  return `electron-${channel}-${platform}-${arch}`;
 }
 
 export function feedManifestName(
   platform: NodeJS.Platform = process.platform,
   arch: string = process.arch,
-  distribution: DistributionTarget = CURRENT_DISTRIBUTION,
   channel: UpdateChannel = 'stable',
 ): string {
   const suffix = platform === 'darwin' ? '-mac' : platform === 'linux' ? '-linux' : '';
-  return `${feedChannelName(platform, arch, distribution, channel)}${suffix}.yml`;
+  return `${feedChannelName(platform, arch, channel)}${suffix}.yml`;
 }
 
 const RELEASE_DOWNLOAD = 'https://github.com/redacid/VoiceStudioRed/releases/download';
@@ -82,13 +77,11 @@ export async function resolveBetaFeed(
     const rank = releaseRank(tag);
     if (!rank || item.draft === true || !Array.isArray(item.assets)) return [];
     const kind = rank[3] === Number.MAX_SAFE_INTEGER ? 'stable' : 'beta';
-    const manifest = feedManifestName(platform, arch, 'direct', kind);
+    const manifest = feedManifestName(platform, arch, kind);
     const published = item.assets.some(
       (asset) => asset && (asset as Record<string, unknown>).name === manifest,
     );
-    return published
-      ? [{ tag, rank, channel: feedChannelName(platform, arch, 'direct', kind) }]
-      : [];
+    return published ? [{ tag, rank, channel: feedChannelName(platform, arch, kind) }] : [];
   });
   candidates.sort((left, right) => {
     for (let index = 0; index < left.rank.length; index += 1) {
@@ -121,62 +114,6 @@ function saveUpdateChannel(channel: UpdateChannel, userData: string = app.getPat
   } catch {
     // Best effort: the choice still applies for this session.
   }
-}
-
-export async function resolveUpdateFeedUrl(
-  distribution: DistributionTarget,
-  platform: NodeJS.Platform = process.platform,
-  arch: string = process.arch,
-  fetcher: typeof fetch = fetch,
-): Promise<string> {
-  if (distribution !== 'microsoft-store') return STABLE_FEED;
-  const manifest = feedManifestName(platform, arch, distribution);
-  const response = await fetcher(RELEASES_API, {
-    headers: {
-      Accept: 'application/vnd.github+json',
-      'User-Agent': 'VoiceStudioRed',
-    },
-    signal: AbortSignal.timeout(10_000),
-  });
-  if (!response.ok) throw new Error(`Store update feed lookup failed (${response.status})`);
-  const releases: unknown = await response.json();
-  if (!Array.isArray(releases)) throw new Error('Store update feed lookup returned invalid data');
-  const matchingReleases = releases.flatMap(
-    (
-      value,
-    ): Array<{
-      release: Record<string, unknown>;
-      version: [number, number, number];
-    }> => {
-      if (!value || typeof value !== 'object') return [];
-      const item = value as Record<string, unknown>;
-      const version =
-        typeof item.tag_name === 'string' ? item.tag_name.match(/^v(\d+)\.(\d+)\.(\d+)$/) : null;
-      const publishesManifest =
-        Array.isArray(item.assets) &&
-        item.assets.some(
-          (asset) =>
-            asset &&
-            typeof asset === 'object' &&
-            (asset as Record<string, unknown>).name === manifest,
-        );
-      return version && publishesManifest
-        ? [{ release: item, version: [Number(version[1]), Number(version[2]), Number(version[3])] }]
-        : [];
-    },
-  );
-  matchingReleases.sort((left, right) => {
-    for (let index = 0; index < left.version.length; index += 1) {
-      const difference = right.version[index] - left.version[index];
-      if (difference) return difference;
-    }
-    return 0;
-  });
-  const release = matchingReleases[0]?.release;
-  if (!release) throw new Error(`No Microsoft Store update feed publishes ${manifest}`);
-  return `https://github.com/redacid/VoiceStudioRed/releases/download/${encodeURIComponent(
-    release.tag_name as string,
-  )}`;
 }
 
 export const UPDATE_CHANNELS = {
@@ -251,9 +188,8 @@ export class DesktopUpdater {
     private readonly feedFetcher: typeof fetch = fetch,
   ) {
     const supported = this.updatesSupported();
-    // Store builds are stable-only, so they expose no channel to switch. A dev
-    // run cannot update itself but still shows and saves the channel.
-    const selectable = (supported || !app.isPackaged) && distribution !== 'microsoft-store';
+    // A dev run cannot update itself but still shows and saves the channel.
+    const selectable = supported || !app.isPackaged;
     if (selectable) this.channel = readSavedUpdateChannel();
     this.state = {
       status: supported ? 'idle' : 'unsupported',
@@ -338,7 +274,7 @@ export class DesktopUpdater {
     autoUpdater.on('error', (error) =>
       this.patch({ status: 'error', error: error.message || String(error) }),
     );
-    if (this.distribution !== 'microsoft-store') this.configureFeed(STABLE_FEED, feedChannelName());
+    this.configureFeed(STABLE_FEED, feedChannelName());
   }
 
   snapshot(): UpdateState {
@@ -371,19 +307,9 @@ export class DesktopUpdater {
     const operation = (async () => {
       try {
         const feed =
-          this.distribution === 'microsoft-store'
-            ? {
-                url: await resolveUpdateFeedUrl(
-                  this.distribution,
-                  process.platform,
-                  process.arch,
-                  this.feedFetcher,
-                ),
-                channel: feedChannelName(process.platform, process.arch, this.distribution),
-              }
-            : this.channel === 'beta'
-              ? await resolveBetaFeed(process.platform, process.arch, this.feedFetcher)
-              : { url: STABLE_FEED, channel: feedChannelName() };
+          this.channel === 'beta'
+            ? await resolveBetaFeed(process.platform, process.arch, this.feedFetcher)
+            : { url: STABLE_FEED, channel: feedChannelName() };
         this.configureFeed(feed.url, feed.channel);
         await autoUpdater.checkForUpdates();
         if (this.state.status === 'checking') {

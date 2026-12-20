@@ -118,22 +118,15 @@
   },
   "homeUi": {
     "subtitle": "A túa alternativa de código aberto e totalmente local a ElevenLabs: clona e deseña voces, duplica vídeos, dicta, transcribe e crea audiolibros en 646 idiomas.",
+    "basedOn": "Baseado en {{project}}",
     "brand_by": "{{brand}} por",
-    "all": "Todos",
-    "allContributors": "Todos os colaboradores",
-    "coreMaintainer": "Mantedor do núcleo",
-    "title": "VoiceStudioRed.sh Código aberto",
+    "title": "VoiceStudioRed Código aberto",
     "design": "Deseña unha voz a partir dunha descrición.",
     "dub": "Traduce e duplica audio ou vídeo.",
     "stories": "Crea escenas con varias voces.",
     "audiobook": "Crea audiolibros con capítulos.",
     "transcribe": "Converte as gravacións en texto.",
-    "creatorCoreTeam": "Creador e equipo principal",
-    "coreTeam": "Equipo básico",
-    "maintainerPalash": "Palash Debnath",
-    "maintainerShimul": "Shimul Debnath",
-    "follow": "Segue",
-    "website": "Sitio web"
+    "coreTeam": "Equipo básico"
   },
   "twilioIntegration": {
     "exposureWarning": "Ao activar esta opción ábrese un porto local separado que o teu túnel publica en Internet. Só se aceptan solicitudes asinadas co teu Twilio Auth Token; o resto de VoiceStudioRed permanece privado.",
@@ -2697,7 +2690,7 @@
     "pricing_desc": "Os plans e os prezos aínda están a ser finalizados.",
     "pricing_detail": "Ata que non sexan públicas, cada implantación comercial cotízase individualmente para que poidamos axustar o tamaño adecuado ao teu equipo e carga de traballo.",
     "request_quote": "Solicitar prezo",
-    "footer_email": "Preguntas? Póñase en contacto en hi@VoiceStudio.sh",
+    "footer_email": "Preguntas? Póñase en contacto en sr@ios.in.ua",
     "footer_discord": "Únete ao noso Discord para obter apoio da comunidade.",
     "benefit_ip": "Licenza de aplicación",
     "benefit_ip_desc": "A nosa licenza cobre o código de VoiceStudioRed. Os dereitos sobre os modelos e os resultados xerados dependen dos modelos seleccionados e dos seus termos.",
@@ -3647,8 +3640,7 @@
   },
   "mobile": {
     "home": {
-      "subtitle": "Alternativa de ElevenLabs totalmente local de código aberto: clonación de voz, deseño de voz, dobraxe de vídeos, ditado, transcrición e creación de audiolibros en 646 idiomas.",
-      "brought_by": "Traído a ti por"
+      "subtitle": "Alternativa de ElevenLabs totalmente local de código aberto: clonación de voz, deseño de voz, dobraxe de vídeos, ditado, transcrición e creación de audiolibros en 646 idiomas."
     },
     "tabs": {
       "speak": "Fala",
