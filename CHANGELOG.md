@@ -8,6 +8,39 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-20
+
+**VoiceStudioRed now stands on its own.** Contacts, links, release channels and Docker tags belong to this project, and the original VoiceStudio is credited with a link instead of its team's profiles.
+
+**Highlights**
+
+- Home on desktop and phone credits the original project with a "Based on VoiceStudio" link
+- Contact and security addresses, the website link and store metadata point to VoiceStudioRed
+- Docker images get `stable-cpu` / `stable-gpu` tags; Compose uses them
+- Snap is the only store; Microsoft Store, Mac App Store, TestFlight and Google Play publishing removed
+
+### Changed
+
+- Home (desktop, Android, iOS) and the README credit VoiceStudio with a link; maintainer cards and contributor portraits removed
+- The Home title opens the VoiceStudioRed repository
+- Security reports go to GitHub Security Advisories or the project's own security address (see SECURITY.md)
+- The Snap is named `voicestudiored`; Android and iOS use `com.voicestudiored.mobile`
+- One-line installers download from raw.githubusercontent.com
+- Docker Compose uses `stable-cpu` / `stable-gpu`; ROCm and ARM64 images build from source
+- Microsoft Store and Mac App Store builds removed; direct downloads and the Snap are unchanged
+
+### CI
+
+- Release publishing no longer tries to copy Tauri feeds that do not exist in this repository
+- Docker images publish only from `docker-images.yml`; the upstream CUDA/ROCm/arm64 workflow was removed
+- `actions/checkout` updated to v7.0.1 (Node 24)
+- `make test` runs the backend tests with capped memory and CPU; tests no longer load real models from the Hugging Face cache
+
+### Docs
+
+- New CI workflow map (`docs/ci-workflows.md`)
+- Release, Docker, install and mobile guides follow the new tags, channels and identities
+
 ## [0.6.0] — 2026-12-19
 
 **The first VoiceStudioRed release.** An unofficial fork of [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), with no product analytics, no online services of the original project, and the upstream changes since 0.5.7. What differs from upstream is listed in [FORK.md](FORK.md).
