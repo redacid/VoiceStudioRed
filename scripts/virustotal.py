@@ -178,10 +178,18 @@ def summarize(attributes: dict) -> int:
     return 0
 
 
+def archive_name() -> str:
+    """``<productName>-<short commit>``: names the scanned source, whatever branch is checked out."""
+    product = json.loads((ROOT / "config" / "app.json").read_text(encoding="utf-8"))["productName"]
+    commit = subprocess.run(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, check=True,
+                            capture_output=True, text=True).stdout.strip()
+    return f"{product}-{commit}"
+
+
 def source_archive(destination: Path) -> None:
     # Match GitHub's committed tree and export-ignore rules. Local changes are
     # deliberately excluded; use an explicit file to scan a prepared candidate.
-    subprocess.run(["git", "archive", "--format=zip", "--prefix=VoiceStudio-main/",
+    subprocess.run(["git", "archive", "--format=zip", f"--prefix={destination.stem}/",
                     "-o", str(destination), "HEAD"], cwd=ROOT, check=True)
 
 
@@ -206,7 +214,7 @@ def main(argv=None) -> int:
         return 2
     try:
         with tempfile.TemporaryDirectory(prefix="voicestudio-virustotal-") as temporary:
-            path = Path(args.file).expanduser().resolve() if args.file else Path(temporary) / "VoiceStudio-main.zip"
+            path = Path(args.file).expanduser().resolve() if args.file else Path(temporary) / f"{archive_name()}.zip"
             if args.file is None:
                 source_archive(path)
                 print("Source: committed HEAD (local changes excluded).")

@@ -228,8 +228,13 @@ class VirusTotalTests(unittest.TestCase):
         vt.source_archive(archive_path)
         committed_attributes = subprocess.check_output(["git", "show", "HEAD:.gitattributes"], cwd=ROOT)
         with zipfile.ZipFile(archive_path) as archive:
-            self.assertEqual(archive.read("VoiceStudio-main/.gitattributes"), committed_attributes)
-            self.assertNotIn("VoiceStudio-main/.env", archive.namelist())
+            self.assertEqual(archive.read("source/.gitattributes"), committed_attributes)
+            self.assertNotIn("source/.env", archive.namelist())
+
+    @unittest.skipUnless((ROOT / ".git").exists(), "requires a Git checkout")
+    def test_default_archive_is_named_after_the_product_and_commit(self):
+        commit = subprocess.check_output(["git", "rev-parse", "--short=12", "HEAD"], cwd=ROOT, text=True).strip()
+        self.assertEqual(vt.archive_name(), f"VoiceStudioRed-{commit}")
 
     def test_make_passes_file_override_without_needing_a_live_api(self):
         import shutil
