@@ -2,6 +2,14 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 import { API, apiUrl } from '../api/client';
 import { authenticatedWsUrl } from '../api/authSession';
 
+// Read only explicitly registered data properties, never getters or inherited methods.
+function ownCallback(handlers, name) {
+  const descriptor = Object.getOwnPropertyDescriptor(handlers ?? {}, name);
+  if (descriptor && Object.hasOwn(descriptor, 'value') && typeof descriptor.value === 'function') {
+    return descriptor.value;
+  }
+}
+
 // Maintains the backend event stream. Project, profile, dub-history, and
 // export-history changes arrive as { kind, action, id }; ping frames only keep
 // the connection alive.
@@ -15,16 +23,13 @@ export default function useRealtimeEvents(handlers) {
   // Only committed props reach the socket: a render React discards must not
   // swap in its handlers.
   useLayoutEffect(() => {
-    // Register functions from own data properties only. A frame must never
-    // read an accessor or select a method on the handlers object itself.
-    const callbacks = new Map();
-    const descriptors = Object.getOwnPropertyDescriptors(handlers ?? {});
-    for (const [kind, descriptor] of Object.entries(descriptors)) {
-      if (Object.hasOwn(descriptor, 'value') && typeof descriptor.value === 'function') {
-        callbacks.set(kind, descriptor.value);
-      }
-    }
-    handlersRef.current = callbacks;
+    handlersRef.current = {
+      projects: ownCallback(handlers, 'projects'),
+      profiles: ownCallback(handlers, 'profiles'),
+      dub_history: ownCallback(handlers, 'dub_history'),
+      export_history: ownCallback(handlers, 'export_history'),
+      generation_history: ownCallback(handlers, 'generation_history'),
+    };
   });
 
   useEffect(() => {
@@ -75,9 +80,20 @@ export default function useRealtimeEvents(handlers) {
             console.warn('[ws/events] malformed message ignored');
             return;
           }
-          if (event.kind === 'ping' || typeof event.kind !== 'string') return;
-          const callback = handlersRef.current.get(event.kind);
-          if (callback) callback(event);
+          // A frame may select a protocol event, never a property name.
+          const callbacks = handlersRef.current;
+          switch (event.kind) {
+            case 'projects':
+              return callbacks.projects?.(event);
+            case 'profiles':
+              return callbacks.profiles?.(event);
+            case 'dub_history':
+              return callbacks.dub_history?.(event);
+            case 'export_history':
+              return callbacks.export_history?.(event);
+            case 'generation_history':
+              return callbacks.generation_history?.(event);
+          }
         };
         socket.onclose = (closeEvent) => {
           if (socketRef.current === socket) socketRef.current = null;

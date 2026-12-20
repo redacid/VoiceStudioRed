@@ -140,7 +140,7 @@ describe('useRealtimeEvents cold-start health probe', () => {
     render(
       <Harness
         handlers={{
-          failed: () => {
+          projects: () => {
             throw failure;
           },
         }}
@@ -148,10 +148,29 @@ describe('useRealtimeEvents cold-start health probe', () => {
     );
     await waitFor(() => expect(FakeWebSocket.instances.length).toBe(1));
 
-    expect(() => FakeWebSocket.instances[0].onmessage({ data: '{"kind":"failed"}' })).toThrow(
+    expect(() => FakeWebSocket.instances[0].onmessage({ data: '{"kind":"projects"}' })).toThrow(
       failure,
     );
     expect(warn).not.toHaveBeenCalled();
+  });
+
+  it('dispatches only the five app events even when other callbacks exist', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true }));
+    const kinds = ['projects', 'profiles', 'dub_history', 'export_history', 'generation_history'];
+    const callbacks = kinds.map(() => vi.fn());
+    const handlers = Object.fromEntries(kinds.map((kind, i) => [kind, callbacks[i]]));
+    const unexpected = vi.fn();
+    render(<Harness handlers={{ ...handlers, helper: unexpected, ping: unexpected }} />);
+    await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
+
+    for (const kind of [...kinds, 'helper', 'ping']) {
+      FakeWebSocket.instances[0].onmessage({ data: JSON.stringify({ kind, id: '42' }) });
+    }
+    expect(unexpected).not.toHaveBeenCalled();
+    callbacks.forEach((callback, i) => {
+      expect(callback).toHaveBeenCalledOnce();
+      expect(callback).toHaveBeenCalledWith({ kind: kinds[i], id: '42' });
+    });
   });
 
   it('dispatches only explicitly registered own handlers', async () => {
@@ -173,14 +192,14 @@ describe('useRealtimeEvents cold-start health probe', () => {
     const first = vi.fn();
     const second = vi.fn();
     const getter = vi.fn(() => first);
-    const handlers = Object.defineProperty({ projects: first, profiles: 1 }, 'unexpected', {
+    const handlers = Object.defineProperty({ projects: first, profiles: 1 }, 'dub_history', {
       enumerable: true,
       get: getter,
     });
     const { rerender } = render(<Harness handlers={handlers} />);
     await waitFor(() => expect(FakeWebSocket.instances).toHaveLength(1));
     const send = (kind) => FakeWebSocket.instances[0].onmessage({ data: JSON.stringify({ kind }) });
-    send('unexpected');
+    send('dub_history');
     send('profiles');
     send('constructor');
     expect(getter).not.toHaveBeenCalled();
