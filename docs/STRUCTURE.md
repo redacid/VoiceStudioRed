@@ -116,7 +116,7 @@ VoiceStudioRed/
 │   ├── agents/                  tracker, triage-role and domain instructions for agents
 │   ├── engines/ dubbing/ install/ setup/ migration/ features/ playbooks/ specs/
 │   ├── media/ screenshots/      supporting media and captured UI
-│   ├── preview.png / logo.*     repository preview and logo assets
+│   ├── logo.*                   logo assets
 │   └── languages.md training.md data_preparation.md evaluation.md voice-design.md
 │
 ├── examples/                    ⟵ executable samples and inputs, including agentic/ and config/

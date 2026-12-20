@@ -51,7 +51,7 @@ on your own machine: no accounts, no API keys, no cloud.
   (gender, age, accent, pitch, style) instead of cloning one — RTVC
   had no equivalent.
 * **Maintenance.** Active releases, an issue tracker that answers,
-  and a Discord that helps with setup.
+  and GitHub Discussions for setup questions.
 
 ## What RTVC did that VoiceStudioRed doesn't
 
@@ -168,8 +168,8 @@ Engines** — the choice applies everywhere synthesis happens.
 
 ## Getting help
 
-Setup questions get answered in
-[Discord](https://discord.gg/bzQavDfVV9) (usually within hours), bugs
+Setup questions go to
+[GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions), bugs
 go to
 [GitHub Issues](https://github.com/redacid/VoiceStudioRed/issues)
 — see [SUPPORT.md](../../.github/SUPPORT.md) for what to include. Welcome

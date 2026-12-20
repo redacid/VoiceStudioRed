@@ -1,29 +1,22 @@
 <div align="center">
   <img src="../../docs/logo.png" alt="VoiceStudioRed 标志" width="88" />
   <h1>VoiceStudioRed</h1>
-  <p><a href="https://trendshift.io/repositories/28176?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-28176" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/28176" alt="Trendshift 项目热度徽章" width="220" height="48" /></a></p>
   <p><strong>本地语音工作室：支持 646 种语言的声音克隆、声音设计、配音、听写、转录与有声朗读。</strong><br />
   在你自己的电脑和手机上运行。无需账号，无需 API 密钥；未经你同意，任何数据都不会离开设备。</p>
   <p>
-    <a href="https://github.com/redacid/VoiceStudioRed">网站</a> ·
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest">下载</a> ·
     <a href="#开始使用">开始使用</a> ·
+    <a href="#在-runpod-上租用云-gpu">RunPod</a> ·
     <a href="#文档">文档</a> ·
-    <a href="https://discord.gg/bzQavDfVV9">Discord</a> ·
     <a href="../../README.md">English</a> ·
     <a href="README_JA.md">日本語</a> ·
     <a href="README_KO.md">한국어</a> ·
-    <a href="README_RU.md">Русский</a>
+    <a href="README_UK.md">Українська</a>
   </p>
   <p>
     <a href="https://github.com/redacid/VoiceStudioRed/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/redacid/VoiceStudioRed/ci.yml?branch=main" alt="持续集成状态" /></a>
     <a href="https://github.com/redacid/VoiceStudioRed/releases/latest"><img src="https://img.shields.io/github/v/release/redacid/VoiceStudioRed" alt="最新版本" /></a>
     <a href="../../LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-blue" alt="AGPL-3.0 许可证" /></a>
-    <a href="https://supermetry.com"><img src="https://app.supermetry.com/px/zfjiv7psp4ed.svg?c=VoiceStudioRed&style=stats" alt="访问量" /></a>
-  </p>
-  <p>
-    <sub>战略赞助商</sub><br />
-    <a href="https://supermetry.com/?utm_source=voicestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=readme-logo"><picture><source media="(prefers-color-scheme: dark)" srcset="../../docs/sponsors/supermetry-dark.svg" /><img src="../../docs/sponsors/supermetry.svg" alt="Supermetry" height="48" /></picture></a>
   </p>
 </div>
 
@@ -55,6 +48,25 @@
 </table>
 
 </details>
+
+## 在 RunPod 上租用云 GPU
+
+VoiceStudioRed 新功能：家里没有 GPU，或者长视频配音需要更强的 GPU？直接在应用中租用 [RunPod](https://www.runpod.io/) 的 GPU，并把它作为后端使用。**设置 → Sharing & Remote Access → RunPod GPU pod**：
+
+- **选择 GPU**：按显存、每小时价格和当前可用性挑选（NVIDIA，CUDA 12.8+）。
+- **Create pod**：Pod 运行 VoiceStudioRed GPU 镜像；应用等待它响应后自动切换过去，并显示它报告的设备，例如 `cuda (NVIDIA GeForce RTX 4090)`。
+- **Stop pod** 停止计费并切回本地后端；**Start and connect** 恢复运行。默认情况下，退出应用时 Pod 也会停止。
+- 把声音和模型放在**网络卷**上，即使删除 Pod 也不会丢失。
+
+此功能需主动开启：只有在你填写自己的 RunPod API 密钥之后、并且只在你在这里操作时，应用才会联系 RunPod。密钥通过系统钥匙串加密保存，绝不会发送到 Pod。费用由 RunPod 直接向你收取。设置、镜像与 `make runpod-*` 命令行：[RunPod GPU pod 指南](../../docs/remote-gpu.md#runpod-gpu-pod)（英文）。
+
+<table>
+  <tr>
+    <td><img src="../../docs/media/electron/runpod-gpu-picker.png" alt="RunPod GPU 选择器：显存、每小时价格与可用性" width="100%" /></td>
+    <td><img src="../../docs/media/electron/runpod-connected.png" alt="正在运行的 RunPod Pod 作为应用后端" width="100%" /></td>
+  </tr>
+  <tr><td align="center">选择 GPU</td><td align="center">Pod 作为应用后端</td></tr>
+</table>
 
 ## 支持平台
 
@@ -119,8 +131,6 @@ bun run dev
 Install the VoiceStudioRed app on this device and verify it works, following
 https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/agent.md
 ```
-
-从 0.5.3 或更早版本（Tauri 应用）升级？请[单独安装新应用](../../docs/electron-migration.md)。
 
 </details>
 

@@ -4,9 +4,8 @@
 
 | Channel | Best for |
 |---|---|
-| [Discord](https://discord.gg/bzQavDfVV9) — `#help` | Setup problems, quick questions, sharing results |
 | [GitHub Issues](https://github.com/redacid/VoiceStudioRed/issues) | Bugs and feature requests — use the templates; attach the diagnostic bundle (Settings → About → "Save diagnostic bundle") |
-| [GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions) | Design questions, ideas, show & tell |
+| [GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions) | Setup problems, quick questions, design ideas, show & tell |
 | Security issues | **Never a public issue** — see [SECURITY.md](SECURITY.md) for private reporting |
 
 ## Uninstalling / removing all data

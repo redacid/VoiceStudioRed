@@ -6,7 +6,7 @@ Thanks for your interest in improving VoiceStudioRed! This guide covers everythi
 
 | | |
 |---|---|
-| 💬 **Chat** | [Discord](https://discord.gg/bzQavDfVV9) |
+| 💬 **Questions** | [GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions) |
 | 🐛 **Bugs** | [GitHub Issues](https://github.com/redacid/VoiceStudioRed/issues) |
 | 🏷️ **Good First Issues** | [Filtered list](https://github.com/redacid/VoiceStudioRed/labels/good%20first%20issue) |
 | 📋 **Roadmap** | [docs/ROADMAP.md](../docs/ROADMAP.md) |
@@ -551,8 +551,8 @@ under there; see [FORK.md](../FORK.md).
 
 ## Need Help?
 
-- **Stuck on setup?** Ask in [Discord #help](https://discord.gg/bzQavDfVV9)
+- **Stuck on setup?** Ask in [GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions)
 - **Not sure where to start?** Check [good first issues](https://github.com/redacid/VoiceStudioRed/labels/good%20first%20issue)
-- **Want to discuss a big change?** Open a [discussion](https://github.com/redacid/VoiceStudioRed/discussions) or Discord thread before coding
+- **Want to discuss a big change?** Open a [discussion](https://github.com/redacid/VoiceStudioRed/discussions) before coding
 
 Thank you for contributing! 🎙️

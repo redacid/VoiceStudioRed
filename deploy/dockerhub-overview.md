@@ -8,9 +8,6 @@ cloning, and cinematic video dubbing — fully local, with no cloud API keys or 
 [![Image Size](https://img.shields.io/docker/image-size/redacid/voicestudiored/latest-gpu?logo=docker&label=image%20size)](https://hub.docker.com/r/redacid/voicestudiored/tags)
 [![GitHub Stars](https://img.shields.io/github/stars/redacid/VoiceStudioRed?logo=github&color=f59e0b)](https://github.com/redacid/VoiceStudioRed)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](https://github.com/redacid/VoiceStudioRed/blob/main/LICENSE)
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bzQavDfVV9)
-
-[![redacid/VoiceStudioRed on Trendshift](https://trendshift.io/api/badge/trendshift/repositories/28176/daily?language=Python)](https://trendshift.io/repositories/28176?utm_source=trendshift-badge&utm_medium=badge&utm_campaign=badge-trendshift-28176)
 
 ![VoiceStudioRed — the open-source ElevenLabs alternative](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/.github/assets/social-preview.png)
 
@@ -42,11 +39,11 @@ the entire pipeline runs on CPU, just slower. Pull size: ~5 GB compressed
 
 ## See it in action
 
-![Switching TTS engines from the VoiceStudioRed status bar](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/0.5.0/quick-switch.gif)
+![A tour of VoiceStudioRed: voice cloning, voice design, dubbing and model management](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/electron/voicestudio.gif)
 
-| Model catalogue | Save a gallery voice |
+| Local models | Rent a RunPod GPU |
 |---|---|
-| ![VoiceStudioRed Model Catalogue](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/0.5.0/catalogue.png) | ![Saving a gallery voice as a local profile](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/0.5.0/gallery-save.png) |
+| ![Install and manage local speech models](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/electron/models.png) | ![Pick a RunPod GPU by memory, price and availability](https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/docs/media/electron/runpod-gpu-picker.png) |
 
 ---
 
@@ -207,6 +204,6 @@ adds there are root-owned).
 - **Source & full install docs:** <https://github.com/redacid/VoiceStudioRed>
 - **Docker guide:** <https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/docker.md>
 - **Troubleshooting:** <https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/troubleshooting.md>
-- **Community / support:** [Discord](https://discord.gg/bzQavDfVV9)
+- **Questions / support:** [GitHub Discussions](https://github.com/redacid/VoiceStudioRed/discussions)
 
 VoiceStudioRed is in active beta and licensed under AGPL-3.0.
