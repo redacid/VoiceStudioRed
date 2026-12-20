@@ -8,40 +8,7 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
-## [0.6.1] — 2026-12-20
-
-**VoiceStudioRed now stands on its own.** Contacts, links, release channels and Docker tags belong to this project, and the original VoiceStudio is credited with a link instead of its team's profiles.
-
-**Highlights**
-
-- Home on desktop and phone credits the original project with a "Based on VoiceStudio" link
-- Contact and security addresses, the website link and store metadata point to VoiceStudioRed
-- Docker images get `stable-cpu` / `stable-gpu` tags; Compose uses them
-- Snap is the only store; Microsoft Store, Mac App Store, TestFlight and Google Play publishing removed
-
-### Changed
-
-- Home (desktop, Android, iOS) and the README credit VoiceStudio with a link; maintainer cards and contributor portraits removed
-- The Home title opens the VoiceStudioRed repository
-- Security reports go to GitHub Security Advisories or the project's own security address (see SECURITY.md)
-- The Snap is named `voicestudiored`; Android and iOS use `com.voicestudiored.mobile`
-- One-line installers download from raw.githubusercontent.com
-- Docker Compose uses `stable-cpu` / `stable-gpu`; ROCm and ARM64 images build from source
-- Microsoft Store and Mac App Store builds removed; direct downloads and the Snap are unchanged
-
-### CI
-
-- Release publishing no longer tries to copy Tauri feeds that do not exist in this repository
-- Docker images publish only from `docker-images.yml`; the upstream CUDA/ROCm/arm64 workflow was removed
-- `actions/checkout` updated to v7.0.1 (Node 24)
-- `make test` runs the backend tests with capped memory and CPU; tests no longer load real models from the Hugging Face cache
-
-### Docs
-
-- New CI workflow map (`docs/ci-workflows.md`)
-- Release, Docker, install and mobile guides follow the new tags, channels and identities
-
-## [0.6.0] — 2026-12-19
+## [0.6.0] — 2026-12-20
 
 **The first VoiceStudioRed release.** An unofficial fork of [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), with no product analytics, no online services of the original project, and the upstream changes since 0.5.7. What differs from upstream is listed in [FORK.md](FORK.md).
 
@@ -52,8 +19,21 @@ metadata and the backend fallback mirror it.
 - `make deps` installs missing build dependencies; the native helper reports how to build it when missing
 - Docker cpu/gpu images built in CI and published to Docker Hub and GHCR
 
+### Security
+
+- RunPod commands show where to find the backend key without printing it
+- Dub previews, batch cleanup, model cache lookups and cover uploads check file boundaries
+- The desktop app limits event dispatch to known handlers and creates cover thumbnails from decoded pixels
+
 ### Changed
 
+- Home (desktop, Android, iOS) and the README credit VoiceStudio with a link; maintainer cards and contributor portraits removed
+- The Home title opens the VoiceStudioRed repository
+- Security reports go to GitHub Security Advisories or the project's own security address (see SECURITY.md)
+- The Snap is named `voicestudiored`; Android and iOS use `com.voicestudiored.mobile`
+- One-line installers download from raw.githubusercontent.com
+- Docker Compose uses `stable-cpu` / `stable-gpu`; ROCm and ARM64 images build from source
+- Microsoft Store and Mac App Store builds removed; direct downloads and the Snap are unchanged
 - Renamed to VoiceStudioRed with a new logo; internal identifiers and data directories are unchanged
 - Product analytics removed: no tracking token, SDK, CSP origin or consent prompt
 - Pro upsell, VoiceStudio Cloud sign-in and sync, donation and sponsor links removed
@@ -74,7 +54,6 @@ metadata and the backend fallback mirror it.
 - Opt-in Settings switch fills [pause] markers and audiobook gaps with the take's own room tone instead of digital silence (#3615, #3611) — thanks @carmoe-prog for the idea!
 - OmniVoice GGUF uses AMD, Intel and NVIDIA GPUs through Vulkan on Windows and Linux, sizes its model to the GPU, adds a model quant picker with Download, and offers a one-time Use GPU prompt when PyTorch has no GPU (#3615, #3599) — thanks @dutch2005!
 - Galician (Galego) is now available as an app language on desktop and mobile (#3594) — thanks @B1NAR10!
-- Supermetry joins as VoiceStudio's first Strategic Sponsor, shown in SPONSORS.md, the README and the in-app Support page (#3583)
 - dots.tts now runs on Windows too: the new audio.cpp dots.tts engine clones voices in many languages with no Python setup, and Model Catalogue installs and removes each audio.cpp model on its own (#3574, #2665) — thanks @HuntingSuccubus!
 - Convert can now keep your delivery: turn on Keep my delivery to change only the voice while your timing, pauses and intonation stay as recorded (needs CosyVoice 3) (#3573, #3421)
 - A transcribed video can be exported before dubbing: subtitles of the edited transcript, or the original video with burned-in subtitles (#3555, #3393) — thanks @EntityinArray!
@@ -90,6 +69,8 @@ metadata and the backend fallback mirror it.
 
 ### Docs
 
+- New CI workflow map (`docs/ci-workflows.md`)
+- Release, Docker, install and mobile guides follow the new tags, channels and identities
 - The project structure guide counts the current number of backend service modules (#3610)
 - Translated READMEs (Chinese, Japanese, Korean, Russian) follow the new layout (#3604)
 - README rewritten: what VoiceStudio is up front, one platform table with downloads and status, a two-command quick start, and a Sponsors section with open slots (#3593)
@@ -220,6 +201,11 @@ metadata and the backend fallback mirror it.
 
 ### CI
 
+- Linux packaging checks the AppImage update filename against the configured product name
+- Release publishing no longer tries to copy Tauri feeds that do not exist in this repository
+- Docker images publish only from `docker-images.yml`; the upstream CUDA/ROCm/arm64 workflow was removed
+- `actions/checkout` updated to v7.0.1 (Node 24)
+- `make test` runs the backend tests with capped memory and CPU; tests no longer load real models from the Hugging Face cache
 - Four renderer smoke tests run in CI again after a test-helper move hid them from the smoke inventory (#3600)
 - The Linux GGUF runtime build no longer runs out of memory on CI runners (#3569, #2780)
 - Snapcraft Builds can package VoiceStudio from the published release (#3545)
