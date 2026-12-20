@@ -26,14 +26,14 @@ override them or update yt-dlp.
 **Snap Store** (Ubuntu and other distributions with snapd):
 
 ```bash
-sudo snap install voicestudio
+sudo snap install voicestudiored
 ```
 
 The snap updates itself through snapd. Recording and dictation need the
 microphone interface; if VoiceStudioRed cannot hear you, connect it once:
 
 ```bash
-sudo snap connect voicestudio:audio-record
+sudo snap connect voicestudiored:audio-record
 ```
 
 <a id="install-appimage"></a>
@@ -54,7 +54,7 @@ chmod +x VoiceStudio-*-linux-x64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime, so it does not need `libfuse2`.
-The [shell installer](script.md) (`curl -fsSL https://voicestudio.sh/install | sh`)
+The [shell installer](script.md) (`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`)
 downloads the latest AppImage, verifies it against the release's
 `SHA256SUMS.txt`, and installs it as `~/.local/bin/VoiceStudio`.
 

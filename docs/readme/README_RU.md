@@ -78,13 +78,13 @@
 **macOS / Linux**
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
-irm https://voicestudio.sh/install.ps1 | iex
+irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 Или скачайте установщик из таблицы выше. Затем откройте **Клонирование голоса**, выберите голос или добавьте чистую эталонную запись, введите текст и запустите генерацию. Перед загрузкой любой модели приложение спросит разрешения.
@@ -96,13 +96,11 @@ irm https://voicestudio.sh/install.ps1 | iex
 <summary><strong>Другие способы установки</strong>: конкретная версия, текущий main, удаление, из исходного кода, с помощью агента</summary>
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z   # конкретный релиз
-curl -fsSL https://voicestudio.sh/install | sh -s -- --main            # собрать текущий main
-curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # удалить приложение, сохранив данные
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z   # конкретный релиз
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main            # собрать текущий main
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --uninstall       # удалить приложение, сохранив данные
 ```
 
-Если `voicestudio.sh` недоступен, запустите скрипт прямо из репозитория:
-`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`.
 Требования и поведение: [руководство по установщику](../../docs/install/script.md).
 
 **Из исходного кода**

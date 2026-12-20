@@ -46,7 +46,7 @@ export function distributionPackaging(target = DISTRIBUTION_TARGET) {
   if (target === 'snap-store') {
     return {
       linuxTargets: ['snap'],
-      linuxExecutableName: 'voicestudio',
+      linuxExecutableName: 'voicestudiored',
       snapcraft: {
         // Core 22 uses electron-builder's reproducible Electron snap template;
         // strict confinement is explicit so a future default cannot weaken it.

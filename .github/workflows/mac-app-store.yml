@@ -107,7 +107,7 @@ jobs:
         working-directory: electron
         run: |
           APP=$(find release -type d -path '*mas*' -name VoiceStudioRed.app -print -quit)
-          PKG=$(find release -maxdepth 1 -type f -name 'VoiceStudio-MacAppStore-*-mac-${{ matrix.arch }}.pkg' -print -quit)
+          PKG=$(find release -maxdepth 1 -type f -name 'VoiceStudioRed-MacAppStore-*-mac-${{ matrix.arch }}.pkg' -print -quit)
           test -n "$APP" && test -n "$PKG"
           codesign --verify --deep --strict "$APP"
           codesign --display --entitlements :- "$APP" > "$RUNNER_TEMP/mas-entitlements.plist"

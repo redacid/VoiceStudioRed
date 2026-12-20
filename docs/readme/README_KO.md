@@ -78,13 +78,13 @@
 **macOS / Linux**
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 **Windows** (PowerShell)
 
 ```powershell
-irm https://voicestudio.sh/install.ps1 | iex
+irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 위 표에서 설치 파일을 내려받아도 됩니다. 그런 다음 **음성 복제**를 열고, 목소리를 고르거나 깨끗한 참조 녹음을 추가한 뒤 텍스트를 입력하고 생성하세요. 모델을 내려받기 전에는 항상 먼저 확인을 요청합니다.
@@ -96,13 +96,11 @@ irm https://voicestudio.sh/install.ps1 | iex
 <summary><strong>다른 설치 방법</strong>: 특정 버전, 최신 main, 제거, 소스에서 설치, 코딩 에이전트로 설치</summary>
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z   # 특정 릴리스
-curl -fsSL https://voicestudio.sh/install | sh -s -- --main            # 최신 main 빌드
-curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # 데이터는 남기고 앱만 제거
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z   # 특정 릴리스
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main            # 최신 main 빌드
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --uninstall       # 데이터는 남기고 앱만 제거
 ```
 
-`voicestudio.sh`에 접속할 수 없다면 저장소에서 스크립트를 바로 실행하세요:
-`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`.
 요구 사항과 동작: [설치 스크립트 가이드](../../docs/install/script.md).
 
 **소스에서 설치**

@@ -5,7 +5,7 @@
 # the primary path; keep the interfaces below in step with the `snap-store`
 # target in electron/electron-builder.config.mjs and
 # docs/store-publishing/snap-store.md.
-name: voicestudio
+name: voicestudiored
 title: VoiceStudioRed
 summary: Local voice cloning, voice design, dubbing and dictation on your computer.
 description: |
@@ -14,14 +14,14 @@ description: |
   your own machine, with no account or API key; model downloads and other
   network features run when you start them.
 license: AGPL-3.0-only
-website: https://voicestudio.sh
+website: https://github.com/redacid/VoiceStudioRed
 source-code: https://github.com/redacid/VoiceStudioRed
 issues: https://github.com/redacid/VoiceStudioRed/issues
-icon: snap/gui/voicestudio.png
+icon: snap/gui/voicestudiored.png
 base: core22
 grade: stable
 confinement: strict
-adopt-info: voicestudio
+adopt-info: voicestudiored
 architectures:
   - build-on: [amd64]
     build-for: [amd64]
@@ -32,9 +32,9 @@ plugs:
     allow-sandbox: false
 
 apps:
-  voicestudio:
-    command: opt/VoiceStudio/voicestudio-electron --no-sandbox
-    desktop: usr/share/applications/voicestudio.desktop
+  voicestudiored:
+    command: opt/VoiceStudioRed/voicestudio-electron --no-sandbox
+    desktop: usr/share/applications/voicestudiored.desktop
     extensions: [gnome]
     environment:
       # snapd updates the snap; the in-app updater must not.
@@ -57,27 +57,27 @@ apps:
       - opengl
 
 parts:
-  voicestudio:
+  voicestudiored:
     plugin: nil
     build-packages: [curl, jq, dpkg]
     override-pull: |
       tag=$(curl -fsSL https://api.github.com/repos/redacid/VoiceStudioRed/releases/latest | jq -r .tag_name)
       version="${tag#v}"
       craftctl set version="$version"
-      curl -fsSL -o voicestudio.deb \
-        "https://github.com/redacid/VoiceStudioRed/releases/download/${tag}/VoiceStudio-${version}-linux-x64.deb"
+      curl -fsSL -o voicestudiored.deb \
+        "https://github.com/redacid/VoiceStudioRed/releases/download/${tag}/VoiceStudioRed-${version}-linux-x64.deb"
       curl -fsSL -o SHA256SUMS.txt \
         "https://github.com/redacid/VoiceStudioRed/releases/download/${tag}/SHA256SUMS.txt"
-      expected=$(grep " VoiceStudio-${version}-linux-x64.deb\$" SHA256SUMS.txt | cut -d' ' -f1)
-      echo "${expected}  voicestudio.deb" | sha256sum -c -
+      expected=$(grep " VoiceStudioRed-${version}-linux-x64.deb\$" SHA256SUMS.txt | cut -d' ' -f1)
+      echo "${expected}  voicestudiored.deb" | sha256sum -c -
     override-build: |
-      dpkg -x voicestudio.deb "$CRAFT_PART_INSTALL"
+      dpkg -x voicestudiored.deb "$CRAFT_PART_INSTALL"
       desktop="$CRAFT_PART_INSTALL/usr/share/applications"
-      mv "$desktop/VoiceStudio.desktop" "$desktop/voicestudio.desktop"
-      sed -i -e 's|^Exec=.*|Exec=voicestudio %U|' \
-             -e 's|^Icon=.*|Icon=${SNAP}/meta/gui/voicestudio.png|' "$desktop/voicestudio.desktop"
+      mv "$desktop/VoiceStudioRed.desktop" "$desktop/voicestudiored.desktop"
+      sed -i -e 's|^Exec=.*|Exec=voicestudiored %U|' \
+             -e 's|^Icon=.*|Icon=${SNAP}/meta/gui/voicestudiored.png|' "$desktop/voicestudiored.desktop"
       # Strict confinement cannot use the setuid sandbox helper.
-      rm -f "$CRAFT_PART_INSTALL/opt/VoiceStudio/chrome-sandbox"
+      rm -f "$CRAFT_PART_INSTALL/opt/VoiceStudioRed/chrome-sandbox"
     stage-packages:
       - libnss3
       - libxss1

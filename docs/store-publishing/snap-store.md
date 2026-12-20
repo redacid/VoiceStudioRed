@@ -8,7 +8,7 @@
 - Confinement: `strict`, using the `core22` base supported by the pinned
   electron-builder. Recheck the supported bases before the first submission.
 - Update owner: Snap Store. The in-app updater is unavailable in this build.
-- Snap name: `voicestudio` (`SNAP_NAME` in the workflow).
+- Snap name: `voicestudiored` (`SNAP_NAME` in the workflow).
 
 The workflow never changes listing copy, visibility or the `stable` channel on
 its own.
@@ -99,9 +99,9 @@ Install the rehearsal locally, then connect the recording interface:
 
 ```bash
 sudo snap install --dangerous <file>.snap
-sudo snap connect voicestudio:audio-record
-snap connections voicestudio
-snap run voicestudio
+sudo snap connect voicestudiored:audio-record
+snap connections voicestudiored
+snap run voicestudiored
 ```
 
 The Snap follows Canonical's [Electron guidance for browser-support](https://snapcraft.io/docs/reference/interfaces/browser-support-interface/):
@@ -110,7 +110,7 @@ retaining `confinement: strict`. The interface auto-connects by default without
 the privileged `allow-sandbox: true` Store approval. Fresh installations should
 start from the desktop launcher without a terminal or manual sandbox setup.
 An explicitly disconnected interface is a user choice; inspect
-`snap connections voicestudio` and reconnect it manually if needed. When testing
+`snap connections voicestudiored` and reconnect it manually if needed. When testing
 an upgrade from an older local revision, verify the existing connection state
 rather than assuming the metadata change reconnects it.
 
@@ -152,13 +152,13 @@ do not switch to classic confinement merely to pass the test.
 One-time setup, by the owner:
 
 1. Register the name and confirm the Snapcraft account controls it:
-   `snapcraft register voicestudio`, then `snapcraft status voicestudio`.
+   `snapcraft register voicestudiored`, then `snapcraft status voicestudiored`.
 2. Create a GitHub environment named `snap-store` (optionally with required
    reviewers) and store upload credentials in it as
    `SNAPCRAFT_STORE_CREDENTIALS`:
 
    ```bash
-   snapcraft export-login --snaps=voicestudio \
+   snapcraft export-login --snaps=voicestudiored \
      --acls=package_access,package_push,package_update,package_release \
      --expires=<date> credentials.txt
    ```
@@ -201,7 +201,7 @@ and [revision/channel management](https://documentation.ubuntu.com/snapcraft/sta
 
 ## Rollback or delisting
 
-To recover one test machine, use `sudo snap revert voicestudio` or specify the
+To recover one test machine, use `sudo snap revert voicestudiored` or specify the
 known-good revision. For a channel rollback, have the owner release the previous
 known-good revision back to that channel, verify a refresh on a separate host,
 and record the new channel map. Closing a channel or changing listing visibility

@@ -69,7 +69,7 @@ checksum, and installs `VoiceStudioRed.app` into `/Applications` (or
 `~/Applications` when `/Applications` is not writable):
 
 ```bash
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 If the first launch is blocked by macOS Gatekeeper (a "developer cannot be

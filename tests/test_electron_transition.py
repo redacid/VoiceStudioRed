@@ -35,8 +35,8 @@ def test_snap_store_workflow_builds_strict_snap_and_uploads_only_tags_to_candida
     assert workflow["permissions"] == {"contents": "read"}
     assert set(workflow["on"]) == {"push", "workflow_dispatch"}
     assert workflow["on"]["push"] == {"tags": ["v*"]}
-    assert workflow["env"]["SNAP_NAME"] == "voicestudio"
-    assert "linuxExecutableName: 'voicestudio'" in (
+    assert workflow["env"]["SNAP_NAME"] == "voicestudiored"
+    assert "linuxExecutableName: 'voicestudiored'" in (
         ROOT / "electron/electron-builder.config.mjs"
     ).read_text()
 
@@ -131,7 +131,7 @@ def test_snap_upload_releases_candidate_only_for_the_newest_tag(tmp_path, tag, n
         os.environ,
         PATH=f"{tmp_path}{os.pathsep}{os.environ['PATH']}",
         LOG=str(log),
-        SNAP_NAME="voicestudio",
+        SNAP_NAME="voicestudiored",
         SNAPCRAFT_STORE_CREDENTIALS="x",
         GITHUB_REF_NAME=tag,
         GITHUB_REPOSITORY="o/r",
@@ -148,7 +148,7 @@ def test_snap_upload_releases_candidate_only_for_the_newest_tag(tmp_path, tag, n
         assert result.returncode != 0 and len(calls) == 1
         return
     assert result.returncode == 0, result.stderr
-    assert calls[1:] == (["snapcraft release voicestudio 42 candidate"] if released else [])
+    assert calls[1:] == (["snapcraft release voicestudiored 42 candidate"] if released else [])
     assert "Store revision: 42" in (tmp_path / "summary").read_text()
 
 

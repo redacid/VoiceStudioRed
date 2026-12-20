@@ -276,9 +276,19 @@ class TestHelper:
         from services import asr_backend
         wav = tmp_path / "ref.wav"
         wav.write_bytes(b"RIFF0000WAVE")
+        # Every reference source must be missing. Patching only the offline
+        # engine left the dictation engine and the installed-model fallback
+        # sweep reading the real HF cache: on a machine with Whisper installed
+        # this test loaded real weights (+3 GB RSS, ~30 s per xdist worker)
+        # and still passed.
         with _offline_asr_missing(cached=False), \
              patch.object(asr_backend, "get_active_asr_backend",
-                          side_effect=AssertionError("backend must not be built")):
+                          side_effect=AssertionError("backend must not be built")), \
+             patch.object(asr_backend, "load_active_asr_backend",
+                          side_effect=AssertionError("backend must not be built")), \
+             patch.object(asr_backend, "get_capture_asr_backend",
+                          side_effect=AssertionError("dictation backend must not be built")), \
+             patch.object(asr_backend, "_installed_reference_fallbacks", return_value=[]):
             assert asr_backend.transcribe_reference(str(wav)) is None
 
 

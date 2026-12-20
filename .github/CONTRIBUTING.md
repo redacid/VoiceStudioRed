@@ -174,9 +174,10 @@ Open an [issue](https://github.com/redacid/VoiceStudioRed/issues/new) with:
 2. **Keep PRs focused** — one feature or fix per PR
 3. **Run tests** before pushing:
    ```bash
-   # Backend tests (the same two runs as CI; -n auto runs tests/ in parallel,
-   # optional locally, it is about 4x faster on 4 cores)
-   uv run pytest tests/ -q -n auto
+   # Backend tests (the same two runs as CI). `make test` runs tests/ with 4
+   # workers inside a RAM/CPU-capped cgroup on Linux; `-n auto` starts one
+   # torch-importing worker per core, which can exhaust a desktop's memory.
+   make test
    uv run pytest backend/tests/ -q
 
    # Frontend build check
@@ -310,7 +311,7 @@ native-call timeout or leak work into later tests.
 
 ```bash
 # Run the backend suites CI runs (kept separate: backend/tests is isolated)
-uv run pytest tests/ -q
+make test                      # tests/, capped: TEST_JOBS=4 TEST_MEM=12G TEST_CPU=400%
 uv run pytest backend/tests/ -q
 
 # Run a specific test file

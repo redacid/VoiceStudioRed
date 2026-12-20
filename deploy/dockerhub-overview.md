@@ -4,8 +4,8 @@
 cloning, and cinematic video dubbing — fully local, with no cloud API keys or accounts.
 **646 languages.**
 
-[![Docker Pulls](https://img.shields.io/docker/pulls/palashdeb/omnivoice-studio?logo=docker&color=2496ED)](https://hub.docker.com/r/palashdeb/omnivoice-studio)
-[![Image Size](https://img.shields.io/docker/image-size/palashdeb/omnivoice-studio/latest?logo=docker&label=image%20size)](https://hub.docker.com/r/palashdeb/omnivoice-studio/tags)
+[![Docker Pulls](https://img.shields.io/docker/pulls/redacid/voicestudiored?logo=docker&color=2496ED)](https://hub.docker.com/r/redacid/voicestudiored)
+[![Image Size](https://img.shields.io/docker/image-size/redacid/voicestudiored/latest-gpu?logo=docker&label=image%20size)](https://hub.docker.com/r/redacid/voicestudiored/tags)
 [![GitHub Stars](https://img.shields.io/github/stars/redacid/VoiceStudioRed?logo=github&color=f59e0b)](https://github.com/redacid/VoiceStudioRed)
 [![License](https://img.shields.io/badge/license-AGPL--3.0-blue)](https://github.com/redacid/VoiceStudioRed/blob/main/LICENSE)
 [![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white)](https://discord.gg/bzQavDfVV9)
@@ -22,9 +22,9 @@ consent question; declining or skipping keeps analytics disabled, and
 server image runs FastAPI with the pre-built React interface over HTTP, making
 it suitable for an AMD64 homelab or GPU server that you control from a browser.
 
-The primary image and `:rocm` variant support `linux/amd64` only.
-The `:stable-cuda-arm64` tag provides a native `linux/arm64` image for NVIDIA
-ARM hardware, including DGX Spark/GB10, GH200, and GB200 servers. For Apple GPU
+The published `-cpu` and `-gpu` images support `linux/amd64` only. The ROCm
+and ARM64 NVIDIA variants are not published; build them from source as the
+Docker install guide describes. For Apple GPU
 acceleration on Apple Silicon, use the
 [native macOS app](https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/macos.md),
 since neither MPS nor MLX can expose the Mac's GPU to a Linux container.
@@ -40,7 +40,7 @@ before choosing an image.
 weights + cache (20 GB+ comfortable), and optionally a GPU — 4 GB VRAM works
 (TTS auto-offloads to CPU), 8 GB+ is comfortable. No GPU at all is fine too:
 the entire pipeline runs on CPU, just slower. Pull size: ~5 GB compressed
-(CUDA/CPU image), ~15 GB for the `:rocm` variant.
+(CUDA image), less for `-cpu`.
 
 ## See it in action
 
@@ -61,7 +61,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  palashdeb/omnivoice-studio:stable
+  redacid/voicestudiored:stable-cpu
 ```
 
 Open <http://localhost:3900>. The first run downloads a few GB of model weights —
@@ -79,7 +79,7 @@ docker run -d --name omnivoice --gpus all \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  palashdeb/omnivoice-studio:stable
+  redacid/voicestudiored:stable-gpu
 ```
 
 GPU mode needs the
@@ -88,9 +88,16 @@ on the host.
 
 ## Quick start (AMD GPU / ROCm)
 
-AMD GPUs use the dedicated `:rocm` image variant (the default image is
-CUDA-only and runs on CPU on AMD hardware). No toolkit needed — pass the GPU
-through as device nodes; the host only needs the `amdgpu` kernel driver:
+AMD GPUs need the ROCm variant, which VoiceStudioRed does not publish (the
+`-gpu` image is CUDA-only and runs on CPU on AMD hardware). Build it once from
+a clone of the repository, then pass the GPU through as device nodes; the host
+only needs the `amdgpu` kernel driver:
+
+```bash
+docker build -f deploy/Dockerfile \
+  --build-arg BASE_IMAGE=rocm/pytorch:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.8.0 \
+  --build-arg GPU_FLAVOR=rocm -t voicestudiored:rocm .
+```
 
 ```bash
 export OMNIVOICE_API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
@@ -100,7 +107,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  palashdeb/omnivoice-studio:stable-rocm
+  voicestudiored:rocm
 ```
 
 Podman users: same two `--device` flags (Quadlet: `AddDevice=/dev/kfd` +
@@ -118,24 +125,13 @@ see the [Docker install guide](https://github.com/redacid/VoiceStudioRed/blob/ma
 
 | Tag | What you get |
 |-----|--------------|
-| `:latest` | **Rolling preview** — the latest commit on `main`, at or ahead of the last release. Only `main` builds move it; publishing a release never does. Pin `:stable` for production. |
-| `:main` | Alias of the same rolling `main` build as `:latest` |
-| `:stable` | Most recent stable release — moves when a GitHub Release is published |
-| `:0.5.6` | Exact release version, published with its GitHub Release |
-| `:0.5` | Latest released patch within the `0.5` minor |
-| `:sha-xxxxxxx` | Exact commit — produced by every image build (main, releases, manual runs) |
-| `:rocm` | **AMD GPU (ROCm) build** of the rolling preview — the ROCm analogue of `:latest` |
-| `:stable-rocm`, `:0.5.6-rocm`, `:0.5-rocm`, `:sha-xxxxxxx-rocm` | ROCm builds of the corresponding tags above |
-| `:cuda-arm64` | **ARM64 NVIDIA GPU build** (`linux/arm64`, DGX Spark / Grace) of the rolling preview |
-| `:stable-cuda-arm64`, `:0.5.6-cuda-arm64`, `:0.5-cuda-arm64`, `:sha-xxxxxxx-cuda-arm64` | ARM64 NVIDIA builds of the corresponding tags above |
-| `:beta`, `:0.5.9-beta.1` | Newest beta prerelease and its exact version. A beta never moves `:stable` or `:0.5`; `-rocm` and `-cuda-arm64` forms exist too (`:beta-rocm`, `:beta-cuda-arm64`) |
+| `:stable-cpu` / `:stable-gpu` | Most recent stable release — moves on a `vX.Y.Z` tag, never on a beta. Pin this for production. |
+| `:0.5.6-cpu` / `:0.5.6-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
+| `:latest-cpu` / `:latest-gpu` | **Rolling preview** — newest image from any build, including every push to `main` |
+| `:sha-xxxxxxx-cpu` / `-gpu` | Exact commit — every `main` push and manual run |
 
-Release tags are published only when the GitHub Release is published.
-Preview builds always come from `main` and never version-sort below `:stable`,
-so upgrades flow naturally. The same images and tags
-are mirrored on GHCR at
-[`ghcr.io/redacid/voicestudiored`](https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudio).
-The former `ghcr.io/debpalash/omnivoice-studio` path remains a compatible alias.
+The same images and tags are mirrored on GHCR at
+[`ghcr.io/redacid/voicestudiored`](https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudiored).
 
 ---
 

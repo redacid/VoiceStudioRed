@@ -5,12 +5,12 @@ $vsVersion = $Version
 if ($Help) {
     Write-Output @'
 VoiceStudioRed Electron installer (Windows x64 and ARM64)
-  irm https://voicestudio.sh/install.ps1 | iex
-  $env:VOICESTUDIO_VERSION='X.Y.Z'; irm https://voicestudio.sh/install.ps1 | iex
-  $env:VOICESTUDIO_INSTALL_MODE='main'; irm https://voicestudio.sh/install.ps1 | iex
+  irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
+  $env:VOICESTUDIO_VERSION='X.Y.Z'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
+  $env:VOICESTUDIO_INSTALL_MODE='main'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 File usage: .\install.ps1 [-Version X.Y.Z] [-Main | -Source] [-Silent]
 Uninstall: .\install.ps1 -Uninstall (preserves user data)
-  $env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://voicestudio.sh/install.ps1 | iex
+  $env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 Main requires Git, Node.js 22+, Bun, Rust/Cargo, and MSVC build tools.
 Only Electron releases are supported. Quit the app first; user data is preserved.
 '@

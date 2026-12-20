@@ -126,8 +126,11 @@ def test_docker_docs_do_not_assume_the_run_name_for_compose():
     docs = (_ROOT / "docs" / "install" / "docker.md").read_text(encoding="utf-8")
     assert "docker exec <container> python3" in docs
     assert "torch.cuda.get_device_name(0) if ok else 'unavailable'" in docs
-    for compose_name in ("omnivoice-studio", "omnivoice-studio-gpu", "omnivoice-studio-rocm"):
-        assert compose_name in docs
+    compose = (_ROOT / "deploy" / "docker-compose.yml").read_text(encoding="utf-8")
+    names = re.findall(r"^\s*container_name:\s*(\S+)", compose, re.MULTILINE)
+    assert len(names) == 3, names
+    for compose_name in names:
+        assert f"`{compose_name}`" in docs, compose_name
 
 
 def test_the_dockerfile_copies_the_constraints_file():

@@ -8,7 +8,7 @@ import { createMicrosoftStoreHandoff } from '../../scripts/create_microsoft_stor
 
 test('creates a Partner Center handoff only from validated signed packages', () => {
   const dir = mkdtempSync(join(tmpdir(), 'voicestudio-microsoft-store-handoff-'));
-  const file = 'VoiceStudio-MicrosoftStore-0.5.7-win-x64.exe';
+  const file = 'VoiceStudioRed-MicrosoftStore-0.5.7-win-x64.exe';
   const packagePath = join(dir, file);
   writeFileSync(packagePath, 'signed installer fixture');
   const updateManifest = 'electron-microsoft-store-stable-win32-x64.yml';

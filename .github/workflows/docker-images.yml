@@ -7,6 +7,7 @@
 #   <version>-<flavor>        app image, on a `v*` tag push (must match package.json)
 #   sha-<short>-<flavor>      app image, on every main push or manual run
 #   latest-<flavor>           newest app image
+#   stable-<flavor>           newest stable release (a `v*` tag without `-beta.N`)
 #
 # The base is rebuilt only when its inputs change (Dockerfile.base, pyproject.toml,
 # deploy constraints) or when a manual run sets rebuild_base; otherwise the pushed
@@ -97,6 +98,7 @@ jobs:
           FLAVOR: ${{ matrix.flavor }}
         run: |
           set -euo pipefail
+          stable=false
           ghcr="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/voicestudiored"
           if [[ "$DOCKERHUB_ENABLED" == "true" ]]; then
             image="$DOCKERHUB_IMAGE"; mirrors="$ghcr"
@@ -108,6 +110,7 @@ jobs:
             test "${GITHUB_REF_NAME#v}" = "$version" || {
               echo "::error::tag $GITHUB_REF_NAME does not match package.json version $version"; exit 1; }
             tag="$version"
+            [[ "$version" == *-* ]] || stable=true
           else
             tag="sha-$(git rev-parse --short=7 HEAD)"
           fi
@@ -115,6 +118,7 @@ jobs:
             echo "image=$image"
             echo "mirrors=$mirrors"
             echo "tag=$tag"
+            echo "stable=$stable"
             echo "hash=$(make --no-print-directory docker-base-hash FLAVOR="$FLAVOR")"
           } >> "$GITHUB_OUTPUT"
 
@@ -143,11 +147,16 @@ jobs:
         env:
           IMAGE: ${{ steps.plan.outputs.image }}
           TAG: ${{ steps.plan.outputs.tag }}
+          STABLE: ${{ steps.plan.outputs.stable }}
           FLAVOR: ${{ matrix.flavor }}
         run: |
           set -euo pipefail
           make docker-app-"$FLAVOR" IMAGE="$IMAGE" IMAGE_TAG="$TAG"
           make docker-push-app-"$FLAVOR" IMAGE="$IMAGE" IMAGE_TAG="$TAG"
+          if [[ "$STABLE" == "true" ]]; then
+            docker tag "$IMAGE:$TAG-$FLAVOR" "$IMAGE:stable-$FLAVOR"
+            docker push "$IMAGE:stable-$FLAVOR"
+          fi
 
       - name: Mirror to GHCR
         if: steps.plan.outputs.mirrors != ''
@@ -157,11 +166,14 @@ jobs:
           MIRRORS: ${{ steps.plan.outputs.mirrors }}
           TAG: ${{ steps.plan.outputs.tag }}
           HASH: ${{ steps.plan.outputs.hash }}
+          STABLE: ${{ steps.plan.outputs.stable }}
           FLAVOR: ${{ matrix.flavor }}
         run: |
           set -euo pipefail
+          tags=("base-$FLAVOR" "base-$FLAVOR-$HASH" "$TAG-$FLAVOR" "latest-$FLAVOR")
+          [[ "$STABLE" != "true" ]] || tags+=("stable-$FLAVOR")
           for mirror in $MIRRORS; do
-            for t in "base-$FLAVOR" "base-$FLAVOR-$HASH" "$TAG-$FLAVOR" "latest-$FLAVOR"; do
+            for t in "${tags[@]}"; do
               docker tag "$IMAGE:$t" "$mirror:$t"
               docker push "$mirror:$t"
             done

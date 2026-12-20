@@ -293,7 +293,7 @@ before generating and archiving the Xcode project, including on a clean runner.
 It is dispatched by hand from `main` and never
 submits the app for App Store review. One-time setup in the Apple Developer team:
 
-1. Register the App ID `sh.voicestudio.mobile` (Certificates, Identifiers &
+1. Register the App ID `com.voicestudiored.mobile` (Certificates, Identifiers &
    Profiles → Identifiers) and create the app in App Store Connect with it.
 2. Register at least one iPhone under Devices (its UDID is in Finder when it
    is connected). Automatic signing archives with a development profile first,
@@ -330,7 +330,7 @@ never sends a release to production. The store listing, graphics and Play Consol
 answers are in [`store/google-play.md`](../store/google-play.md). One-time setup:
 
 1. Create the app in the Play Console with the package name
-   `sh.voicestudio.mobile` and keep Play App Signing on (Google holds the app
+   `com.voicestudiored.mobile` and keep Play App Signing on (Google holds the app
    signing key; CI only holds the upload key).
 2. Create an upload key once and keep a backup in the team password manager:
    `keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000`.

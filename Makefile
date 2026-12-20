@@ -12,7 +12,7 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
 	docker-push-base-cpu docker-push-base-gpu docker-push-app-cpu docker-push-app-gpu \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
-	deb rpm linux-packages linux-packages-check \
+	deb rpm linux-packages linux-packages-check test \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
 
 .DEFAULT_GOAL := help
@@ -56,6 +56,21 @@ DOCKER_RUN_ARGS ?=
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z0-9_ -]+:.*## / {printf "  \033[36m%-34s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+# ── Tests ────────────────────────────────────────────────────────────────
+# The backend suite with bounded resources: TEST_JOBS xdist workers (not one
+# per core: every worker imports torch), and on Linux a systemd cgroup capping
+# RAM (no swap) and CPU so a runaway test is OOM-killed instead of freezing the
+# desktop. Per-test memory is also budgeted in tests/conftest.py.
+TEST_JOBS ?= 4
+TEST_MEM  ?= 12G
+TEST_CPU  ?= 400%
+TEST_ARGS ?= tests/ -q
+TEST_CAP   = $(shell command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope --quiet true >/dev/null 2>&1 && \
+	echo "systemd-run --user --scope --quiet -p MemoryMax=$(TEST_MEM) -p MemorySwapMax=0 -p CPUQuota=$(TEST_CPU)")
+
+test: ## Run the backend tests with capped RAM/CPU: make test [TEST_JOBS=4 TEST_MEM=12G TEST_ARGS="tests/x.py"]
+	$(TEST_CAP) uv run python -m pytest -n $(TEST_JOBS) $(TEST_ARGS)
 
 # ── Local run ────────────────────────────────────────────────────────────
 

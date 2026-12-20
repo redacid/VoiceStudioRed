@@ -12,7 +12,7 @@ and certification remain pending.
 VoiceStudioRed uses Microsoft's unpackaged Win32 EXE path. The Store package is a
 separately named build of the existing NSIS installer:
 
-`VoiceStudio-MicrosoftStore-<version>-win-<arch>.exe`
+`VoiceStudioRed-MicrosoftStore-<version>-win-<arch>.exe`
 
 It embeds `VOICESTUDIO_DISTRIBUTION=microsoft-store`, remains a standalone
 installer, accepts the silent `/S` switch and keeps VoiceStudioRed's application

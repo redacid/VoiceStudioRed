@@ -76,13 +76,13 @@
 **macOS / Linux**
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 **Windows**（PowerShell）
 
 ```powershell
-irm https://voicestudio.sh/install.ps1 | iex
+irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 也可以从上表下载安装包。然后打开**声音克隆**，选择声音或添加一段清晰的参考录音，输入文本并生成。下载任何模型之前，应用都会先征求你的同意。
@@ -94,13 +94,11 @@ irm https://voicestudio.sh/install.ps1 | iex
 <summary><strong>更多安装方式</strong>：指定版本、当前 main、卸载、从源码安装、通过编码智能体安装</summary>
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z   # 安装指定版本
-curl -fsSL https://voicestudio.sh/install | sh -s -- --main            # 构建当前 main
-curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # 卸载应用，保留数据
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z   # 安装指定版本
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main            # 构建当前 main
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --uninstall       # 卸载应用，保留数据
 ```
 
-如果无法访问 `voicestudio.sh`，可直接从仓库运行脚本：
-`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`。
 前置要求与脚本行为：[安装脚本说明](../../docs/install/script.md)。
 
 **从源码安装**

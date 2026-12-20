@@ -20,13 +20,13 @@ plugs:
   browser-support:
     interface: browser-support
     allow-sandbox: false
-name: voicestudio
+name: voicestudiored
 version: 0.5.7
 title: VoiceStudioRed
 summary: ${metadata.listing.shortDescription}
 description: ${metadata.listing.description}
 apps:
-  voicestudio:
+  voicestudiored:
     plugs:
       - browser-support
       - desktop
@@ -46,7 +46,7 @@ apps:
 
 test('accepts canonical strict Snap metadata', () => {
   assert.deepEqual(verifySnapMetadata(snapYaml, { ...metadata, version: '0.5.7' }), {
-    name: 'voicestudio',
+    name: 'voicestudiored',
     version: '0.5.7',
     confinement: 'strict',
     base: 'core22',
@@ -126,7 +126,7 @@ for (const nested of [true, false]) test(
     try {
       mkdirSync(source);
       mkdirSync(template);
-      writeFileSync(resolve(source, 'command.sh'), '#!/bin/sh\nexec \"$SNAP/desktop-init.sh\" \"$SNAP/desktop-common.sh\" \"$SNAP/desktop-gnome-specific.sh\" \"$SNAP/voicestudio\" \"$@\"\n');
+      writeFileSync(resolve(source, 'command.sh'), '#!/bin/sh\nexec \"$SNAP/desktop-init.sh\" \"$SNAP/desktop-common.sh\" \"$SNAP/desktop-gnome-specific.sh\" \"$SNAP/voicestudiored\" \"$@\"\n');
       for (const script of ['desktop-init.sh', 'desktop-common.sh', 'desktop-gnome-specific.sh']) {
         writeFileSync(resolve(template, script), '#!/bin/sh\n');
       }

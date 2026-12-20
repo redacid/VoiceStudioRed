@@ -59,7 +59,7 @@ uv run pytest tests/test_mac_app_store_workflow.py -q
 The first command is expected to fail while the bundled-runtime ledger remains
 unresolved. A successful signed workflow must retain:
 
-- `VoiceStudio-MacAppStore-<version>-mac-<arch>.pkg`;
+- `VoiceStudioRed-MacAppStore-<version>-mac-<arch>.pkg`;
 - `apple-signing-darwin-<arch>.json`;
 - `store-artifact-manifest-darwin-<arch>.json`.
 

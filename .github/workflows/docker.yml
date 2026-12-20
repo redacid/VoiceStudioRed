@@ -42,7 +42,7 @@
 # The un-suffixed and `-rocm` tags stay linux/amd64 only.
 #
 # Images land at: ghcr.io/redacid/voicestudiored, the legacy GHCR alias
-# ghcr.io/debpalash/omnivoice-studio, and docker.io/palashdeb/omnivoice-studio
+# ghcr.io/redacid/omnivoicered-studio, and docker.io/redacid/omnivoicered-studio
 # (Docker Hub push gated on the DOCKERHUB_USERNAME/DOCKERHUB_TOKEN secrets;
 # if unset the build still pushes to GHCR.)
 #
@@ -54,8 +54,8 @@
 # auto-updater and its update-channel toggle are desktop-only features; they do
 # NOT apply to the Docker image.
 
-# VoiceStudioRed fork: these upstream jobs run only in debpalash/VoiceStudio (they push
-# to debpalash registries); the fork publishes via docker-images.yml.
+# VoiceStudioRed fork: these upstream jobs run only in redacid/VoiceStudioRed (they push
+# to redacid registries); the fork publishes via docker-images.yml.
 
 name: Docker (GHCR)
 
@@ -107,19 +107,19 @@ env:
   # path; the old path remains a compatibility alias during the migration.
   IMAGE_NAME: redacid/voicestudiored
   # Compatibility alias: keep existing deployments on the same tag stream.
-  LEGACY_IMAGE_NAME: debpalash/omnivoice-studio
-  DOCKERHUB_IMAGE: palashdeb/omnivoice-studio
+  LEGACY_IMAGE_NAME: redacid/omnivoicered-studio
+  DOCKERHUB_IMAGE: redacid/omnivoicered-studio
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   # BuildKit layer cache. It lives in GHCR, not the Actions cache: the GHA cache is
   # capped at 10 GB per repository and these layers (one is 4 GB, 5+ GB in total)
   # evicted the iOS native-runtime, Gradle and bun caches, so mobile CI kept paying
   # a 17 minute rebuild. A separate package keeps the cache out of the image's tags.
-  BUILDCACHE_IMAGE: ghcr.io/debpalash/voicestudio-buildcache
+  BUILDCACHE_IMAGE: ghcr.io/redacid/voicestudiored-buildcache
 
 jobs:
   build-and-push:
     # Only version releases publish images; other release tags are ignored.
-    if: github.repository == 'debpalash/VoiceStudio' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
+    if: github.repository == 'redacid/VoiceStudioRed' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -302,7 +302,7 @@ jobs:
   # is ~10 GB compressed / ~25 GB unpacked.
   build-and-push-rocm:
     # Only version releases publish images; other release tags are ignored.
-    if: github.repository == 'debpalash/VoiceStudio' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
+    if: github.repository == 'redacid/VoiceStudioRed' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
@@ -450,7 +450,7 @@ jobs:
   # arm64 failure can never block or alter them.
   build-and-push-cuda-arm64:
     # Only version releases publish images; other release tags are ignored.
-    if: github.repository == 'debpalash/VoiceStudio' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
+    if: github.repository == 'redacid/VoiceStudioRed' && (github.event_name != 'release' || startsWith(github.event.release.tag_name, 'v'))
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

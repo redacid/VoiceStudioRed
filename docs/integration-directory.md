@@ -62,10 +62,10 @@ URL with copyable `curl` and OpenAI Python SDK snippets for
 key; remote ones need the backend's API key (see [API authentication](api-auth.md)).
 
 The **Docker** and **GitHub Container Registry** pages give a `docker run` (POSIX shell and Windows PowerShell) and a
-Compose snippet for `palashdeb/omnivoice-studio:stable` and
-`ghcr.io/redacid/voicestudiored:stable`. `:stable` is the latest tagged
-release; `:latest` is the rolling preview built from `main`. See the
-[Docker install guide](install/docker.md) for GPU flags and the ROCm tags.
+Compose snippet for `redacid/voicestudiored:stable-cpu` and
+`ghcr.io/redacid/voicestudiored:stable-cpu` (`-gpu` with `--gpus all` for NVIDIA).
+`:stable-*` is the latest tagged release; `:latest-*` is the rolling preview. See the
+[Docker install guide](install/docker.md) for GPU flags and building the ROCm image.
 
 ## Automate speech with n8n
 

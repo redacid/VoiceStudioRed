@@ -8,9 +8,9 @@ usage() {
     cat <<'HELP'
 VoiceStudioRed Electron installer (macOS / Linux)
 
-  curl -fsSL https://voicestudio.sh/install | sh
-  curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z
-  curl -fsSL https://voicestudio.sh/install | sh -s -- --main
+  curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
+  curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z
+  curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main
 
   --version VERSION  Install a published Electron version (optional v prefix)
   --main, --source   Clone main, build Electron, and install the desktop app

@@ -69,7 +69,7 @@ export interface IntegrationSetup {
 }
 
 const REPO_DOCS = 'https://github.com/redacid/VoiceStudioRed/blob/main/docs';
-const DOCKER_HUB_IMAGE = 'palashdeb/omnivoice-studio';
+const DOCKER_HUB_IMAGE = 'redacid/voicestudiored';
 const GHCR_IMAGE = 'ghcr.io/redacid/voicestudiored';
 // Published images keep this stable even when a desktop build chooses another local default.
 const PUBLISHED_CONTAINER_PORT = 3900;
@@ -108,7 +108,7 @@ function dockerRun(image: string) {
     '  -v omnivoice-data:/app/omnivoice_data \\',
     // The image's HF_HOME; mounting the host cache there reuses its downloads.
     '  -v ~/.cache/huggingface:/app/omnivoice_data/huggingface \\',
-    `  ${image}:stable`,
+    `  ${image}:stable-cpu`,
     '',
   ].join('\n');
 }
@@ -126,7 +126,7 @@ function dockerRunPowerShell(image: string) {
     '  -e OMNIVOICE_API_KEY="$env:OMNIVOICE_API_KEY" `',
     '  -v omnivoice-data:/app/omnivoice_data `',
     '  -v "${HOME}/.cache/huggingface:/app/omnivoice_data/huggingface" `',
-    `  ${image}:stable`,
+    `  ${image}:stable-cpu`,
     '',
   ].join('\n');
 }
@@ -135,7 +135,7 @@ function dockerCompose(image: string) {
   return [
     'services:',
     '  omnivoice:',
-    `    image: ${image}:stable`,
+    `    image: ${image}:stable-cpu`,
     '    ports:',
     `      - "127.0.0.1:${DEFAULT_BACKEND_PORT}:${PUBLISHED_CONTAINER_PORT}"`,
     '    environment:',

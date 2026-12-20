@@ -27,7 +27,7 @@ printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
 ./gradlew lint
 ./gradlew assembleDebugAndroidTest
 ./gradlew installDebug
-adb shell am start -n sh.voicestudio.mobile/com.voicestudio.mobile.MainActivity
+adb shell am start -n com.voicestudiored.mobile/com.voicestudio.mobile.MainActivity
 ```
 
 Windows: Gradle uses `gradlew.bat`; native preparation also needs Bash and

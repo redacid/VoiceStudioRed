@@ -185,9 +185,8 @@ jobs:
           )[0]
           if ($null -eq $previous) { throw "No previous direct release exists before $currentVersion" }
           New-Item -ItemType Directory -Path previous-release | Out-Null
-          # Direct installers are VoiceStudio-<version>-win-x64.exe; releases up to
-          # v0.5.7-beta.3 named them VoiceStudio-Electron-<version>-win-x64.exe.
-          gh release download $previous.Tag --repo $env:GITHUB_REPOSITORY --pattern 'VoiceStudio-[0-9]*-win-x64.exe' --pattern 'VoiceStudio-Electron-*-win-x64.exe' --dir previous-release
+          # Direct installers are VoiceStudioRed-<version>-win-x64.exe.
+          gh release download $previous.Tag --repo $env:GITHUB_REPOSITORY --pattern 'VoiceStudioRed-[0-9]*-win-x64.exe' --dir previous-release
           $directInstaller = @(Get-ChildItem previous-release/VoiceStudioRed-*-win-x64.exe)
           if ($directInstaller.Count -ne 1) { throw "Expected one previous direct installer, found $($directInstaller.Count)" }
           $result = Start-Process -FilePath $directInstaller[0].FullName -ArgumentList '/S' -Wait -PassThru
@@ -303,7 +302,7 @@ jobs:
         run: |
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null
           mkdir -p staged-verification
-          for package in microsoft-store-handoff/VoiceStudio-MicrosoftStore-*.exe microsoft-store-handoff/VoiceStudio-MicrosoftStore-*.exe.blockmap microsoft-store-handoff/electron-microsoft-store-stable-*.yml; do
+          for package in microsoft-store-handoff/VoiceStudioRed-MicrosoftStore-*.exe microsoft-store-handoff/VoiceStudioRed-MicrosoftStore-*.exe.blockmap microsoft-store-handoff/electron-microsoft-store-stable-*.yml; do
             NAME=$(basename "$package")
             if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -Fxq "$NAME"; then
               echo "Refusing to replace immutable Store package: $NAME"; exit 1

@@ -74,7 +74,6 @@ def test_the_docs_name_the_path_that_is_actually_published():
     """Docs drift here is invisible: a wrong pull command fails only for users."""
     env = _env()
     published = f"ghcr.io/{env['IMAGE_NAME']}"
-    legacy = f"ghcr.io/{env['LEGACY_IMAGE_NAME']}"
     for rel in ("docs/install/docker.md", "deploy/dockerhub-overview.md"):
         path = os.path.join(ROOT, rel)
         if not os.path.isfile(path):
@@ -83,4 +82,6 @@ def test_the_docs_name_the_path_that_is_actually_published():
         if "ghcr.io/" not in text:
             continue
         assert published in text, f"{rel} does not document {published}"
-        assert legacy in text, f"{rel} does not document compatibility alias {legacy}"
+        # VoiceStudioRed never publishes the upstream alias, so its docs must not offer it.
+        assert "debpalash/omnivoice-studio" not in text, f"{rel} documents the upstream alias"
+        assert "palashdeb/omnivoice-studio" not in text, f"{rel} documents the upstream Docker Hub image"

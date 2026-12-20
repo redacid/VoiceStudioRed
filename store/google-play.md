@@ -2,7 +2,7 @@
 
 Status: listing prepared; no Play Console app exists yet.
 
-Package name: `sh.voicestudio.mobile`
+Package name: `com.voicestudiored.mobile`
 
 Everything the Play Console asks for is in [`google-play/listing.json`](google-play/listing.json),
 so the answers stay reviewable in Git. Graphics are rendered from the app's own

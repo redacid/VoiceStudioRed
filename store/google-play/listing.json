@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "packageName": "sh.voicestudio.mobile",
+  "packageName": "com.voicestudiored.mobile",
   "defaultLanguage": "en-US",
   "listing": {
     "title": "VoiceStudioRed: Offline Voice",

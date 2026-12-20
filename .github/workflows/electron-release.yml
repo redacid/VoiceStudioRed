@@ -394,7 +394,7 @@ jobs:
       - name: Preserve the final Tauri updater feeds
         # Archived Tauri clients read `latest/download`, which never serves a
         # prerelease, so only Stable releases carry the sunset feeds.
-        if: env.CHANNEL == 'stable' && github.repository == 'debpalash/VoiceStudio'
+        if: env.CHANNEL == 'stable' && github.repository == 'redacid/VoiceStudioRed'
         run: |
           test "$SUNSET_TAG" = "v0.5.3" || { echo "TAURI_SUNSET_TAG must be v0.5.3 before releasing"; exit 1; }
           # Every release carries copies pointing to immutable v0.5.3 payloads
@@ -457,6 +457,12 @@ jobs:
       - name: Publish release container images
         if: github.event_name == 'workflow_dispatch' && inputs.publish == true
         run: |
+          if [ "$GITHUB_REPOSITORY" != redacid/VoiceStudioRed ]; then
+            # VoiceStudioRed publishes images with docker-images.yml (docker.yml is
+            # upstream-only); a run on the tag builds the version (and stable) tags.
+            gh workflow run docker-images.yml --ref "$TAG"
+            exit 0
+          fi
           PROMOTE=false
           if [ "$CHANNEL" = stable ]; then PROMOTE=true; fi
           gh workflow run docker.yml --ref main \

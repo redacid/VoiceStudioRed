@@ -8,11 +8,11 @@ On Windows, download the `VoiceStudio-…-win-x64.exe` installer (or
 Or use PowerShell. Use the `.ps1` URL: the bare `/install` URL is not guaranteed to detect PowerShell and can return the shell script (#2973):
 
 ```powershell
-irm https://voicestudio.sh/install.ps1 | iex
-$env:VOICESTUDIO_VERSION='X.Y.Z'; irm https://voicestudio.sh/install.ps1 | iex
+irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
+$env:VOICESTUDIO_VERSION='X.Y.Z'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 # Clear a previous version override before selecting main:
 Remove-Item Env:VOICESTUDIO_VERSION -ErrorAction SilentlyContinue
-$env:VOICESTUDIO_INSTALL_MODE='main'; irm https://voicestudio.sh/install.ps1 | iex
+$env:VOICESTUDIO_INSTALL_MODE='main'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 On ARM64 Windows the script installs the native ARM64 build and falls back to the x64 build when a release has none. Windows main builds also need Visual Studio C++ build tools (plus the ARM64 build tools on ARM). The script builds
@@ -21,13 +21,13 @@ overrides persist in the terminal; remove them to return to latest-release mode.
 
 ```sh
 # Latest stable Electron release
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 
 # A published Electron version, with or without a v prefix
-curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z
 
 # Clone main, build a desktop package, then install it
-curl -fsSL https://voicestudio.sh/install | sh -s -- --main
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main
 ```
 
 `--source` is an alias for `--main`. It cannot be combined with `--version`.
@@ -39,12 +39,8 @@ After downloading the script for inspection, the equivalent local commands are
 
 ## Release installation
 
-If `voicestudio.sh/install` is unreachable or returns 404, run the same script
-straight from the repository, or clone it and run `scripts/install.sh`:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
-```
+The commands above run the script straight from the repository; you can also
+clone it and run `scripts/install.sh`.
 
 Requires curl and `shasum` (included on macOS) or `sha256sum`. The installer
 resolves the latest GitHub release tag, downloads the Electron DMG or AppImage,
@@ -81,7 +77,7 @@ installation directory; it must be an absolute, existing, writable directory. In
 Quit VoiceStudioRed, then run:
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --uninstall
 ```
 
 On macOS this removes the Electron app from `/Applications` and `~/Applications`;
@@ -96,7 +92,7 @@ package manager. Archived Tauri apps are not removed.
 
 ```powershell
 Remove-Item Env:VOICESTUDIO_VERSION -ErrorAction SilentlyContinue
-$env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://voicestudio.sh/install.ps1 | iex
+$env:VOICESTUDIO_INSTALL_MODE='uninstall'; irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 Windows skips archived Tauri registry entries and opens one verified Electron uninstall wizard.
@@ -143,11 +139,10 @@ checks in the Electron release workflow.
 
 ## Deployment
 
-`deploy/install-worker/worker.mjs` bundles the tested shell and PowerShell
-scripts rather than fetching mutable `main` content at request time. Deploy
-with `bunx wrangler deploy --config deploy/install-worker/wrangler.jsonc` after
-testing. Both `voicestudio.sh/install*` routes are retained. Existing Worker
-secrets are preserved. A deployment is needed for script updates to go live.
+VoiceStudioRed serves the installers straight from `main` on
+raw.githubusercontent.com, so a merge is the deployment. `deploy/install-worker/`
+is the upstream Cloudflare Worker for `voicestudio.sh/install*`, a domain this
+fork does not control; it is kept for reference and is not deployed.
 
 Worker routing tests: `node --test tests/installer-worker.test.mjs` from
 `electron/`. PowerShell flow tests: `pwsh -NoProfile -File

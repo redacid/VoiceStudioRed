@@ -63,6 +63,20 @@ if not os.environ.get("OMNIVOICE_ENV_FILE"):
 # need a different value monkeypatch it explicitly.
 os.environ["OMNIVOICE_MODEL"] = "test"
 
+# Hermetic Hugging Face state, the CI runner's (`HF_HUB_OFFLINE=1`, empty
+# cache) on every machine. A developer who has used the app has gigabytes of
+# real checkpoints in ~/.cache/huggingface; tests (and the servers some of
+# them spawn) that found those loaded real weights in every xdist worker and
+# exhausted RAM/CPU, while the same tests are cheap stubs on CI. Like
+# OMNIVOICE_MODEL above this is unconditional: an ambient HF_HOME/HF_HUB_CACHE
+# from the developer's shell is exactly what must not leak in. It must run
+# before anything imports huggingface_hub, which freezes these at import.
+# Tests that need a cache or the network monkeypatch these explicitly.
+os.environ["HF_HOME"] = os.path.join(os.environ["OMNIVOICE_DATA_DIR"], "hf-home")
+for _hf_var in ("HF_HUB_CACHE", "HUGGINGFACE_HUB_CACHE", "TRANSFORMERS_CACHE", "HF_XET_CACHE"):
+    os.environ.pop(_hf_var, None)
+os.environ["HF_HUB_OFFLINE"] = "1"
+
 # Starlette's TestClient addresses the app as "http://testserver". The backend
 # refuses unrecognized Host names (DNS-rebinding guard, core.browser_guard),
 # so the suite registers that name the way a deployment registers its own.
@@ -154,6 +168,44 @@ def pytest_configure(config):
         "markers",
         "model_licence_gate: run with real model-licence acceptance (default: accepted)",
     )
+
+
+try:  # POSIX only; Windows runs without the memory budget below.
+    import resource as _resource
+except ImportError:  # pragma: no cover - Windows
+    _resource = None
+
+# Per-test memory budget. Every test is a stub: none legitimately loads model
+# weights. Measured peak growth of one test is ~350 MB, while a test that
+# reached a developer's real HF cache loaded Whisper (+3 GB per xdist worker)
+# and, multiplied across workers, exhausted the machine's RAM. A test that
+# raises this process's peak RSS by more than the budget fails at teardown,
+# so that class of leak is caught on any machine instead of only where models
+# happen to be installed. OMNIVOICE_TEST_MAX_RSS_GROWTH_MB overrides it
+# (0 disables).
+_RSS_BUDGET_MB = int(os.environ.get("OMNIVOICE_TEST_MAX_RSS_GROWTH_MB", "1536"))
+# ru_maxrss is KiB on Linux, bytes on macOS.
+_RSS_UNIT = 1 if sys.platform == "darwin" else 1024
+
+
+def _peak_rss_bytes() -> int:
+    return _resource.getrusage(_resource.RUSAGE_SELF).ru_maxrss * _RSS_UNIT
+
+
+@pytest.fixture(autouse=True)
+def _per_test_memory_budget(request):
+    if _resource is None or _RSS_BUDGET_MB <= 0:
+        yield
+        return
+    before = _peak_rss_bytes()
+    yield
+    grown_mb = (_peak_rss_bytes() - before) // (1024 * 1024)
+    if grown_mb > _RSS_BUDGET_MB:
+        pytest.fail(
+            f"{request.node.nodeid} raised peak RSS by {grown_mb} MB "
+            f"(budget {_RSS_BUDGET_MB} MB): it is loading real models or data; stub them",
+            pytrace=False,
+        )
 
 
 _LICENCE_STUB = {"active": False, "stubbed": []}

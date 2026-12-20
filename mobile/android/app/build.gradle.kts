@@ -29,8 +29,8 @@ android {
     compileSdk = 36
     ndkVersion = "27.1.12297006"
     defaultConfig {
-        // Store identity (voicestudio.sh); the Kotlin namespace stays com.voicestudio.mobile.
-        applicationId = "sh.voicestudio.mobile"
+        // Store identity (VoiceStudioRed); the Kotlin namespace stays com.voicestudio.mobile.
+        applicationId = "com.voicestudiored.mobile"
         minSdk = 29
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
         targetSdk = 36

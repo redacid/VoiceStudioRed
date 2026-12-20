@@ -78,13 +78,13 @@
 **macOS / Linux**
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh
 ```
 
 **Windows**（PowerShell）
 
 ```powershell
-irm https://voicestudio.sh/install.ps1 | iex
+irm https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.ps1 | iex
 ```
 
 上の表からインストーラーをダウンロードしても構いません。インストールしたら**音声クローン**を開き、声を選ぶかクリアな参照音声を追加して、テキストを入力し生成します。モデルをダウンロードする前には、必ず確認が表示されます。
@@ -96,13 +96,11 @@ irm https://voicestudio.sh/install.ps1 | iex
 <summary><strong>その他のインストール方法</strong>：特定のバージョン、最新の main、アンインストール、ソースから、コーディングエージェントで</summary>
 
 ```sh
-curl -fsSL https://voicestudio.sh/install | sh -s -- --version X.Y.Z   # 特定のリリース
-curl -fsSL https://voicestudio.sh/install | sh -s -- --main            # 最新の main をビルド
-curl -fsSL https://voicestudio.sh/install | sh -s -- --uninstall       # データを残してアプリを削除
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --version X.Y.Z   # 特定のリリース
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --main            # 最新の main をビルド
+curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh -s -- --uninstall       # データを残してアプリを削除
 ```
 
-`voicestudio.sh` にアクセスできない場合は、リポジトリから直接スクリプトを実行できます：
-`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`。
 前提条件と動作：[インストーラーガイド](../../docs/install/script.md)。
 
 **ソースから**

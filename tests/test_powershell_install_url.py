@@ -10,7 +10,7 @@ import subprocess
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
-_BARE = re.compile(r"irm\s+https://voicestudio\.sh/install\s*\|")
+_BARE = re.compile(r"irm\s+https://\S*/install(?:\.sh)?\s*\|")
 # Release history records what older docs said; it is not instructions.
 _SKIP = {"CHANGELOG.md"}
 
@@ -34,5 +34,5 @@ def test_no_powershell_command_uses_the_bare_install_url():
             if _BARE.search(line):
                 offenders.append(f"{path.relative_to(_ROOT)}:{number}")
     assert not offenders, (
-        "use `irm https://voicestudio.sh/install.ps1 | iex` (#2973): " + ", ".join(offenders)
+        "use the explicit install.ps1 URL with `irm … | iex` (#2973): " + ", ".join(offenders)
     )

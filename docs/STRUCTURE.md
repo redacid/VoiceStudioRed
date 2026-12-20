@@ -85,7 +85,7 @@ VoiceStudioRed/
 │   └── frontend/                retained node:test suite for utilities and developer tooling
 │
 ├── scripts/                     ⟵ development, packaging and release commands (sh, Python, mjs)
-│   ├── install.sh / install.ps1 installers delivered from voicestudio.sh/install
+│   ├── install.sh / install.ps1 installers served from raw.githubusercontent.com (main)
 │   ├── dev-backend.mjs          supervisor behind `bun run dev:api`
 │   ├── setup.py                 platform finishing step for `bun run setup:api`, including ROCm opt-in
 │   ├── electron-smoke-test.mjs  packaged-launch probe invoked by `bun run smoke-test`
@@ -102,13 +102,14 @@ VoiceStudioRed/
 │   ├── docker-compose.yml       local one-command stack
 │   ├── torch-constraints.txt    image-specific torch-family lock
 │   ├── dockerhub-overview.md    release-synchronised Docker Hub description
-│   └── install-worker/          Cloudflare worker serving voicestudio.sh/install; embeds both installers
+│   └── install-worker/          upstream Cloudflare worker for voicestudio.sh/install (not deployed by the fork)
 │                                from scripts/ (see docs/install/script.md)
 │
 ├── docs/                        ⟵ engineering references, product imagery and brand material
 │   ├── STRUCTURE.md             this map
 │   ├── ROADMAP.md               planned direction
 │   ├── RELEASING.md             complete multi-channel shipping checklist
+│   ├── ci-workflows.md          GitHub Actions workflow map (Mermaid) and fork notes
 │   ├── features.yaml            source inventory consumed by docs-drift.yml
 │   ├── adr/                     durable architectural decisions
 │   ├── agents/                  tracker, triage-role and domain instructions for agents
@@ -146,7 +147,7 @@ The single `test` job in `ci.yml` invokes three independent runners. Keeping the
 
 | Home | Runner | Why it's separate |
 |---|---|---|
-| `tests/` | `pytest tests/` (also the `testpaths` default) | Primary Python collection. Its fixture redirects `OMNIVOICE_DATA_DIR` to temporary storage, preventing contact with developer data (#878). |
+| `tests/` | `pytest tests/` (also the `testpaths` default) | Primary Python collection. Its fixtures redirect `OMNIVOICE_DATA_DIR` and `HF_HOME` to temporary storage with `HF_HUB_OFFLINE=1`, preventing contact with developer data and installed models (#878), and fail any test that grows peak RSS by more than 1.5 GB. `make test` runs it with capped RAM/CPU. |
 | `backend/tests/` | `pytest backend/tests/`; CI step: “Run pytest (backend/tests, isolated)” | Validates the backend's bare-import mode in a fresh session and uses its own disposable data root. Collection-time `sys.modules` fakes are forbidden because they escape their file and contaminate combined runs. |
 | `electron/src/**/*.test.{ts,tsx}` | `bun run test` using Vitest/jsdom; CI enters through `bun run check:electron` | UI tests sit with implementation. Packaged and workflow smoke coverage belongs to `electron/tests/`; older helper/dev-script `node:test` cases live at `tests/frontend/` and use `bun run test:frontend`. |
 

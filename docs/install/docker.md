@@ -9,16 +9,17 @@ Inference runs inside the container. Nothing is sent off the machine without
 your explicit yes. This fork has no product analytics at all (see
 [FORK.md](../../FORK.md)). Model weights download from Hugging Face when you install a model.
 
-**Official images:** [`ghcr.io/redacid/voicestudiored`](https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudio)
-and [`palashdeb/omnivoice-studio` on Docker Hub](https://hub.docker.com/r/palashdeb/omnivoice-studio) — same images, same tags.
-The former `ghcr.io/debpalash/omnivoice-studio` path remains a compatible alias.
+**Official images:** [`ghcr.io/redacid/voicestudiored`](https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudiored)
+and, when the Docker Hub secrets are configured, `redacid/voicestudiored` on
+Docker Hub — same images, same tags. VoiceStudioRed publishes `linux/amd64`
+**CPU** (`-cpu`) and **NVIDIA CUDA** (`-gpu`) images; the AMD ROCm and ARM64
+NVIDIA variants are built from source (see below).
 
 ## Architecture
 
-The standard CUDA/CPU images and all ROCm variants are `linux/amd64`. The only
-native `linux/arm64` image is the NVIDIA CUDA build, identified by
-`-cuda-arm64` tags. On an ARM64 machine, pulling an unsuffixed tag may fail
-with `no matching manifest for linux/arm64/v8`.
+The published CPU and GPU images are `linux/amd64`. On an ARM64 machine,
+pulling them fails with `no matching manifest for linux/arm64/v8`; build the
+ARM64 NVIDIA variant locally instead.
 
 - **Apple Silicon:** use the [native macOS app](macos.md). Linux containers
   cannot use an Apple GPU through MPS or MLX.
@@ -27,34 +28,24 @@ with `no matching manifest for linux/arm64/v8`.
   `docker run` from the CPU instructions below. This is emulated CPU execution,
   not native ARM64 support or a GPU workaround, and it can be much slower. Use
   an AMD64 server when emulation is unavailable.
-- **ARM64 with an NVIDIA GPU:** run `:stable-cuda-arm64` as described in
+- **ARM64 with an NVIDIA GPU:** build the arm64 image as described in
   [Pull and run (ARM64 NVIDIA GPU)](#pull-and-run-arm64-nvidia-gpu). Jetson
   devices using L4T/JetPack are outside this image's support because they need
   JetPack-specific PyTorch packages.
 
 ## Image tags
 
-> **Image ↔ version mapping**
+> **Image ↔ version mapping** (each tag exists for both `-cpu` and `-gpu`)
 >
 > | Tag | What you get |
 > |-----|--------------|
-> | `:latest` | **Rolling preview** — the latest commit on `main`, at or ahead of the last release. Only `main` builds move it; publishing a release never does. Pin `:stable` for production. |
-> | `:main` | Alias of the same rolling `main` build as `:latest` |
-> | `:stable` | Most recent stable release — moves when a GitHub Release is published |
-> | `:0.5.6` | Exact release version, published with its GitHub Release |
-> | `:0.5` | Latest released patch within the 0.5 minor |
-> | `:sha-xxxxxxx` | Exact commit — produced by every image build (main, releases, manual runs) |
-> | `:rocm` | **AMD GPU (ROCm) build** of the rolling preview — the ROCm analogue of `:latest` |
-> | `:stable-rocm`, `:0.5.6-rocm`, `:0.5-rocm`, `:sha-xxxxxxx-rocm` | ROCm builds of the corresponding CUDA tags above |
-> | `:cuda-arm64` | **ARM64 NVIDIA GPU build** (`linux/arm64`) of the rolling preview |
-> | `:stable-cuda-arm64`, `:0.5.6-cuda-arm64`, `:0.5-cuda-arm64`, `:sha-xxxxxxx-cuda-arm64` | ARM64 NVIDIA builds of the corresponding CUDA tags above |
-> | `:beta`, `:0.5.9-beta.1` | Newest beta prerelease and its exact version. A beta never moves `:stable` or `:0.5`; `-rocm` and `-cuda-arm64` forms exist too (`:beta-rocm`, `:beta-cuda-arm64`) |
+> | `:stable-cpu` / `:stable-gpu` | Most recent stable release — moves on a `vX.Y.Z` tag, never on a beta. Use this in production. |
+> | `:0.5.6-cpu` / `:0.5.6-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
+> | `:latest-cpu` / `:latest-gpu` | **Rolling preview** — newest image from any build, including every push to `main` |
+> | `:sha-xxxxxxx-cpu` / `-gpu` | Exact commit — every `main` push and manual run |
 >
-> Release tags (`:X.Y.Z`, `:X.Y`, `:stable` and their `-rocm` and `-cuda-arm64`
-> forms) are published only when the GitHub Release is published. Previews come
-> only from `main` (`:latest`, `:main`, `:rocm`, `:cuda-arm64`); to follow
-> previews, use `:latest`. The `-cuda-arm64` tags start with the first release
-> after they were added; older versions have no arm64 image.
+> There are no unsuffixed tags (`:stable`, `:latest`), no `:X.Y` minor tags,
+> and no published `-rocm` or `-cuda-arm64` images in VoiceStudioRed.
 >
 > **Note on desktop-only controls:** Electron updates, global shortcuts, native
 > file pickers, and runtime management do **not** apply to Docker. To update a
@@ -77,20 +68,18 @@ master key.
 ## Pull and run (CPU)
 
 ```bash
-docker pull ghcr.io/redacid/voicestudiored:stable
+docker pull ghcr.io/redacid/voicestudiored:stable-cpu
 
 docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable
+  ghcr.io/redacid/voicestudiored:stable-cpu
 ```
 
-> **Docker Hub mirror:** the same images are published to
-> `palashdeb/omnivoice-studio` on Docker Hub with identical tags — swap the
-> image for `palashdeb/omnivoice-studio:stable` if you prefer Docker Hub.
-> Tag semantics (`:latest` = rolling main preview, `:stable`/`:X.Y.Z` =
-> releases) are the same on both registries.
+> **Docker Hub mirror:** when configured, the same images are published to
+> `redacid/voicestudiored` on Docker Hub with identical tags — swap the image
+> for `redacid/voicestudiored:stable-cpu` if you prefer Docker Hub.
 
 Open [http://localhost:3900](http://localhost:3900). The first run downloads
 ~2.4 GB of model weights — follow `docker logs -f omnivoice` to watch.
@@ -102,7 +91,7 @@ docker run -d --name omnivoice --gpus all \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable
+  ghcr.io/redacid/voicestudiored:stable-gpu
 ```
 
 GPU mode requires the
@@ -113,15 +102,23 @@ on the host.
 
 <a id="pull-and-run-arm64-nvidia-gpu"></a>
 
-For ARM servers with an NVIDIA GPU (DGX Spark / GB10, GH200, GB200), use the
-native `linux/arm64` image:
+For ARM servers with an NVIDIA GPU (DGX Spark / GB10, GH200, GB200), build the
+native `linux/arm64` image on the host (VoiceStudioRed publishes none):
+
+```bash
+docker build -f deploy/Dockerfile --platform linux/arm64 \
+  --build-arg BASE_IMAGE=cuda-arm64-base --build-arg GPU_FLAVOR=cuda \
+  -t voicestudiored:cuda-arm64 .
+```
+
+Then run it:
 
 ```bash
 docker run -d --name omnivoice --gpus all \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable-cuda-arm64
+  voicestudiored:cuda-arm64
 ```
 
 It needs the NVIDIA Container Toolkit and a driver that supports CUDA 12.9.
@@ -135,14 +132,8 @@ runners. Differences from the x86-64 CUDA image:
 - PyTorch engines such as OmniVoice and CosyVoice use the GPU.
 - Jetson (L4T/JetPack) is not supported.
 
-CI builds this image but cannot run it on a GPU; please report problems with
-your host and `docker logs` output.
-
-To build it yourself on an arm64 host:
-
-```bash
-docker build -f deploy/Dockerfile --build-arg BASE_IMAGE=cuda-arm64-base -t voicestudio:cuda-arm64 .
-```
+CI does not build or run this image; please report problems with your host
+and `docker logs` output.
 
 From a source checkout, `make` builds a two-layer image (`make help` lists
 every target). A **base image** per flavor holds the system and Python
@@ -194,8 +185,16 @@ whitespace and line endings before parsing requirements, including with
 
 ## Pull and run (AMD GPU / ROCm)
 
-AMD GPUs use the dedicated **`:rocm` image variant** — the default (CUDA)
-image runs CPU-only on AMD hardware. The ROCm userspace ships inside the
+AMD GPUs use the dedicated **ROCm image variant**, which VoiceStudioRed does
+not publish — build it once from the repository root:
+
+```bash
+docker build -f deploy/Dockerfile \
+  --build-arg BASE_IMAGE=rocm/pytorch:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.8.0 \
+  --build-arg GPU_FLAVOR=rocm -t voicestudiored:rocm .
+```
+
+The default (CUDA) image runs CPU-only on AMD hardware. The ROCm userspace ships inside the
 image; the host only needs the `amdgpu` kernel driver. Pass the GPU through
 as plain device nodes (no container toolkit needed):
 
@@ -205,7 +204,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable-rocm
+  voicestudiored:rocm
 ```
 
 ### AMD GPU on WSL2
@@ -229,7 +228,7 @@ docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable-rocm
+  voicestudiored:rocm
 ```
 
 The image currently uses ROCm 7.2.x, so `HSA_ENABLE_DXG_DETECTION=1` is
@@ -272,16 +271,13 @@ The same flags work with **Podman** (`podman run --device /dev/kfd
 ```ini
 # ~/.config/containers/systemd/omnivoice.container
 [Container]
-Image=ghcr.io/redacid/voicestudiored:stable-rocm
+Image=voicestudiored:rocm
 AddDevice=/dev/kfd
 AddDevice=/dev/dri
 PublishPort=127.0.0.1:3900:3900
 Volume=omnivoice-data:/app/omnivoice_data
 Environment=OMNIVOICE_API_KEY=replace-with-a-long-random-key
 ```
-
-Release pins exist too: `:stable-rocm`, `:0.5.6-rocm`, `:0.5-rocm` mirror
-the CUDA tags exactly.
 
 > **Consumer cards and APUs (RX 6000/7000/9000, Strix Point/Halo):** the backend
 > auto-sets `HSA_OVERRIDE_GFX_VERSION` when — and only when — your card's GFX
@@ -309,8 +305,8 @@ docker exec <container> python3 -c \
 ```
 
 Use `omnivoice` for the `docker run` examples above. Docker Compose names the
-ROCm container `omnivoice-studio-rocm` (CPU: `omnivoice-studio`, NVIDIA:
-`omnivoice-studio-gpu`); `docker compose ps` shows the exact active name.
+ROCm container `voicestudiored-rocm` (CPU: `voicestudiored`, NVIDIA:
+`voicestudiored-gpu`); `docker compose ps` shows the exact active name.
 
 (ROCm-built PyTorch reports through `torch.cuda.*` — `True` plus your card's
 name means torch can see the GPU.) That check alone isn't proof the app is
@@ -429,7 +425,7 @@ docker run -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_PUBLIC_API_BASE=https://api.your-host.example \
   -e OMNIVOICE_ALLOWED_ORIGINS=https://ui.your-host.example \
   -p 0.0.0.0:3900:3900 \
-  ghcr.io/redacid/voicestudiored:stable
+  ghcr.io/redacid/voicestudiored:stable-cpu
 ```
 
 List the UI's origin in `OMNIVOICE_ALLOWED_ORIGINS` so the API accepts its
@@ -467,7 +463,7 @@ docker run -d -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_TRUST_HOST_LOOPBACK=1 \
   -v voicestudio_data:/app/omnivoice_data \
-  ghcr.io/redacid/voicestudiored:stable
+  ghcr.io/redacid/voicestudiored:stable-cpu
 ```
 
 With `OMNIVOICE_TRUST_HOST_LOOPBACK=1`, requests whose socket address is
