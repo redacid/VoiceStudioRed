@@ -120,3 +120,22 @@ async def test_delete_still_removes_terminal_jobs(batch, tmp_path, status):
     video, out = _job(batch, tmp_path, status=status)
     assert batch.delete_batch_job("j1") == {"deleted": True}
     assert not video.exists() and not out.exists() and "j1" not in batch._jobs
+
+
+@pytest.mark.parametrize("operation", ["retry", "delete"])
+async def test_cleanup_rejects_redirect_to_sibling_job(batch, tmp_path, operation):
+    video, output = _job(batch, tmp_path)
+    sibling = output.rename(output.parent / "j2")
+    try:
+        output.symlink_to(sibling, target_is_directory=True)
+    except OSError as exc:
+        pytest.skip(f"Directory symlinks unavailable: {exc}")
+    with pytest.raises(HTTPException) as error:
+        if operation == "retry":
+            await batch.retry_batch_job("j1")
+        else:
+            batch.delete_batch_job("j1")
+    assert error.value.status_code == 400
+    assert video.exists()
+    assert (sibling / "out.wav").is_file()
+    assert "j1" in batch._jobs

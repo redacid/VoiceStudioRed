@@ -37,6 +37,7 @@ import asyncio
 import logging
 import os
 import shutil
+import tempfile
 from dataclasses import dataclass
 
 # Module access (not ``from core.config import DUB_DIR``) so the containment
@@ -256,21 +257,18 @@ async def render_retimed_video(
 
     Raises :class:`RetimeError` on any failure (stage encode/concat/aborted).
     """
-    # ``out_path`` is server-built (under DUB_DIR) by every caller, but
-    # realpath-normalise + containment-check inline at the sink anyway so
-    # slices_dir / slice_path / list_path all derive from the validated
-    # value (CodeQL does not track guards through helper return values).
+    # Require a strict descendant, never the workspace itself.
     from core.config import DUB_DIR as _dub_root
     _base = os.path.realpath(_dub_root)
     out_path = os.path.realpath(out_path)
-    if out_path != _base and not out_path.startswith(_base + os.sep):
+    if not out_path.startswith(_base + os.sep):
         raise RetimeError("retime output path escapes the dub workspace",
                           stage="plan")
     batches = partition_batches(chunks, batch_size)
     if not batches:
         raise RetimeError("empty retime plan", stage="plan")
-    slices_dir = out_path + ".slices"
-    os.makedirs(slices_dir, exist_ok=True)
+    # Only clean up a private directory created by this render.
+    slices_dir = tempfile.mkdtemp(prefix="retime-slices-", dir=_base)
     try:
         slice_paths: list[str] = []
         for bi, batch in enumerate(batches):
@@ -397,14 +395,11 @@ async def prepare_smart_fit_video(
     Raises :class:`RetimeError` when rendering fails — the caller owns the
     fallback ladder (un-retimed export + structured warning).
     """
-    # ``work_path`` is server-built (under DUB_DIR) by every caller, but
-    # realpath-normalise + containment-check inline anyway so the batched
-    # render and the returned ``RetimeDecision.file_path`` derive from the
-    # validated value (CodeQL does not track guards through helpers).
+    # Require a strict descendant, never the workspace itself.
     from core.config import DUB_DIR as _dub_root
     _base = os.path.realpath(_dub_root)
     work_path = os.path.realpath(work_path)
-    if work_path != _base and not work_path.startswith(_base + os.sep):
+    if not work_path.startswith(_base + os.sep):
         raise RetimeError("retime work path escapes the dub workspace",
                           stage="plan")
 

@@ -22,6 +22,7 @@ import json
 import logging
 import os
 import re
+from pathlib import Path
 from typing import Optional
 
 from fastapi import APIRouter, Depends, HTTPException, File, UploadFile, Form
@@ -47,8 +48,13 @@ class ProbeReq(BaseModel):
 
 @router.post("/tools/probe", dependencies=[Depends(require_native_access)])
 async def probe(req: ProbeReq):
-    target = os.path.realpath(os.path.expanduser(req.path))
-    if not os.path.exists(target):
+    # Native users can select media anywhere, but never implicitly relative
+    # to the backend process or via a device or directory.
+    path = os.path.expanduser(req.path)
+    if not Path(path).is_absolute() or "\x00" in path:
+        raise HTTPException(400, "Provide an absolute file path.")
+    target = os.path.realpath(path)
+    if not os.path.isfile(target):
         raise HTTPException(
             status_code=404,
             detail="File not found. Provide an absolute path to an existing file.",

@@ -36,6 +36,7 @@ import hashlib
 import json
 import math
 import os
+import stat
 import re
 import threading
 from collections import Counter
@@ -786,12 +787,11 @@ def validate_cover_image(path: Optional[str]) -> bool:
         return False
     try:
         p = Path(path)
-        return (
-            p.is_file()
-            and p.suffix.lower() in _COVER_EXTS
-            and 0 < p.stat().st_size <= _COVER_MAX_BYTES
-        )
-    except OSError:
+        if p.suffix.lower() not in _COVER_EXTS:
+            return False
+        info = p.lstat()
+        return stat.S_ISREG(info.st_mode) and 0 < info.st_size <= _COVER_MAX_BYTES
+    except (OSError, ValueError):
         return False
 
 

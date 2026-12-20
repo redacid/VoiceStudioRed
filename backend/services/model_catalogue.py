@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 from pathlib import Path
 
 logger = logging.getLogger("omnivoice.setup.models")
@@ -156,16 +157,25 @@ def snapshot_has_weights(snapshot_path: str) -> bool:
 
 def _snapshot_dirs(repo_id: str) -> list[str]:
     """Existing snapshot revision dirs for a repo across the candidate cache roots."""
+    # A Hub ID is a name or namespace/name, never an OS path.
+    if not re.fullmatch(r"(?:\w[\w.-]*/)?\w[\w.-]*", repo_id) or ".." in repo_id or "--" in repo_id:
+        return []
     name = _repo_dir_name(repo_id)
     dirs: list[str] = []
     for root in _hub_cache_roots():
-        snaps = os.path.join(root, name, "snapshots")
         try:
-            for rev in os.listdir(snaps):
-                rev_dir = os.path.join(snaps, rev)
-                if os.path.isdir(rev_dir):
-                    dirs.append(rev_dir)
-        except OSError:
+            base = Path(root).resolve()
+            snaps = (base / name / "snapshots").resolve()
+            if base not in snaps.parents:
+                continue
+            for rev in snaps.iterdir():
+                try:
+                    resolved = rev.resolve()
+                    if snaps in resolved.parents and resolved.is_dir():
+                        dirs.append(str(resolved))
+                except (OSError, RuntimeError):
+                    continue  # Broken or looping link; still try other revisions.
+        except (OSError, RuntimeError):
             continue
     return dirs
 

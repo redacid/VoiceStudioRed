@@ -68,30 +68,29 @@ router = APIRouter()
 _COVER_NAME_RE = re.compile(r"^[0-9a-f]{12}\.(?:jpg|jpeg|png)$")
 
 
-def _safe_cover_path(cover_path: str | None) -> str | None:
-    """Confine a user-supplied cover to the upload directory before it can flow
-    into ffmpeg.
-
-    Covers only ever come from ``/audiobook/cover``, which writes them to
-    ``OUTPUTS_DIR/audiobook_covers`` with a generated name. We rebuild the path
-    from the basename alone (``os.path.basename`` strips any directory component
-    or ``..`` traversal) joined onto that fixed directory, so no caller-supplied
-    path — absolute or relative — can escape it. Returns the path only if the
-    file actually exists there, else None."""
-    if not cover_path:
-        return None
+def _cover_directory() -> str | None:
     from core.config import OUTPUTS_DIR
-    name = os.path.basename(cover_path)
-    if not _COVER_NAME_RE.match(name):
-        return None  # not a name the upload endpoint could have produced
-    cover_dir = os.path.realpath(os.path.join(OUTPUTS_DIR, "audiobook_covers"))
-    real = os.path.realpath(os.path.join(cover_dir, name))
-    # Containment check on the resolved path itself — it must live inside the
-    # covers dir. Belt-and-suspenders over the regex+basename above; the
-    # commonpath form is the path-injection barrier static analysis recognizes.
-    if os.path.commonpath([real, cover_dir]) != cover_dir:
+
+    directory = os.path.join(os.path.realpath(OUTPUTS_DIR), "audiobook_covers")
+    return directory if os.path.realpath(directory) == directory else None
+
+
+def _safe_cover_path(cover_path: str | None) -> str | None:
+    """Look up the generated upload name without following file links."""
+    name = os.path.basename(cover_path or "")
+    if not _COVER_NAME_RE.fullmatch(name):
         return None
-    return real if os.path.isfile(real) else None
+    directory = _cover_directory()
+    if directory is None:
+        return None
+    try:
+        with os.scandir(directory) as entries:
+            for entry in entries:
+                if entry.name == name and entry.is_file(follow_symlinks=False):
+                    return entry.path
+    except OSError:
+        return None
+    return None
 
 
 class ExpressiveMixin(BaseModel):
@@ -220,18 +219,18 @@ async def audiobook_cover(cover: UploadFile = File(...)) -> dict:
     """Upload a cover image; returns a server-side ``path`` to pass back as
     ``cover_path`` in the synth request. Validated here (jpg/png + size cap) and
     again at render time."""
-    from core.config import OUTPUTS_DIR
-
     ext = os.path.splitext(cover.filename or "")[1].lower()
     if ext not in (".jpg", ".jpeg", ".png"):
         raise HTTPException(status_code=400, detail="cover must be a .jpg or .png")
     data = await cover.read()
     if not data or len(data) > _COVER_MAX_BYTES:
         raise HTTPException(status_code=400, detail="cover must be between 1 byte and 8 MB")
-    cover_dir = os.path.join(OUTPUTS_DIR, "audiobook_covers")
+    cover_dir = _cover_directory()
+    if cover_dir is None:
+        raise HTTPException(400, "Invalid cover directory")
     os.makedirs(cover_dir, exist_ok=True)
     path = os.path.join(cover_dir, f"{uuid.uuid4().hex[:12]}{ext}")
-    with open(path, "wb") as f:
+    with open(path, "xb") as f:
         f.write(data)
     return {"path": path}
 

@@ -110,6 +110,7 @@ VoiceStudioRed/
 │   ├── ROADMAP.md               planned direction
 │   ├── RELEASING.md             complete multi-channel shipping checklist
 │   ├── ci-workflows.md          GitHub Actions workflow map (Mermaid) and fork notes
+│   ├── code-scanning.md         GitHub Code Scanning baseline and triage priorities
 │   ├── features.yaml            source inventory consumed by docs-drift.yml
 │   ├── adr/                     durable architectural decisions
 │   ├── agents/                  tracker, triage-role and domain instructions for agents

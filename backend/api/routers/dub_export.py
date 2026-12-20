@@ -5,6 +5,7 @@ import logging
 import ntpath
 import os
 import re
+import stat
 import time
 import uuid
 import weakref
@@ -1192,10 +1193,7 @@ async def dub_preview_video(
     Caches per lang+preserve_bg combination under exports/preview_{lang}_{bg}.mp4.
     Cache is invalidated when the underlying dubbed track mtime is newer than the cache.
     """
-    # Strict allowlist on the path param BEFORE it reaches any filesystem
-    # path or ffmpeg argv (exports dir, preview/retime work paths) — same
-    # boundary check as dub_download.
-    job_dir = _job_dir_or_400(job_id)
+    job_dir = _existing_job_dir_or_404(job_id)
     lang = _safe_lang_or_400(lang)
     job = _get_job(job_id)
     if not job:
@@ -1213,33 +1211,30 @@ async def dub_preview_video(
     bg_audio = await _preserved_background(job, job_id, lang, prepare=request.method != "HEAD") if preserve_bg else None
     has_bg = bool(bg_audio)
 
-    # realpath-normalised + containment-checked inline BEFORE any filesystem
-    # access so the guard dominates every sink (the file's established
-    # pattern — see dub_preview_segment; CodeQL does not track the guard
-    # through a helper's return value).
-    _base = os.path.realpath(DUB_DIR)
-    exports_dir = os.path.realpath(os.path.join(job_dir, "exports"))
-    if not exports_dir.startswith(_base + os.sep):
-        raise HTTPException(status_code=400, detail="Invalid job id")
+    # A preview belongs to this job, not just any directory under DUB_DIR.
+    exports_dir = os.path.join(os.path.realpath(DUB_DIR), os.path.basename(job_dir), "exports")
+    if os.path.realpath(exports_dir) != exports_dir:
+        raise HTTPException(status_code=400, detail="Invalid export directory")
     os.makedirs(exports_dir, exist_ok=True)
     bg_suffix = (
         "surgical_v2_" + Path(bg_audio).stem + _bed_level_tag(bed_level)
         if (preserve_bg and has_bg) else "nobg"
     )
-    preview_path = os.path.realpath(
-        os.path.join(exports_dir, f"preview_v2_{lang}_{bg_suffix}.mp4")
-    )
-    if not preview_path.startswith(_base + os.sep):
-        raise HTTPException(status_code=400, detail="Invalid path")
-
+    preview_path = os.path.join(exports_dir, f"preview_v2_{lang}_{bg_suffix}.mp4")
     track_mtime = os.path.getmtime(track_path)
 
-    def _cache_ok() -> bool:
-        return (
-            os.path.exists(preview_path)
-            and os.path.getsize(preview_path) > 0
-            and os.path.getmtime(preview_path) >= track_mtime
-        )
+    def _cached_size() -> int | None:
+        if os.path.dirname(preview_path) != exports_dir:
+            raise HTTPException(status_code=400, detail="Invalid preview path")
+        try:
+            info = os.lstat(preview_path)
+        except FileNotFoundError:
+            return None
+        if not stat.S_ISREG(info.st_mode):
+            raise HTTPException(status_code=400, detail="Invalid preview file")
+        if info.st_size > 0 and info.st_mtime >= track_mtime:
+            return info.st_size
+        return None
 
     # Vidstack probes extensionless routes with HEAD before choosing a native
     # provider. Confirm that this preview is valid without starting an ffmpeg
@@ -1249,15 +1244,16 @@ async def dub_preview_video(
             "Cache-Control": "private, max-age=31536000, immutable",
             "Accept-Ranges": "bytes",
         }
-        if _cache_ok():
-            headers["Content-Length"] = str(os.path.getsize(preview_path))
+        size = _cached_size()
+        if size is not None:
+            headers["Content-Length"] = str(size)
         return Response(media_type="video/mp4", headers=headers)
 
     async def _mux_preview():
         # Mux into a temp file and os.replace() into place so a concurrent
         # reader never sees a partially-written preview (#281: video stuck
         # loading forever after a re-dub).
-        mux_path = preview_path + ".tmp.mp4"
+        mux_path = os.path.join(exports_dir, f"preview_{uuid.uuid4().hex}.tmp.mp4")
         ffmpeg = find_ffmpeg()
         # Resolve the same retime plan the download path uses (legacy
         # stretch_video or Smart Fit) so the in-app preview matches export.
@@ -1273,14 +1269,9 @@ async def dub_preview_video(
                 retime_entry.get("total_duration") or track_info.get("duration") or 0.0
             )
             job.pop("aborted", None)  # fresh user intent — clear sticky abort
-            # realpath-normalised + containment-checked inline at the sink
-            # (same pattern as preview_path above — _base is the realpath
-            # of DUB_DIR from the top of this endpoint).
-            retime_work_path = os.path.realpath(os.path.join(
-                exports_dir, f"preview_retimed_{lang}_{bg_suffix}.tmp.mp4",
-            ))
-            if retime_work_path != _base and not retime_work_path.startswith(_base + os.sep):
-                raise HTTPException(status_code=400, detail="Invalid export path")
+            retime_work_path = os.path.join(
+                exports_dir, f"preview_retimed_{uuid.uuid4().hex}.tmp.mp4",
+            )
             try:
                 retime_decision = await prepare_smart_fit_video(
                     job_id=job_id,
@@ -1423,7 +1414,7 @@ async def dub_preview_video(
         os.replace(mux_path, preview_path)
 
     async with _preview_lock(preview_path):
-        if not _cache_ok():
+        if _cached_size() is None:
             await _mux_preview()
 
     # The renderer includes the segment-fingerprint revision in the URL, so a

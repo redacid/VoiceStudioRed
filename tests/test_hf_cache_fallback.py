@@ -8,6 +8,8 @@ assert a direct-filesystem fallback still recognises a cached repo.
 """
 from __future__ import annotations
 
+import pytest
+
 from api.routers.setup import models
 
 
@@ -93,3 +95,33 @@ def test_empty_snapshot_dir_not_counted_as_cached(tmp_path, monkeypatch):
     monkeypatch.setenv("HF_HUB_CACHE", str(tmp_path))
     monkeypatch.setattr("huggingface_hub.scan_cache_dir", _raise_winerror)
     assert models.is_cached("org/half") is False
+
+
+@pytest.mark.parametrize("level", ["repo", "snapshots", "revision"])
+def test_disk_fallback_ignores_links_outside_cache(tmp_path, monkeypatch, level):
+    root = tmp_path / "cache"
+    other = tmp_path / "other"
+    repo = _make_fake_cache(other)
+    monkeypatch.setenv("HF_HUB_CACHE", str(root))
+    relative = {"repo": "models--k2-fsa--OmniVoice"}
+    relative["snapshots"] = relative["repo"] + "/snapshots"
+    relative["revision"] = relative["snapshots"] + "/abc123def456"
+    link = root / relative[level]
+    link.parent.mkdir(parents=True)
+    try:
+        link.symlink_to(other / relative[level], target_is_directory=True)
+    except OSError as exc:
+        pytest.skip(f"Directory symlinks unavailable: {exc}")
+    assert not models._is_cached_on_disk(repo)
+    assert not models._snapshot_dirs(repo)
+
+
+@pytest.mark.parametrize("repo", [r"org\model", "org/model/extra", "org/../model", "org:bad/name"])
+def test_disk_fallback_rejects_invalid_repo_before_lookup(tmp_path, monkeypatch, repo):
+    monkeypatch.setenv("HF_HUB_CACHE", str(tmp_path))
+    monkeypatch.setattr(
+        "services.model_catalogue._hub_cache_roots",
+        lambda: pytest.fail("Invalid ID reached the cache lookup"),
+    )
+    assert not models._is_cached_on_disk(repo)
+    assert not models._snapshot_dirs(repo)

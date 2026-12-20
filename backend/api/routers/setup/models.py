@@ -284,20 +284,11 @@ def _is_cached_on_disk(repo_id: str) -> bool:
     stops a present model from being mistaken for missing and re-downloaded
     (#117/#118).
     """
-    name = _repo_dir_name(repo_id)
-    for root in _hub_cache_roots():
-        snaps = os.path.join(root, name, "snapshots")
+    for rev_dir in _snapshot_dirs(repo_id):
         try:
-            if not os.path.isdir(snaps):
-                continue
-            for rev in os.listdir(snaps):
-                rev_dir = os.path.join(snaps, rev)
-                if os.path.isdir(rev_dir):
-                    # `with` so the dir handle is closed even when any() short-
-                    # circuits — avoids handle leaks on repeated polls (Greptile).
-                    with os.scandir(rev_dir) as it:
-                        if any(it):
-                            return True
+            with os.scandir(rev_dir) as entries:
+                if any(entries):
+                    return True
         except OSError:
             continue
     return False

@@ -459,6 +459,26 @@ def test_video(tmp_path_factory):
     return path
 
 
+@pytest.mark.parametrize("entry", ["prepare", "render"])
+@pytest.mark.parametrize("target", [".", "../outside.mp4"])
+def test_retime_requires_file_inside_workspace(tmp_path, monkeypatch, entry, target):
+    import core.config as cfg
+
+    root = tmp_path / "dub"
+    root.mkdir()
+    monkeypatch.setattr(cfg, "DUB_DIR", str(root))
+    args = dict(job_id=None, ffmpeg="unused", video_path="unused")
+    with pytest.raises(RetimeError, match="escapes"):
+        if entry == "prepare":
+            asyncio.run(prepare_smart_fit_video(
+                **args, plan=[], orig_dur=1, track_dur=1, work_path=str(root / target),
+            ))
+        else:
+            asyncio.run(render_retimed_video(
+                **args, chunks=[], out_path=str(root / target),
+            ))
+
+
 @needs_ffmpeg
 class TestRetimeExecutorIntegration:
     @pytest.fixture(autouse=True)
@@ -503,7 +523,7 @@ class TestRetimeExecutorIntegration:
         durs = _probe_stream_durations(decision.file_path)
         assert durs["video"] == pytest.approx(_EXPECTED_DUR, abs=0.05)
         # Temp slices cleaned on success.
-        assert not os.path.exists(str(out_path) + ".slices")
+        assert not list(tmp_path.glob("retime-slices-*"))
 
     def test_batched_tail_pad_branch_freezes_last_frame(self, test_video, tmp_path):
         """Track outruns the retimed video → tpad extends the final slice."""
@@ -521,6 +541,10 @@ class TestRetimeExecutorIntegration:
 
     def test_render_cleans_slices_on_failure(self, tmp_path):
         out_path = tmp_path / "broken.mp4"
+        existing = tmp_path / "broken.mp4.slices"
+        existing.mkdir()
+        marker = existing / "keep"
+        marker.touch()
         chunks = expand_retime_chunks(_PLAN, _ORIG_DUR)
         with pytest.raises(RetimeError):
             asyncio.run(render_retimed_video(
@@ -528,7 +552,8 @@ class TestRetimeExecutorIntegration:
                 video_path=str(tmp_path / "missing_input.mp4"),
                 chunks=chunks, out_path=str(out_path), batch_size=2,
             ))
-        assert not os.path.exists(str(out_path) + ".slices")
+        assert marker.exists()
+        assert set(tmp_path.iterdir()) == {existing}
         assert not os.path.exists(out_path)
 
 
