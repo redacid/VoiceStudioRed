@@ -267,8 +267,10 @@ bytes, or (macOS) whose runtime is unsigned. A failed runtime build fails the
 release; there is no fallback that ships without it.
 
 Linux release AppImages include `gh-releases-zsync` update information and a
-versioned `.AppImage.zsync` asset for AppImageUpdate/AppImageLauncher. Release
-images follow the latest stable GitHub release. The build uses `readelf` and
+versioned `.AppImage.zsync` asset for AppImageUpdate/AppImageLauncher. Both the
+embed script and the package check use `PRODUCT_NAME` from `config/app-config.mjs`
+for the filename pattern. Stable images follow the latest stable GitHub release.
+Beta images use their own version tag. The build uses `readelf` and
 `zsyncmake` (Ubuntu package `zsync`) to embed this information before
 regenerating electron-updater's blockmap and checksums; the existing in-app
 updater still uses its separate channel manifest. Images up to v0.5.7-beta.3 look
