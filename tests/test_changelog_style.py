@@ -53,6 +53,10 @@ _REF_ALLOWLIST = (
     "Docker cpu and gpu images are built in CI",
     "Local `make deb` / `make rpm` Linux packages",
     "Linux releases include an `.rpm`",
+    "Releases include a signed Android APK",
+    "The phone app is named VoiceStudioRed Mobile",
+    "The browser and Docker builds download generated audio",
+    "The exported setup log hides passwords",
     # owner commit 7036e101 — first-run consent prompt, committed straight to main
     "First-run consent question for the existing opt-in analytics",
     # owner commits ce842737 + dc766baf — Colab notebook, committed straight to main

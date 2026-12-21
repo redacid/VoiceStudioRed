@@ -8,9 +8,76 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.2] — 2026-12-21
+
+**Android is back, and setup tells you what went wrong.** Releases again carry a signed Android APK (install it directly on the phone) and an App Bundle, signed with VoiceStudioRed's own key; the phone app is now called VoiceStudioRed Mobile. Linux releases also gain an `.rpm` for Fedora, RHEL and openSUSE.
+
+On the desktop, the first-run setup screen shows the app version, the detected GPU and which build it installs. When something fails, setup names the cause and the fix, offers a much smaller CPU build if the large PyTorch download keeps failing, and the app tests the GPU at startup and falls back to the CPU instead of crashing.
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.2-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+| macOS | `.dmg` |
+
+**Highlights**
+
+- Signed Android APK in releases again; the phone app is named VoiceStudioRed Mobile
+- Phone model downloads resume after interruptions, work through VPNs and explain Wi-Fi waits
+- Setup shows your GPU, names install failures with their fix, and offers a CPU build when downloads fail
+- A GPU self-test at startup falls back to the CPU instead of crashing
+- Linux `.rpm` packages for Fedora, RHEL and openSUSE
+
 ### Added
 
+- The first-run setup screen shows the detected GPU and whether the install uses Metal, CUDA, ROCm or the CPU build. (#3891)
+- The first-run setup screen shows the app version and channel and keeps install help visible. (#3890)
+- When the large PyTorch download keeps failing, setup now offers a much smaller CPU version so you still get a working app (#3846)
+- VoiceStudioRed now tests your GPU on startup and uses the CPU, with a notice, if the GPU fails (#3845)
+- Crash reports now show what was running and how much memory was free, so out-of-memory crashes are easy to spot (#3844)
+- Install and startup failures now name a cause, show the fix first and fill in their own bug report; setup warns about Smart App Control and tests Python before the large download (#3810)
+- Let Android and iOS users try models below the recommended RAM, with clear warnings and the existing licence and download checks. (#3738)
 - Linux releases include an `.rpm` for Fedora, RHEL and openSUSE next to the AppImage and `.deb`
+- Releases include a signed Android APK and App Bundle again, built with VoiceStudioRed's own signing key
+- The phone app is named VoiceStudioRed Mobile on the home screen and in About
+
+### Fixed
+
+- Windows ARM64 installers build the local speech recognition worker with MSVC. (#4877)
+- The Windows ARM64 installer installs VoiceStudioRed.exe again instead of finishing with no app to open (#4791) — thanks @Roshan-w!
+- A window hidden to the tray no longer reopens by itself, and a new phone clone's preview no longer stalls on slower phones (#4786) — thanks @Eber-pro!
+- Stories and Audiobook identify the last completed render when a later attempt times out. (#4595)
+- Android model downloads waiting for Wi-Fi now say when the Wi-Fi is metered and offer Download on this connection, and the Mobile data switch also applies to downloads already waiting (#4494) — thanks @arvindbhaidobariya213-jpg!
+- Translating a dub with an agent CLI now says when its login expired, it hit a rate limit or the model is unsupported, instead of "exit code 1" (#4371) — thanks @tng7576650-commits for the original fix (#4356)!
+- Accurate transcription keeps its speaker labels for M4A and other uploads libsndfile cannot open (#4371) — thanks @Error404-page for the original fix (#4337)!
+- A paid translation API that rejects your key now shows its own reason and what to check, instead of a bare "403 Forbidden" (#4371) — thanks @tng7576650-commits for the report and original fix (#4357)!
+- Windows ROCm setup prefers the AMD driver's newer HIP runtime, fixing an `amdhip64_7.dll` crash on dGPU + Ryzen iGPU systems, with automatic fallback to the bundled runtime (#4225) — thanks @giuseppefaro!
+- Android keeps long Stories and Audiobook manuscripts editable and recovers the draft after rotation or the app being closed (#4206) — thanks @gaino-svg!
+- Android model downloads resume through VPNs while preserving Wi-Fi policy and saved ranges (#4140) — thanks @JerryTimi!
+- Segmented model downloads pin public destinations with bounded DNS checks across redirects, ranges and proxies, preventing private-network fallback and CDN credential leaks (#4132) — thanks @DeryFerd!
+- Reuse verified setup wheels on low-space retries and handle interrupted size probes without an uncaught error. (#4115)
+- URL imports restore their connection guard after temporary DNS resolver changes (#4110)
+- Malformed model-install status responses keep the interface open and preserve the last valid download state (#4106) — thanks @ftlcustomerservice73-ui!
+- Intel Arc (XPU) GPUs run OmniVoice as GPU-accelerated instead of reporting a CPU fallback, and load it in bfloat16 instead of float16, which sounded choppy on an Arc 140V (`OMNIVOICE_XPU_DTYPE` overrides it) (#4022) — thanks @mrnitrox!
+- Large dubbing stem and segment ZIP downloads no longer hold the entire archive in backend memory (#3986) — thanks @isnaenihidayat!
+- Older NVIDIA cards (GTX 900/1000 series) now get an accurate explanation and a pointer to the Vulkan engines instead of advice to install a cu128 PyTorch build (#3978)
+- Android: a phone voice clone stopped by leaving the app or rotating the phone now says so and keeps the sample and name for Retry (#3953) — thanks @hkarmoush!
+- AMD cards that need a remap now work on Linux from the first run, and a ROCm install stays selected across launches and updates (#3843)
+- Setup detects stalled downloads, offers diagnostic logs and support links, and allows more time for large package downloads. (#3785)
+- Android voice cloning shows progress and keeps Cancel visible while protecting the selected recording (#3782)
+- Backend launch tests model supported hosts explicitly so Intel Mac packaging can finish its checks (#3754)
+- Phone model downloads resume with background transfers, parallel ranges, automatic retries, and visible percentage, speed and time remaining (#3752)
+- Android no longer requires a camera or autofocus to install; QR pairing still asks for the camera when used. (#3729)
+- Phone Speech and Gallery work again, with more offline voice models to download (#3715)
+- Moving the data folder to a new location no longer fails with "identity_unavailable" on Linux, where a same-tick folder check could not see its own change (#3706) — thanks @samay-hash!
+- Handle native process exit races and keep network error details, so failures report their real cause (#3629)
+- The browser and Docker builds download generated audio, sound effects and audiobook exports instead of leaving the save button disabled
+- The exported setup log hides passwords in proxy addresses of any kind, including `socks5://`
+
+### CI
+
+- Retry the Android NDK and CMake install in CI when a download comes back corrupt (#3812)
 
 ## [0.6.1] — 2026-12-21
 
