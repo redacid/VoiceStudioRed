@@ -386,6 +386,18 @@
       "script_hint": "Use # Chapter title for chapters and [voice:Name] at the start of a line to switch character. Plain text only; other markup is read aloud.",
       "conversion_hint": "Choose an audio clip up to 30 seconds. Conversion transcribes it and speaks it in the selected voice; it does not preserve the original performance.",
       "normalize_text": "Clean up text"
+    },
+    "downloads": {
+      "pause": "Pause",
+      "paused": "Paused",
+      "connecting": "Connecting…",
+      "waiting": "Waiting for Wi-Fi…",
+      "retrying": "Retrying in {{seconds}}s…",
+      "verifying": "Verifying model…",
+      "speed": "{{speed}}/s",
+      "eta": "About {{time}} left",
+      "estimating": "Estimating time left…",
+      "waiting_network": "Waiting for a connection…"
     }
   }
 }

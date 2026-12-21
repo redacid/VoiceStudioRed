@@ -4298,6 +4298,18 @@
       "import": "Імпорт",
       "export": "Експорт",
       "send": "Надіслати"
+    },
+    "downloads": {
+      "pause": "Призупинити",
+      "paused": "Призупинено",
+      "connecting": "Підключення…",
+      "waiting": "Очікування Wi-Fi…",
+      "retrying": "Повторна спроба через {{seconds}} с…",
+      "verifying": "Перевірка моделі…",
+      "speed": "{{speed}}/с",
+      "eta": "Залишилося приблизно {{time}}",
+      "estimating": "Оцінка часу, що залишився…",
+      "waiting_network": "Очікування з’єднання…"
     }
   },
   "failureCause": {

@@ -4272,7 +4272,19 @@
     "dub_advanced.dual": "Translation + original",
     "dub_advanced.exports": "Export settings",
     "editing.generated": "Generated audio",
-    "editing.merge": "Merge with next"
+    "editing.merge": "Merge with next",
+    "downloads": {
+      "pause": "Pause",
+      "paused": "Paused",
+      "connecting": "Connecting…",
+      "waiting": "Waiting for Wi-Fi…",
+      "retrying": "Retrying in {{seconds}}s…",
+      "verifying": "Verifying model…",
+      "speed": "{{speed}}/s",
+      "eta": "About {{time}} left",
+      "estimating": "Estimating time left…",
+      "waiting_network": "Waiting for a connection…"
+    }
   },
   "failureCause": {
     "details": "Details",

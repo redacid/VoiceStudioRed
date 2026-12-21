@@ -4268,6 +4268,18 @@
       "import": "导入",
       "export": "导出",
       "send": "发送"
+    },
+    "downloads": {
+      "pause": "暂停",
+      "paused": "已暂停",
+      "connecting": "正在连接…",
+      "waiting": "正在等待 Wi-Fi…",
+      "retrying": "{{seconds}} 秒后重试…",
+      "verifying": "正在验证模型…",
+      "speed": "{{speed}}/秒",
+      "eta": "大约还需 {{time}}",
+      "estimating": "正在估算剩余时间…",
+      "waiting_network": "正在等待网络连接…"
     }
   },
   "failureCause": {

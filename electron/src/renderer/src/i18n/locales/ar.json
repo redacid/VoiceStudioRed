@@ -4320,6 +4320,18 @@
       "import": "استيراد",
       "export": "تصدير",
       "send": "إرسال"
+    },
+    "downloads": {
+      "pause": "إيقاف مؤقت",
+      "paused": "متوقف مؤقتًا",
+      "connecting": "جارٍ الاتصال…",
+      "waiting": "في انتظار Wi-Fi…",
+      "retrying": "إعادة المحاولة بعد {{seconds}} ثانية…",
+      "verifying": "جارٍ التحقق من النموذج…",
+      "speed": "{{speed}}/ث",
+      "eta": "متبقٍ نحو {{time}}",
+      "estimating": "جارٍ تقدير الوقت المتبقي…",
+      "waiting_network": "في انتظار الاتصال…"
     }
   },
   "failureCause": {

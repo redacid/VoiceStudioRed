@@ -4272,6 +4272,18 @@
       "import": "นำเข้า",
       "export": "ส่งออก",
       "send": "ส่ง"
+    },
+    "downloads": {
+      "pause": "หยุดชั่วคราว",
+      "paused": "หยุดชั่วคราวแล้ว",
+      "connecting": "กำลังเชื่อมต่อ…",
+      "waiting": "กำลังรอ Wi-Fi…",
+      "retrying": "จะลองอีกครั้งใน {{seconds}} วินาที…",
+      "verifying": "กำลังตรวจสอบโมเดล…",
+      "speed": "{{speed}}/วินาที",
+      "eta": "เหลือประมาณ {{time}}",
+      "estimating": "กำลังประมาณเวลาที่เหลือ…",
+      "waiting_network": "กำลังรอการเชื่อมต่อ…"
     }
   },
   "failureCause": {

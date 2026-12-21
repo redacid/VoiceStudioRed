@@ -4272,6 +4272,18 @@
       "import": "Importeren",
       "export": "Exporteren",
       "send": "Versturen"
+    },
+    "downloads": {
+      "pause": "Pauzeren",
+      "paused": "Gepauzeerd",
+      "connecting": "Verbinden…",
+      "waiting": "Wachten op wifi…",
+      "retrying": "Opnieuw proberen over {{seconds}} s…",
+      "verifying": "Model controleren…",
+      "speed": "{{speed}}/s",
+      "eta": "Nog ongeveer {{time}}",
+      "estimating": "Resterende tijd schatten…",
+      "waiting_network": "Wachten op verbinding…"
     }
   },
   "failureCause": {

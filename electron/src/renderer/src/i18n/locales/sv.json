@@ -4272,6 +4272,18 @@
       "import": "Importera",
       "export": "Exportera",
       "send": "Skicka"
+    },
+    "downloads": {
+      "pause": "Pausa",
+      "paused": "Pausad",
+      "connecting": "Ansluter…",
+      "waiting": "Väntar på Wi-Fi…",
+      "retrying": "Försöker igen om {{seconds}} s…",
+      "verifying": "Verifierar modellen…",
+      "speed": "{{speed}}/s",
+      "eta": "Ungefär {{time}} kvar",
+      "estimating": "Beräknar återstående tid…",
+      "waiting_network": "Väntar på anslutning…"
     }
   },
   "failureCause": {

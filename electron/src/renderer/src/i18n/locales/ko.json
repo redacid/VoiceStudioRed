@@ -4272,6 +4272,18 @@
       "send": "보내기",
       "export": "내보내기",
       "import": "가져오기"
+    },
+    "downloads": {
+      "pause": "일시 중지",
+      "paused": "일시 중지됨",
+      "connecting": "연결 중…",
+      "waiting": "Wi-Fi 연결 대기 중…",
+      "retrying": "{{seconds}}초 후 다시 시도…",
+      "verifying": "모델 검증 중…",
+      "speed": "{{speed}}/초",
+      "eta": "약 {{time}} 남음",
+      "estimating": "남은 시간 계산 중…",
+      "waiting_network": "연결 대기 중…"
     }
   },
   "failureCause": {

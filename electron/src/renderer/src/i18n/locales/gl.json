@@ -4272,6 +4272,18 @@
       "import": "Importar",
       "export": "Exportar",
       "send": "Enviar"
+    },
+    "downloads": {
+      "pause": "Pausar",
+      "paused": "En pausa",
+      "connecting": "Conectando…",
+      "waiting": "Agardando pola wifi…",
+      "retrying": "Novo intento en {{seconds}} s…",
+      "verifying": "Verificando o modelo…",
+      "speed": "{{speed}}/s",
+      "eta": "Quedan uns {{time}}",
+      "estimating": "Calculando o tempo restante…",
+      "waiting_network": "Agardando pola conexión…"
     }
   },
   "failureCause": {

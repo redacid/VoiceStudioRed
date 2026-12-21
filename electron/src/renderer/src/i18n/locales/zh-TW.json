@@ -4272,6 +4272,18 @@
       "import": "匯入",
       "export": "匯出",
       "send": "傳送"
+    },
+    "downloads": {
+      "pause": "暫停",
+      "paused": "已暫停",
+      "connecting": "正在連線…",
+      "waiting": "正在等待 Wi-Fi…",
+      "retrying": "{{seconds}} 秒後重試…",
+      "verifying": "正在驗證模型…",
+      "speed": "{{speed}}/秒",
+      "eta": "大約還需 {{time}}",
+      "estimating": "正在估算剩餘時間…",
+      "waiting_network": "正在等待網路連線…"
     }
   },
   "failureCause": {

@@ -4274,6 +4274,18 @@
       "import": "Importa",
       "export": "Esportazione",
       "send": "Invia"
+    },
+    "downloads": {
+      "pause": "Pausa",
+      "paused": "In pausa",
+      "connecting": "Connessione…",
+      "waiting": "In attesa del Wi-Fi…",
+      "retrying": "Nuovo tentativo tra {{seconds}} s…",
+      "verifying": "Verifica del modello…",
+      "speed": "{{speed}}/s",
+      "eta": "Circa {{time}} rimanenti",
+      "estimating": "Stima del tempo rimanente…",
+      "waiting_network": "In attesa di connessione…"
     }
   },
   "failureCause": {
