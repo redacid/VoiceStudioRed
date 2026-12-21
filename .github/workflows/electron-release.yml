@@ -381,16 +381,19 @@ jobs:
         if: needs.mobile.result == 'success'
         with:
           pattern: VoiceStudioRed-*
+          # One matching artifact (Android only, iOS paused) lands without the
+          # per-artifact folder, so always flatten: the file names are distinct.
+          merge-multiple: true
           path: phone-assets
       - name: Collect phone binaries
         if: needs.mobile.result == 'success'
         run: |
           VERSION="${TAG#v}"
-          cp phone-assets/VoiceStudioRed-android-release/VoiceStudioRed.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
-          cp phone-assets/VoiceStudioRed-android-release/VoiceStudioRed.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
+          cp phone-assets/VoiceStudioRed.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
+          cp phone-assets/VoiceStudioRed.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
           # iOS is built only when vars.IOS_BUILDS is true.
-          if [ -f phone-assets/VoiceStudioRed-ios-unsigned/VoiceStudioRed-unsigned.ipa ]; then
-            cp phone-assets/VoiceStudioRed-ios-unsigned/VoiceStudioRed-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
+          if [ -f phone-assets/VoiceStudioRed-unsigned.ipa ]; then
+            cp phone-assets/VoiceStudioRed-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
           fi
       - name: Validate all platforms before creating a release
         run: |
