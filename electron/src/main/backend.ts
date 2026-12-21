@@ -968,7 +968,7 @@ export class BackendSupervisor extends EventEmitter<{
   async getSetupDiagnostics(): Promise<string> {
     return scrubSetupText(
       [
-        `VoiceStudio ${__APP_VERSION__} (build ${__BUILD_COMMIT__}) setup diagnostics`,
+        `VoiceStudioRed ${__APP_VERSION__} (build ${__BUILD_COMMIT__}) setup diagnostics`,
         `Exported: ${new Date().toISOString()}`,
         `OS: ${process.platform} ${release()} (${process.arch})`,
         `Stage: ${this.stage}; phase: ${this.setupPhase}; region: ${this.runtimeRegion}`,
@@ -1323,7 +1323,7 @@ export class BackendSupervisor extends EventEmitter<{
     this.setupPhase = 'checking';
     this.setupProgress.reset();
     this.setupLog.append(
-      `Setup attempt: VoiceStudio ${__APP_VERSION__}; ${process.platform}/${process.arch}; region: ${this.runtimeRegion}`,
+      `Setup attempt: VoiceStudioRed ${__APP_VERSION__}; ${process.platform}/${process.arch}; region: ${this.runtimeRegion}`,
     );
     this.setStage('installing', { message: undefined });
     const stopWatching = this.watchSetupDownloads(gen, controller.signal);
@@ -1580,7 +1580,7 @@ export class BackendSupervisor extends EventEmitter<{
     if (gen !== this.generation) return;
     if (!stopped) {
       // Two installs must not share one folder, so don't start the CPU one.
-      const message = 'Could not stop the running download. Restart VoiceStudio and try again.';
+      const message = 'Could not stop the running download. Restart VoiceStudioRed and try again.';
       this.pushLog('err', message);
       this.setupIssue = 'install_stuck';
       this.setStage('setup_required', { message });

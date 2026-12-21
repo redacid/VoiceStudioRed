@@ -52,11 +52,11 @@ Before digging through the entries below, let the app diagnose itself:
 
 On Windows, the setup screen warns before the download if Smart App Control is on, and setup runs the pinned Python once before downloading packages, so a blocked machine finds out early. If you opt in to anonymous stats, which is off unless you say yes, setup sends the code and setup stage with the app version, platform and install channel. File names, antivirus names and logs are never part of it.
 
-Install and startup failures show a code on the failure screen and in the in-app report. Reports include the facts behind the code, and you review them on GitHub before submitting. Nothing is sent otherwise. A failure with no code means VoiceStudio has no evidence for a specific cause yet; the report still has the raw message.
+Install and startup failures show a code on the failure screen and in the in-app report. Reports include the facts behind the code, and you review them on GitHub before submitting. Nothing is sent otherwise. A failure with no code means VoiceStudioRed has no evidence for a specific cause yet; the report still has the raw message.
 
 ### `WINDOWS_APP_CONTROL_BLOCKED`
 
-Windows Smart App Control, WDAC or AppLocker refused to run the engine or load one of its files. Antivirus exclusions cannot help. With Smart App Control, either turn it off (Windows Security → App & browser control → Smart App Control settings), connect VoiceStudio to an engine on another computer, or run the engine in WSL or [Docker](docker.md). On a work PC, ask IT to allow the runtime folder.
+Windows Smart App Control, WDAC or AppLocker refused to run the engine or load one of its files. Antivirus exclusions cannot help. With Smart App Control, either turn it off (Windows Security → App & browser control → Smart App Control settings), connect VoiceStudioRed to an engine on another computer, or run the engine in WSL or [Docker](docker.md). On a work PC, ask IT to allow the runtime folder.
 
 ### `ANTIVIRUS_BLOCKED`
 
@@ -88,11 +88,11 @@ The drive holding the runtime is full. Free space or choose another folder, then
 
 ### `RUNTIME_FOLDER_DENIED`
 
-VoiceStudio cannot write to the runtime folder. Choose another folder, or fix the folder's permissions.
+VoiceStudioRed cannot write to the runtime folder. Choose another folder, or fix the folder's permissions.
 
 ### `RUNTIME_FILES_LOCKED`
 
-Another program has runtime files open, usually a second VoiceStudio or a security scan. Close it, wait for the scan to finish, then retry.
+Another program has runtime files open, usually a second VoiceStudioRed or a security scan. Close it, wait for the scan to finish, then retry.
 
 ### `RUNTIME_IN_SYNCED_FOLDER`
 
@@ -463,7 +463,7 @@ peak memory footprint that exceeds free VRAM. Windows-only quirk.
 
 ## GPU self-test failed
 
-On startup, VoiceStudio runs a small task on your GPU in a separate process. If that
+On startup, VoiceStudioRed runs a small task on your GPU in a separate process. If that
 task fails or crashes, models load on the CPU so the app keeps working, more slowly,
 and a notice shows the error.
 
@@ -479,7 +479,7 @@ Sidecar engines, which run in their own environments, don't use this result.
 
 **Symptom:** a Maxwell or Pascal card (GTX 900 and 1000 series, compute capability below 7.0, such as a GTX 1060 or 1080 Ti) is found, but the app runs on the CPU. The GPU report in **Settings** says the PyTorch build no longer supports that GPU generation.
 
-**Cause:** the PyTorch build VoiceStudio ships (the cu128 build) includes kernels only for compute capability 7.0 and newer. Reinstalling another CUDA build or updating the driver does not add them.
+**Cause:** the PyTorch build VoiceStudioRed ships (the cu128 build) includes kernels only for compute capability 7.0 and newer. Reinstalling another CUDA build or updating the driver does not add them.
 
 **What works:** PyTorch engines run on the CPU. Engines with their own Vulkan runtime (audio.cpp, CosyVoice GGUF, OmniVoice GGUF) can use the GPU; **Settings → GPU acceleration** lists them. Install one under **Settings → Models**. See [audio.cpp](../engines/audio-cpp.md).
 
@@ -1461,9 +1461,12 @@ Default locations of the retained log (portable/profile configurations may diffe
 
 | Platform | Location |
 |---|---|
-| macOS | `~/Library/Application Support/VoiceStudio/setup.log` |
-| Windows | `%APPDATA%\VoiceStudio\setup.log` |
-| Linux | `~/.config/VoiceStudio/setup.log` |
+| macOS | `~/Library/Application Support/VoiceStudioRed/setup.log` |
+| Windows | `%APPDATA%\VoiceStudioRed\setup.log` |
+| Linux | `~/.config/VoiceStudioRed/setup.log` |
+
+A machine that ran the app as VoiceStudio before the rename keeps using that
+profile, so its log is in the `VoiceStudio` folder instead.
 
 The log includes attempt times, phases, download hosts, effective uv timeouts,
 proxy presence (not proxy credentials), progress, connection-check results, and

@@ -215,7 +215,7 @@ def failure_warning() -> str | None:
     from core.scrub import scrub_text
 
     return (
-        f"The GPU failed a self-test ({scrub_text(_verdict.detail)}), so VoiceStudio is "
+        f"The GPU failed a self-test ({scrub_text(_verdict.detail)}), so VoiceStudioRed is "
         "using the CPU, which is slower. Update your GPU driver and restart the app. "
         "To try the GPU anyway, set OMNIVOICE_FORCE_CUDA=1."
     )
