@@ -43,6 +43,7 @@ _REF_REQUIRED_SECTIONS = {"Added", "Fixed"}
 _REF_ALLOWLIST = (
     # VoiceStudioRed fork changes committed straight to main (no PR); see FORK.md
     "RunPod GPU pod in Settings → Sharing & Remote Access",
+    "Linux packages are named `voicestudiored`",
     "Renamed to VoiceStudioRed with a new logo",
     "Product analytics removed: no tracking token",
     "Pro upsell, VoiceStudio Cloud sign-in and sync",

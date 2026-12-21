@@ -8,6 +8,10 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+### Changed
+
+- Linux packages are named `voicestudiored` and install next to VoiceStudio instead of replacing it; the app is listed under AudioVideo, Audio and Network (remove a 0.6.0 `voicestudio-electron` package first)
+
 ## [0.6.0] — 2026-12-20
 
 **The first VoiceStudioRed release.** An unofficial fork of [VoiceStudio](https://github.com/debpalash/VoiceStudio) (AGPL-3.0), with no product analytics, no online services of the original project, and the upstream changes since 0.5.7. What differs from upstream is listed in [FORK.md](FORK.md).

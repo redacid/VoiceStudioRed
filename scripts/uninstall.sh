@@ -47,7 +47,7 @@ LEGACY_IDENTIFIER="com.debpalash.omnivoice-studio"
 ELECTRON_APP_NAME="VoiceStudioRed"
 # The app keeps using a profile from before the VoiceStudioRed rename (app-identity.ts).
 ELECTRON_LEGACY_APP_NAME="VoiceStudio"
-ELECTRON_UPDATER_CACHE="voicestudio-electron-updater"
+ELECTRON_UPDATER_CACHE="voicestudiored-updater"
 OS="$(uname -s)"
 
 # ── Resolve platform default paths (mirrors the app) ────────────────────────

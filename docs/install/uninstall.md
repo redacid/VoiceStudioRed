@@ -116,7 +116,7 @@ Four kinds of data, in up to four locations:
 ~/Library/Application Support/OmniVoice/      ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
 ~/Library/Application Support/VoiceStudio/    ← app folder + the managed Python env (runtime/project/.venv)
 ~/Library/Logs/VoiceStudio/                   ← desktop-shell logs
-~/Library/Caches/voicestudio-electron-updater/ ← downloaded updates
+~/Library/Caches/voicestudiored-updater/     ← downloaded updates
 ~/.config/omnivoice/                          ← saved env file (cache location, HF token)
 ~/.cache/huggingface/                         ← model weights (shared HF cache — see caveat)
 ```
@@ -126,7 +126,7 @@ Four kinds of data, in up to four locations:
 ```
 ~/.omnivoice/                                 ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
 ~/.config/VoiceStudio/                        ← app folder, desktop logs, AND the managed Python env (runtime/project/.venv)
-~/.cache/voicestudio-electron-updater/        ← downloaded updates
+~/.cache/voicestudiored-updater/             ← downloaded updates
 ~/.config/omnivoice/                          ← saved env file (cache location, HF token)
 ~/.cache/huggingface/                         ← model weights (shared HF cache — see caveat)
 ```
@@ -138,7 +138,7 @@ Four kinds of data, in up to four locations:
 ```
 %APPDATA%\OmniVoice\                           ← app data (voices, projects, omnivoice.db, outputs, omnivoice.log)
 %APPDATA%\VoiceStudioRed\                         ← app folder, desktop logs, AND the managed Python env (runtime\project\.venv)
-%LOCALAPPDATA%\voicestudio-electron-updater\   ← downloaded updates
+%LOCALAPPDATA%\voicestudiored-updater\        ← downloaded updates
 %USERPROFILE%\.config\omnivoice\               ← saved env file (cache location, HF token)
 %LOCALAPPDATA%\OmniVoice\hf_cache\             ← model weights (VoiceStudioRed uses a short path here to dodge MAX_PATH)
 ```
@@ -200,9 +200,11 @@ normal per-platform step:
   your menu (e.g. with AppImageLauncher or a hand-written `.desktop` file),
   also remove `~/.local/share/applications/*voicestudio*.desktop` (or `*omnivoice*.desktop` from an older install) and any icon
   under `~/.local/share/icons/`.
-- **Linux (.deb):** `sudo apt remove voicestudio-electron` (this removes the
+- **Linux (.deb / .rpm):** `sudo apt remove voicestudiored` or `sudo dnf remove voicestudiored` (this removes the
   program; your data folders above are user data and are left in place —
-  delete them with the script or by hand). An older Tauri-era package may also
+  delete them with the script or by hand). VoiceStudioRed 0.6.0 packages were
+  named `voicestudio-electron`, the same as VoiceStudio's: remove that one
+  only if no VoiceStudio is installed. An older Tauri-era package may also
   be installed: `sudo apt remove voicestudio`, or `omnivoice-studio` from before
   the rename — they are separate packages.
 

@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { packageNativeHelper } from './native-helper-build.mjs';
 import { finalizeOmnivoiceTts, omnivoiceTtsResources, signMac } from './omnivoice-tts-bundle.mjs';
 import { repairSnapArtifacts } from './snap-template-payload.mjs';
-import { APP_ID, PRODUCT_NAME } from '../config/app-config.mjs';
+import { APP_ID, PACKAGE_NAME, PRODUCT_NAME } from '../config/app-config.mjs';
 import { DISTRIBUTION_PROFILE, DISTRIBUTION_TARGET } from '../config/distributions.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -120,6 +120,8 @@ export default {
   appId: APP_ID,
   productName: PRODUCT_NAME,
   extraMetadata: {
+    // Package name: deb/rpm package, Linux executable and icon, updater cache.
+    name: PACKAGE_NAME,
     version,
     productName: PRODUCT_NAME,
     desktopName: PRODUCT_NAME,
@@ -223,8 +225,9 @@ export default {
     icon: 'build/icons/icon.png',
     syncDesktopName: true,
     target: packaging.linuxTargets,
-    ...(packaging.linuxExecutableName ? { executableName: packaging.linuxExecutableName } : {}),
-    category: 'Audio',
+    executableName: packaging.linuxExecutableName ?? PACKAGE_NAME,
+    // Main category AudioVideo, plus Audio and Network (remote GPU backends).
+    category: 'AudioVideo;Audio;Network',
   },
   ...(packaging.snapcraft ? { snapcraft: packaging.snapcraft } : {}),
   publish: packaging.publish,

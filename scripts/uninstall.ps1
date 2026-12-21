@@ -36,7 +36,7 @@ $legacyIdentifier = 'com.debpalash.omnivoice-studio'
 # Electron app folder (app.getPath('userData'); electron/src/main/app-identity.ts)
 # and electron-updater's download cache (package name + "-updater").
 $electronAppName = 'VoiceStudioRed'
-$electronUpdaterCache = 'voicestudio-electron-updater'
+$electronUpdaterCache = 'voicestudiored-updater'
 
 # The installed app: the Electron NSIS installer (default `irm ... | iex`
 # install) registers "Uninstall VoiceStudioRed.exe"; a final Tauri install is an

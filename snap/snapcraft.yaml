@@ -33,7 +33,7 @@ plugs:
 
 apps:
   voicestudiored:
-    command: opt/VoiceStudioRed/voicestudio-electron --no-sandbox
+    command: opt/VoiceStudioRed/voicestudiored --no-sandbox
     desktop: usr/share/applications/voicestudiored.desktop
     extensions: [gnome]
     environment:

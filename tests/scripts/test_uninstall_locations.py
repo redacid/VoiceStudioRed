@@ -130,7 +130,7 @@ def test_ps1_targets_electron_folders_and_its_uninstaller():
         text = handle.read()
     assert "$electronAppName = 'VoiceStudioRed'" in text
     assert "Join-Path $appData $electronAppName" in text
-    assert "$electronUpdaterCache = 'voicestudio-electron-updater'" in text
+    assert "$electronUpdaterCache = 'voicestudiored-updater'" in text
     assert "runtime-location.json" in text and "$location.owned -eq $true" in text
     assert "(Join-Path $root 'project') -PathType Container" in text
     assert "'Uninstall VoiceStudioRed.exe'" in text

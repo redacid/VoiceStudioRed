@@ -15,6 +15,10 @@ function requiredPort(value, key) {
 }
 
 export const PRODUCT_NAME = requiredString(rawConfig.productName, "productName");
+// Linux package, executable and icon name, and the updater cache folder
+// (`<packageName>-updater`). Distinct from VoiceStudio's `voicestudio-electron`
+// so both apps install side by side.
+export const PACKAGE_NAME = requiredString(rawConfig.packageName, "packageName");
 export const APP_ID = requiredString(rawConfig.appId, "appId");
 export const DEFAULT_BACKEND_PORT = requiredPort(rawConfig.ports?.backend, "backend");
 export const DEFAULT_WEB_PORT = requiredPort(rawConfig.ports?.web, "web");

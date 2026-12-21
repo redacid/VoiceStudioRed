@@ -66,7 +66,7 @@ fi
 APP=VoiceStudioRed
 LEGACY_APP=VoiceStudio
 require_closed() {
-    if have pgrep && { pgrep -f '/VoiceStudio(Red)?[.]app/Contents/MacOS/VoiceStudio(Red)?([[:space:]]|$)' >/dev/null 2>&1 || pgrep -x VoiceStudioRed >/dev/null 2>&1 || pgrep -x VoiceStudio >/dev/null 2>&1 || pgrep -f '(^|/)voicestudio-electron([[:space:]]|$)' >/dev/null 2>&1; }; then
+    if have pgrep && { pgrep -f '/VoiceStudio(Red)?[.]app/Contents/MacOS/VoiceStudio(Red)?([[:space:]]|$)' >/dev/null 2>&1 || pgrep -x VoiceStudioRed >/dev/null 2>&1 || pgrep -x VoiceStudio >/dev/null 2>&1 || pgrep -f '(^|/)(voicestudiored|voicestudio-electron)([[:space:]]|$)' >/dev/null 2>&1; }; then
         die 'Quit VoiceStudioRed completely (macOS: Command-Q), then run this command again. No app files were changed.'
     fi
 }

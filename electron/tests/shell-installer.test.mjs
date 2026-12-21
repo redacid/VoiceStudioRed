@@ -135,7 +135,7 @@ if [ "$1 $2" = 'run electron-builder' ]; then printf '${payload}' > release/Voic
   shim('readelf', 'exit 0\n');
   shim('zsyncmake', 'exit 0\n');
   shim('pgrep', options.linuxRunning
-    ? `case "$*" in *voicestudio-electron*) exit 0;; *) exit 1;; esac\n`
+    ? `case "$*" in *voicestudiored*) exit 0;; *) exit 1;; esac\n`
     : options.running ? 'exit 0\n' : 'exit 1\n');
   shim('lsregister', 'printf "%s\\n" "$*" >> "$TEST_ROOT/registration"\n' + (options.registrationFails ? 'exit 1\n' : ''));
   const settings = join(home, 'settings');

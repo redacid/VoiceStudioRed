@@ -9,6 +9,19 @@ test('names direct downloads VoiceStudioRed-<version>-<os>-<arch> without an Ele
   assert.equal(config.linux.artifactName, 'VoiceStudioRed-${version}-linux-x64.${ext}');
 });
 
+test('installs apart from VoiceStudio: own package, executable, install folder and updater cache', () => {
+  // VoiceStudio ships `voicestudio-electron` into /opt/VoiceStudio; sharing that
+  // name made apt treat the two apps as one package.
+  assert.equal(config.extraMetadata.name, 'voicestudiored');
+  assert.equal(config.linux.executableName, 'voicestudiored');
+  assert.equal(config.productName, 'VoiceStudioRed'); // /opt/VoiceStudioRed, VoiceStudioRed.app, Programs\\VoiceStudioRed
+  assert.notEqual(config.appId, 'com.voicestudio.desktop');
+});
+
+test('lists the app under AudioVideo, Audio and Network in Linux menus', () => {
+  assert.equal(config.linux.category, 'AudioVideo;Audio;Network');
+});
+
 test('keeps direct Linux packaging and its updater unchanged', () => {
   const packaging = distributionPackaging('direct');
   assert.deepEqual(packaging.linuxTargets, ['AppImage', 'deb']);

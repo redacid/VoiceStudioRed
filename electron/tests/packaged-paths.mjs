@@ -42,5 +42,5 @@ export const artifactExecutable = resolve(
     ? `${PRODUCT_NAME}.exe`
     : process.platform === 'darwin'
       ? `MacOS/${PRODUCT_NAME}`
-      : (config.linux.executableName ?? 'voicestudio-electron'),
+      : config.linux.executableName,
 );
