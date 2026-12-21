@@ -22,7 +22,7 @@ import com.voicestudio.mobile.network.ClientFailure
     val launcher=rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {allowed ->
         if(allowed) latest() else failure(ClientFailure("mobile.permissions.denied"))
     }
-    if(rationaleOpen) AlertDialog(shape=MaterialTheme.shapes.large,onDismissRequest={rationaleOpen=false},text={
+    if(rationaleOpen) AlertDialog(shape=MaterialTheme.shapes.large,onDismissRequest={rationaleOpen=false;pendingFailure=null},text={
         // Match the iOS microphone purpose and routing explanation, using the same translated keys.
         val purpose=if(rationale=="mobile.permissions.microphone") tr("permissions.microphone_why")+"\n\n"+tr("mobile.local.privacy") else tr(rationale)
         Text(purpose,Modifier.verticalScroll(rememberScrollState()))
