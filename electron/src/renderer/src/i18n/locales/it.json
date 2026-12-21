@@ -3420,7 +3420,7 @@
     "add_details": "Aggiungi dettagli",
     "step_start": "Inizio",
     "step_agent": "Agente",
-    "step_speak": "Parla",
+    "step_speak": "Voce sintetica",
     "step_condition": "Condizione",
     "step_call": "Chiamata",
     "step_end": "Fine",
@@ -3694,7 +3694,7 @@
       "subtitle": "La tua alternativa a ElevenLabs, open source e completamente locale: clona e crea voci, doppia video, detta, trascrivi e crea audiolibri in 646 lingue."
     },
     "tabs": {
-      "speak": "Parla",
+      "speak": "Voce sintetica",
       "voices": "Voci",
       "dub": "Doppiaggio",
       "dictate": "Dettatura",
@@ -3742,7 +3742,8 @@
       "unstar": "Elimina stella",
       "engine_unavailable": "Questo motore non è disponibile. Controlla la sua installazione sul computer.",
       "voice_default": "Voce predefinita (preset del motore)",
-      "engine_no_cloning": "Questo motore non può usare audio di riferimento. Scegli un motore che supporti la clonazione vocale oppure usa la voce predefinita."
+      "engine_no_cloning": "Questo motore non può usare audio di riferimento. Scegli un motore che supporti la clonazione vocale oppure usa la voce predefinita.",
+      "reference_required": "Scegli una voce salvata per usare questo modello. Puoi importarne una dalla galleria."
     },
     "voices": {
       "search": "Cerca voci",
@@ -3971,7 +3972,7 @@
       "preset_voice": "Voce {{number}}",
       "transfer": "{{received}} di {{total}}",
       "privacy": "Le attività sul dispositivo restano su questo telefono. Solo i download dei modelli, le segnalazioni che scegli di inviare e il computer associato usano la rete.",
-      "computer_feature": "Questa funzione al momento viene eseguita sul computer. Parla e Dettatura funzionano su questo telefono senza associazione.",
+      "computer_feature": "Questa funzione al momento viene eseguita sul computer. Voce sintetica e Dettatura funzionano su questo telefono senza associazione.",
       "accepted": "Licenza accettata",
       "not_accepted": "Licenza non accettata",
       "receipt": "{{action}} · {{time}} · App {{version}} · Termini {{fingerprint}}"

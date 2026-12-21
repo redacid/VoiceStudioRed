@@ -3418,7 +3418,7 @@
     "add_details": "Add details",
     "step_start": "Start",
     "step_agent": "Agent",
-    "step_speak": "Speak",
+    "step_speak": "Speech",
     "step_condition": "Condition",
     "step_call": "Call",
     "step_end": "End",
@@ -3692,7 +3692,7 @@
       "subtitle": "Open Source fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages."
     },
     "tabs": {
-      "speak": "Speak",
+      "speak": "Speech",
       "voices": "Voices",
       "dub": "Dub",
       "dictate": "Dictate",
@@ -3740,7 +3740,8 @@
       "unstar": "Unstar",
       "engine_unavailable": "This engine is unavailable. Check its installation on your computer.",
       "voice_default": "Default voice (engine preset)",
-      "engine_no_cloning": "This engine cannot use reference audio. Choose an engine that supports voice cloning, or use the default voice."
+      "engine_no_cloning": "This engine cannot use reference audio. Choose an engine that supports voice cloning, or use the default voice.",
+      "reference_required": "Choose a saved voice to use this model. You can import one from Gallery."
     },
     "voices": {
       "search": "Search voices",
@@ -3969,7 +3970,7 @@
       "preset_voice": "Voice {{number}}",
       "transfer": "{{received}} of {{total}}",
       "privacy": "On-device tasks stay on this phone. Only model downloads, reports you choose to send and your paired computer use the network.",
-      "computer_feature": "This feature currently runs on your computer. You can use Speak and Dictate on this phone without pairing.",
+      "computer_feature": "This feature currently runs on your computer. You can use Speech and Dictate on this phone without pairing.",
       "accepted": "Licence accepted",
       "not_accepted": "Licence not accepted",
       "receipt": "{{action}} · {{time}} · App {{version}} · Terms {{fingerprint}}"
