@@ -3038,7 +3038,7 @@
     "asrSetupApplePackageInstall": "Tylko Apple Silicon. Uruchom {{command}} w środowisku Python backendu.",
     "asrSetupBundled": "Dołączony do transformers; nie wymaga osobnej instalacji (CUDA, MPS lub CPU).",
     "asrSetupWhisperCpp": "Umieść {{binary}} w {{folder}} na komputerze backendu (Vulkan, CUDA lub CPU).",
-    "asrSetupNemoParakeet": "NeMo nie można bezpiecznie zainstalować w środowisku Python zarządzanym przez VoiceStudio: wymaga {{nemoRequirement}}, co koliduje z {{appRequirement}}. Nie instaluj tu nemo_toolkit; użyj osobnego, dedykowanego środowiska. Pobranie wag nie instaluje silnika.",
+    "asrSetupNemoParakeet": "NeMo nie można bezpiecznie zainstalować w środowisku Python zarządzanym przez VoiceStudioRed: wymaga {{nemoRequirement}}, co koliduje z {{appRequirement}}. Nie instaluj tu nemo_toolkit; użyj osobnego, dedykowanego środowiska. Pobranie wag nie instaluje silnika.",
     "asrSetupIsolated": "Korzysta z faster-whisper; nie wymaga dodatkowej instalacji. Transkrypcja działa w osobnym procesie, który można zatrzymać, jeśli się zawiesi.",
     "asrSetupRemote": "Nie wymaga instalacji. Skonfiguruj serwer transkrypcji zgodny z OpenAI w Ustawienia → Modele → ASR; serwer zarządza własnymi modelami.",
     "setupStatusNotInstalled": "Pakiet tego silnika nie jest jeszcze zainstalowany. Zainstaluj go w Ustawienia → Modele.",
@@ -3046,7 +3046,7 @@
     "setupStatusNeedsConfig": "Przed użyciem silnik wymaga konfiguracji. Otwórz Ustawienia → Modele, aby ją dokończyć.",
     "setupStatusFileMissing": "Brakuje pliku wymaganego przez ten silnik lub jest on nieczytelny. Zainstaluj silnik ponownie w Ustawienia → Modele.",
     "setupStatusPlatform": "Ten silnik nie działa na platformie tego komputera. Obsługiwane platformy wymieniono w jego instrukcji.",
-    "setupStatusNoMps": "Ten silnik wymaga GPU Apple (MPS), ale PyTorch w tej instalacji nie może z niego korzystać. Aktualizacja macOS lub ponowna instalacja VoiceStudio zwykle rozwiązuje problem.",
+    "setupStatusNoMps": "Ten silnik wymaga GPU Apple (MPS), ale PyTorch w tej instalacji nie może z niego korzystać. Aktualizacja macOS lub ponowna instalacja VoiceStudioRed zwykle rozwiązuje problem.",
     "asrSetupRepairBundled": "Brakuje pakietów Python dołączonych do backendu lub są one uszkodzone. Napraw środowisko backendu albo utwórz je ponownie z przypiętymi zależnościami instalacji ze źródeł, a następnie uruchom ponownie."
   },
   "performanceProfile": {

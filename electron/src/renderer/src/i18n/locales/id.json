@@ -3014,7 +3014,7 @@
     "asrSetupApplePackageInstall": "Hanya Apple Silicon. Jalankan {{command}} di lingkungan Python backend.",
     "asrSetupBundled": "Disertakan bersama transformers; tidak perlu pemasangan terpisah (CUDA, MPS, atau CPU).",
     "asrSetupWhisperCpp": "Letakkan {{binary}} di {{folder}} pada komputer backend (Vulkan, CUDA, atau CPU).",
-    "asrSetupNemoParakeet": "NeMo tidak dapat dipasang dengan aman di lingkungan Python yang dikelola VoiceStudio: NeMo memerlukan {{nemoRequirement}}, yang bertentangan dengan {{appRequirement}}. Jangan pasang nemo_toolkit di sini; gunakan lingkungan terpisah khusus. Mengunduh bobot tidak memasang mesin.",
+    "asrSetupNemoParakeet": "NeMo tidak dapat dipasang dengan aman di lingkungan Python yang dikelola VoiceStudioRed: NeMo memerlukan {{nemoRequirement}}, yang bertentangan dengan {{appRequirement}}. Jangan pasang nemo_toolkit di sini; gunakan lingkungan terpisah khusus. Mengunduh bobot tidak memasang mesin.",
     "asrSetupIsolated": "Menggunakan kembali faster-whisper; tidak perlu pemasangan tambahan. Transkripsi berjalan dalam proses terpisah yang dapat dihentikan jika macet.",
     "asrSetupRemote": "Tidak perlu pemasangan. Konfigurasikan server transkripsi yang kompatibel dengan OpenAI di Pengaturan → Model → ASR; server mengelola modelnya sendiri.",
     "setupStatusNotInstalled": "Paket mesin ini belum terpasang. Pasang dari Pengaturan → Model.",
@@ -3022,7 +3022,7 @@
     "setupStatusNeedsConfig": "Mesin ini harus dikonfigurasi sebelum digunakan. Buka Pengaturan → Model untuk menyelesaikan penyiapan.",
     "setupStatusFileMissing": "Berkas yang diperlukan mesin ini hilang atau tidak dapat dibaca. Pasang ulang dari Pengaturan → Model.",
     "setupStatusPlatform": "Mesin ini tidak berjalan pada platform komputer ini. Panduannya mencantumkan platform yang didukung.",
-    "setupStatusNoMps": "Mesin ini memerlukan GPU Apple (MPS), tetapi PyTorch pada instalasi ini tidak dapat menggunakannya. Memperbarui macOS atau memasang ulang VoiceStudio biasanya mengatasinya.",
+    "setupStatusNoMps": "Mesin ini memerlukan GPU Apple (MPS), tetapi PyTorch pada instalasi ini tidak dapat menggunakannya. Memperbarui macOS atau memasang ulang VoiceStudioRed biasanya mengatasinya.",
     "asrSetupRepairBundled": "Paket Python bawaan backend hilang atau rusak. Perbaiki lingkungan backend atau buat ulang dengan dependensi terkunci dari penyiapan sumber, lalu mulai ulang."
   },
   "performanceProfile": {

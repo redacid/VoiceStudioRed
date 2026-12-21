@@ -410,7 +410,7 @@
     "asrSetupApplePackageInstall": "Só Apple Silicon. Executa {{command}} no contorno Python do backend.",
     "asrSetupBundled": "Incluído con transformers; non precisa unha instalación separada (CUDA, MPS ou CPU).",
     "asrSetupWhisperCpp": "Coloca {{binary}} en {{folder}} no ordenador do backend (Vulkan, CUDA ou CPU).",
-    "asrSetupNemoParakeet": "Non é seguro instalar NeMo no contorno Python xestionado por VoiceStudio: require {{nemoRequirement}}, que entra en conflito con {{appRequirement}}. Non instales nemo_toolkit aquí; usa un contorno separado e dedicado. Descargar os pesos non instala o motor.",
+    "asrSetupNemoParakeet": "Non é seguro instalar NeMo no contorno Python xestionado por VoiceStudioRed: require {{nemoRequirement}}, que entra en conflito con {{appRequirement}}. Non instales nemo_toolkit aquí; usa un contorno separado e dedicado. Descargar os pesos non instala o motor.",
     "asrSetupIsolated": "Reutiliza faster-whisper; non precisa outra instalación. A transcrición execútase nun proceso separado que se pode deter se queda bloqueado.",
     "asrSetupRemote": "Non precisa instalación. Configura un servidor de transcrición compatible con OpenAI en Axustes → Modelos → ASR; o servidor xestiona os seus propios modelos.",
     "setupStatusNotInstalled": "O paquete deste motor aínda non está instalado. Instálao en Axustes → Modelos.",
@@ -418,7 +418,7 @@
     "setupStatusNeedsConfig": "Este motor precisa configuración antes do uso. Abre Axustes → Modelos para rematar a configuración.",
     "setupStatusFileMissing": "Falta un ficheiro necesario para este motor ou non se pode ler. Reinstálao en Axustes → Modelos.",
     "setupStatusPlatform": "Este motor non funciona na plataforma deste ordenador. A súa guía enumera as plataformas compatibles.",
-    "setupStatusNoMps": "Este motor precisa a GPU de Apple (MPS), pero o PyTorch desta instalación non pode usala. Actualizar macOS ou reinstalar VoiceStudio adoita resolvelo.",
+    "setupStatusNoMps": "Este motor precisa a GPU de Apple (MPS), pero o PyTorch desta instalación non pode usala. Actualizar macOS ou reinstalar VoiceStudioRed adoita resolvelo.",
     "asrSetupRepairBundled": "Faltan paquetes Python incluídos no backend ou están danados. Repara o contorno do backend ou volve crealo coas dependencias fixadas da instalación desde o código fonte e reinicia."
   },
   "clone": {
