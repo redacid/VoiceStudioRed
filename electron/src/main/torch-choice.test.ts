@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { mkdtemp, readFile, rm, stat, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import {
@@ -25,6 +25,9 @@ describe('userEnvPath', () => {
   it('is the file the backend loads, unless OMNIVOICE_ENV_FILE moves it', () => {
     expect(userEnvPath({}, '/home/me')).toBe(join('/home/me', '.config', 'omnivoice', 'env'));
     expect(userEnvPath({ OMNIVOICE_ENV_FILE: '/x/env' }, '/home/me')).toBe('/x/env');
+  });
+  it('points away from the real user file while tests run', () => {
+    expect(userEnvPath()).not.toBe(join(homedir(), '.config', 'omnivoice', 'env'));
   });
 });
 

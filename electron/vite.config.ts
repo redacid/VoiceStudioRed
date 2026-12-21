@@ -1,6 +1,7 @@
 // Vite+ (`vp test` / `vp check`) config for the RENDERER unit tests only.
 // The Electron dev/build pipeline lives in electron.vite.config.ts.
-import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -46,5 +47,9 @@ export default defineConfig({
       'src/shared/download-failure.test.ts',
     ],
     css: false,
+    // Code under test saves choices (the torch variant) to the user's env file. Tests
+    // must never write the real ~/.config/omnivoice/env: on a release runner a saved
+    // `rocm` leaked into the packaged startup smoke that runs after the suite.
+    env: { OMNIVOICE_ENV_FILE: join(tmpdir(), `voicestudio-vitest-${process.pid}`, 'env') },
   },
 });
