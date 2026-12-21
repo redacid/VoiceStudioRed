@@ -674,7 +674,7 @@ def package_filename(package: ModelPackage = BREEZE) -> str:
     return os.environ.get(package.package_env, "").strip() or package.default_package
 
 
-def _materialize_gguf_cache_path(model_file: Path) -> Path:
+def _materialize_gguf_cache_path(model_file: Path, revision: str = HF_MODEL_REVISION) -> Path:
     """Return a real ``.gguf`` path when the HF snapshot is a symlink.
 
     audio.cpp canonicalizes model paths before inspecting the suffix. The
@@ -711,7 +711,7 @@ def _materialize_gguf_cache_path(model_file: Path) -> Path:
         raise RuntimeError(f"audio.cpp model alias could not be created: {alias}")
 
     alias = model_file.with_name(
-        f".{model_file.stem}-{HF_MODEL_REVISION[:12]}.audiocpp.gguf"
+        f".{model_file.stem}-{revision[:12]}.audiocpp.gguf"
     )
     try:
         return _link(alias)
@@ -721,7 +721,7 @@ def _materialize_gguf_cache_path(model_file: Path) -> Path:
             # target. Put the suffix-preserving hard link beside the resolved
             # file so no multi-gigabyte copy is needed.
             target_alias = resolved.with_name(
-                f".{resolved.name}-{HF_MODEL_REVISION[:12]}.audiocpp.gguf"
+                f".{resolved.name}-{revision[:12]}.audiocpp.gguf"
             )
             try:
                 return _link(target_alias)
