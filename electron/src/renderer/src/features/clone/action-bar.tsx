@@ -41,6 +41,7 @@ import { useGenerateClone } from '@/hooks/use-generate';
 import {
   resetVoiceControls,
   setCloneSetting,
+  useCloneSetting,
   useCloneSettings,
   type CloneSettings,
 } from '@/lib/store/clone-settings';
@@ -361,6 +362,7 @@ export function ActionBar({ setup: shared }: { setup?: EngineSetup } = {}) {
   const own = useEngineSetup('clone');
   const setup = shared ?? own;
   const needsSetup = blocker === 'engine' && !demo && !isGenerating;
+  const script = useCloneSetting('text');
 
   return (
     <section className="@container/composer">
