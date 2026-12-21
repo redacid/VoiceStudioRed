@@ -4285,6 +4285,8 @@
       "speed": "{{speed}}/s",
       "eta": "Faltam cerca de {{time}}",
       "estimating": "Estimando o tempo restante…",
+      "waiting_metered": "Este Wi-Fi tem tráfego limitado…",
+      "use_connection": "Baixar com esta conexão",
       "waiting_network": "Aguardando conexão…"
     }
   },

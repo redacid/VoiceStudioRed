@@ -74,6 +74,16 @@ class PhoneStudio(context: Context, private val scope: CoroutineScope, private v
         if(downloads.progress.value[model.id]?.running==true) return
         try {ModelDownloadJobs.enqueue(application,model,allowMobile)} catch(e:Exception) {retryFailure(e) {download(model,allowMobile)}}
     }
+    /** Explicit per-download override for a waiting state: proceed on the connection that is active. */
+    fun downloadNow(model: PhoneModel) {
+        try {ModelDownloadJobs.enqueue(application,model,true)} catch(e:Exception) {retryFailure(e) {downloadNow(model)}}
+    }
+    /** Flipping Mobile data applies to transfers already parked on network policy. */
+    fun applyMobilePreference(allowMobile: Boolean) {
+        mutable.value.models.filter {downloads.progress.value[it.id]?.let {p->p.running&&p.stage.startsWith("waiting")}==true}.forEach {
+            try {ModelDownloadJobs.enqueue(application,it,allowMobile)} catch(e:Exception) {failure(e)}
+        }
+    }
     fun pauseDownload(model: PhoneModel) {try {ModelDownloadJobs.pause(application,model.id)} catch(e:Exception) {failure(e)}}
     fun cancelDownload(model: PhoneModel) {try {ModelDownloadJobs.cancel(application,model.id)} catch(e:Exception) {failure(e)}}
     fun delete(model: PhoneModel) {scope.launch {
