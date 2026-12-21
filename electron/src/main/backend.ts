@@ -1537,7 +1537,7 @@ export class BackendSupervisor extends EventEmitter<{
 
   private cpuSetupAvailable(): boolean {
     if (!['setup_required', 'installing'].includes(this.stage)) return false;
-    if (!app.isPackaged || !runtimeSetupSupported()) return false;
+    if (!app.isPackaged) return false;
     return cpuSetupOffered({
       stage: this.stage,
       ...(this.failure ? { failureCode: this.failure.code } : {}),
