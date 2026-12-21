@@ -94,7 +94,7 @@ def test_actual_mac_publication_shell_enforces_trust_per_platform(
     import subprocess
     step = next(s for s in load_workflow()["jobs"]["package"]["steps"]
                 if s.get("name") == "Verify macOS signing and notarization before publication")
-    (tmp_path / "electron" / "release" / f"mac-{arch}" / "VoiceStudio.app").mkdir(parents=True)
+    (tmp_path / "electron" / "release" / f"mac-{arch}" / "VoiceStudioRed.app").mkdir(parents=True)
     fake = tmp_path / "bin"
     fake.mkdir()
     calls = tmp_path / "calls"
