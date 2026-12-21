@@ -4460,7 +4460,6 @@
     "title": "Setup appears stuck",
     "stalled_hint": "No download progress for five minutes. Keep waiting, cancel and retry, or ask for help. Download the setup log to share.",
     "download_log": "Download setup log",
-    "discord": "Get help on Discord",
     "check_connection": "Check download connection",
     "checking": "Checking connection…",
     "check_hint": "Downloads a small sample from the affected package server (up to 15 seconds). Nothing is uploaded. Success does not guarantee the full download will finish.",

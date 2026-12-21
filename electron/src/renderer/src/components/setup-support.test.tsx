@@ -53,10 +53,6 @@ it('escalates at five minutes without progress and clears help when bytes resume
   expect(screen.queryByText('Setup GitHub report')).not.toBeInTheDocument();
   rerender(<SetupSupport status={status(300)} />);
   expect(screen.getByText('Setup GitHub report')).toBeVisible();
-  expect(screen.getByRole('link', { name: i18n.t('setupHelp.discord') })).toHaveAttribute(
-    'href',
-    'https://discord.gg/bzQavDfVV9',
-  );
   const moving = status(0);
   moving.setupProgress!.stalled = false;
   rerender(<SetupSupport status={moving} />);

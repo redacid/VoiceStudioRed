@@ -4460,7 +4460,6 @@
     "title": "De installatie lijkt vastgelopen",
     "stalled_hint": "De download is al vijf minuten niet gevorderd. Wacht verder, annuleer en probeer opnieuw of vraag om hulp. Download het installatielogboek om te delen.",
     "download_log": "Installatielogboek downloaden",
-    "discord": "Hulp krijgen op Discord",
     "check_connection": "Downloadverbinding controleren",
     "checking": "Verbinding controleren…",
     "check_hint": "Downloadt een klein voorbeeld van de betreffende pakketserver (maximaal 15 seconden). Er wordt niets geüpload. Een geslaagde controle garandeert niet dat de volledige download lukt.",

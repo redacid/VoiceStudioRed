@@ -4460,7 +4460,6 @@
     "title": "A instalación parece bloqueada",
     "stalled_hint": "A descarga non avanzou en cinco minutos. Sigue agardando, cancela e reintenta ou pide axuda. Descarga o rexistro de instalación para compartilo.",
     "download_log": "Descargar o rexistro de instalación",
-    "discord": "Obter axuda en Discord",
     "check_connection": "Comprobar a conexión de descarga",
     "checking": "Comprobando a conexión…",
     "check_hint": "Descarga unha pequena mostra do servidor do paquete afectado (ata 15 segundos). Non se envía nada. Un resultado correcto non garante que remate a descarga completa.",

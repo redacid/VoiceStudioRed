@@ -4462,7 +4462,6 @@
     "title": "La configurazione sembra bloccata",
     "stalled_hint": "Il download non avanza da cinque minuti. Attendi, annulla e riprova oppure chiedi aiuto. Scarica il registro di configurazione per condividerlo.",
     "download_log": "Scarica il registro di configurazione",
-    "discord": "Ricevi assistenza su Discord",
     "check_connection": "Verifica la connessione di download",
     "checking": "Verifica della connessione…",
     "check_hint": "Scarica un piccolo campione dal server del pacchetto interessato (fino a 15 secondi). Non viene caricato nulla. Un test riuscito non garantisce il completamento del download.",

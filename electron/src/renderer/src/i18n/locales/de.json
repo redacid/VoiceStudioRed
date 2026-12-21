@@ -4460,7 +4460,6 @@
     "title": "Die Einrichtung scheint festzuhängen",
     "stalled_hint": "Seit fünf Minuten kein Downloadfortschritt. Weiter warten, abbrechen und erneut versuchen oder Hilfe holen. Lade das Einrichtungsprotokoll zum Teilen herunter.",
     "download_log": "Einrichtungsprotokoll herunterladen",
-    "discord": "Hilfe auf Discord",
     "check_connection": "Downloadverbindung prüfen",
     "checking": "Verbindung wird geprüft…",
     "check_hint": "Lädt eine kleine Datenprobe vom betroffenen Paketserver herunter (bis zu 15 Sekunden). Es wird nichts hochgeladen. Ein erfolgreicher Test garantiert keinen vollständigen Download.",

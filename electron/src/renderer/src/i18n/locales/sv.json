@@ -4460,7 +4460,6 @@
     "title": "Installationen verkar ha fastnat",
     "stalled_hint": "Nedladdningen har inte gått framåt på fem minuter. Vänta, avbryt och försök igen eller be om hjälp. Ladda ned installationsloggen för att dela den.",
     "download_log": "Ladda ned installationslogg",
-    "discord": "Få hjälp på Discord",
     "check_connection": "Kontrollera nedladdningsanslutning",
     "checking": "Kontrollerar anslutning…",
     "check_hint": "Laddar ned ett litet prov från den berörda paketservern (högst 15 sekunder). Inget laddas upp. En lyckad kontroll garanterar inte att hela nedladdningen slutförs.",

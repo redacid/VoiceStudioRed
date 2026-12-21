@@ -4460,7 +4460,6 @@
     "title": "Penyiapan tampaknya macet",
     "stalled_hint": "Unduhan tidak maju selama lima menit. Tunggu, batalkan dan coba lagi, atau minta bantuan. Unduh log penyiapan untuk dibagikan.",
     "download_log": "Unduh log penyiapan",
-    "discord": "Dapatkan bantuan di Discord",
     "check_connection": "Periksa koneksi unduhan",
     "checking": "Memeriksa koneksi…",
     "check_hint": "Mengunduh sampel kecil dari server paket terkait (hingga 15 detik). Tidak ada yang diunggah. Pemeriksaan yang berhasil tidak menjamin seluruh unduhan selesai.",

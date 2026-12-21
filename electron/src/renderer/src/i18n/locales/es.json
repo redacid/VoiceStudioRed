@@ -4462,7 +4462,6 @@
     "title": "La instalación parece atascada",
     "stalled_hint": "La descarga no avanza desde hace cinco minutos. Sigue esperando, cancela y reintenta o pide ayuda. Descarga el registro de instalación para compartirlo.",
     "download_log": "Descargar registro de instalación",
-    "discord": "Obtener ayuda en Discord",
     "check_connection": "Comprobar conexión de descarga",
     "checking": "Comprobando conexión…",
     "check_hint": "Descarga una pequeña muestra del servidor del paquete afectado (hasta 15 segundos). No se sube nada. Un resultado correcto no garantiza que termine la descarga completa.",

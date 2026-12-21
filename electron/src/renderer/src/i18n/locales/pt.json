@@ -4462,7 +4462,6 @@
     "title": "A instalação parece bloqueada",
     "stalled_hint": "O download não avança há cinco minutos. Aguarde, cancele e tente novamente ou peça ajuda. Baixe o registro da instalação para compartilhar.",
     "download_log": "Baixar registro da instalação",
-    "discord": "Obter ajuda no Discord",
     "check_connection": "Verificar conexão de download",
     "checking": "Verificando conexão…",
     "check_hint": "Baixa uma pequena amostra do servidor do pacote afetado (até 15 segundos). Nada é enviado. Um teste bem-sucedido não garante a conclusão do download completo.",

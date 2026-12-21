@@ -4486,7 +4486,6 @@
     "title": "Konfiguracja wygląda na zablokowaną",
     "stalled_hint": "Pobieranie nie postępuje od pięciu minut. Poczekaj, anuluj i spróbuj ponownie lub poproś o pomoc. Pobierz dziennik konfiguracji, aby go udostępnić.",
     "download_log": "Pobierz dziennik konfiguracji",
-    "discord": "Uzyskaj pomoc na Discordzie",
     "check_connection": "Sprawdź połączenie pobierania",
     "checking": "Sprawdzanie połączenia…",
     "check_hint": "Pobiera małą próbkę z serwera danego pakietu (do 15 sekund). Nic nie jest wysyłane. Udany test nie gwarantuje ukończenia całego pobierania.",

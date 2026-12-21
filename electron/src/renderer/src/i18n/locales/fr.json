@@ -4462,7 +4462,6 @@
     "title": "L’installation semble bloquée",
     "stalled_hint": "Aucune progression du téléchargement depuis cinq minutes. Patientez, annulez et réessayez, ou demandez de l’aide. Téléchargez le journal d’installation pour le partager.",
     "download_log": "Télécharger le journal d’installation",
-    "discord": "Obtenir de l’aide sur Discord",
     "check_connection": "Tester la connexion de téléchargement",
     "checking": "Test de la connexion…",
     "check_hint": "Télécharge un petit échantillon depuis le serveur du paquet concerné (15 secondes maximum). Rien n’est envoyé. Un test réussi ne garantit pas la fin du téléchargement complet.",

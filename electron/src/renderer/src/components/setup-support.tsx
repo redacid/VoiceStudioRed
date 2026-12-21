@@ -1,10 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { DISCORD_URL } from '@shared/utils/contactLinks';
 import type { BackendStatus, SetupConnectionCheck } from '../../../preload/index.d';
 import { getBridge } from './bridge';
 import { Button } from './ui/button';
-import { ExternalLink } from './external-link';
 import { ReportBug } from './report-bug';
 
 /** Setup support works before Python exists and never sends logs automatically. */
@@ -65,7 +63,6 @@ export function SetupSupport({ status }: { status: BackendStatus }) {
         {help && (
           <>
             <ReportBug error={status.message || t('setupHelp.title')} setup />
-            <ExternalLink href={DISCORD_URL}>{t('setupHelp.discord')}</ExternalLink>
           </>
         )}
       </div>
