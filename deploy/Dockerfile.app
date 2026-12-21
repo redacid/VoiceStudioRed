@@ -12,6 +12,8 @@ ARG BASE_IMAGE=redacid/voicestudiored:base-cpu
 FROM oven/bun:1.4.2-alpine AS frontend-builder
 WORKDIR /app
 COPY package.json bun.lock ./
+# bun applies patchedDependencies during install, so the patches must be present first.
+COPY patches/ ./patches/
 COPY electron/package.json ./electron/
 COPY config/ ./config/
 RUN bun install --frozen-lockfile
