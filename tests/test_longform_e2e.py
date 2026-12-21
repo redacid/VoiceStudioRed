@@ -177,10 +177,10 @@ def test_completed_story_is_served_at_its_output_url_with_byte_ranges(tmp_path, 
     from urllib.parse import quote
 
     from fastapi import FastAPI
+    from fastapi.staticfiles import StaticFiles
     from fastapi.testclient import TestClient
 
     from api.routers import generation
-    from core.safe_static import SafeMediaFiles
 
     out = tmp_path / "outputs"
     out.mkdir()
@@ -196,7 +196,7 @@ def test_completed_story_is_served_at_its_output_url_with_byte_ranges(tmp_path, 
     monkeypatch.setattr(generation, "OUTPUTS_DIR", str(out))
     app = FastAPI()
     app.include_router(generation.router)
-    app.mount("/audio", SafeMediaFiles(directory=out), name="audio")
+    app.mount("/audio", StaticFiles(directory=out), name="audio")  # as backend/main.py
     with TestClient(app) as client:
         url = "/audio/" + quote(filename, safe="")
         response = client.get(url)
