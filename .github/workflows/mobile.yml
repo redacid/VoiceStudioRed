@@ -202,12 +202,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/VoiceStudio.app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/VoiceStudio-unsigned.ipa" Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "$RUNNER_TEMP/VoiceStudioRed-unsigned.ipa" Payload)
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: VoiceStudio-ios-unsigned
-          path: ${{ runner.temp }}/VoiceStudio-unsigned.ipa
+          name: VoiceStudioRed-ios-unsigned
+          path: ${{ runner.temp }}/VoiceStudioRed-unsigned.ipa
           retention-days: 7
 
   # SPEC.md M2 "Tests": real on-device inference in CI — TTS output is

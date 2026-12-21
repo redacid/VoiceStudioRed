@@ -380,17 +380,17 @@ jobs:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         if: needs.mobile.result == 'success'
         with:
-          pattern: VoiceStudio-*
+          pattern: VoiceStudioRed-*
           path: phone-assets
       - name: Collect phone binaries
         if: needs.mobile.result == 'success'
         run: |
           VERSION="${TAG#v}"
-          cp phone-assets/VoiceStudio-android-release/VoiceStudio.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
-          cp phone-assets/VoiceStudio-android-release/VoiceStudio.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
+          cp phone-assets/VoiceStudioRed-android-release/VoiceStudioRed.apk "release-assets/VoiceStudioRed-${VERSION}-android.apk"
+          cp phone-assets/VoiceStudioRed-android-release/VoiceStudioRed.aab "release-assets/VoiceStudioRed-${VERSION}-android.aab"
           # iOS is built only when vars.IOS_BUILDS is true.
-          if [ -f phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa ]; then
-            cp phone-assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
+          if [ -f phone-assets/VoiceStudioRed-ios-unsigned/VoiceStudioRed-unsigned.ipa ]; then
+            cp phone-assets/VoiceStudioRed-ios-unsigned/VoiceStudioRed-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
           fi
       - name: Validate all platforms before creating a release
         run: |

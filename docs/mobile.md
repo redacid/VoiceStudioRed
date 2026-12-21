@@ -280,7 +280,7 @@ production. To test against the development API, copy `mobile/.env.example` to
 that variable; the environment wins over the file. Rebuild after changing it.
 
 **Try the iPhone app without Xcode.** Each `mobile` workflow run uploads an
-unsigned build, `VoiceStudio-ios-unsigned` (kept 7 days). Download it from the
+unsigned build, `VoiceStudioRed-ios-unsigned` (kept 7 days). Download it from the
 run's Artifacts, then install it with a sideloading tool that signs it with your
 own Apple ID (for example Sideloadly). With a free Apple ID the install expires
 after 7 days; turn on Developer Mode on the iPhone (Settings → Privacy &

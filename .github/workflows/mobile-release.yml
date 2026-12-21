@@ -116,12 +116,12 @@ jobs:
       - name: Collect outputs
         run: |
           mkdir -p "$RUNNER_TEMP/out"
-          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/out/VoiceStudio.apk"
-          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/VoiceStudio.aab"
+          cp app/build/outputs/apk/release/*.apk "$RUNNER_TEMP/out/VoiceStudioRed.apk"
+          cp app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/out/VoiceStudioRed.aab"
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: VoiceStudio-android-release
+          name: VoiceStudioRed-android-release
           path: ${{ runner.temp }}/out
           if-no-files-found: error
           retention-days: 30
@@ -190,12 +190,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
           mkdir -p "$RUNNER_TEMP/unsigned/Payload"
           cp -R "$RUNNER_TEMP/device/Build/Products/Release-iphoneos/VoiceStudio.app" "$RUNNER_TEMP/unsigned/Payload/"
-          (cd "$RUNNER_TEMP/unsigned" && zip -qry "$RUNNER_TEMP/VoiceStudio-unsigned.ipa" Payload)
+          (cd "$RUNNER_TEMP/unsigned" && zip -qry "$RUNNER_TEMP/VoiceStudioRed-unsigned.ipa" Payload)
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: VoiceStudio-ios-unsigned
-          path: ${{ runner.temp }}/VoiceStudio-unsigned.ipa
+          name: VoiceStudioRed-ios-unsigned
+          path: ${{ runner.temp }}/VoiceStudioRed-unsigned.ipa
           if-no-files-found: error
           retention-days: 30
 
@@ -254,7 +254,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/mobile-v')) || inputs.signed_ios
         with:
-          name: VoiceStudio-ios-release
+          name: VoiceStudioRed-ios-release
           path: ${{ runner.temp }}/ipa/*.ipa
           if-no-files-found: error
           retention-days: 30
@@ -285,20 +285,20 @@ jobs:
         run: |
           set -eu
           mkdir -p out
-          cp assets/VoiceStudio-android-release/VoiceStudio.apk "out/VoiceStudio-${TAG}.apk"
-          cp assets/VoiceStudio-android-release/VoiceStudio.aab "out/VoiceStudio-${TAG}.aab"
-          cp assets/VoiceStudio-ios-release/*.ipa "out/VoiceStudio-${TAG}-appstore.ipa"
-          cp assets/VoiceStudio-ios-unsigned/VoiceStudio-unsigned.ipa "out/VoiceStudio-${TAG}-unsigned.ipa"
+          cp assets/VoiceStudioRed-android-release/VoiceStudioRed.apk "out/VoiceStudioRed-${TAG}.apk"
+          cp assets/VoiceStudioRed-android-release/VoiceStudioRed.aab "out/VoiceStudioRed-${TAG}.aab"
+          cp assets/VoiceStudioRed-ios-release/*.ipa "out/VoiceStudioRed-${TAG}-appstore.ipa"
+          cp assets/VoiceStudioRed-ios-unsigned/VoiceStudioRed-unsigned.ipa "out/VoiceStudioRed-${TAG}-unsigned.ipa"
           (cd out && sha256sum * > SHA256SUMS.txt)
           cat > notes.md <<NOTES
           VoiceStudioRed phone apps ${TAG}. Preview builds; they run models on the phone.
 
           | File | Use |
           |---|---|
-          | \`VoiceStudio-${TAG}.apk\` | Android: install directly (allow installs from this source) |
-          | \`VoiceStudio-${TAG}.aab\` | Android App Bundle for Google Play |
-          | \`VoiceStudio-${TAG}-unsigned.ipa\` | iPhone: sideload with your own Apple ID (for example Sideloadly) |
-          | \`VoiceStudio-${TAG}-appstore.ipa\` | App Store Connect build; it only installs through TestFlight |
+          | \`VoiceStudioRed-${TAG}.apk\` | Android: install directly (allow installs from this source) |
+          | \`VoiceStudioRed-${TAG}.aab\` | Android App Bundle for Google Play |
+          | \`VoiceStudioRed-${TAG}-unsigned.ipa\` | iPhone: sideload with your own Apple ID (for example Sideloadly) |
+          | \`VoiceStudioRed-${TAG}-appstore.ipa\` | App Store Connect build; it only installs through TestFlight |
 
           Verify downloads against \`SHA256SUMS.txt\`. Details: docs/mobile.md.
           NOTES
