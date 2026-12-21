@@ -123,6 +123,16 @@ def test_openai_compat_router_uses_consumer_gate():
     assert "require_loopback" not in dependencies
 
 
+def test_gallery_router_uses_consumer_for_reads():
+    """Gallery reads stay reachable for PIN/trusted-network consumers; only
+    mutations escalate to require_admin (the router-level dependency is
+    require_consumer, not require_admin)."""
+    dependencies = _dependency_names(_router_assignment(_tree("gallery.py")))
+    assert "require_consumer" in dependencies
+    assert "require_admin" not in dependencies
+    assert "require_loopback" not in dependencies
+
+
 def test_profile_audio_materialization_requires_admin_action():
     """Rendering a pending design sample inside GET /profiles/{id}/audio is an
     admin action: require_admin_media_action must guard the branch that
@@ -137,6 +147,27 @@ def test_profile_audio_materialization_requires_admin_action():
             assert "require_admin_media_action" in calls, calls
             return
     raise AssertionError("get_profile_audio not found")
+
+
+@pytest.mark.parametrize(
+    "function_name",
+    [
+        "delete_voice",
+        "search_youtube",
+        "download_youtube_clip",
+        "upload_voice_clip",
+        "save_voice_as_profile",
+        "update_voice",
+        "batch_delete_voices",
+        "voice_to_profile",
+    ],
+)
+def test_gallery_mutating_routes_require_admin(function_name):
+    dependencies = _dependency_names(
+        _route_decorators(_tree("gallery.py"), function_name)
+    )
+    assert "require_admin" in dependencies, function_name
+    assert "require_loopback" not in dependencies, function_name
 
 
 def test_every_mutating_engine_route_uses_method_aware_admin_guard():
