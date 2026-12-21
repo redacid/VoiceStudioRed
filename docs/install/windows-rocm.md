@@ -203,7 +203,7 @@ Related upstream reports describe [hybrid-device enumeration/crashes](https://gi
 and [a HIP availability crash](https://github.com/ROCm/TheRock/issues/9181);
 the same exit status does not establish the same cause on another host.
 
-VoiceStudio does not automatically preload or copy a different system HIP DLL,
+VoiceStudioRed does not automatically preload or copy a different system HIP DLL,
 modify installed wheels, or hide an integrated GPU. A newer file version alone
 does not prove compatibility with the pinned runtime. Keep explicit device
 selection unchanged and retain the probe code plus Windows Error Reporting's

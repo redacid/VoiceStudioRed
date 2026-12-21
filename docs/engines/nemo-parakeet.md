@@ -36,7 +36,7 @@ above instead; **Re-check** only checks dependencies again.
 ## Selecting it
 
 Only meaningful for an independently managed backend where NeMo is already
-available in a **separate, dedicated Python environment**. VoiceStudio does
+available in a **separate, dedicated Python environment**. VoiceStudioRed does
 not create or switch to that environment:
 
 - **Settings → Models**, ASR tab → **Use** on the Parakeet TDT row, or

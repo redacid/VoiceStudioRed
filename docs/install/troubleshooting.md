@@ -1513,7 +1513,7 @@ the message:
 If Windows refuses to launch the selected Python interpreter during the initial
 dependency check, the failure names that interpreter and uses the same launch
 guidance below, without automatically reinstalling it. With no custom runtime
-selected, VoiceStudio can still reuse another compatible runtime; a blocked,
+selected, VoiceStudioRed can still reuse another compatible runtime; a blocked,
 unused legacy runtime does not prevent setup of a missing default runtime.
 An explicitly selected runtime remains authoritative. Missing interpreters and
 import errors still use the normal setup or repair flow.
