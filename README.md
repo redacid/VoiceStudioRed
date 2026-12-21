@@ -82,7 +82,7 @@ It is opt-in: RunPod is contacted only after you enter your own RunPod API key, 
 | **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](docs/install/nix.md) · [guide](docs/install/linux.md) | NVIDIA CUDA · CPU | Stable |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Stable |
 | **Android** 10+ | `.apk` · [guide](docs/mobile.md#install) | On-device, offline | Preview |
-| **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [guide](docs/mobile.md#install) | On-device, offline | Preview |
+| **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [guide](docs/mobile.md#install) | On-device, offline | Paused |
 | **Windows on ARM** | `.exe` · [guide](docs/install/windows.md) | CPU (x64 backend under emulation) | Experimental |
 | **Intel Mac** | `.dmg` · [why](docs/install/macos.md) | App UI only, connects to a remote backend | Limited |
 

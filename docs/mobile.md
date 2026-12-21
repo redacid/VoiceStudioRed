@@ -20,10 +20,12 @@ choose, per task, to run on **This phone** or **My computer**.
 Each release attaches the phone apps next to the desktop installers on the
 [Releases page](https://github.com/redacid/VoiceStudioRed/releases/latest).
 
-- **Android:** download `VoiceStudio-<version>-android.apk` on the phone, open
-  it and allow installs from that source when Android asks.
-- **iPhone:** download `VoiceStudio-<version>-ios-unsigned.ipa` and install it
-  with a sideloading tool that signs it with your own Apple ID (for example
+- **Android:** download `VoiceStudioRed-<version>-android.apk` on the phone, open
+  it and allow installs from that source when Android asks. Releases before
+  0.6.2 carry no APK.
+- **iPhone:** iOS builds are paused in VoiceStudioRed, so releases carry no IPA
+  for now. When they return, download `VoiceStudioRed-<version>-ios-unsigned.ipa`
+  and install it with a sideloading tool that signs it with your own Apple ID (for example
   Sideloadly). With a free Apple ID the install expires after 7 days; turn on
   Developer Mode (Settings → Privacy & Security) when iOS asks.
 
@@ -288,9 +290,13 @@ tests both apps.
 
 ## Releasing
 
-Every desktop release calls `mobile-release` at the same tag and includes the
-signed Android APK/AAB and unsigned iOS sideload IPA in the same GitHub Release.
-Both phone builds must pass before publication. VoiceStudioRed has no App Store,
+Every desktop release calls `mobile-release` at the same tag (while the repository
+variable `MOBILE_RELEASE` is `true`) and includes the signed Android APK/AAB in the
+same GitHub Release; the unsigned iOS sideload IPA joins it only while `IOS_BUILDS`
+is `true`. The phone builds must pass before publication. Android signing uses the
+`ANDROID_UPLOAD_KEYSTORE`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,
+`ANDROID_UPLOAD_KEY_ALIAS` and `ANDROID_UPLOAD_KEY_PASSWORD` secrets of the
+`mobile-release` environment. VoiceStudioRed has no App Store,
 TestFlight or Google Play upload workflow (FORK.md).
 
 - **Run it:** the desktop release runs both phone builds automatically. For recovery,

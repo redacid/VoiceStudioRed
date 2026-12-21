@@ -82,7 +82,7 @@
 | **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](../../docs/install/nix.md) · [інструкція](../../docs/install/linux.md) | NVIDIA CUDA · CPU | Стабільна |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](../../docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Стабільна |
 | **Android** 10+ | `.apk` · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Попередня |
-| **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Попередня |
+| **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Призупинено |
 | **Windows on ARM** | `.exe` · [інструкція](../../docs/install/windows.md) | CPU (бекенд x64 в емуляції) | Експериментальна |
 | **Intel Mac** | `.dmg` · [чому](../../docs/install/macos.md) | Лише інтерфейс, підключається до віддаленого бекенду | Обмежена |
 
