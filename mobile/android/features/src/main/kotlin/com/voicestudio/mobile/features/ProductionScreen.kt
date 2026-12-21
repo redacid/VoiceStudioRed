@@ -30,7 +30,7 @@ import java.io.File
     val scope=rememberCoroutineScope()
     val untitled=tr(if(kind=="stories") "stories.untitled" else "audiobook.untitled")
     val titleKey=if(kind=="stories") "nav.stories" else "audiobook.title"
-    val draft=rememberProductionProject(kind,untitled,File(context.noBackupFilesDir,"production-drafts"),vm::restoreFailure)
+    val draft=rememberProductionProject(kind,untitled,File(context.noBackupFilesDir,"production-drafts")) {vm.fail(it)}
     if(draft.loading) {
         Screen {
             ScreenTitle(titleKey)
