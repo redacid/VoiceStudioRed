@@ -152,7 +152,7 @@ function git {
         if ($library.Length -ge 260) { throw "MSVC cannot link the installer's dependency path ($($library.Length) characters)." }
         New-Item -ItemType Directory -Path (Join-Path $checkout 'electron/release') -Force | Out-Null
         [IO.File]::WriteAllText((Join-Path $checkout 'package.json'), '{"version":"1.2.3"}')
-        [IO.File]::WriteAllText((Join-Path $checkout 'electron/release/VoiceStudio-1.2.3-win-x64.exe'), 'fixture')
+        [IO.File]::WriteAllText((Join-Path $checkout 'electron/release/VoiceStudioRed-1.2.3-win-x64.exe'), 'fixture')
     }
     $global:LASTEXITCODE = 0
 }
