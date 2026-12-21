@@ -832,7 +832,7 @@ export async function registerRepairAgents(
     if (busy())
       throw Object.assign(
         new Error(
-          'Another agent is already running (Translation or VoiceStudio Agent). Wait for it to finish or stop it, then try again.',
+          'Another agent is already running (Translation or VoiceStudioRed Agent). Wait for it to finish or stop it, then try again.',
         ),
         { name: 'AgentBusyError' },
       );
@@ -983,7 +983,7 @@ export async function registerRepairAgents(
     if (busy())
       throw Object.assign(
         new Error(
-          'Another agent is already running (Translation or VoiceStudio Agent). Wait for it to finish or stop it, then try again.',
+          'Another agent is already running (Translation or VoiceStudioRed Agent). Wait for it to finish or stop it, then try again.',
         ),
         { name: 'AgentBusyError' },
       );
