@@ -8,9 +8,108 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.1] — 2026-12-21
+
+**Linux packages now install beside VoiceStudio.** The deb and rpm are named `voicestudiored`, install to `/opt/VoiceStudioRed`, and appear under AudioVideo and Network in the app menu. If you installed the 0.6.0 package, remove it first (`sudo apt remove voicestudio-electron` or `sudo dnf remove voicestudio-electron`), then install the 0.6.1 package. Voices, projects and settings stay where they are.
+
+This release also brings about 80 fixes from upstream VoiceStudio: safer downloads and setup on slow or proxied networks, tighter admin checks on the API, dubbing and transcription fixes, and lower memory use on small GPUs.
+
+**Highlights**
+
+- Linux deb/rpm named `voicestudiored`, installed to `/opt/VoiceStudioRed`, listed under AudioVideo and Network
+- Setup retries stalled or failed downloads and works behind Windows system proxies
+- Model downloads reject damaged or incomplete files instead of marking them installed
+- Admin-only API actions (model deletion, engine installs, logs) require the administrator key
+- Small GPUs and 8 GB Macs render faster and no longer cut off long generations
+
 ### Changed
 
 - Linux packages are named `voicestudiored` and install next to VoiceStudio instead of replacing it; the app is listed under AudioVideo, Audio and Network (remove a 0.6.0 `voicestudio-electron` package first)
+
+### Fixed
+
+- Stories and cloned-voice generation on 8 GB Apple Silicon Macs get a longer, length-scaled time limit, so long renders are no longer cut off at about 6 minutes (#4802)
+- The Android app ships current androidx fragment and appcompat libraries, clearing Google Play's outdated-SDK warning (#4798)
+- Sortformer diarisation is available once installed on macOS and Linux, and an engine that cannot run is no longer shown as selected (#4777) — thanks @hugotriunfa18!
+- A media player on a page you left and came back to (such as Dubbing) no longer crashes with "Cannot destructure property 'loader'" (#4775) — thanks @kingrootkingroot363-code!
+- Engine install and removal stay desktop-only for every engine: a remote API key can no longer install, uninstall or delete an engine environment (#4749) — thanks @DeryFerd!
+- Transcribing with `verbose_json` and word timestamps returns the real words on the pytorch-whisper backend instead of an empty list (#4721) — thanks @nklowns!
+- Voice Clone no longer shows an empty-script hint that looked like a second text box (#4656)
+- Deleting a model no longer removes cached repositories the app does not manage (#4639)
+- Transcribing a very large file no longer loads the whole upload into memory, so it can no longer get the backend killed (#4636) — thanks @paoloantinori for the report!
+- Update the bundled semver library past a denial-of-service advisory (#4619)
+- Windows `bun dev` frees leftover development ports again, and running the web UI beside the app no longer empties its window (#4604)
+- Windows development and renderer scripts work with Bun installed through npm, and a missing Bun now says how to install it (#4603, supersedes #4525) — thanks @oseunabel62-tech!
+- Sortformer reports whether its model, runtime or CLI is missing, and the macOS docs cover its two-step setup (#4599)
+- An interrupted engine weights download no longer counts as installed: every file Hugging Face lists for that version must be on disk at full size, and only when that list can't be fetched does a basic size check decide (#4598) — thanks @DeryFerd!
+- The compact sidebar closes workspace menus on a second tap and keeps keyboard focus on the sidebar toggle when expanding or collapsing (#4518)
+- The default VoiceStudioRed Classic theme is a warm dark with a low purple tint instead of a pink wash (#4513)
+- Pages no longer slow down every 30 seconds while no voice engine is loaded: a proven engine check is kept instead of re-importing PyTorch in the background (#4507, #4483) — thanks @diablade for the report!
+- The dubbing preview upload copies the file to disk in chunks instead of holding a whole long video in memory (#4491) — thanks @DeryFerd!
+- The tray menu's Quit item says Quit in every language instead of "exit code" or "exit door", and Open puts the app name where each language expects it (#4468) — thanks @wilsonwu for the report
+- The built-in browser reports failed attempts to open a selected macOS browser (#4461) — thanks @isnaenihidayat!
+- Every eval harness accepts a bare `--decode-path` filename instead of failing with `FileNotFoundError` (#4437)
+- The uninstallers refuse to remove the home directory, a parent of it, or a drive root when an override variable names it, instead of deleting it (#4436) — thanks @DeryFerd!
+- A self-healed model cache restores through the mirror the app picked, not always huggingface.co (#4349)
+- Setup downloads honour the bare-IPv6 loopback entries the app writes into NO_PROXY (#4348)
+- Vietnamese numbers like 3500 now read with dot grouping (3.500) and "nghìn" as "ngàn", so OmniVoice stops dropping magnitude words (#4332) — thanks @trankeny545-sudo!
+- PyTorch Whisper word timestamps no longer hold encoder attention maps in memory, so low-VRAM GPUs and the CPU fallback stop running out of RAM (#4331) — thanks @luanweslley77!
+- Setup no longer stops on unusual Windows proxy bypass entries; they are matched against the hosts setup contacts (#4288, #4289, #4328, #4330) — thanks @Redamancy056 and @1250809257-alt!
+- VoxCPM2 installs on Windows no longer try to compile kaldifst from source (#4316, #4330) — thanks @LucasMLara!
+- Model Catalogue no longer shows a model as installed while one of its files is still downloading or was cut off (#4324)
+- Setup no longer warns "ROCm not configured" on laptops with an AMD iGPU plus an NVIDIA GPU running CUDA (#4285) — thanks @d7p!
+- Cloned voices with a long reference recording no longer start each clip with a clipped sound from that recording (#4272)
+- Downloads no longer fail at setup for users behind a Windows system proxy such as Clash or v2rayN, whose default bypass list was rejected (#4265)
+- Settings no longer shows a permanent "Voice gallery update rejected: HTTP 404" banner while no voice gallery is published (#4260)
+- The built-in browser accepts bare hostnames with explicit ports in its address bar (#4258) — thanks @isnaenihidayat!
+- Export filenames repair Windows device names containing superscript digits (#4248) — thanks @isnaenihidayat!
+- Windows no longer occasionally loses track of the local data folder's identity while another VoiceStudioRed window is writing it (#4246)
+- CosyVoice catalogue downloads skip unused alternative model files and use the same required assets as managed installs. (#4207)
+- Windows ROCm setup preserves working-install stamps, verifies the pinned interpreter, and reports native crash exit codes (#4182) — thanks @DeryFerd!
+- Windows checkouts no longer fail the CLI packaging tests: the Debian maintainer-script cases skip when the host has no POSIX shell or symlink privileges (#4178) — thanks @DeryFerd!
+- Phone dubbing clip/stem exports check output space on both platforms and avoid false low-space errors on iOS (#4168)
+- macOS publishing checks Gatekeeper even when Windows installers are explicitly unsigned (#4153)
+- The reviewed model-install steps now require the same authenticated consumer as the rest of the model manager (#4152) — thanks @DeryFerd!
+- Stopped playback errors from incorrectly claiming that generated audio files are missing (#4138) — thanks @AAYUSH-CODER1904!
+- A deterministic test now fails when a new mutating API route ships without an authorization decision (#4130) — thanks @DeryFerd!
+- Docker deployments now require the administrator API key for the runtime log, log stream, recent errors and crash report, as the install docs already said (#4129) — thanks @DeryFerd!
+- TTS and event WebSockets now enforce the same loopback/credential rule as dictation, closing a share-PIN bypass (#4126) — thanks @DeryFerd!
+- Imported project bundles can no longer make ffmpeg fetch remote URLs through a playlist-shaped media file (#4125) — thanks @DeryFerd!
+- Deleting history, rewriting dub scripts and clearing model-licence receipts now require an administrator, as the API docs already promised (#4124) — thanks @DeryFerd!
+- SoniTranslate installation and start/stop now require a local administrator, like every other engine installer (#4123) — thanks @DeryFerd!
+- Model deletion over the API now requires administrator rights (#4122) — thanks @DeryFerd!
+- Small GPUs no longer render several times slower when VRAM is nearly full: idle GPU memory is now freed before each generation (#4117) — thanks @vandyahmad24!
+- Model downloads reject damaged files and retry without reusing corrupt ranges, while cancellation preserves verified work (#4116)
+- Update the optional Dagger pipeline's OpenTelemetry dependencies to fix excessive CPU use when parsing malformed trace context. (#4109)
+- Windows installer process checks skip custom PowerShell profiles, and source installs use shorter build paths to avoid MSVC linker failures (#4099)
+- Automatic blank-renderer recovery keeps the open workspace instead of returning Stories or Audiobook to Home (#4097)
+- Dubbing keeps the saved recording for cloned and designed voices with style instructions, so each segment uses the selected speaker's reference (#4093)
+- A refused cross-site API request now names its origin and gives the exact `OMNIVOICE_ALLOWED_ORIGINS` line to add, so other local apps such as AIRI can be connected (#4083)
+- Colab: setup cells show the failing command's output, the security-floor check judges the Mako copy Python imports, and the web UI loads through the new `*.prod.r.colab.dev` proxy — thanks @hkarmoush! (#4069)
+- Turning on LAN sharing no longer crashes the backend with an Internal Server Error — thanks @blutuxyz! (#4059)
+- The OmniVoice GGUF engine finds its bundled runtime again in installed apps instead of reporting it missing — thanks @b84330808! (#4053)
+- The invisible watermark no longer adds a faint DC offset to pauses, and the startup warm-up now finds an already-downloaded watermark model (#2818, #4028)
+- Update MLX to 0.32.4 to address a shutdown crash after Apple Silicon speech generation (#3991) — thanks @kellerkind84!
+- The dubbing error notice links directly to the transcript segment with missing or unreadable speech (#3988) — thanks @isnaenihidayat!
+- Storage, setup download and wheel prefetch sizes move to the next unit instead of showing "1024 KB" or "1024 MB" (#3972) — thanks @kevin9327!
+- Setup now retries a download that hits a temporary server error (such as a 504) and restarts one that gets no data for two minutes, instead of failing or waiting fifteen (#3882, #3950, #3956, #3957) — thanks @velixio!
+- The desktop helper no longer wakes every 8 ms while a dictation shortcut is set, so the installed app stays idle in the background (#3924, #3945)
+- Sidebar tabs such as Design and Saved no longer cut off to a single letter next to the macOS window buttons (#3926)
+- Clear stale synthesis and model-selection warnings after all required model licences are accepted (#3910)
+- Linux builds no longer drop the Vulkan GPU module at random when the header check races the compiler (#3866)
+- Updated pypdf, pyasn1, msgpack, nltk, hydra-core and litellm to releases that fix published security advisories (#3857)
+- Setup keeps the install folder you choose, even if it already holds files, instead of going back to the system drive (#3847)
+- Dubbing no longer turns an unlisted language tag into a different language: Filipino stays Filipino, Estonian stays Estonian, and unknown tags stay unknown instead of becoming Finnish or Spanish (#3834) — thanks @teehihi!
+- Creating workflows and other content no longer fails when VoiceStudioRed is opened over plain HTTP on a LAN (#3827) — thanks @mertkayacs!
+- Install matching Linux ROCm Torch for supported sidecars and report their effective AMD routing (#3787) — thanks @dutch2005!
+- ASR engine rows show localized setup guidance, including NeMo’s installation warning, and name Settings → Models (#3643)
+- Startup reports blocked Python executables without automatically reinstalling intact runtimes (#3640)
+- Fix Windows installer process detection using CIM executable paths. (#3636)
+- Prevent spurious permission errors when timed-out operations finish cleanup on macOS. (#3626)
+- Keep portrait search results available and disabled while another portrait is saving. (#3625)
+- Prevent Windows updates from mistaking sibling folders or the installer for a running app. (#3624) — thanks @majalali83!
+- Keep regional model downloads eligible for automatic endpoint failover and reject mirrors without usable download metadata. (#3622)
+- Prevent startup crashes from incorrectly encoded environment files. (#3621)
 
 ## [0.6.0] — 2026-12-20
 
