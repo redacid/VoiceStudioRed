@@ -22,7 +22,7 @@ def test_workflows_install_sdk_packages_through_the_retrying_script():
     direct = [path.name for path in workflows if "sdkmanager" in path.read_text(encoding="utf-8")]
     assert direct == []
     using = [path.name for path in workflows if SCRIPT.name in path.read_text(encoding="utf-8")]
-    assert sorted(using) == ["android-play-internal.yml", "mobile-release.yml", "mobile.yml"]
+    assert sorted(using) == ["mobile-release.yml", "mobile.yml"]
 
 
 def test_release_recovery_of_an_older_tag_still_finds_the_installer():

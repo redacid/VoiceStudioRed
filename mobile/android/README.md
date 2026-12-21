@@ -300,7 +300,7 @@ jobs; older supported versions use foreground WorkManager jobs, independently of
 ViewModel lifetime. An ongoing notification shows progress and offers Pause.
 Reopening restores eligible queued work; paused/cancelled work remains stopped.
 Downloads follow the app’s default route, using a VPN when its configuration
-includes VoiceStudio; per-app VPN exclusions remain in effect. The runtime
+includes VoiceStudioRed; per-app VPN exclusions remain in effect. The runtime
 observes default-network callbacks and admits Wi-Fi-only transfers only with
 unmetered Wi-Fi/Ethernet evidence for
 that route; unrelated connected networks never grant permission. User-initiated
