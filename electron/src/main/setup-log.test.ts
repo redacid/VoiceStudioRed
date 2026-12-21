@@ -67,6 +67,13 @@ it('redacts home paths, tokens and short proxy passwords before saving', () => {
   expect(text).not.toContain('hf_');
 });
 
+it('redacts credentials in proxy URLs of any scheme', () => {
+  const text = scrubSetupText('ALL_PROXY=socks5h://bob:s3cret-pass@proxy.example:1080 failed');
+  expect(text).not.toContain('bob');
+  expect(text).not.toContain('s3cret-pass');
+  expect(text).toContain('socks5h://REDACTED@proxy.example:1080');
+});
+
 it('reads the opened log rather than a replacement at the same path', async () => {
   const path = join(await fixture(), 'setup.log');
   await writeFile(path, 'Original setup context');

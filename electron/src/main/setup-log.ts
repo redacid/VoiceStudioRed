@@ -6,10 +6,13 @@ import { scrubText } from '../shared/utils/scrub';
 const MAX_CHARS = 256 * 1024;
 const HEAD_CHARS = 32 * 1024;
 
-/** Keep URL credentials and signed query strings out of locally shareable logs. */
+/**
+ * Keep URL credentials and signed query strings out of locally shareable logs. Any
+ * scheme, not only http(s): ALL_PROXY may be a socks5://user:pass@host URL.
+ */
 export function scrubSetupText(value: string): string {
   return scrubText(
-    cleanProcessLine(value).replace(/https?:\/\/[^\s<>"']+/gi, (raw) => {
+    cleanProcessLine(value).replace(/\b[a-z][a-z0-9+.-]*:\/\/[^\s<>"']+/gi, (raw) => {
       try {
         const url = new URL(raw);
         if (url.username || url.password) {
