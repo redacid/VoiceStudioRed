@@ -79,7 +79,7 @@
 | :--- | :--- | :--- | :--- |
 | **macOS** (Apple Silicon) | `.dmg` · [інструкція](../../docs/install/macos.md) | Metal (MPS) | Стабільна |
 | **Windows 10/11** (x64) | `.exe` · [інструкція](../../docs/install/windows.md) | NVIDIA CUDA · [AMD ROCm (за бажанням)](../../docs/install/windows-rocm.md) · CPU | Стабільна |
-| **Linux** (x64) | `.AppImage` · `.deb` · `snap` · [Nix](../../docs/install/nix.md) · [інструкція](../../docs/install/linux.md) | NVIDIA CUDA · CPU | Стабільна |
+| **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](../../docs/install/nix.md) · [інструкція](../../docs/install/linux.md) | NVIDIA CUDA · CPU | Стабільна |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](../../docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Стабільна |
 | **Android** 10+ | `.apk` · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Попередня |
 | **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Попередня |

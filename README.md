@@ -79,7 +79,7 @@ It is opt-in: RunPod is contacted only after you enter your own RunPod API key, 
 | :--- | :--- | :--- | :--- |
 | **macOS** (Apple Silicon) | `.dmg` · [guide](docs/install/macos.md) | Metal (MPS) | Stable |
 | **Windows 10/11** (x64) | `.exe` · [guide](docs/install/windows.md) | NVIDIA CUDA · [AMD ROCm (opt-in)](docs/install/windows-rocm.md) · CPU | Stable |
-| **Linux** (x64) | `.AppImage` · `.deb` · `snap` · [Nix](docs/install/nix.md) · [guide](docs/install/linux.md) | NVIDIA CUDA · CPU | Stable |
+| **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](docs/install/nix.md) · [guide](docs/install/linux.md) | NVIDIA CUDA · CPU | Stable |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Stable |
 | **Android** 10+ | `.apk` · [guide](docs/mobile.md#install) | On-device, offline | Preview |
 | **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [guide](docs/mobile.md#install) | On-device, offline | Preview |

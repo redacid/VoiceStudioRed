@@ -55,6 +55,7 @@ body:
         - Windows (x64)
         - Linux (AppImage)
         - Linux (.deb)
+        - Linux (.rpm)
         - Linux (other / from source)
         - Docker
     validations:

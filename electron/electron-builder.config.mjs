@@ -67,7 +67,7 @@ export function distributionPackaging(target = DISTRIBUTION_TARGET) {
     };
   }
   return {
-    linuxTargets: ['AppImage', 'deb'],
+    linuxTargets: ['AppImage', 'deb', 'rpm'],
     publish: {
       provider: 'generic',
       url: updateUrl,

@@ -19,7 +19,7 @@ resolves anywhere, the app downloads its own checksummed static build;
 **Settings → Audio tools** shows which binaries are in use and lets you
 override them or update yt-dlp.
 
-## Install (Snap, AppImage or .deb)
+## Install (Snap, AppImage, .deb or .rpm)
 
 <a id="install-snap"></a>
 
@@ -43,30 +43,39 @@ Download a package from the
 
 | Package | File |
 |---|---|
-| AppImage (any distribution) | `VoiceStudio-<version>-linux-x64.AppImage` |
-| Debian / Ubuntu package | `VoiceStudio-<version>-linux-x64.deb` |
+| AppImage (any distribution) | `VoiceStudioRed-<version>-linux-x64.AppImage` |
+| Debian / Ubuntu package | `VoiceStudioRed-<version>-linux-x64.deb` |
+| Fedora / RHEL / openSUSE package | `VoiceStudioRed-<version>-linux-x64.rpm` |
 
 **AppImage:**
 
 ```bash
-chmod +x VoiceStudio-*-linux-x64.AppImage
-./VoiceStudio-*-linux-x64.AppImage
+chmod +x VoiceStudioRed-*-linux-x64.AppImage
+./VoiceStudioRed-*-linux-x64.AppImage
 ```
 
 The AppImage uses the static AppImage runtime, so it does not need `libfuse2`.
 The [shell installer](script.md) (`curl -fsSL https://raw.githubusercontent.com/redacid/VoiceStudioRed/main/scripts/install.sh | sh`)
 downloads the latest AppImage, verifies it against the release's
-`SHA256SUMS.txt`, and installs it as `~/.local/bin/VoiceStudio`.
+`SHA256SUMS.txt`, and installs it as `~/.local/bin/VoiceStudioRed`.
 
 **.deb:**
 
 ```bash
-sudo apt install ./VoiceStudio-<version>-linux-x64.deb
+sudo apt install ./VoiceStudioRed-<version>-linux-x64.deb
 ```
 
-The in-app updater's Linux feed carries the AppImage. Update a `.deb`
-installation by installing the newer `.deb`; remove it with your package
-manager.
+**.rpm:**
+
+```bash
+sudo dnf install ./VoiceStudioRed-<version>-linux-x64.rpm      # Fedora / RHEL
+sudo zypper install ./VoiceStudioRed-<version>-linux-x64.rpm   # openSUSE
+```
+
+Both packages are named `voicestudiored` and install to `/opt/VoiceStudioRed`.
+The in-app updater's Linux feed carries the AppImage. Update a `.deb` or `.rpm`
+installation by installing the newer package; remove it with your package
+manager (`sudo apt remove voicestudiored` or `sudo dnf remove voicestudiored`).
 
 Compare any download with the release's `SHA256SUMS.txt` before installing.
 
@@ -136,7 +145,7 @@ already listening on port 3900, otherwise it starts its own. Other commands:
 | Command | What it does |
 |---|---|
 | `bun run desktop-prod` | Build Electron and launch the production bundle |
-| `bun run dist` | Build local installers (AppImage and `.deb`) in `electron/release/` without publishing |
+| `bun run dist` | Build local installers (AppImage, `.deb` and `.rpm`; needs `rpmbuild`) in `electron/release/` without publishing |
 | `bun run smoke-test` | Build and launch an isolated packaged app |
 
 See [Electron setup](../../electron/README.md) for backend configuration and
@@ -152,8 +161,8 @@ libraries (ALSA, libxdo, X11/Xtst, xkbcommon, Wayland, OpenSSL), `dpkg-deb` + `f
 ```bash
 make linux-packages-check   # lists any missing host tools
 make deb                    # or: make rpm, or make linux-packages for both
-sudo apt install ./electron/release/VoiceStudio-*-linux-x64.deb   # Debian/Ubuntu
-sudo dnf install ./electron/release/VoiceStudio-*-linux-x64.rpm   # Fedora/RHEL
+sudo apt install ./electron/release/VoiceStudioRed-*-linux-x64.deb   # Debian/Ubuntu
+sudo dnf install ./electron/release/VoiceStudioRed-*-linux-x64.rpm   # Fedora/RHEL
 ```
 
 These packages bundle the host's `uv` and have the in-app updater switched off
@@ -187,7 +196,7 @@ There is no native ChromeOS or iPadOS app, and VoiceStudioRed does not run
 inside the browser alone: the models need a real backend.
 
 - **Chromebook with Linux development environment on x86-64:** install the
-  AppImage or `.deb` ([Install](#install-snap-appimage-or-deb)). Expect CPU-only
+  AppImage, `.deb` or `.rpm` ([Install](#install-snap-appimage-deb-or-rpm)). Expect CPU-only
   generation (the container has no GPU access on most devices) and enough RAM
   for the model you pick. ARM Chromebooks are not supported: the Linux builds
   are x86-64 only.

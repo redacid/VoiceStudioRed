@@ -52,6 +52,7 @@ _REF_ALLOWLIST = (
     "`make native` builds the desktop native helper",
     "Docker cpu and gpu images are built in CI",
     "Local `make deb` / `make rpm` Linux packages",
+    "Linux releases include an `.rpm`",
     # owner commit 7036e101 — first-run consent prompt, committed straight to main
     "First-run consent question for the existing opt-in analytics",
     # owner commits ce842737 + dc766baf — Colab notebook, committed straight to main

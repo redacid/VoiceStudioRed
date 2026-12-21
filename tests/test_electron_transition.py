@@ -190,7 +190,7 @@ def test_release_preserves_authored_announcement_and_contributors(monkeypatch, t
     Path("CHANGELOG.md").write_text("## [Unreleased]\n\n- Later\n\n## [1.2.3] — 2026-09-17\n\n" + notes + "\n## [1.2.2] — 2026-09-10\n\n- Older\n")
     assets = tmp_path / "assets"
     assets.mkdir()
-    for suffix in ("mac-arm64.dmg", "mac-x64.dmg", "linux-x64.deb"):
+    for suffix in ("mac-arm64.dmg", "mac-x64.dmg", "linux-x64.deb", "linux-x64.rpm"):
         (assets / f"VoiceStudioRed-1.2.3-{suffix}").write_bytes(b"fixture")
     module.prepare(assets, "v1.2.3")
     assert (assets / "RELEASE_NOTES.md").read_text() == notes

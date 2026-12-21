@@ -8,6 +8,10 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+### Added
+
+- Linux releases include an `.rpm` for Fedora, RHEL and openSUSE next to the AppImage and `.deb`
+
 ## [0.6.1] — 2026-12-21
 
 **Linux packages now install beside VoiceStudio.** The deb and rpm are named `voicestudiored`, install to `/opt/VoiceStudioRed`, and appear under AudioVideo and Network in the app menu. If you installed the 0.6.0 package, remove it first (`sudo apt remove voicestudio-electron` or `sudo dnf remove voicestudio-electron`), then install the 0.6.1 package. Voices, projects and settings stay where they are.

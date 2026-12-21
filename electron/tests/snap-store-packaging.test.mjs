@@ -24,7 +24,7 @@ test('lists the app under AudioVideo, Audio and Network in Linux menus', () => {
 
 test('keeps direct Linux packaging and its updater unchanged', () => {
   const packaging = distributionPackaging('direct');
-  assert.deepEqual(packaging.linuxTargets, ['AppImage', 'deb']);
+  assert.deepEqual(packaging.linuxTargets, ['AppImage', 'deb', 'rpm']);
   assert.equal(packaging.linuxExecutableName, undefined);
   assert.equal(packaging.snapcraft, undefined);
   assert.deepEqual(packaging.publish, {
