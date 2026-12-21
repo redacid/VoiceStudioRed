@@ -60,15 +60,15 @@ jobs:
         if: runner.os != 'Windows'
         run: |
           if [ "$(uname)" = Darwin ]; then
-            test -f /Applications/VoiceStudio.app/Contents/Resources/app.asar
+            test -f /Applications/VoiceStudioRed.app/Contents/Resources/app.asar
           else
-            test -x "$HOME/.local/bin/VoiceStudio"
+            test -x "$HOME/.local/bin/VoiceStudioRed"
           fi
           sh scripts/install.sh --uninstall
           if [ "$(uname)" = Darwin ]; then
-            test ! -e /Applications/VoiceStudio.app
+            test ! -e /Applications/VoiceStudioRed.app
           else
-            test ! -e "$HOME/.local/bin/VoiceStudio"
+            test ! -e "$HOME/.local/bin/VoiceStudioRed"
           fi
       - name: Install latest release (Windows)
         if: runner.os == 'Windows'
