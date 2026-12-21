@@ -111,7 +111,7 @@ async def test_a_failed_copy_closes_the_temp_file_before_removing_it(monkeypatch
 
 
 @pytest.mark.asyncio
-async def test_a_cancelled_request_removes_the_partial_copy(monkeypatch):
+async def test_a_cancelled_request_removes_the_copy_after_the_worker_stops(monkeypatch):
     from api.routers import capture
 
     _stop_at_preflight(monkeypatch)
@@ -136,12 +136,13 @@ async def test_a_cancelled_request_removes_the_partial_copy(monkeypatch):
     with pytest.raises(asyncio.CancelledError):
         await task
 
-    # The blocked worker is reading the upload, not writing the copy, so the
-    # partial copy is closed and removed at once (a cancel that lands mid-write
-    # waits for that write: tests/test_media_upload_streaming.py).
-    assert created[0].closed
-    assert not os.path.exists(created[0].name)
+    # The worker still writes to the file, so it is not removed under it...
+    assert os.path.exists(created[0].name)
     release.set()
-    await asyncio.sleep(0.05)
-    # The released worker does not bring the copy back.
+    for _ in range(200):
+        if not os.path.exists(created[0].name):
+            break
+        await asyncio.sleep(0.01)
+    # ...but it is removed as soon as the worker has finished.
     assert not os.path.exists(created[0].name)
+    assert created[0].closed
