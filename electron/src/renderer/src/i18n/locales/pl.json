@@ -3866,7 +3866,7 @@
       "upload_active": "Poczekaj na zakończenie bieżącej operacji lub anuluj przesyłanie przed przełączeniem serwera."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "Serwer odrzucił to żądanie (HTTP {{code}}). Sprawdź połączenie, uprawnienia serwera i zainstalowane modele, a następnie spróbuj ponownie.",
       "invalid_response": "Serwer zwrócił niepełną odpowiedź. Zaktualizuj VoiceStudioRed na komputerze i spróbuj ponownie.",
       "operation_failed": "Nie udało się dokończyć tej czynności. Sprawdź połączenie, uprawnienia i dostępne miejsce, a następnie spróbuj ponownie.",
@@ -3914,7 +3914,7 @@
       "done": "Gotowe"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Nazwa serwera",
       "clone_create": "Utwórz klon",
       "clone_file_ready": "Wybrano próbkę audio",

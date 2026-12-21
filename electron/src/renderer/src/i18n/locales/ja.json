@@ -3842,7 +3842,7 @@
       "upload_active": "サーバーを切り替える前に、現在の処理が終わるのを待つか、アップロードをキャンセルしてください。"
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "サーバーがこのリクエストを拒否しました（HTTP {{code}}）。接続、サーバーの権限、インストール済みのモデルを確認してから、もう一度お試しください。",
       "invalid_response": "サーバーから不完全な応答が返されました。コンピューターの VoiceStudioRed を更新してから、もう一度お試しください。",
       "operation_failed": "この操作を完了できませんでした。接続、権限、空き容量を確認してから、もう一度お試しください。",
@@ -3890,7 +3890,7 @@
       "done": "完了"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "サーバー名",
       "clone_create": "クローンを作成",
       "clone_file_ready": "音声サンプルを選択しました",

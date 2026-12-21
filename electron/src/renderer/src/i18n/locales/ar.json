@@ -3890,7 +3890,7 @@
       "upload_active": "انتظر حتى تنتهي العملية الحالية أو ألغِ الرفع قبل تبديل الخوادم."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "رفض الخادم هذا الطلب (HTTP {{code}}). تحقق من الاتصال وأذونات الخادم والنماذج المثبتة، ثم حاول مرة أخرى.",
       "invalid_response": "أعاد الخادم استجابة غير مكتملة. حدّث VoiceStudioRed على حاسوبك وحاول مرة أخرى.",
       "operation_failed": "تعذّر إكمال هذا الإجراء. تحقق من الاتصال والأذونات ومساحة التخزين المتاحة، ثم حاول مرة أخرى.",
@@ -3938,7 +3938,7 @@
       "done": "تم"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "اسم الخادم",
       "clone_create": "إنشاء نسخة",
       "clone_file_ready": "تم اختيار العينة الصوتية",

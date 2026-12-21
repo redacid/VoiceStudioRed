@@ -3842,7 +3842,7 @@
       "upload_active": "Hãy đợi thao tác hiện tại hoàn tất hoặc hủy việc tải lên trước khi chuyển máy chủ."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "Máy chủ từ chối yêu cầu này (HTTP {{code}}). Hãy kiểm tra kết nối, quyền của máy chủ và các mô hình đã cài, rồi thử lại.",
       "invalid_response": "Máy chủ trả về phản hồi không đầy đủ. Hãy cập nhật VoiceStudioRed trên máy tính rồi thử lại.",
       "operation_failed": "Không thể hoàn tất thao tác này. Hãy kiểm tra kết nối, quyền và dung lượng lưu trữ, rồi thử lại.",
@@ -3890,7 +3890,7 @@
       "done": "Xong"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Tên máy chủ",
       "clone_create": "Tạo bản nhân bản",
       "clone_file_ready": "Đã chọn mẫu âm thanh",

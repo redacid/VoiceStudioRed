@@ -3842,7 +3842,7 @@
       "upload_active": "Tunggu operasi saat ini selesai atau batalkan unggahan sebelum berpindah server."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "Server menolak permintaan ini (HTTP {{code}}). Periksa koneksi, izin server, dan model yang terpasang, lalu coba lagi.",
       "invalid_response": "Server mengembalikan respons yang tidak lengkap. Perbarui VoiceStudioRed di komputer Anda lalu coba lagi.",
       "operation_failed": "Tindakan ini tidak dapat diselesaikan. Periksa koneksi, izin, dan penyimpanan yang tersedia, lalu coba lagi.",
@@ -3890,7 +3890,7 @@
       "done": "Selesai"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Nama server",
       "clone_create": "Buat klon",
       "clone_file_ready": "Sampel audio dipilih",

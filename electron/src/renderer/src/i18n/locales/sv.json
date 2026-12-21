@@ -3842,7 +3842,7 @@
       "upload_active": "Vänta tills den pågående åtgärden är klar eller avbryt uppladdningen innan du byter server."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "Servern nekade begäran (HTTP {{code}}). Kontrollera anslutningen, serverbehörigheterna och installerade modeller och försök igen.",
       "invalid_response": "Servern gav ett ofullständigt svar. Uppdatera VoiceStudioRed på datorn och försök igen.",
       "operation_failed": "Åtgärden kunde inte slutföras. Kontrollera anslutningen, behörigheterna och tillgängligt lagringsutrymme och försök igen.",
@@ -3890,7 +3890,7 @@
       "done": "Klar"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Servernamn",
       "clone_create": "Skapa klon",
       "clone_file_ready": "Ljudprov valt",

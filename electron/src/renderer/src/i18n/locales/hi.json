@@ -3842,7 +3842,7 @@
       "upload_active": "सर्वर बदलने से पहले मौजूदा कार्रवाई पूरी होने की प्रतीक्षा करें या अपलोड रद्द करें।"
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "सर्वर ने यह अनुरोध अस्वीकार कर दिया (HTTP {{code}})। कनेक्शन, सर्वर की अनुमतियाँ और इंस्टॉल किए गए मॉडल जाँचें, फिर दोबारा कोशिश करें।",
       "invalid_response": "सर्वर ने अधूरा जवाब लौटाया। अपने कंप्यूटर पर VoiceStudioRed अपडेट करें और फिर कोशिश करें।",
       "operation_failed": "यह कार्रवाई पूरी नहीं हो सकी। कनेक्शन, अनुमतियाँ और उपलब्ध स्टोरेज जाँचें, फिर दोबारा कोशिश करें।",
@@ -3890,7 +3890,7 @@
       "done": "पूरा हुआ"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "सर्वर का नाम",
       "clone_create": "क्लोन बनाएँ",
       "clone_file_ready": "ऑडियो नमूना चुना गया",

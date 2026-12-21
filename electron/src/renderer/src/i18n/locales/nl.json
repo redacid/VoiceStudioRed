@@ -3842,7 +3842,7 @@
       "upload_active": "Wacht tot de huidige bewerking klaar is of annuleer de upload voordat je van server wisselt."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "De server heeft dit verzoek geweigerd (HTTP {{code}}). Controleer de verbinding, de serverrechten en de geïnstalleerde modellen en probeer het opnieuw.",
       "invalid_response": "De server gaf een onvolledig antwoord. Werk VoiceStudioRed op je computer bij en probeer het opnieuw.",
       "operation_failed": "Deze actie kon niet worden voltooid. Controleer de verbinding, de rechten en de beschikbare opslagruimte en probeer het opnieuw.",
@@ -3890,7 +3890,7 @@
       "done": "Gereed"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Servernaam",
       "clone_create": "Kloon maken",
       "clone_file_ready": "Audiomonster geselecteerd",

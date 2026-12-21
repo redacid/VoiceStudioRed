@@ -3842,7 +3842,7 @@
       "upload_active": "切換伺服器前，請等待目前操作完成或取消上傳。"
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "伺服器拒絕了此請求（HTTP {{code}}）。請檢查連線、伺服器權限和已安裝的模型，然後重試。",
       "invalid_response": "伺服器傳回的回應不完整。請更新電腦上的 VoiceStudioRed 後重試。",
       "operation_failed": "此操作無法完成。請檢查連線、權限和可用儲存空間，然後重試。",
@@ -3890,7 +3890,7 @@
       "done": "完成"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "伺服器名稱",
       "clone_create": "建立複製",
       "clone_file_ready": "已選取音訊樣本",

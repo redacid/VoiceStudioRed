@@ -3842,7 +3842,7 @@
       "upload_active": "Sunucu değiştirmeden önce geçerli işlemin bitmesini bekleyin veya yüklemeyi iptal edin."
     },
     "android": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "request_failed": "Sunucu bu isteği reddetti (HTTP {{code}}). Bağlantıyı, sunucu izinlerini ve kurulu modelleri kontrol edip yeniden deneyin.",
       "invalid_response": "Sunucu eksik bir yanıt döndürdü. Bilgisayarınızda VoiceStudioRed'yu güncelleyip yeniden deneyin.",
       "operation_failed": "Bu işlem tamamlanamadı. Bağlantıyı, izinleri ve kullanılabilir depolama alanını kontrol edip yeniden deneyin.",
@@ -3890,7 +3890,7 @@
       "done": "Tamam"
     },
     "ios": {
-      "app_name": "VoiceStudioRed",
+      "app_name": "VoiceStudioRed Mobile",
       "host_label": "Sunucu adı",
       "clone_create": "Klon oluştur",
       "clone_file_ready": "Ses örneği seçildi",

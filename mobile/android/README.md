@@ -224,7 +224,7 @@ bun scripts/export-mobile-tokens.ts
 Gradle's `:app:bundleCatalogs` copies all Electron locale JSON files and
 `mobile/contract/strings*.en.json` into generated assets on every input change.
 It also bundles `electron/src/shared/languages.json` (the canonical display
-names, with Auto first) and generates the manifest label from English `app.name`.
+names, with Auto first) and generates the manifest label from English `mobile.android.app_name`.
 Only the selected locale's fallback chain is parsed, with catalogs and L10n
 instances cached per locale. Chinese script/region tags map to the bundled
 zh-CN (Hans) and zh-TW (Hant, HK, MO) catalogs before English fallback.

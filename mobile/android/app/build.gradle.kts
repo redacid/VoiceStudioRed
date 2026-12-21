@@ -83,7 +83,7 @@ val bundleCatalogs by tasks.registering {
         contracts.resolve("design.json").copyTo(assets.resolve("design.json"), overwrite = true)
         contracts.resolve("tokens.json").copyTo(assets.resolve("tokens.json"), overwrite = true)
         val en = JsonSlurper().parse(catalogs.resolve("en.json")) as Map<*, *>
-        val label = (en["app"] as Map<*, *>)["name"].toString()
+        val label = ((en["mobile"] as Map<*, *>)["android"] as Map<*, *>)["app_name"].toString()
         val res = layout.buildDirectory.dir("generated/catalogResources/values").get().asFile.apply { mkdirs() }
         res.resolve("strings.xml").writeText("<resources><string name=\"app_name\">$label</string></resources>")
     }
