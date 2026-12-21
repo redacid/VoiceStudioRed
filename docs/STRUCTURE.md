@@ -150,7 +150,7 @@ The single `test` job in `ci.yml` invokes three independent runners. Keeping the
 
 | Home | Runner | Why it's separate |
 |---|---|---|
-| `tests/` | `pytest tests/` (also the `testpaths` default) | Primary Python collection. Its fixtures redirect `OMNIVOICE_DATA_DIR` and `HF_HOME` to temporary storage with `HF_HUB_OFFLINE=1`, preventing contact with developer data and installed models (#878), and fail any test that grows peak RSS by more than 1.5 GB. `make test` runs it with capped RAM/CPU. |
+| `tests/` | `pytest tests/` (also the `testpaths` default) | Primary Python collection. Its fixtures redirect `OMNIVOICE_DATA_DIR` and `HF_HOME` to temporary storage with `HF_HUB_OFFLINE=1`, preventing contact with developer data and installed models (#878), and fail any test that grows peak RSS by more than 1.5 GB. `make test-backend` (part of `make test`) runs it with capped RAM/CPU. |
 | `backend/tests/` | `pytest backend/tests/`; CI step: “Run pytest (backend/tests, isolated)” | Validates the backend's bare-import mode in a fresh session and uses its own disposable data root. Collection-time `sys.modules` fakes are forbidden because they escape their file and contaminate combined runs. |
 | `electron/src/**/*.test.{ts,tsx}` | `bun run test` using Vitest/jsdom; CI enters through `bun run check:electron` | UI tests sit with implementation. Packaged and workflow smoke coverage belongs to `electron/tests/`; older helper/dev-script `node:test` cases live at `tests/frontend/` and use `bun run test:frontend`. |
 

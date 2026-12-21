@@ -175,14 +175,12 @@ Open an [issue](https://github.com/redacid/VoiceStudioRed/issues/new) with:
 2. **Keep PRs focused** — one feature or fix per PR
 3. **Run tests** before pushing:
    ```bash
-   # Backend tests (the same two runs as CI). `make test` runs tests/ with 4
-   # workers inside a RAM/CPU-capped cgroup on Linux; `-n auto` starts one
-   # torch-importing worker per core, which can exhaust a desktop's memory.
+   # Everything CI's test jobs run: `make test-backend` (tests/ with 4 workers
+   # inside a RAM/CPU-capped cgroup on Linux, then backend/tests) and
+   # `make test-electron` (Node version gate, tests/frontend, typecheck,
+   # renderer tests, builds). `-n auto` starts one torch-importing worker per
+   # core, which can exhaust a desktop's memory.
    make test
-   uv run pytest backend/tests/ -q
-
-   # Frontend build check
-   bun run check:electron
    ```
 4. **Write a clear PR title** — it becomes the squash-merge commit message
 5. **Add a changelog fragment** if users will notice the change: one line in `changelog.d/<PR#>.<type>.md` (see [`changelog.d/README.md`](../changelog.d/README.md)). Don't edit `CHANGELOG.md` directly, so your PR never conflicts with others
@@ -311,9 +309,11 @@ Cover delayed startup separately so runner scheduling does not masquerade as a
 native-call timeout or leak work into later tests.
 
 ```bash
-# Run the backend suites CI runs (kept separate: backend/tests is isolated)
-make test                      # tests/, capped: TEST_JOBS=4 TEST_MEM=12G TEST_CPU=400%
-uv run pytest backend/tests/ -q
+# Run what CI runs: backend suites and the Electron job
+make test                      # = make test-backend test-electron
+make test-backend              # tests/ capped (TEST_JOBS=4 TEST_MEM=12G TEST_CPU=400%), then backend/tests
+make test-backend TEST_ARGS="tests/test_app_version.py -q"   # one file, capped
+make test-electron             # node-version gate, bun run test:frontend, bun run check:electron
 
 # Run a specific test file
 uv run pytest tests/test_app_version.py -q

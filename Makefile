@@ -6,7 +6,7 @@ export $(shell sed -n 's/^[[:space:]]*\(export[[:space:]]\+\)\?\([A-Za-z_][A-Za-
 BUN_BIN ?= $(shell command -v bun 2>/dev/null || printf '%s/.bun/bin/bun' "$$HOME")
 export PATH := $(dir $(BUN_BIN)):$(PATH)
 
-.PHONY: help release release-dry release-publish virustotal \
+.PHONY: help release release-dry release-publish virustotal test test-backend test-electron \
 	setup dev web api deps deps-check native native-check \
 	docker-base docker-base-cpu docker-base-gpu docker-app docker-app-cpu docker-app-gpu \
 	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
@@ -69,8 +69,20 @@ TEST_ARGS ?= tests/ -q
 TEST_CAP   = $(shell command -v systemd-run >/dev/null 2>&1 && systemd-run --user --scope --quiet true >/dev/null 2>&1 && \
 	echo "systemd-run --user --scope --quiet -p MemoryMax=$(TEST_MEM) -p MemorySwapMax=0 -p CPUQuota=$(TEST_CPU)")
 
-test: ## Run the backend tests with capped RAM/CPU: make test [TEST_JOBS=4 TEST_MEM=12G TEST_ARGS="tests/x.py"]
+test: test-backend test-electron ## Run the same backend and Electron checks as CI
+
+# backend/tests has its own conftest, so it runs separately (as in CI), unless
+# TEST_ARGS narrows the run.
+test-backend: ## Backend tests with capped RAM/CPU: make test-backend [TEST_JOBS=4 TEST_MEM=12G TEST_ARGS="tests/x.py"]
 	$(TEST_CAP) uv run python -m pytest -n $(TEST_JOBS) $(TEST_ARGS)
+	@if [ "$(TEST_ARGS)" = "tests/ -q" ]; then $(TEST_CAP) uv run python -m pytest -q backend/tests/; fi
+
+# The "Tests (Electron)" CI job: Node version gate, root frontend tests
+# (tests/frontend), then typecheck, renderer tests, builds and packaging contract.
+test-electron: ## Electron tests as CI runs them (bun run test plus tests/frontend and builds)
+	node --test electron/tests/node-version.test.mjs
+	"$(BUN_BIN)" run test:frontend
+	"$(BUN_BIN)" run check:electron
 
 # ── Local run ────────────────────────────────────────────────────────────
 
