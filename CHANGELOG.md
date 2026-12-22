@@ -8,6 +8,38 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.3] — 2026-12-22
+
+**Phones pair with the desktop again, and Sortformer diarisation installs on more computers.** A phone paired with a share PIN could not finish connecting to the desktop: it stopped with "loopback origin required". It now reads voices, history and saved audio and starts clones, translations and dubs on the desktop, while editing or deleting stored content stays on the desktop itself.
+
+The audio.cpp runtime behind Sortformer diarisation, Breeze-TTS-2 and dots.tts updates to v0.9.9 and uses its portable builds on Linux and Windows, so it no longer crashes during install on processors without the newest vector instructions. Installed models keep working without a re-download.
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.3-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- Phones paired with a PIN connect to the desktop again
+- Paired phones can start clones, translations and dubs on the desktop and cancel their dubs
+- The audio.cpp runtime installs on more Linux and Windows processors
+- Failed audio.cpp installs name the cause instead of an exit code
+
+### Changed
+
+- The audio.cpp runtime updates to v0.9.9; installed Breeze-TTS-2, dots.tts and Sortformer models keep working without a re-download, and the previous runtime keeps running them until you install the update (#3129)
+
+### Fixed
+
+- Phones paired with a share PIN connect to the desktop again instead of failing with "loopback origin required"; voices, history and saved audio stay readable and phones can start clones, translations and dubs, while editing or deleting stored content stays desktop-only (#4505)
+- Paired phones can cancel their dubs, and the dub quality check, which rewrites a job's segments, needs desktop access (#4505) — thanks @DeryFerd!
+- The audio.cpp runtime used by Sortformer diarisation installs on Linux and Windows processors without the newest vector instructions, and a failed install names the cause instead of an exit code (#4607, #4666)
+- When the audio.cpp runtime cannot start on an older Linux, the error names the missing system library version (#4622)
+
 ## [0.6.2] — 2026-12-21
 
 **Android is back, and setup tells you what went wrong.** Releases again carry a signed Android APK (install it directly on the phone) and an App Bundle, signed with VoiceStudioRed's own key; the phone app is now called VoiceStudioRed Mobile. Linux releases also gain an `.rpm` for Fedora, RHEL and openSUSE.
