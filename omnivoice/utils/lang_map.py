@@ -678,7 +678,7 @@ LANG_NAME_TO_ID = {
 LANG_NAMES = set(LANG_NAME_TO_ID.keys())
 LANG_IDS = set(LANG_NAME_TO_ID.values())
 
-# VoiceStudio's dub, batch and translation pickers name some languages, and
+# VoiceStudioRed's dub, batch and translation pickers name some languages, and
 # tag them, differently from the TSV (``electron/src/shared/utils/languages.js``).
 # Unresolved, "Arabic" made synthesis fall back to language-agnostic mode and
 # the dub pre-flight reject a language this model speaks (#3651). Kurdish and

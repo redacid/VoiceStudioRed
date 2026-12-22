@@ -739,7 +739,7 @@ def preflight():
             )
             gpu_fix = (
                 "A driver update will not help. Set OMNIVOICE_TORCH_VARIANT=cuda "
-                "and restart VoiceStudio (from source: run bun run setup:api "
+                "and restart VoiceStudioRed (from source: run bun run setup:api "
                 "again) to install the CUDA build of PyTorch, or continue on CPU "
                 "(slower)."
             )
