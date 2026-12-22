@@ -49,6 +49,10 @@ class RuntimeSelfCheckError(RuntimeError):
 
 
 _OLD_SYSTEM_LIBRARY = re.compile(rb"version `((?:GLIBC|GLIBCXX|CXXABI)_[0-9.]+)' not found")
+#: How an illegal-instruction crash surfaces as a return code: a POSIX signal
+#: (negative), a shell-style 128+signal, or Windows STATUS_ILLEGAL_INSTRUCTION
+#: (0xC000001D, also seen as its signed 32-bit value).
+_ILLEGAL_INSTRUCTION_CODES = frozenset({-4, 132, 0xC000001D, 0xC000001D - (1 << 32)})
 
 
 def _probe_failure(probe: subprocess.CompletedProcess) -> str:
@@ -59,6 +63,11 @@ def _probe_failure(probe: subprocess.CompletedProcess) -> str:
         return (
             f"this system's C libraries are older than the runtime needs: "
             f"{missing.group(1).decode('ascii')} is missing"
+        )
+    if probe.returncode in _ILLEGAL_INSTRUCTION_CODES:
+        return (
+            "this processor lacks CPU instructions the runtime was built for "
+            "(illegal instruction)"
         )
     return f"device check exit code {probe.returncode}"
 

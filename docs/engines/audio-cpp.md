@@ -54,25 +54,25 @@ archive paths, probes its device list, and installs it under the update-survivin
 app-data engine directory. The action is explicit; generation never downloads
 or updates executable code.
 
-**Linux system libraries.** The v0.9.7 Linux prebuilts need GLIBC 2.38 or newer,
+**Linux system libraries.** The v0.9.9 Linux prebuilts need GLIBC 2.38 or newer,
 which includes the Ubuntu 24.04 base of the VoiceStudioRed Docker image. On an older
 system the install stops at its self-check and names the missing version. Use
 pyannote for diarisation there, or point `OMNIVOICE_AUDIOCPP_BIN` at a runtime
 built on that system.
 
-**Updating from an earlier pin.** VoiceStudioRed now pins audio.cpp v0.9.7. An
-app-managed v0.9.4 or v0.7.4 runtime keeps working until you click **Install**
+**Updating from an earlier pin.** VoiceStudioRed now pins audio.cpp v0.9.9. An
+app-managed v0.9.7, v0.9.4 or v0.7.4 runtime keeps working until you click **Install**
 again; installed models are reused as they are, with no re-download. If the new runtime fails its device self-check on your
 computer, the install stops with an error that says so and the earlier runtime
 stays in use.
 
 For a user-managed runtime:
 
-1. Download the v0.9.7 prebuilt for your platform from
-   [audio.cpp releases](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.7)
-   and extract it. Use the Vulkan archive on Windows, or the `vulkan-portable` one on
-   Linux (the plain Linux build stops with an illegal instruction on some CPUs), for broad GPU
-   support, the CPU archive when Vulkan is unavailable, or the matching CUDA
+1. Download the v0.9.9 prebuilt for your platform from
+   [audio.cpp releases](https://github.com/0xShug0/audio.cpp/releases/tag/v0.9.9)
+   and extract it. Use the `vulkan-portable` archive on Windows and Linux (the plain builds
+   stop with an illegal instruction on some CPUs), for broad GPU
+   support, the `cpu-portable` archive when Vulkan is unavailable, or the matching CUDA
    archive on Windows for NVIDIA. A Windows CUDA install needs both the
    `bin-…-cuda…` and matching `cudart-…-cuda…` archives extracted into the
    same directory, as required by upstream. Linux archives do not preserve the
@@ -82,16 +82,16 @@ For a user-managed runtime:
 
    | Archive | SHA-256 |
    |---|---|
-   | `audio-v0.9.7-bin-windows-x64-cpu-portable.zip` | `d6eb194ad9e009d962ac0274825bb042e12d9db82976ca992d6c27cbc6bd078f` |
-   | `audio-v0.9.7-bin-windows-x64-vulkan.zip` | `cb0ba56ec98371c535703a1f2b86ea295a1298edfcd6aadb3d6d1fd468d992be` |
-   | `audio-v0.9.7-bin-windows-x64-cuda12.4.zip` | `441597172ea58ce1ff8d0b78e30e65dbc71897cb8d2abd6df0bc717e64120cce` |
-   | `audio-v0.9.7-cudart-windows-x64-cuda12.4.zip` | `4a4118d416c211671709c2237cd0ea3b8be4783f02ad894dff8571fabf4cc99a` |
-   | `audio-v0.9.7-bin-windows-x64-cuda13.3.zip` | `151c940ec23a0cfa1b6daba554f086bc4e232762095350c6f519c104b30125c7` |
-   | `audio-v0.9.7-cudart-windows-x64-cuda13.3.zip` | `09da3ba1498629ffd21a085ae14d66cc191f3c80faec30307a04301419da74b0` |
-   | `audio-v0.9.7-bin-ubuntu-x64-cpu.tar.gz` | `6d6069c2a14dab9f128476b3e440147678cf5a96a48f22f6889ce605aff9bb57` |
-   | `audio-v0.9.7-bin-ubuntu-x64-vulkan-portable.tar.gz` | `31b238ae41289fd72829fd0bf83c0813eef9e4ba99dcb407baf64161875eb91a` |
-   | `audio-v0.9.7-bin-macos-arm64-metal.tar.gz` | `10a56675e169c68a3c61fbf87d9243e3cb549352e74babc919cdf93ab86f215f` |
-   | `audio-v0.9.7-bin-macos-x64-metal.tar.gz` | `0f9a802e43ac100f62704e50858c2d1373b4e7d4803c0f1f7cbdc3485ae3779c` |
+   | `audio-v0.9.9-bin-windows-x64-cpu-portable.zip` | `ff5bd6f59d5ab11b765f0b1253df74da63b4edf153845d68064ddfa2decc410f` |
+   | `audio-v0.9.9-bin-windows-x64-vulkan-portable.zip` | `99e8a05111441e504b9c3df7a4f8c4a3d79abc3fd2c4ea14e50d09e11718295f` |
+   | `audio-v0.9.9-bin-windows-x64-cuda12.4.zip` | `76410953f6097e766d4d2c7898839da9de444da4ce47e0853f9caeca9c512645` |
+   | `audio-v0.9.9-cudart-windows-x64-cuda12.4.zip` | `e395a4bbbb25222abc8af420d5cc29f8dedd0795a23ee3bd675c737572338dc4` |
+   | `audio-v0.9.9-bin-windows-x64-cuda13.3.zip` | `fa125a53e4218e71927d7aaa2e879e0c619fa911a4f56adf2c680632992cd3f0` |
+   | `audio-v0.9.9-cudart-windows-x64-cuda13.3.zip` | `a93baa4b3807e32eac5aa7024fbaff2a7a4091d1b65cfac15b84e91382375c89` |
+   | `audio-v0.9.9-bin-ubuntu-x64-cpu-portable.tar.gz` | `a5bd44b4b24f59fd2ad04f9ae9910c53ed6212cfda90ccdf045bad4fc2ad388f` |
+   | `audio-v0.9.9-bin-ubuntu-x64-vulkan-portable.tar.gz` | `6c01ed5f6a6a6add1d15978ed91f4e229f0f10bbaa7f4a7eb1dd98f7ad8a4564` |
+   | `audio-v0.9.9-bin-macos-arm64-metal.tar.gz` | `bf02f66333e74a22cf30423e9780e4a00f6de9c61ca3236073895c3ef4098e25` |
+   | `audio-v0.9.9-bin-macos-x64-cpu.tar.gz` | `41bcd24b96cfc76e8e7fbe3622cbae846008826d15da76f737f89adffda185fc` |
 
    Run `sha256sum <archive>` on Linux, `shasum -a 256 <archive>` on macOS,
    or `Get-FileHash <archive> -Algorithm SHA256` in PowerShell and compare the

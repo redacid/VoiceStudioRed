@@ -40,18 +40,14 @@ from pathlib import Path
 logger = logging.getLogger("omnivoice.audiocpp.bootstrap")
 
 #: Pinned audio.cpp release. BreezeTTS-2 support landed in 0.7.2 and
-#: Sortformer v2.1 streaming in 0.7.4; 0.9.3 added the Fish Audio Drama 3
-#: family (#3129). The ``breeze_tts``, ``dots_tts`` and ``sortformer_diar``
+#: Sortformer v2.1 streaming in 0.7.4. The ``breeze_tts``, ``dots_tts`` and ``sortformer_diar``
 #: resource layouts are unchanged since 0.7.4, so GGUFs installed for the
 #: earlier pin keep loading without a re-download.
-VERSION = "v0.9.7"
+VERSION = "v0.9.9"
 
 #: Earlier pins whose app-managed runtime stays usable as a fallback until the
 #: user installs :data:`VERSION`. Newest first.
-LEGACY_VERSIONS: tuple[str, ...] = ("v0.9.4", "v0.7.4")
-
-#: Legacy pins that predate the ``fish_drama3`` family (added in v0.9.3).
-PRE_DRAMA3_VERSIONS: tuple[str, ...] = ("v0.7.4",)
+LEGACY_VERSIONS: tuple[str, ...] = ("v0.9.7", "v0.9.4", "v0.7.4")
 
 #: GitHub repo serving the prebuilt binaries.
 GH_REPO = "0xShug0/audio.cpp"
@@ -155,36 +151,36 @@ DOTS = ModelPackage(
 _PKG_BIN_DIR: Path = Path(__file__).parent / "bin"
 
 # Recommended (asset filename, sha256) per platform slug, from the digests
-# GitHub publishes for the v0.9.7 release assets. Windows and Linux use the
-# vendor-neutral Vulkan build, which also exposes the native CPU backend. Linux
-# uses the portable build: the plain one is built for newer CPU instructions
-# and dies with an illegal instruction on some processors (checked: an Intel
-# i9-13900HX, v0.9.4 and v0.9.7).
-# Upstream publishes the macOS builds under the Metal package name. No
-# linux-aarch64 prebuilt exists in v0.9.7.
+# GitHub publishes for the v0.9.9 release assets. Windows and Linux use the
+# vendor-neutral Vulkan build, which also exposes the native CPU backend, in its
+# portable flavour: the plain builds target newer CPU instructions and die with
+# an illegal instruction on some processors (checked on Linux: an Intel
+# i9-13900HX with v0.9.4 and v0.9.7, an Intel Alder Lake laptop with v0.7.4).
+# macOS arm64 uses the Metal build; v0.9.9 publishes the Intel Mac build under
+# the CPU package name. No linux-aarch64 prebuilt exists in v0.9.9.
 _ASSETS: dict[str, tuple[str, str]] = {
     "windows-x64": (
-        "audio-v0.9.7-bin-windows-x64-vulkan.zip",
-        "cb0ba56ec98371c535703a1f2b86ea295a1298edfcd6aadb3d6d1fd468d992be",
+        "audio-v0.9.9-bin-windows-x64-vulkan-portable.zip",
+        "99e8a05111441e504b9c3df7a4f8c4a3d79abc3fd2c4ea14e50d09e11718295f",
     ),
     "linux-x64": (
-        "audio-v0.9.7-bin-ubuntu-x64-vulkan-portable.tar.gz",
-        "31b238ae41289fd72829fd0bf83c0813eef9e4ba99dcb407baf64161875eb91a",
+        "audio-v0.9.9-bin-ubuntu-x64-vulkan-portable.tar.gz",
+        "6c01ed5f6a6a6add1d15978ed91f4e229f0f10bbaa7f4a7eb1dd98f7ad8a4564",
     ),
     "darwin-arm64": (
-        "audio-v0.9.7-bin-macos-arm64-metal.tar.gz",
-        "10a56675e169c68a3c61fbf87d9243e3cb549352e74babc919cdf93ab86f215f",
+        "audio-v0.9.9-bin-macos-arm64-metal.tar.gz",
+        "bf02f66333e74a22cf30423e9780e4a00f6de9c61ca3236073895c3ef4098e25",
     ),
     "darwin-x64": (
-        "audio-v0.9.7-bin-macos-x64-metal.tar.gz",
-        "0f9a802e43ac100f62704e50858c2d1373b4e7d4803c0f1f7cbdc3485ae3779c",
+        "audio-v0.9.9-bin-macos-x64-cpu.tar.gz",
+        "41bcd24b96cfc76e8e7fbe3622cbae846008826d15da76f737f89adffda185fc",
     ),
 }
 _ASSET_SIZES = {
-    "windows-x64": 88_370_681,
-    "linux-x64": 87_567_326,
-    "darwin-arm64": 42_090_031,
-    "darwin-x64": 44_567_786,
+    "windows-x64": 59_411_087,
+    "linux-x64": 95_517_504,
+    "darwin-arm64": 46_786_811,
+    "darwin-x64": 49_718_387,
 }
 
 #: Binary filename per platform.
@@ -842,7 +838,6 @@ __all__ = [
     "HF_MODEL_REPO",
     "HF_MODEL_REVISION",
     "LEGACY_VERSIONS",
-    "PRE_DRAMA3_VERSIONS",
     "MODEL_ID",
     "PACKAGE_DIR",
     "PACKAGE_ENV",

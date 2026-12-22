@@ -146,37 +146,19 @@ def test_pinned_runtime_assets_have_published_sizes_and_sha256():
         assert bootstrap._ASSET_SIZES[slug] > 20_000_000
 
 
-def test_runtime_pin_supports_drama3_and_keeps_the_previous_pin_as_fallback():
-    # fish_drama3 first ships in v0.9.3 (#3129).
-    version = tuple(int(part) for part in bootstrap.VERSION.removeprefix("v").split("."))
-    assert version >= (0, 9, 3)
+def test_runtime_pin_keeps_the_previous_pins_as_fallback():
     assert bootstrap.VERSION not in bootstrap.LEGACY_VERSIONS
     assert "v0.7.4" in bootstrap.LEGACY_VERSIONS
 
 
-def test_drama3_minimum_is_one_version_across_guards_and_docs():
-    # Drama 3 (``fish_drama3``) first ships in audio.cpp v0.9.3 (#3129). The
-    # guards, the docstrings and the user docs must all name that one minimum.
-    def parse(tag: str) -> tuple[int, ...]:
-        return tuple(int(part) for part in tag.removeprefix("v").split("."))
-
-    minimum = (0, 9, 3)
-    assert set(bootstrap.PRE_DRAMA3_VERSIONS) == {
-        tag for tag in bootstrap.LEGACY_VERSIONS if parse(tag) < minimum
-    }
-    root = Path(__file__).resolve().parents[1]
-    texts = [
-        (root / "docs" / "engines" / "audio-cpp.md").read_text(encoding="utf-8"),
-        (root / "backend" / "engines" / "audiocpp" / "__init__.py").read_text(encoding="utf-8"),
-        (root / "backend" / "engines" / "audiocpp" / "bootstrap.py").read_text(encoding="utf-8"),
-    ]
-    stated = {
-        match
-        for text in texts
-        for match in re.findall(r"v(\d+\.\d+\.\d+) or newer|>= v(\d+\.\d+\.\d+)", text)
-    }
-    versions = {a or b for a, b in stated}
-    assert versions == {"0.9.3"}
+def test_x64_desktop_pins_use_the_portable_builds():
+    # The plain Linux/Windows builds target newer CPU instructions and die with
+    # SIGILL ("Illegal instruction") during the install self-check on common
+    # laptops (Intel Alder Lake, i9-13900HX), so Sortformer could never be
+    # installed there. Every x64 Linux/Windows pin must be the portable build.
+    for slug in ("linux-x64", "windows-x64"):
+        filename, _digest = bootstrap._ASSETS[slug]
+        assert "-portable." in filename, (slug, filename)
 
 
 def test_documented_runtime_checksums_match_the_pins():
@@ -209,6 +191,14 @@ def test_failed_self_check_reports_clearly_and_keeps_the_old_runtime(monkeypatch
     assert "exit code 3" in job["error"]
     assert (target / "previous").read_bytes() == b"kept"
     installer.reset_job_for_tests()
+
+
+@pytest.mark.parametrize("code", [-4, 132, 0xC000001D, -1073741795])
+def test_self_check_names_an_illegal_instruction_crash(code):
+    # SIGILL from a build that targets newer CPU instructions must read as a
+    # processor mismatch, not an opaque exit code.
+    probe = installer.subprocess.CompletedProcess([], code, b"", b"")
+    assert "illegal instruction" in installer._probe_failure(probe)
 
 
 def test_self_check_names_an_outdated_system_library_without_paths():
