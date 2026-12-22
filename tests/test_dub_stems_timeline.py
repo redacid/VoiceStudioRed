@@ -33,6 +33,32 @@ def export_module(monkeypatch):
     return module
 
 
+def test_stems_zip_uses_the_same_retimed_background_as_playback(export_module, monkeypatch, tmp_path):
+    module = export_module
+    vocals = tmp_path / "voice.wav"
+    original_bed = tmp_path / "original.wav"
+    fitted_bed = tmp_path / "fitted.wav"
+    for path in (vocals, original_bed, fitted_bed):
+        path.write_bytes(path.stem.encode())
+    job = {"dubbed_tracks": {"de": {"path": str(vocals), "timing_strategy": "smart_fit"}},
+           "no_vocals_path": str(original_bed), "filename": "interview.mp4",
+           "timing_strategy": "smart_fit",
+           "fit_plans": {"de": {"plan": [{"orig_start": 0, "orig_end": 1, "stretch_ratio": 2}]}}}
+    monkeypatch.setattr(module, "_job_dir_or_400", lambda _: str(tmp_path))
+    monkeypatch.setattr(module, "_get_job", lambda _: job)
+    monkeypatch.setattr(module, "_dub_artifact", lambda value, *a, **kw: value)
+    monkeypatch.setattr(module, "_optional_dub_artifact", lambda value, *a: value)
+    prepare = AsyncMock(return_value=str(fitted_bed))
+    monkeypatch.setattr(module, "_preserved_background", prepare)
+    with TestClient(module.test_app) as client:
+        response = client.get("/dub/export-stems/job", params={"lang": "de"})
+    assert response.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+        assert archive.read("background_original.wav") == b"fitted"
+        assert archive.read("vocals_dubbed_de.wav") == b"voice"
+    prepare.assert_awaited_once_with(job, "job", "de")
+
+
 def test_stems_without_separated_background_still_export_vocals(export_module, monkeypatch, tmp_path):
     module = export_module
     vocals = tmp_path / "voice.wav"
@@ -43,12 +69,59 @@ def test_stems_without_separated_background_still_export_vocals(export_module, m
     monkeypatch.setattr(module, "_dub_artifact", lambda value, *a, **kw: value)
     prepare = AsyncMock()
     monkeypatch.setattr(module, "_preserved_background", prepare)
-    with TestClient(module.test_app, client=("127.0.0.1", 50000)) as client:
+    with TestClient(module.test_app) as client:
         response = client.get("/dub/export-stems/job", params={"lang": "de"})
     assert response.status_code == 200
     with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
         assert archive.namelist() == ["vocals_dubbed_de.wav"]
     prepare.assert_not_awaited()
+
+
+@pytest.mark.parametrize("earlier_strategy,later_strategy,should_retime", [
+    ("stretch_video", "smart_fit", True),
+    ("strict_slot", "stretch_video", False),
+    (None, "stretch_video", True),
+])
+def test_stems_use_selected_tracks_strategy_after_another_language_is_generated(
+    export_module, monkeypatch, tmp_path, earlier_strategy, later_strategy, should_retime
+):
+    from services import dub_background
+    module = export_module
+    voice, bed, source, fitted = [tmp_path / name for name in ("voice.wav", "bed.wav", "source.wav", "fitted.wav")]
+    for path in (voice, bed, source, fitted):
+        path.write_bytes(path.stem.encode())
+    plan = [{"orig_start": 0, "orig_end": 1, "stretch_ratio": 2}]
+    job = {
+        "dubbed_tracks": {
+            "de": {"path": str(voice), "timing_strategy": earlier_strategy,
+                   "source_segments": [{"start": 0, "end": 1}]},
+            "es": {"path": "later.wav", "timing_strategy": later_strategy},
+        },
+        "timing_strategy": later_strategy,
+        "duration": 1,
+        "video_stretch_plans": {"de": {"plan": plan, "orig_duration": 1}},
+        "no_vocals_path": str(bed), "audio_path": str(source),
+    }
+    monkeypatch.setattr(module, "_job_dir_or_400", lambda _: str(tmp_path))
+    monkeypatch.setattr(module, "_existing_job_dir_or_404", lambda _: str(tmp_path))
+    monkeypatch.setattr(module, "_get_job", lambda _: job)
+    monkeypatch.setattr(module, "_dub_artifact", lambda value, *a, **kw: value)
+    monkeypatch.setattr(module, "_optional_dub_artifact", lambda value, *a: value)
+    # Both export plan resolution AND _preserved_background stay real. Only
+    # the expensive audio renderer is replaced at its output boundary.
+    renderer = AsyncMock(return_value=str(fitted))
+    monkeypatch.setattr(dub_background, "surgical_background", renderer)
+    with TestClient(module.test_app) as client:
+        response = client.get("/dub/export-stems/job", params={"lang": "de"})
+    assert response.status_code == 200
+    with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
+        assert archive.read("background_original.wav") == (b"fitted" if should_retime else b"bed")
+    if should_retime:
+        assert renderer.await_args.args[4] == plan
+        assert renderer.await_args.args[5] == 1
+    else:
+        renderer.assert_not_awaited()
+    assert job["timing_strategy"] == later_strategy
 
 
 @pytest.mark.parametrize("kind", ["segments", "stems"])
@@ -311,7 +384,7 @@ def test_copied_zip_snapshot_retries_after_a_publication(export_module, monkeypa
         return result
 
     monkeypatch.setattr(module.shutil, "copyfile", copy_then_publish)
-    with TestClient(module.test_app, client=("127.0.0.1", 50000)) as client:
+    with TestClient(module.test_app) as client:
         response = client.get("/dub/export-segments/job", params={"lang": "de"})
     assert response.status_code == expected
     if expected == 200:
