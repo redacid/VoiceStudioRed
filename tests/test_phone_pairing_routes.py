@@ -129,6 +129,10 @@ STORED_READS = [
     "/history", "/jobs", "/dub/history", "/audio/deadbeef/quality", "/audio/deadbeef.opus",
     "/elevenlabs/v1/history", "/elevenlabs/v1/dubbing/nope",
     "/batch/jobs", "/batch/jobs/nope", "/batch/download/nope/es",
+    "/projects", "/projects/nope",
+    "/project-bundles", "/project-bundles/nope", "/project-bundles/nope/document",
+    "/profiles/nope/audio", "/profiles/nope/usage", "/voice_audio/nope.wav",
+    "/audiobook/jobs", "/longform/jobs", "/export/history", "/glossary/nope",
 ]
 
 

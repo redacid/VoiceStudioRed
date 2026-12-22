@@ -43,10 +43,10 @@ def test_export_history_access(tmp_path, monkeypatch, credential):
         expected = 403 if credential in {"anonymous", "invalid-key"} else 200
         assert client.post("/export/record", json={"filename": "clip.wav", "destination_path": "/private/operator/clip.wav"}).status_code == expected
         history = client.get("/export/history")
-        assert history.status_code == expected
-        if expected == 200:
+        # Recording an export stays open to a bare server; reading the list does not.
+        assert history.status_code == (403 if credential == "bare-server" else expected)
+        if history.status_code == 200:
             assert history.json()[0]["filename"] == "clip.wav"
-            expected_path = "" if credential == "bare-server" else "/private/operator/clip.wav"
-            assert history.json()[0]["destination_path"] == expected_path
+            assert history.json()[0]["destination_path"] == "/private/operator/clip.wav"
         if credential != "local":
             assert client.post("/export/reveal", json={"path": "clip.wav"}).status_code == 403

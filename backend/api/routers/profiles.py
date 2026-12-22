@@ -12,7 +12,12 @@ import threading
 from datetime import datetime, timezone
 from typing import Literal, Optional
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile, HTTPException
-from api.dependencies import consumer_generation, require_admin_media_action, require_consumer_reads_admin_writes
+from api.dependencies import (
+    consumer_generation,
+    require_admin_media_action,
+    require_consumer_credential,
+    require_consumer_reads_admin_writes,
+)
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
@@ -778,7 +783,7 @@ async def replace_profile_audio(
     return _profile_record(updated)
 
 
-@router.get("/profiles/{profile_id}/usage")
+@router.get("/profiles/{profile_id}/usage", dependencies=[Depends(require_consumer_credential)])
 def get_profile_usage(profile_id: str):
     """Where has this voice been used? Synth-history + segment counts per project."""
     with db_conn() as conn:
@@ -837,7 +842,7 @@ def get_profile_usage(profile_id: str):
 _PROFILE_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
 
-@router.get("/profiles/{profile_id}/audio")
+@router.get("/profiles/{profile_id}/audio", dependencies=[Depends(require_consumer_credential)])
 async def get_profile_audio(profile_id: str, request: Request):
     """Serve a saved voice sample or lazily render a pending designed voice.
 

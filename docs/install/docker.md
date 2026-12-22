@@ -62,7 +62,10 @@ transcripts and exports, and the job lists (`/dub/*`, `/jobs`, `/batch/*`) likew
 tier: loopback, the key or a signed-in session, a share PIN, or a trusted
 network. So do the generation history and its audio (`/history`, `/audio/{id}/quality`,
 and a generated render fetched as `/audio/<8-hex-id>.ogg|opus`): they hand back
-recorded speech and its transcript text however old the render is. Longform and
+recorded speech and its transcript text however old the render is. Saved projects
+and handoff bundles, voice samples (`/profiles/{id}/audio`, `/voice_audio/*`) and where
+a voice was used, the audiobook and story lists, export history and project glossaries
+need the same tier; the list of voice names stays readable. Longform and
 audiobook files served by the `/audio` mount keep working without a tier. Bare-server
 bootstrap discovery stays open without a key (`GET /system/info`, `GET /stats/usage`).
 Generate a key before using any Studio profile or `docker run` command below:

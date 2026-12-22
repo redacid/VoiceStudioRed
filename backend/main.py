@@ -846,6 +846,18 @@ def _phase_a_build_inner() -> None:
     _phase_a_built = True
 
 
+class _CredentialedStaticFiles(StaticFiles):
+    """Static files holding user recordings: same tier as the routes that list
+    them. A mount takes no route dependencies, so it checks for itself."""
+
+    async def __call__(self, scope, receive, send) -> None:
+        if scope["type"] == "http":
+            from api.dependencies import require_consumer_credential
+
+            await require_consumer_credential(Request(scope))
+        await super().__call__(scope, receive, send)
+
+
 def _phase_a_finalize() -> None:
     """Register everything Phase A imported. Mutates the app — must run on
     the event loop in deferred mode (no awaits inside → atomic wrt requests).
@@ -870,7 +882,7 @@ def _phase_a_finalize() -> None:
             )
 
     app.mount("/audio", StaticFiles(directory=OUTPUTS_DIR), name="audio")
-    app.mount("/voice_audio", StaticFiles(directory=VOICES_DIR), name="voice_audio")
+    app.mount("/voice_audio", _CredentialedStaticFiles(directory=VOICES_DIR), name="voice_audio")
     # Bundled demo assets — read-only, ships with the app, no network.
     _demo_dir = os.path.join(os.path.dirname(__file__), "assets", "samples")
     if os.path.isdir(_demo_dir):

@@ -4,9 +4,14 @@ import time
 import shutil
 import subprocess
 import platform
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, HTTPException
 
-from api.dependencies import require_native_access, require_loopback, require_consumer
+from api.dependencies import (
+    require_consumer,
+    require_consumer_credential,
+    require_loopback,
+    require_native_access,
+)
 from core.db import db_conn
 from core.config import DATA_DIR, OUTPUTS_DIR
 from core import event_bus
@@ -132,18 +137,11 @@ def delete_export_history(export_id: str):
     return {"deleted": export_id}
 
 
-@router.get("/export/history", dependencies=[Depends(require_consumer)])
-def get_export_history(request: Request):
+@router.get("/export/history", dependencies=[Depends(require_consumer_credential)])
+def get_export_history():
     with db_conn() as conn:
         rows = conn.execute("SELECT * FROM export_history ORDER BY created_at DESC LIMIT 50").fetchall()
-    from core.auth import PrincipalKind, principal_for
-
-    records = [dict(r) for r in rows]
-    if principal_for(request).kind == PrincipalKind.ANONYMOUS:
-        # Bare-server browser use may list exports, but host paths are private.
-        for record in records:
-            record["destination_path"] = ""
-    return records
+    return [dict(r) for r in rows]
 
 
 @router.post("/export/reveal", dependencies=[Depends(require_native_access)])

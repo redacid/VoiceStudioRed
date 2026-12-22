@@ -328,9 +328,11 @@ stored segments, so it stays admin-only.
 On the desktop build they are **true-loopback-only**: no PIN, key, or trusted
 network reaches them from another machine.
 
-Reads that return stored recordings, transcripts or job rows (`/history`,
+Reads that return stored recordings, transcripts, projects or job rows (`/history`,
 `/jobs`, `/batch/*`, `/dub/*`, encoded renders under `/audio/`, and history and dubbing
-under `/elevenlabs`) need a real consumer: loopback, an administrator session or
+under `/elevenlabs`, `/projects`, `/project-bundles`, `/profiles/{id}/audio`,
+`/profiles/{id}/usage`, `/voice_audio/*`, `/audiobook/jobs`, `/longform/jobs`,
+`/export/history`, `/glossary/*`) need a real consumer: loopback, an administrator session or
 API key, a share PIN, or a trusted network. A server started without any
 credential refuses them to other machines.
 

@@ -24,7 +24,7 @@ import uuid
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import require_consumer_credential, require_consumer_reads_admin_writes
 from pydantic import BaseModel, Field
 
 from core.db import db_conn
@@ -77,7 +77,7 @@ def _row_to_dict(r) -> dict:
 # ── CRUD ─────────────────────────────────────────────────────────────────────
 
 
-@router.get("/glossary/{project_id}")
+@router.get("/glossary/{project_id}", dependencies=[Depends(require_consumer_credential)])
 def list_terms(project_id: str):
     with db_conn() as conn:
         rows = conn.execute(

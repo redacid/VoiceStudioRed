@@ -22,7 +22,7 @@ from typing import Callable, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query
 
-from api.dependencies import require_loopback
+from api.dependencies import require_consumer_credential, require_loopback
 from core import job_store
 
 logger = logging.getLogger("omnivoice.longform_jobs")
@@ -228,7 +228,7 @@ def build_longform_library(
     return out
 
 
-@router.get("/longform/jobs")
+@router.get("/longform/jobs", dependencies=[Depends(require_consumer_credential)])
 def longform_jobs(limit: int = Query(50, ge=1, le=500)) -> dict:
     """Finished Audiobook + Story renders, newest-first, ready to re-download.
 

@@ -11,7 +11,11 @@ import threading
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
+from api.dependencies import (
+    consumer_generation,
+    require_consumer_credential,
+    require_consumer_reads_admin_writes,
+)
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from core.config import OUTPUTS_DIR, VOICES_DIR, DUB_DIR
@@ -539,7 +543,7 @@ async def import_project_bundle(request: Request,allow_voices: bool = False):
         raise
 
 
-@router.get('')
+@router.get('', dependencies=[Depends(require_consumer_credential)])
 def list_project_bundles():
     _prune_exports()
     items = []
@@ -553,14 +557,14 @@ def list_project_bundles():
     return sorted(items,key=lambda item:item.get('createdAt',0),reverse=True)[:200]
 
 
-@router.get('/{identifier}/document')
+@router.get('/{identifier}/document', dependencies=[Depends(require_consumer_credential)])
 def project_bundle_document(identifier: str):
     path = _bundle_file(identifier, 'result.json')
     if not path.is_file(): raise HTTPException(404,'Imported project not found')
     return json.loads(path.read_text())
 
 
-@router.get('/{identifier}')
+@router.get('/{identifier}', dependencies=[Depends(require_consumer_credential)])
 def download_project_bundle(identifier: str):
     with _transfer_lock:
         path = _bundle_file(identifier, 'project.vsproject')

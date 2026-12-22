@@ -39,7 +39,11 @@ from core.render_trace import call as trace_call, stage as trace_stage
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from fastapi.responses import StreamingResponse
 
-from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
+from api.dependencies import (
+    consumer_generation,
+    require_consumer_credential,
+    require_consumer_reads_admin_writes,
+)
 from pydantic import BaseModel, ConfigDict, Field
 
 from services.audiobook import (
@@ -1650,7 +1654,7 @@ def _chapters_done(job_id: str) -> int:
         return 0
 
 
-@router.get("/audiobook/jobs")
+@router.get("/audiobook/jobs", dependencies=[Depends(require_consumer_credential)])
 def list_resumable_jobs() -> dict:
     """List interrupted longform renders that can be resumed — a work dir that
     still holds a resume manifest (a job left mid-render by a crash/quit). The

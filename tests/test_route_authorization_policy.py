@@ -376,12 +376,23 @@ def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
     )
 
 
-# Stored recordings and their transcript text outside the dub/job routers.
+# Stored recordings, transcripts and project content outside the dub/job routers.
 _STORED_AUDIO_READS: dict[str, str] = {
     "GET /audio/{audio_id}.ogg": "require_generated_render_tier",
     "GET /audio/{audio_id}.opus": "require_generated_render_tier",
     "GET /audio/{audio_id}/quality": "require_consumer_credential",
     "GET /history": "require_consumer_credential",
+    "GET /audiobook/jobs": "require_consumer_credential",
+    "GET /export/history": "require_consumer_credential",
+    "GET /glossary/{project_id}": "require_consumer_credential",
+    "GET /longform/jobs": "require_consumer_credential",
+    "GET /profiles/{profile_id}/audio": "require_consumer_credential",
+    "GET /profiles/{profile_id}/usage": "require_consumer_credential",
+    "GET /project-bundles": "require_consumer_credential",
+    "GET /project-bundles/{identifier}": "require_consumer_credential",
+    "GET /project-bundles/{identifier}/document": "require_consumer_credential",
+    "GET /projects": "require_consumer_credential",
+    "GET /projects/{project_id}": "require_consumer_credential",
     "GET /elevenlabs/v1/dubbing/{dubbing_id}": "require_consumer_credential",
     "GET /elevenlabs/v1/dubbing/{dubbing_id}/audio/{language_code}": "require_consumer_credential",
     "GET /elevenlabs/v1/history": "require_consumer_credential",

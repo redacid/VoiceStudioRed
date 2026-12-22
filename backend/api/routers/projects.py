@@ -2,7 +2,7 @@ import uuid
 import time
 import json
 from fastapi import APIRouter, Depends, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import require_consumer_credential, require_consumer_reads_admin_writes
 from pydantic import BaseModel
 
 from core.db import db_conn
@@ -15,7 +15,7 @@ router = APIRouter(dependencies=[Depends(require_consumer_reads_admin_writes)])
 class ProjectRenameRequest(BaseModel):
     name: str
 
-@router.get("/projects")
+@router.get("/projects", dependencies=[Depends(require_consumer_credential)])
 async def list_projects():
     with db_conn() as conn:
         rows = conn.execute(
@@ -23,7 +23,7 @@ async def list_projects():
         ).fetchall()
     return [dict(r) for r in rows]
 
-@router.get("/projects/{project_id}")
+@router.get("/projects/{project_id}", dependencies=[Depends(require_consumer_credential)])
 async def get_project(project_id: str):
     with db_conn() as conn:
         row = conn.execute("SELECT * FROM studio_projects WHERE id=?", (project_id,)).fetchone()
