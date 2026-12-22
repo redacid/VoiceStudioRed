@@ -1,4 +1,5 @@
 """Explicit language selection must never export a different language."""
+import asyncio
 import importlib.util
 import io
 from pathlib import Path
@@ -28,6 +29,21 @@ def export_module(monkeypatch):
     return module
 
 
+@pytest.mark.parametrize("endpoint", ["dub_download_audio", "dub_download_mp3", "dub_export_stems"])
+def test_explicit_missing_language_never_exports_a_different_track(export_module, monkeypatch, tmp_path, endpoint):
+    from fastapi import HTTPException
+    module = export_module
+    monkeypatch.setattr(module, "_job_dir_or_400", lambda _: str(tmp_path))
+    monkeypatch.setattr(module, "_existing_job_dir_or_404", lambda _: str(tmp_path))
+    monkeypatch.setattr(module, "_get_job", lambda _: {"dubbed_tracks": {"de": {"path": "german.wav"}}})
+    def reject_wrong_track(*args, **kwargs):
+        pytest.fail("An unavailable Spanish track must not resolve German audio")
+    monkeypatch.setattr(module, "_dub_artifact", reject_wrong_track)
+    with pytest.raises(HTTPException) as error:
+        asyncio.run(getattr(module, endpoint)("job", lang="es"))
+    assert error.value.status_code == 404
+
+
 @pytest.mark.parametrize("lang", [None, "de"])
 def test_stems_default_and_existing_language_keep_working(export_module, monkeypatch, tmp_path, lang):
     module = export_module
@@ -36,7 +52,7 @@ def test_stems_default_and_existing_language_keep_working(export_module, monkeyp
     monkeypatch.setattr(module, "_job_dir_or_400", lambda _: str(tmp_path))
     monkeypatch.setattr(module, "_get_job", lambda _: {"dubbed_tracks": {"de": {"path": str(source)}}})
     monkeypatch.setattr(module, "_dub_artifact", lambda value, *a, **kw: value)
-    with TestClient(module.test_app, client=("127.0.0.1", 50000)) as client:
+    with TestClient(module.test_app) as client:
         response = client.get("/dub/export-stems/job", params={"lang": lang} if lang else None)
     assert response.status_code == 200
     with zipfile.ZipFile(io.BytesIO(response.content)) as archive:
