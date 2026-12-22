@@ -58,7 +58,7 @@ when the published port is loopback-only. That includes the runtime log
 (`GET /system/logs`), the log stream (`/system/logs/stream`), recent errors and
 the last-run crash report: they are readable only from loopback or with the
 key, because they contain host paths and crash records. Finished dubs, their
-transcripts and exports, and the job list (`/dub/*`, `/jobs`) likewise need a real
+transcripts and exports, and the job lists (`/dub/*`, `/jobs`, `/batch/*`) likewise need a real
 tier: loopback, the key or a signed-in session, a share PIN, or a trusted
 network. So do the generation history and its audio (`/history`, `/audio/{id}/quality`,
 and a generated render fetched as `/audio/<8-hex-id>.ogg|opus`): they hand back

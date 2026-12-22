@@ -20,7 +20,11 @@ from typing import Optional, List
 
 from fastapi import APIRouter, Depends, File, UploadFile, HTTPException, Form
 from fastapi.responses import JSONResponse
-from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
+from api.dependencies import (
+    consumer_generation,
+    require_consumer_credential,
+    require_consumer_reads_admin_writes,
+)
 from pydantic import BaseModel
 
 from core.config import DATA_DIR
@@ -888,7 +892,7 @@ async def enqueue_batch_job(
     return {"job_id": job_id, "status": "queued", "queue_position": _queue.qsize()}
 
 
-@router.get("/batch/jobs")
+@router.get("/batch/jobs", dependencies=[Depends(require_consumer_credential)])
 def list_batch_jobs(status: Optional[str] = None, limit: int = 50):
     """List batch jobs, optionally filtered by status."""
     jobs = list(_jobs.values())
@@ -903,7 +907,7 @@ def list_batch_jobs(status: Optional[str] = None, limit: int = 50):
     return jobs[:limit]
 
 
-@router.get("/batch/jobs/{job_id}")
+@router.get("/batch/jobs/{job_id}", dependencies=[Depends(require_consumer_credential)])
 def get_batch_job(job_id: str):
     """Get the status of a specific batch job."""
     job = _jobs.get(job_id)
@@ -1090,7 +1094,7 @@ def _delete_job_files(job_id: str, job: dict):
     return {"deleted": True}
 
 
-@router.get("/batch/download/{job_id}/{lang}")
+@router.get("/batch/download/{job_id}/{lang}", dependencies=[Depends(require_consumer_credential)])
 def download_batch_output(job_id: str, lang: str):
     """Download a completed batch job's output video for a given language."""
     from fastapi.responses import FileResponse

@@ -355,7 +355,7 @@ def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
         for route in routes
         if "GET" in route["methods"]
         and (route["path"] == "/jobs" or route["path"].startswith("/jobs/")
-             or route["path"].startswith("/dub/"))
+             or route["path"].startswith(("/dub/", "/batch/")))
     ]
     assert len(reads) >= 15, (
         f"Only {len(reads)} dub/job GETs seen — the dump missed the routers, so "
@@ -369,10 +369,10 @@ def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
         if "require_consumer_credential" not in route["auth_dependencies"]
     )
     assert not undecided, (
-        "These dub/job reads lack require_consumer_credential:\n  "
+        "These dub/job/batch reads lack require_consumer_credential:\n  "
         + "\n  ".join(undecided)
         + "\nPut require_consumer_credential on the router (dub_export.py, "
-        "dub_core.py)."
+        "dub_core.py) or the route (batch.py)."
     )
 
 

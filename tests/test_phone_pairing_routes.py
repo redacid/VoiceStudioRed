@@ -128,6 +128,7 @@ def test_remote_backend_without_the_key_is_refused(monkeypatch):
 STORED_READS = [
     "/history", "/jobs", "/dub/history", "/audio/deadbeef/quality", "/audio/deadbeef.opus",
     "/elevenlabs/v1/history", "/elevenlabs/v1/dubbing/nope",
+    "/batch/jobs", "/batch/jobs/nope", "/batch/download/nope/es",
 ]
 
 
