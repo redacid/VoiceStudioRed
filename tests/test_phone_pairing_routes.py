@@ -57,3 +57,67 @@ def test_paired_phone_cannot_edit_or_delete_stored_content(phone):
     for method, path in (("DELETE", "/profiles/x"), ("PUT", "/profiles/x"), ("DELETE", "/projects/x")):
         response = phone.request(method, path, headers=headers)
         assert response.status_code == 403, (method, path, response.text)
+
+
+# ── RunPod / remote Docker backend ───────────────────────────────────────────
+# The desktop's RunPod integration starts the Docker image (server mode) with
+# OMNIVOICE_API_KEY and talks to it as a remote backend: it exchanges the key at
+# /api/auth/session for a bearer session token. Opening reads and generations to
+# consumers must not take anything away from that administrator session.
+
+REMOTE_KEY = "RUNPOD_BACKEND_KEY_0123456789abcdef"
+
+
+@pytest.fixture
+def remote_admin(monkeypatch):
+    for name in ("OMNIVOICE_TRUSTED_NETWORKS",):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("OMNIVOICE_SERVER_MODE", "1")
+    monkeypatch.setenv("OMNIVOICE_API_KEY", REMOTE_KEY)
+    from fastapi.testclient import TestClient
+
+    from core.db import ensure_schema
+    from main import app
+
+    ensure_schema()
+    client = TestClient(app, client=("100.64.0.7", 50000))
+    exchange = client.post(
+        "/api/auth/session",
+        headers={"Authorization": f"Bearer {REMOTE_KEY}"},
+        json={"transport": "bearer"},
+    )
+    assert exchange.status_code == 201, exchange.text
+    client.headers["Authorization"] = f"Bearer {exchange.json()['token']}"
+    return client
+
+
+@pytest.mark.parametrize("path", PHONE_READS)
+def test_remote_admin_session_still_reads_content(remote_admin, path):
+    response = remote_admin.get(path)
+    assert response.status_code == 200, (path, response.text)
+
+
+@pytest.mark.parametrize("method,path", [
+    ("POST", "/profiles"),           # consumer generation (clone)
+    ("POST", "/dub/translate"),      # consumer generation
+    ("PUT", "/profiles/missing"),    # admin edit
+    ("DELETE", "/profiles/missing"), # admin delete
+    ("DELETE", "/projects/missing"), # admin delete
+    ("POST", "/dub/qc/missing"),     # admin-only dub pass
+])
+def test_remote_admin_session_still_passes_write_guards(remote_admin, method, path):
+    response = remote_admin.request(method, path)
+    assert response.status_code not in (401, 403), (method, path, response.text)
+
+
+def test_remote_backend_without_the_key_is_refused(monkeypatch):
+    monkeypatch.setenv("OMNIVOICE_SERVER_MODE", "1")
+    monkeypatch.setenv("OMNIVOICE_API_KEY", REMOTE_KEY)
+    monkeypatch.delenv("OMNIVOICE_TRUSTED_NETWORKS", raising=False)
+    from fastapi.testclient import TestClient
+
+    from main import app
+
+    client = TestClient(app, client=("100.64.0.7", 50000))
+    assert client.get("/profiles").status_code in (401, 403)
+    assert client.delete("/profiles/missing").status_code in (401, 403)
