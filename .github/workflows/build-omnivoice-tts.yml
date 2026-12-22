@@ -73,6 +73,8 @@ jobs:
         # The installers ship no Linux ARM64 build, so desktop calls skip it.
         exclude:
           - platform: ${{ inputs.desktop && 'linux-aarch64' || 'none' }}
+          # VoiceStudioRed: macOS builds are off until the repository variable MAC_BUILDS is `true`.
+          - platform: ${{ vars.MAC_BUILDS != 'true' && 'darwin-arm64' || 'none' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

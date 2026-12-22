@@ -67,6 +67,14 @@ def test_every_installer_job_packages_the_runtime_its_backend_resolves(name):
     assert "omnivoice-tts" in needs
     assert package["env"]["VOICESTUDIO_OMNIVOICE_TTS_PLATFORM"] == "${{ matrix.gguf_platform }}"
     legs = package["strategy"]["matrix"]["include"]
+    if isinstance(legs, str):
+        # electron-release.yml reads its legs from prepare_electron_release.py.
+        assert legs == "${{ fromJSON(needs.validate.outputs.legs) }}"
+        import sys
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+        from prepare_electron_release import package_legs
+
+        legs = package_legs(mac=True)
     assert {(leg["platform"], leg["arch"]) for leg in legs} == set(EXPECTED_SLUG)
     for leg in legs:
         assert leg["gguf_platform"] == EXPECTED_SLUG[(leg["platform"], leg["arch"])], leg

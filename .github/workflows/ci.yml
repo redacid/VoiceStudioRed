@@ -505,15 +505,17 @@ jobs:
     name: Desktop UI (${{ matrix.label }})
     needs: changes
     if: ${{ !cancelled() && needs.changes.result != 'skipped' && needs.changes.outputs.electron != 'false' }}
-    runs-on: ${{ matrix.os }}
+    # Runner per label from a lookup, not `include` entries: an `include` that matches
+    # no combination re-adds it, which would defeat the macOS exclude.
+    runs-on: ${{ fromJSON('{"macOS":"macos-15","Windows":"windows-2022","Linux":"ubuntu-24.04"}')[matrix.label] }}
     timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: macos-15, label: macOS }
-          - { os: windows-2022, label: Windows }
-          - { os: ubuntu-24.04, label: Linux }
+        label: [macOS, Windows, Linux]
+        exclude:
+          # VoiceStudioRed: macOS jobs are off until the repository variable MAC_BUILDS is `true`.
+          - label: ${{ vars.MAC_BUILDS != 'true' && 'macOS' || 'none' }}
     defaults:
       run:
         shell: bash
@@ -592,20 +594,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: macos-15
-            label: macOS
-            backend_supported: true
-          - os: macos-15-intel
-            label: macOS Intel
-            backend_supported: false
-          - os: windows-2022
-            label: Windows
-            backend_supported: true
-          - os: ubuntu-22.04
-            label: Linux
-            backend_supported: true
-    runs-on: ${{ matrix.os }}
+        label: [macOS, macOS Intel, Windows, Linux]
+        exclude:
+          # VoiceStudioRed: macOS jobs are off until the repository variable MAC_BUILDS is `true`.
+          - label: ${{ vars.MAC_BUILDS != 'true' && 'macOS' || 'none' }}
+          - label: ${{ vars.MAC_BUILDS != 'true' && 'macOS Intel' || 'none' }}
+    # Runner per label from a lookup (see Desktop UI). Intel Macs cannot run the local
+    # backend (docs/install/macos.md), so their smoke checks the UI only.
+    runs-on: ${{ fromJSON('{"macOS":"macos-15","macOS Intel":"macos-15-intel","Windows":"windows-2022","Linux":"ubuntu-22.04"}')[matrix.label] }}
     # Priced for a COLD `uv sync`, on every platform.
     #
     # The previous split (Windows 25, Linux/macOS 10) came from a warm-cache
@@ -645,11 +641,11 @@ jobs:
       # though the silence WAV doesn't decode anything heavy — keeps test
       # collection from import-erroring on optional audio modules.
       - name: System deps (macOS)
-        if: runner.os == 'macOS' && matrix.backend_supported
+        if: runner.os == 'macOS' && matrix.label != 'macOS Intel'
         run: brew install ffmpeg libsndfile || true
 
       - name: System deps (Windows)
-        if: runner.os == 'Windows' && matrix.backend_supported
+        if: runner.os == 'Windows' && matrix.label != 'macOS Intel'
         shell: bash
         run: |
           # The community chocolatey feed 50x's intermittently (broke PR runs on
@@ -690,7 +686,7 @@ jobs:
           ffmpeg -version
 
       - name: System deps (Linux)
-        if: runner.os == 'Linux' && matrix.backend_supported
+        if: runner.os == 'Linux' && matrix.label != 'macOS Intel'
         uses: awalsh128/cache-apt-pkgs-action@553a35bb8ebd9fcabcb1c9451aa4c98e1b4ca8a9 # v1.6.3
         with:
           packages: ffmpeg libsndfile1
@@ -701,11 +697,11 @@ jobs:
         # proves that the same dependency set resolves on every supported local
         # backend host. The Intel-Mac leg separately pins the documented
         # unsupported contract: its UI is a remote-backend client only (#889).
-        if: matrix.backend_supported
+        if: matrix.label != 'macOS Intel'
         run: bash scripts/uv-sync-retry.sh --extra pockettts
 
       - name: Verify the documented Intel Mac contract
-        if: ${{ !matrix.backend_supported }}
+        if: ${{ matrix.label == 'macOS Intel' }}
         shell: bash
         run: |
           python3 - <<'PY'
@@ -727,7 +723,7 @@ jobs:
 
       - name: Run smoke tests
         # Exercise credential paths and the Windows accept guard natively.
-        if: matrix.backend_supported
+        if: matrix.label != 'macOS Intel'
         run: uv run --no-sync pytest tests/smoke/ tests/test_hf_token_cache_paths.py tests/test_win_accept_guard.py tests/test_ios_testflight.py -q --tb=short
         env:
           HF_HUB_OFFLINE: "1"  # same no-silent-downloads guard as the main pytest job
@@ -742,13 +738,13 @@ jobs:
       # lost every time. All four were invisible to CI and hit every Windows
       # contributor on their first `pytest` run. Forty seconds closes the class.
       - name: Isolated backend session (Windows)
-        if: runner.os == 'Windows' && matrix.backend_supported
+        if: runner.os == 'Windows' && matrix.label != 'macOS Intel'
         run: uv run --no-sync pytest backend/tests/ -q --tb=short
         env:
           HF_HUB_OFFLINE: "1"
 
       - name: Media-tool installation and lock recovery
-        if: matrix.backend_supported
+        if: matrix.label != 'macOS Intel'
         run: uv run --no-sync pytest tests/test_media_tools.py -q --tb=short
         env:
           HF_HUB_OFFLINE: "1"

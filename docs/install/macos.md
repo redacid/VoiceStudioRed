@@ -4,6 +4,13 @@ VoiceStudioRed's macOS desktop app is built with Electron. The archived Tauri ap
 is no longer maintained; if you still run it, follow the
 [migration guide](../electron-migration.md).
 
+> [!NOTE]
+> **macOS installers are paused** (since 0.6.2): GitHub's hosted macOS runners
+> kept cancelling release builds for lack of capacity, so releases ship without a
+> `.dmg` until the repository variable `MAC_BUILDS` is turned back on. The latest
+> `.dmg` is in [0.6.1](https://github.com/redacid/VoiceStudioRed/releases/tag/v0.6.1);
+> building from source below still works.
+
 > [!IMPORTANT]
 > **Intel Macs are not supported** for the local backend (app UI only).
 > PyTorch stopped shipping Intel-Mac (macOS

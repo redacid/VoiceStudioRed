@@ -70,7 +70,8 @@ def _asset_map(release: dict[str, Any]) -> dict[str, dict[str, Any]]:
 
 
 def verify_release(
-    release: dict[str, Any], manifest_dir: Path, *, channel: str, version: str
+    release: dict[str, Any], manifest_dir: Path, *, channel: str, version: str,
+    mac_required: bool = True,
 ) -> list[str]:
     if channel not in CHANNEL_VERSION:
         raise ReleaseContractError(f"unsupported channel: {channel}")
@@ -91,7 +92,9 @@ def verify_release(
     }.items():
         manifest_name = f"electron-{channel}-{manifest_target}.yml"
         manifest_path = manifest_dir / manifest_name
-        if target in OPTIONAL_TARGETS:
+        # VoiceStudioRed: while MAC_BUILDS is off the release has no macOS legs, so
+        # macOS targets are optional the same way: skipped only when entirely absent.
+        if target in OPTIONAL_TARGETS or (not mac_required and target.startswith("darwin-")):
             # Skip only when NOTHING of this target is published: an installer
             # or blockmap without its manifest is an incomplete release.
             payload = artifact_name(version, os_token, arch, extension)

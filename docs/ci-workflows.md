@@ -79,6 +79,9 @@ the workflows that run on nothing else.
 - **Phone apps:** `electron-release.yml` builds them through
   `mobile-release.yml` only when the `MOBILE_RELEASE` variable is `true`; iOS
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).
+- **macOS:** installer legs, the `darwin-arm64` GGUF build and the CI macOS
+  jobs run only when the `MAC_BUILDS` variable is `true` (paused; see
+  [FORK.md](../FORK.md)).
 - **Store identities:** Snap `voicestudiored`, Android/iOS
   `com.voicestudiored.mobile`, desktop `com.voicestudiored.desktop`.
 - **Stores:** only the Snap Store. The Microsoft Store, Mac App Store,

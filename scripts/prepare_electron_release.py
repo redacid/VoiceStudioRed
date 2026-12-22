@@ -5,6 +5,7 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import os
 import re
 import subprocess
 import sys
@@ -12,6 +13,43 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import urlparse
 from check_electron_release_assets import verify_release
+
+# One desktop installer per entry; electron-release.yml's package matrix reads them
+# through --print-legs. Each runner builds only its own native artifacts.
+PACKAGE_LEGS = [
+    {"runner": "ubuntu-24.04", "platform": "linux", "arch": "x64",
+     "target": "x86_64-unknown-linux-gnu", "flags": "--linux --x64",
+     "gguf_platform": "linux-x86_64"},
+    {"runner": "windows-2022", "platform": "win32", "arch": "x64",
+     "target": "x86_64-pc-windows-msvc", "flags": "--win --x64",
+     "gguf_platform": "windows-x86_64"},
+    # Windows on ARM runs the emulated x64 Python runtime, which spawns the x64
+    # GGUF runtime. It is new: a failed leg must not block the established
+    # targets; check_electron_release_assets.py verifies the arm64 feed only
+    # when its manifest was published.
+    {"runner": "windows-11-arm", "platform": "win32", "arch": "arm64",
+     "target": "aarch64-pc-windows-msvc", "flags": "--win --arm64",
+     "gguf_platform": "windows-x86_64", "experimental": True},
+    {"runner": "macos-15", "platform": "darwin", "arch": "arm64",
+     "target": "aarch64-apple-darwin", "flags": "--mac --arm64",
+     "gguf_platform": "darwin-arm64"},
+    # No GGUF runtime: Intel Macs cannot run the local backend.
+    {"runner": "macos-15-intel", "platform": "darwin", "arch": "x64",
+     "target": "x86_64-apple-darwin", "flags": "--mac --x64",
+     "gguf_platform": ""},
+]
+
+
+def mac_builds(env=os.environ):
+    """VoiceStudioRed: macOS installers are built only while the repository
+    variable MAC_BUILDS is `true` (paused 2026-12-22: hosted macOS runners kept
+    cancelling release legs for lack of capacity)."""
+    return env.get("MAC_BUILDS", "").strip().lower() == "true"
+
+
+def package_legs(mac):
+    return [leg for leg in PACKAGE_LEGS if mac or leg["platform"] != "darwin"]
+
 
 def validate_sunset(manifest, tag):
     if manifest.get("version") != tag.removeprefix("v"):
@@ -83,7 +121,7 @@ def contributors_section(repo, tag, gh=_gh):
     return f"### Contributors\n\nThanks to everyone who contributed to this release: {mentions}\n"
 
 
-def prepare(assets, tag, sunset_tag=None, repo=None, gh=_gh):
+def prepare(assets, tag, sunset_tag=None, repo=None, gh=_gh, mac=True):
     version = json.loads(Path("package.json").read_text())["version"]
     if tag != f"v{version}":
         raise ValueError("Tag must match package version")
@@ -93,7 +131,7 @@ def prepare(assets, tag, sunset_tag=None, repo=None, gh=_gh):
         {"name": p.name, "size": p.stat().st_size,
          "digest": "sha256:" + hashlib.sha256(p.read_bytes()).hexdigest()}
         for p in files]}
-    verify_release(release, assets, channel=channel, version=version)
+    verify_release(release, assets, channel=channel, version=version, mac_required=mac)
     for manifest in assets.glob(f"electron-{channel}-*.yml"):
         text = manifest.read_text()
         artifact = re.search(r"^\s+- url:\s*(.+)$", text, re.M)[1].strip().strip("'\"")
@@ -101,7 +139,8 @@ def prepare(assets, tag, sunset_tag=None, repo=None, gh=_gh):
         actual = base64.b64encode(hashlib.sha512((assets / artifact).read_bytes()).digest()).decode()
         if actual != expected:
             raise ValueError("Updater payload checksum mismatch")
-    for suffix in ("mac-arm64.dmg", "mac-x64.dmg", "linux-x64.deb", "linux-x64.rpm"):
+    required = ("mac-arm64.dmg", "mac-x64.dmg") if mac else ()
+    for suffix in (*required, "linux-x64.deb", "linux-x64.rpm"):
         if not (assets / f"VoiceStudioRed-{version}-{suffix}").is_file():
             raise ValueError(f"Missing installer: {suffix}")
     # Archived Tauri clients read `latest/download`, which never serves a
@@ -137,10 +176,14 @@ if __name__ == "__main__":
     parser.add_argument("--repo", help="owner/name; adds a Contributors section from the tag comparison")
     parser.add_argument("--print-channel", action="store_true",
                         help="Print stable or beta for the package version and exit")
+    parser.add_argument("--print-legs", action="store_true",
+                        help="Print the package matrix as a GitHub output line (legs=JSON) and exit")
     args = parser.parse_args()
-    if args.print_channel:
+    if args.print_legs:
+        print("legs=" + json.dumps(package_legs(mac_builds()), separators=(",", ":")))
+    elif args.print_channel:
         print(channel_for(json.loads(Path("package.json").read_text())["version"]))
     elif args.assets and args.tag:
-        prepare(args.assets, args.tag, args.sunset_tag, repo=args.repo)
+        prepare(args.assets, args.tag, args.sunset_tag, repo=args.repo, mac=mac_builds())
     else:
         parser.error("--assets and --tag are required")

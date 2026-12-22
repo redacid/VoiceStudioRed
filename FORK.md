@@ -62,6 +62,7 @@ list is the git history of this repository compared with that commit.
 | 2026-12-19 | **Pro upsell removed** (pricing page, sidebar/command-palette entries, Support tile). Nothing in this code was gated by Pro. |
 | 2026-12-19 | **Online services of the original project removed:** VoiceStudio Cloud sign-in and settings sync are permanently off (no upstream endpoints); phone content reports default to an unresolvable `.invalid` host; donation, sponsor and funding links removed. Update checks, issue links, galleries and the star badge point to the VoiceStudioRed repository. |
 | 2026-12-21 | **Android back in releases:** the fork's own upload key (`mobile-release` environment secrets) signs the APK/AAB, and `MOBILE_RELEASE` is `true`, so every release from 0.6.2 attaches `VoiceStudioRed-<version>-android.apk` and `.aab`. iOS stays paused (`IOS_BUILDS`). |
+| 2026-12-22 | **macOS builds paused.** The release's macOS installer legs, the `darwin-arm64` GGUF runtime build and the CI `Desktop UI (macOS)` / `Smoke (macOS*)` jobs run only when the repository variable `MAC_BUILDS` is `true`; while it is off the release check does not require `.dmg` files. Hosted macOS runners kept cancelling release legs for lack of capacity. The release legs live in `scripts/prepare_electron_release.py` (`PACKAGE_LEGS`). See `tests/test_fork_mac_builds_paused.py`. |
 
 ## Privacy
 

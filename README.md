@@ -77,16 +77,16 @@ It is opt-in: RunPod is contacted only after you enter your own RunPod API key, 
 
 | Platform | Download | Acceleration | Status |
 | :--- | :--- | :--- | :--- |
-| **macOS** (Apple Silicon) | `.dmg` · [guide](docs/install/macos.md) | Metal (MPS) | Stable |
+| **macOS** (Apple Silicon) | `.dmg` · [guide](docs/install/macos.md) | Metal (MPS) | Paused |
 | **Windows 10/11** (x64) | `.exe` · [guide](docs/install/windows.md) | NVIDIA CUDA · [AMD ROCm (opt-in)](docs/install/windows-rocm.md) · CPU | Stable |
 | **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](docs/install/nix.md) · [guide](docs/install/linux.md) | NVIDIA CUDA · CPU | Stable |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Stable |
 | **Android** 10+ | `.apk` · [guide](docs/mobile.md#install) | On-device, offline | Preview |
 | **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [guide](docs/mobile.md#install) | On-device, offline | Paused |
 | **Windows on ARM** | `.exe` · [guide](docs/install/windows.md) | CPU (x64 backend under emulation) | Experimental |
-| **Intel Mac** | `.dmg` · [why](docs/install/macos.md) | App UI only, connects to a remote backend | Limited |
+| **Intel Mac** | `.dmg` · [why](docs/install/macos.md) | App UI only, connects to a remote backend | Paused |
 
-Desktop and phone installers are on the [latest release](https://github.com/redacid/VoiceStudioRed/releases/latest); Docker images come from GHCR. No GPU? The app is fully usable on the CPU, just slower. Native GGUF engines can also use Vulkan on AMD, Intel and NVIDIA GPUs; OmniVoice GGUF picks its GPU and model size automatically on Windows and Linux ([OmniVoice](docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](docs/engines/cosyvoice-gguf.md)). Speed by engine and hardware: [performance](docs/performance.md).
+macOS installers are paused while GitHub's hosted macOS runners keep cancelling release builds; [0.6.1](https://github.com/redacid/VoiceStudioRed/releases/tag/v0.6.1) is the latest `.dmg`, and [source builds](docs/install/macos.md) still work. Desktop and phone installers are on the [latest release](https://github.com/redacid/VoiceStudioRed/releases/latest); Docker images come from GHCR. No GPU? The app is fully usable on the CPU, just slower. Native GGUF engines can also use Vulkan on AMD, Intel and NVIDIA GPUs; OmniVoice GGUF picks its GPU and model size automatically on Windows and Linux ([OmniVoice](docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](docs/engines/cosyvoice-gguf.md)). Speed by engine and hardware: [performance](docs/performance.md).
 
 ## Get started
 

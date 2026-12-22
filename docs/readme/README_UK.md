@@ -77,14 +77,14 @@
 
 | Платформа | Завантаження | Прискорення | Статус |
 | :--- | :--- | :--- | :--- |
-| **macOS** (Apple Silicon) | `.dmg` · [інструкція](../../docs/install/macos.md) | Metal (MPS) | Стабільна |
+| **macOS** (Apple Silicon) | `.dmg` · [інструкція](../../docs/install/macos.md) | Metal (MPS) | Призупинено |
 | **Windows 10/11** (x64) | `.exe` · [інструкція](../../docs/install/windows.md) | NVIDIA CUDA · [AMD ROCm (за бажанням)](../../docs/install/windows-rocm.md) · CPU | Стабільна |
 | **Linux** (x64) | `.AppImage` · `.deb` · `.rpm` · `snap` · [Nix](../../docs/install/nix.md) · [інструкція](../../docs/install/linux.md) | NVIDIA CUDA · CPU | Стабільна |
 | **Docker** | [`ghcr.io/redacid/voicestudiored`](../../docs/install/docker.md) | NVIDIA CUDA · AMD ROCm | Стабільна |
 | **Android** 10+ | `.apk` · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Попередня |
 | **iPhone / iPad** (iOS 17+) | `.ipa` (sideload) · [інструкція](../../docs/mobile.md#install) | На пристрої, офлайн | Призупинено |
 | **Windows on ARM** | `.exe` · [інструкція](../../docs/install/windows.md) | CPU (бекенд x64 в емуляції) | Експериментальна |
-| **Intel Mac** | `.dmg` · [чому](../../docs/install/macos.md) | Лише інтерфейс, підключається до віддаленого бекенду | Обмежена |
+| **Intel Mac** | `.dmg` · [чому](../../docs/install/macos.md) | Лише інтерфейс, підключається до віддаленого бекенду | Призупинено |
 
 Інсталятори для комп'ютера й телефона — в [останньому релізі](https://github.com/redacid/VoiceStudioRed/releases/latest); Docker-образи — з GHCR. Немає GPU? Застосунком можна повноцінно користуватися на CPU, просто повільніше. Нативні рушії GGUF також можуть використовувати Vulkan на GPU AMD, Intel і NVIDIA; OmniVoice GGUF сам обирає GPU й розмір моделі на Windows і Linux ([OmniVoice](../../docs/engines/omnivoice-gguf.md#vulkan-acceleration), [CosyVoice](../../docs/engines/cosyvoice-gguf.md)). Швидкість за рушіями та обладнанням: [продуктивність](../../docs/performance.md).
 

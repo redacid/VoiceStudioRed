@@ -39,6 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       channel: ${{ steps.channel.outputs.channel }}
+      legs: ${{ steps.legs.outputs.legs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,6 +81,11 @@ jobs:
         run: |
           # stable (X.Y.Z) or beta (X.Y.Z-beta.N); any other shape fails here.
           echo "channel=$(python3 scripts/prepare_electron_release.py --print-channel)" >> "$GITHUB_OUTPUT"
+      - name: Choose the installer legs
+        id: legs
+        env:
+          MAC_BUILDS: ${{ vars.MAC_BUILDS }}
+        run: python3 scripts/prepare_electron_release.py --print-legs >> "$GITHUB_OUTPUT"
   omnivoice-tts:
     # The OmniVoice GGUF runtime each installer ships under resources/bin (#2780).
     needs: validate
@@ -96,44 +102,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: ubuntu-24.04
-            platform: linux
-            arch: x64
-            target: x86_64-unknown-linux-gnu
-            flags: --linux --x64
-            gguf_platform: linux-x86_64
-          - runner: windows-2022
-            platform: win32
-            arch: x64
-            target: x86_64-pc-windows-msvc
-            flags: --win --x64
-            gguf_platform: windows-x86_64
-          - runner: windows-11-arm
-            platform: win32
-            arch: arm64
-            target: aarch64-pc-windows-msvc
-            flags: --win --arm64
-            # Windows on ARM runs the emulated x64 Python runtime, which
-            # spawns the x64 GGUF runtime.
-            gguf_platform: windows-x86_64
-            # Windows on ARM is new: a failed leg must not block the four
-            # established targets. check_electron_release_assets.py verifies the
-            # arm64 feed only when its manifest was published.
-            experimental: true
-          - runner: macos-15
-            platform: darwin
-            arch: arm64
-            target: aarch64-apple-darwin
-            flags: --mac --arm64
-            gguf_platform: darwin-arm64
-          - runner: macos-15-intel
-            platform: darwin
-            arch: x64
-            target: x86_64-apple-darwin
-            flags: --mac --x64
-            # No GGUF runtime: Intel Macs cannot run the local backend.
-            gguf_platform: ''
+        # scripts/prepare_electron_release.py PACKAGE_LEGS; macOS legs only while
+        # the repository variable MAC_BUILDS is `true`.
+        include: ${{ fromJSON(needs.validate.outputs.legs) }}
     defaults:
       run:
         shell: bash
@@ -396,6 +367,8 @@ jobs:
             cp phone-assets/VoiceStudioRed-unsigned.ipa "release-assets/VoiceStudioRed-${VERSION}-ios-unsigned.ipa"
           fi
       - name: Validate all platforms before creating a release
+        env:
+          MAC_BUILDS: ${{ vars.MAC_BUILDS }}
         run: |
           python3 scripts/prepare_electron_release.py --assets release-assets --tag "$TAG" --repo "$GITHUB_REPOSITORY"
       - name: Preserve the final Tauri updater feeds

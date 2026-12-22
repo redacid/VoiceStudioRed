@@ -19,7 +19,8 @@ On the desktop, the first-run setup screen shows the app version, the detected G
 | Android (phone) | `VoiceStudioRed-0.6.2-android.apk` |
 | Linux | `.AppImage`, `.deb`, `.rpm` |
 | Windows | `.exe` |
-| macOS | `.dmg` |
+
+macOS installers are paused in this release (GitHub's macOS build machines kept cancelling the builds); the 0.6.1 `.dmg` keeps working and source builds are unaffected.
 
 **Highlights**
 
@@ -28,6 +29,10 @@ On the desktop, the first-run setup screen shows the app version, the detected G
 - Setup shows your GPU, names install failures with their fix, and offers a CPU build when downloads fail
 - A GPU self-test at startup falls back to the CPU instead of crashing
 - Linux `.rpm` packages for Fedora, RHEL and openSUSE
+
+### Changed
+
+- macOS installers are paused: releases ship without a `.dmg` until GitHub's macOS build machines are reliable again
 
 ### Added
 
