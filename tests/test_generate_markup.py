@@ -264,8 +264,8 @@ def test_budget_is_rechecked_after_respellings_as_a_400(fake_engine, monkeypatch
 
     from main import app
 
-    pronunciation = importlib.import_module("services.pronunciation")
-    monkeypatch.setattr(pronunciation, "prepare_speech_text",
+    normalization = importlib.import_module("services.text_normalization")
+    monkeypatch.setattr(normalization, "normalize_for_tts",
                         lambda text, *a, **k: "a\n\n" * 200)
 
     async def run():
