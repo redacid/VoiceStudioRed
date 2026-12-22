@@ -99,6 +99,128 @@ def test_content_router_keeps_consumer_reads_and_admin_writes(filename):
     assert "require_loopback" not in dependencies
 
 
+# (router file, function) pairs a paired phone / consumer calls to run work.
+_CONSUMER_GENERATION_ROUTES = [
+    ("dub_translate.py", "dub_translate"),
+    ("dub_translate.py", "dub_agent_fit"),
+    ("dub_generate.py", "dub_generate"),
+    ("dub_generate.py", "preview_segment"),
+    ("dub_core.py", "dub_abort"),
+    ("batch.py", "enqueue_batch_job"),
+    ("batch.py", "cancel_batch_job"),
+    ("batch.py", "retry_batch_job"),
+    ("voice_convert.py", "convert_speech"),
+    ("capture.py", "transcribe_audio"),
+    ("describe_voice.py", "describe_voice"),
+    ("audiobook.py", "audiobook_synthesize"),
+    ("audiobook.py", "longform_render"),
+    ("profiles.py", "create_profile"),
+]
+# Editing / deleting stored content stays admin-only.
+_ADMIN_ONLY_ROUTES = [
+    ("profiles.py", "update_profile"),
+    ("profiles.py", "delete_profile"),
+    ("profiles.py", "replace_profile_audio"),
+    ("batch.py", "delete_batch_job"),
+    ("projects.py", "create_project"),
+    ("projects.py", "delete_project"),
+    ("glossary.py", "delete_term"),
+    ("marketplace.py", "remove_from_marketplace"),
+    ("project_bundles.py", "import_project_bundle"),
+    ("personas.py", "import_persona"),
+    ("watermark.py", "update_watermark_settings"),
+]
+
+# `dub_export.py` and `dub_core.py` declare a bare `APIRouter()`, so a tier guard
+# can only live on the route itself. These POSTs carried no dependency at all
+# while every sibling dub mutation was guarded, and the route-policy allowlist
+# recorded them as known gaps.
+_DUB_ANALYSIS_ROUTES = [
+    ("dub_export.py", "dub_prosody_mirror"),
+]
+# QC annotates stored segments (admin); abort cancels live work and is marked
+# consumer_generation so paired phones can still cancel their own dubs.
+_DUB_CONSUMPTION_MUTATIONS = [
+    ("dub_export.py", "dub_qc_pass"),
+    ("dub_core.py", "dub_abort"),
+]
+
+
+@pytest.mark.parametrize("filename,function_name", _DUB_ANALYSIS_ROUTES)
+def test_dub_analysis_route_carries_the_read_guard(filename, function_name):
+    """Read-only delivery analysis stays callable by a PIN-paired consumer."""
+    names = _dependency_names(_route_decorators(_tree(filename), function_name))
+    assert "require_consumer" in names
+
+
+@pytest.mark.parametrize("filename,function_name", _DUB_CONSUMPTION_MUTATIONS)
+def test_dub_consumption_mutations_carry_the_tier_guard(filename, function_name):
+    names = _dependency_names(_route_decorators(_tree(filename), function_name))
+    assert "require_consumer_reads_admin_writes" in names
+
+
+def _is_consumer_generation(filename: str, function_name: str) -> bool:
+    decorators = _route_decorators(_tree(filename), function_name)
+    return any(
+        isinstance(d, ast.Name) and d.id == "consumer_generation" for d in decorators
+    )
+
+
+@pytest.mark.parametrize("filename,function_name", _CONSUMER_GENERATION_ROUTES)
+def test_phone_generation_routes_are_consumer_allowed(filename, function_name):
+    assert _is_consumer_generation(filename, function_name)
+
+
+@pytest.mark.parametrize("filename,function_name", _ADMIN_ONLY_ROUTES)
+def test_content_edit_and_delete_routes_stay_admin_only(filename, function_name):
+    assert not _is_consumer_generation(filename, function_name)
+
+
+def test_consumer_generation_guard_behaviour(monkeypatch):
+    """A consumer token runs marked generation POSTs and is refused on
+    unmarked edit/delete routes of the same router."""
+    from fastapi import APIRouter, Depends, FastAPI
+    from fastapi.testclient import TestClient
+
+    from api import dependencies as deps
+
+    def consumer_ok(request):
+        return None
+
+    def admin_refused(request):
+        raise deps.HTTPException(status_code=403, detail="admin required")
+
+    monkeypatch.setattr(deps, "require_consumer", consumer_ok)
+    monkeypatch.setattr(deps, "check_admin", admin_refused)
+
+    router = APIRouter(dependencies=[Depends(deps.require_consumer_reads_admin_writes)])
+
+    @router.get("/thing")
+    def read():
+        return {"ok": True}
+
+    @router.post("/thing/run")
+    @deps.consumer_generation
+    def run():
+        return {"ok": True}
+
+    @router.put("/thing/{item}")
+    def edit(item: str):
+        return {"ok": True}
+
+    @router.delete("/thing/{item}")
+    def remove(item: str):
+        return {"ok": True}
+
+    app = FastAPI()
+    app.include_router(router)
+    client = TestClient(app)
+    assert client.get("/thing").status_code == 200
+    assert client.post("/thing/run").status_code == 200
+    assert client.put("/thing/x").status_code == 403
+    assert client.delete("/thing/x").status_code == 403
+
+
 def test_openai_compat_router_uses_consumer_gate():
     """The /v1 audio routes are the documented consumption surface for PIN and
     trusted-network clients, so the router stays on require_consumer rather
@@ -286,3 +408,32 @@ def test_model_lifecycle_routes_are_gated():
         dependencies = _dependency_names(_route_decorators(tree, function))
         assert "require_consumer" in dependencies, (function, dependencies)
         assert "require_admin" not in dependencies, (function, dependencies)
+
+
+def test_a_paired_phone_can_still_abort_a_dub_but_not_run_qc(monkeypatch):
+    """The tier guard admits consumers to abort (phones cancel their jobs) and
+    keeps the QC pass, which rewrites stored segments, admin-only."""
+    from types import SimpleNamespace
+
+    from fastapi import HTTPException
+
+    import api.dependencies as deps
+    from api.routers import dub_core, dub_export
+
+    calls = []
+    monkeypatch.setattr(deps, "require_consumer", lambda request: calls.append("consumer"))
+
+    def deny(request):
+        raise HTTPException(status_code=403)
+
+    monkeypatch.setattr(deps, "check_admin", deny)
+
+    def request(endpoint):
+        return SimpleNamespace(method="POST", scope={"route": SimpleNamespace(endpoint=endpoint)})
+
+    import asyncio
+
+    asyncio.run(deps.require_consumer_reads_admin_writes(request(dub_core.dub_abort)))
+    assert calls == ["consumer"]
+    with pytest.raises(HTTPException):
+        asyncio.run(deps.require_consumer_reads_admin_writes(request(dub_export.dub_qc_pass)))

@@ -11,7 +11,7 @@ import threading
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from fastapi.responses import FileResponse
 from pydantic import BaseModel
 from core.config import OUTPUTS_DIR, VOICES_DIR, DUB_DIR
@@ -293,6 +293,7 @@ class BundleExport(BaseModel):
 
 
 @router.post('/export')
+@consumer_generation
 def export_project_bundle(body: BundleExport):
     identifier = str(uuid.uuid4()); directory = _directory(identifier); directory.mkdir()
     files = {}

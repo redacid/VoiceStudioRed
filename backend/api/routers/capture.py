@@ -23,7 +23,7 @@ import tempfile
 import time
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from typing import Optional
 from core.path_security import upload_suffix
 
@@ -54,6 +54,7 @@ def _truthy(value: Optional[str]) -> bool:
 
 
 @router.post("/transcribe")
+@consumer_generation
 async def transcribe_audio(
     audio: UploadFile = File(...),
     language: Optional[str] = Form(None),

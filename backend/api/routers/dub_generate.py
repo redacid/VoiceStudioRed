@@ -11,7 +11,7 @@ import tempfile
 import torch
 from fastapi import APIRouter, Depends, HTTPException
 
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from core import voice_leases
 from services.reference_transcript import stored_reference_transcript
 from core.db import db_conn
@@ -483,6 +483,7 @@ def _render_staging(job_id: str):
 
 
 @router.post("/dub/generate/{job_id}")
+@consumer_generation
 async def dub_generate(job_id: str, req: DubRequest):
     """Adds a dub generation job to the async batch task pool."""
     # The track language names files under the job dir (dubbed_{lang}.wav,
@@ -1909,6 +1910,7 @@ class SegmentPreviewRequest(BaseModel):
 
 
 @router.post("/dub/preview-segment/{job_id}")
+@consumer_generation
 async def preview_segment(job_id: str, req: SegmentPreviewRequest):
     """Generate TTS for a single segment and return WAV bytes.
 

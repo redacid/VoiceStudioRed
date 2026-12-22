@@ -119,7 +119,7 @@ def test_a_valid_consumption_pin_cannot_read_diagnostics(path, monkeypatch):
         enabled=True, share_port=3901, pin="123456", lan_addresses=["10.0.0.9"],
     ), raising=False)
     client = _client("172.17.0.1")
-    # The fork keeps /profiles admin-only; the /v1 API is its consumer surface.
+    # /v1 is a consumption route a share PIN unlocks.
     assert client.get("/v1/models").status_code == 401
     headers = {"X-OmniVoice-Pin": "123456"}
     consumption = client.get("/v1/models", headers=headers)

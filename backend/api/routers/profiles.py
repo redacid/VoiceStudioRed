@@ -12,7 +12,7 @@ import threading
 from datetime import datetime, timezone
 from typing import Literal, Optional
 from fastapi import APIRouter, Depends, File, Form, Request, UploadFile, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes, require_admin_media_action
+from api.dependencies import consumer_generation, require_admin_media_action, require_consumer_reads_admin_writes
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel
 
@@ -122,6 +122,7 @@ _DESIGN_SEED = 42  # deterministic sample render, same as archetype previews
 
 
 @router.post("/profiles")
+@consumer_generation
 async def create_profile(
     name: str = Form(...),
     ref_audio: Optional[UploadFile] = File(None),

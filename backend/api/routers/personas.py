@@ -23,7 +23,7 @@ import time
 import uuid
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from fastapi.responses import StreamingResponse
 
 from core import event_bus
@@ -50,6 +50,7 @@ def _safe_name(name: str, profile_id: str) -> str:
 
 
 @router.post("/personas/export/{profile_id}")
+@consumer_generation
 async def export_persona(
     profile_id: str,
     license_spdx: str = Query(pb.DEFAULT_LICENSE),
@@ -340,6 +341,7 @@ def _retarget(filename: str | None, new_id: str) -> str | None:
 
 
 @router.post("/personas/inspect")
+@consumer_generation
 async def inspect_persona(file: UploadFile = File(...)):
     """Read a bundle's manifest + consent summary WITHOUT writing any file or row."""
     name = (file.filename or "").lower()

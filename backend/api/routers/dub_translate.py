@@ -6,7 +6,7 @@ import asyncio
 import logging
 from typing import Optional
 from fastapi import APIRouter, Depends, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from fastapi.responses import JSONResponse
 
 from schemas.requests import AgentFitRequest, TranslateRequest
@@ -457,6 +457,7 @@ def _should_unload_nllb() -> bool:
 
 
 @router.post("/dub/translate")
+@consumer_generation
 async def dub_translate(req: TranslateRequest):
     try:
         provider = (req.provider if req.provider else os.environ.get("TRANSLATE_PROVIDER", "google")).lower()
@@ -1401,6 +1402,7 @@ def translation_style_brief(req) -> str:
 
 
 @router.post("/dub/agent-fit")
+@consumer_generation
 async def dub_agent_fit(req: AgentFitRequest):
     """Rewrite rendered lines from real duration evidence.
 

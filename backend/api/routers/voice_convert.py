@@ -44,7 +44,7 @@ import tempfile
 import time
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from core.path_security import upload_suffix
 
 router = APIRouter(dependencies=[Depends(require_consumer_reads_admin_writes)])
@@ -347,6 +347,7 @@ async def _convert_keeping_delivery(row, profile_id: str, source_path: str) -> d
 
 
 @router.post("/convert")
+@consumer_generation
 async def convert_speech(
     audio: UploadFile = File(...),
     profile_id: str = Form(...),

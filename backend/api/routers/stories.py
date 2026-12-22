@@ -11,7 +11,7 @@ import re
 import tempfile
 
 from fastapi import APIRouter, Depends, UploadFile, File, Form, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from fastapi.responses import Response
 
 from services.ffmpeg_utils import find_ffmpeg, spawn_subprocess
@@ -29,6 +29,7 @@ _FORMATS = {
 
 
 @router.post("/stories/encode")
+@consumer_generation
 async def stories_encode(
     file: UploadFile = File(...),
     format: str = Form("mp3"),

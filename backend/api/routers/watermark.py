@@ -5,7 +5,7 @@ import os
 import tempfile
 import logging
 from fastapi import APIRouter, Depends, UploadFile, File, HTTPException
-from api.dependencies import require_consumer_reads_admin_writes
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 # NOTE: no module-level `import torchaudio` here — torchaudio can fail to load
 # (missing TorchCodec shared libs, arm64 hosts), and a module-level import in
 # an api.routers module runs inside the ml_imports startup phase, turning a
@@ -23,6 +23,7 @@ router = APIRouter(dependencies=[Depends(require_consumer_reads_admin_writes)])
 
 
 @router.post("/watermark/detect")
+@consumer_generation
 async def detect_audio_watermark(file: UploadFile = File(...)):
     """
     Upload an audio file and check whether it contains a VoiceStudioRed watermark.

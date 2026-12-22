@@ -221,14 +221,36 @@ async def require_admin(request: Request) -> None:
     check_admin(request)
 
 
-async def require_consumer_reads_admin_writes(request: Request) -> None:
-    """Keep shared content readable while requiring admin for mutations.
+_CONSUMER_GENERATION_ATTR = "_vs_consumer_generation"
 
-    PIN-paired phones need metadata and saved audio on desktop too. A router's
-    write operations remain administrative; lazy GET synthesis has its own
-    media-action gate because it also writes state.
+
+def consumer_generation(endpoint):
+    """Mark a mutating route as "run a generation", open to consumers.
+
+    Routers guarded by :func:`require_consumer_reads_admin_writes` keep editing
+    and deleting stored content admin-only. Routes that merely run a job
+    (translate, dub, batch submit, convert, capture, ...) are what PIN-paired
+    phones and consumer clients call, so they opt in individually here instead
+    of weakening the router guard. Apply below the ``@router.<verb>`` line.
     """
-    if request.method.upper() in SAFE_HTTP_METHODS:
+    setattr(endpoint, _CONSUMER_GENERATION_ATTR, True)
+    return endpoint
+
+
+async def require_consumer_reads_admin_writes(request: Request) -> None:
+    """Keep shared content readable and generation runnable; edits are admin.
+
+    PIN-paired phones need metadata, saved audio and the ability to start
+    generations on desktop too. Mutations of stored content (edit/delete/
+    import) require admin unless the route is marked
+    :func:`consumer_generation`. Lazy GET synthesis has its own media-action
+    gate because it also writes state.
+    """
+    route = request.scope.get("route")
+    endpoint = getattr(route, "endpoint", None)
+    if request.method.upper() in SAFE_HTTP_METHODS or getattr(
+        endpoint, _CONSUMER_GENERATION_ATTR, False
+    ):
         require_consumer(request)
     else:
         check_admin(request)
