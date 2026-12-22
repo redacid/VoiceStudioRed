@@ -9,7 +9,8 @@ exactly as they do on ``/v1/audio/speech``.
 
 Supported: text to speech (``/v1/text-to-speech/{voice_id}``, ``/stream``,
 ``/with-timestamps`` and the ``/stream-input`` WebSocket, every ``output_format`` family), speech to text (``/v1/speech-to-text``), the
-voice changer (``/v1/speech-to-speech/{voice_id}``), voice isolation (``/v1/audio-isolation``),
+voice changer (``/v1/speech-to-speech/{voice_id}``), sound effects
+(``/v1/sound-generation``), voice isolation (``/v1/audio-isolation``),
 multi-voice dialogue (``/v1/text-to-dialogue``), dubbing (``/v1/dubbing``),
 history (``/v1/history``), the voice list (``/v1/voices``, ``/v2/voices``, ``/v1/voices/{voice_id}``), default
 voice settings and the model list. ElevenLabs model ids (``eleven_*``) use the
@@ -930,6 +931,39 @@ async def speech_to_speech(
                                       language="", keep_delivery=False)
         headers = {"X-OmniVoice-Fallback": "respoken"}
     return await _audio_url_response(result, output_format, headers)
+
+
+# ── Sound effects ───────────────────────────────────────────────────────────
+
+
+class SoundGenerationRequest(BaseModel):
+    """``prompt_influence``, ``loop`` and ``model_id`` have no equivalent in
+    the app's sound-effect engine and are accepted without effect."""
+
+    text: str = Field(..., min_length=1)
+    duration_seconds: Optional[float] = Field(default=None, gt=0)
+    prompt_influence: Optional[float] = Field(default=None, ge=0, le=1)
+    loop: Optional[bool] = None
+    model_id: Optional[str] = None
+
+    model_config = {"extra": "allow"}
+
+
+@_http.post("/v1/sound-generation", response_class=Response, responses=AUDIO_RESPONSES)
+async def sound_generation(
+    body: SoundGenerationRequest,
+    output_format: str = Query(default="mp3_44100_128"),
+):
+    """A sound effect from a description, on the app's Sound effects engine
+    (Tools → Sound effects must be installed)."""
+    from api.routers.sfx import SfxRequest, _limits, sfx_generate
+
+    await _ffmpeg_ready(output_format)
+    seconds = body.duration_seconds
+    if seconds is None:
+        seconds = _limits()["default_seconds"]
+    result = await sfx_generate(SfxRequest(prompt=body.text, duration=seconds))
+    return await _audio_url_response(result, output_format)
 
 
 # ── Voice isolation ─────────────────────────────────────────────────────────

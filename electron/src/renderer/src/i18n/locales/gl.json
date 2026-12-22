@@ -879,7 +879,10 @@
     "gatedAccessReady": "O acceso está listo. Agora pódese instalar este modelo.",
     "gatedAccessStillRequired": "Aínda falta o acceso ou un token. Complete os pasos e, a continuación, comproba de novo.",
     "checkAccess": "Comproba o acceso",
-    "mirrorGatedAccess": "Este modelo está pechado e os espellos nunca reciben o teu token Hugging Face. Cambia a Hugging Face (oficial) na configuración do espello e, a continuación, téntao de novo."
+    "mirrorGatedAccess": "Este modelo está pechado e os espellos nunca reciben o teu token Hugging Face. Cambia a Hugging Face (oficial) na configuración do espello e, a continuación, téntao de novo.",
+    "engineDeleteTitle": "Eliminar motor",
+    "engineDeleteConfirm": "Queres eliminar {{name}} e os ficheiros que VoiceStudioRed instalou para el? Os modelos da caché de descargas compartida consérvanse. Podes instalalo de novo máis tarde.",
+    "engineDeleteFailed": "Non se puido eliminar"
   },
   "transcriptions": {
     "mode_label": "Calidade da transcrición",

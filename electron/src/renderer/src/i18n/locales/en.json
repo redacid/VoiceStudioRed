@@ -879,7 +879,10 @@
     "gatedAccessReady": "Access is ready. This model can now be installed.",
     "gatedAccessStillRequired": "Access or a token is still missing. Complete the steps, then check again.",
     "checkAccess": "Check access",
-    "mirrorGatedAccess": "This model is gated, and mirrors never receive your Hugging Face token. Switch to Hugging Face (official) in the mirror settings, then retry."
+    "mirrorGatedAccess": "This model is gated, and mirrors never receive your Hugging Face token. Switch to Hugging Face (official) in the mirror settings, then retry.",
+    "engineDeleteTitle": "Delete engine",
+    "engineDeleteConfirm": "Delete {{name}} and the files VoiceStudioRed installed for it? Models in the shared download cache are kept. You can install it again later.",
+    "engineDeleteFailed": "Could not delete"
   },
   "transcriptions": {
     "mode_label": "Transcription quality",

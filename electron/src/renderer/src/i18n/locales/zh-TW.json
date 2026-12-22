@@ -448,7 +448,10 @@
     "gatedAccessReady": "存取權限已就緒，現在可以安裝此模型。",
     "gatedAccessStillRequired": "仍缺少存取權限或權杖。請完成步驟後重新檢查。",
     "checkAccess": "檢查存取權限",
-    "mirrorGatedAccess": "此模型需要授權存取，而鏡像絕不會收到你的 Hugging Face 權杖。請在鏡像設定中切換為 Hugging Face (official)，然後重試。"
+    "mirrorGatedAccess": "此模型需要授權存取，而鏡像絕不會收到你的 Hugging Face 權杖。請在鏡像設定中切換為 Hugging Face (official)，然後重試。",
+    "engineDeleteTitle": "刪除引擎",
+    "engineDeleteConfirm": "要刪除 {{name}} 以及 VoiceStudioRed 為其安裝的檔案嗎？共用下載快取中的模型會保留。之後可以重新安裝。",
+    "engineDeleteFailed": "無法刪除"
   },
   "transcriptions": {
     "mode_label": "轉錄品質",

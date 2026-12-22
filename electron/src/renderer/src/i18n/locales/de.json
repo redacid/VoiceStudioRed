@@ -448,7 +448,10 @@
     "gatedAccessReady": "Der Zugriff ist bereit. Das Modell kann jetzt installiert werden.",
     "gatedAccessStillRequired": "Es fehlt noch ein Zugang oder ein Token. Führen Sie die Schritte aus und überprüfen Sie es erneut.",
     "checkAccess": "Zugriff prüfen",
-    "mirrorGatedAccess": "Dieses Modell ist zugangsbeschränkt, und Mirrors erhalten Ihr Hugging-Face-Token nie. Wechseln Sie in den Mirror-Einstellungen zu Hugging Face (official) und versuchen Sie es erneut."
+    "mirrorGatedAccess": "Dieses Modell ist zugangsbeschränkt, und Mirrors erhalten Ihr Hugging-Face-Token nie. Wechseln Sie in den Mirror-Einstellungen zu Hugging Face (official) und versuchen Sie es erneut.",
+    "engineDeleteTitle": "Engine löschen",
+    "engineDeleteConfirm": "{{name}} und die von VoiceStudioRed dafür installierten Dateien löschen? Modelle im gemeinsamen Download-Cache bleiben erhalten. Du kannst die Engine später erneut installieren.",
+    "engineDeleteFailed": "Löschen fehlgeschlagen"
   },
   "transcriptions": {
     "mode_label": "Transkriptionsqualität",

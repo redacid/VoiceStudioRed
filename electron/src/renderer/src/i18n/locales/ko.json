@@ -448,7 +448,10 @@
     "inMemoryDescription": "현재 메모리에 로드되어 있습니다. 언로드하면 RAM/VRAM을 확보하며 다음 사용 시 다시 로드됩니다.",
     "repairDescription": "중단된 다운로드 마치기",
     "unloadFailed": "언로드하지 못함: {{message}}",
-    "unloaded": "언로드 완료 — 메모리가 확보되었습니다"
+    "unloaded": "언로드 완료 — 메모리가 확보되었습니다",
+    "engineDeleteTitle": "엔진 삭제",
+    "engineDeleteConfirm": "{{name}} 및 VoiceStudioRed가 이를 위해 설치한 파일을 삭제할까요? 공유 다운로드 캐시의 모델은 유지됩니다. 나중에 다시 설치할 수 있습니다.",
+    "engineDeleteFailed": "삭제하지 못했습니다"
   },
   "transcriptions": {
     "mode_label": "전사 품질",

@@ -448,7 +448,10 @@
     "gatedAccessReady": "Tillgången är klar. Denna modell kan nu installeras.",
     "gatedAccessStillRequired": "Åtkomst eller en token saknas fortfarande. Slutför stegen och kontrollera sedan igen.",
     "checkAccess": "Kontrollera åtkomst",
-    "mirrorGatedAccess": "Den här modellen har begränsad åtkomst och speglar får aldrig din Hugging Face-token. Byt till Hugging Face (official) i spegelinställningarna och försök igen."
+    "mirrorGatedAccess": "Den här modellen har begränsad åtkomst och speglar får aldrig din Hugging Face-token. Byt till Hugging Face (official) i spegelinställningarna och försök igen.",
+    "engineDeleteTitle": "Ta bort motor",
+    "engineDeleteConfirm": "Ta bort {{name}} och filerna som VoiceStudioRed installerade för den? Modeller i den delade nedladdningscachen behålls. Du kan installera den igen senare.",
+    "engineDeleteFailed": "Det gick inte att ta bort"
   },
   "transcriptions": {
     "mode_label": "Transkriptionskvalitet",

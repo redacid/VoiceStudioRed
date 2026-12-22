@@ -190,7 +190,7 @@ async def sfx_generate(req: SfxRequest):
     _, meta = await _finalize_generation(
         audio_tensor, sample_rate, text=prompt, history_mode="sfx",
         ref_audio_path=None, language=None, instruct=None, resolved_profile_id=None,
-        used_seed=seed, start_time=start_time, already_marked=True, engine_id=ENGINE_ID,
+        used_seed=seed, start_time=start_time, already_marked=True,
     )
     return {
         "id": meta["id"],

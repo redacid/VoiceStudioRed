@@ -333,6 +333,33 @@ def test_speech_to_speech_keeps_delivery_then_falls_back(client, monkeypatch, pr
     assert missing.json()["detail"]["status"] == "voice_not_found"
 
 
+def test_sound_generation_returns_the_saved_effect(client, monkeypatch, saved_take):
+    from fastapi import HTTPException
+
+    sfx = importlib.import_module("api.routers.sfx")
+    seen = []
+
+    async def fake(req):
+        seen.append(req)
+        if req.prompt == "missing":
+            raise HTTPException(409, {"code": "sfx_not_installed", "message": "Install it."})
+        return saved_take
+
+    monkeypatch.setattr(sfx, "sfx_generate", fake)
+    monkeypatch.setattr(sfx, "_limits", lambda: {"default_seconds": 10.0})
+    res = client.post("/elevenlabs/v1/sound-generation", params={"output_format": "wav_44100"},
+                      json={"text": "door creak", "prompt_influence": 0.3})
+    assert res.status_code == 200, res.text
+    assert res.content[:4] == b"RIFF"
+    assert seen[-1].prompt == "door creak" and seen[-1].duration == 10.0
+
+    err = client.post("/elevenlabs/v1/sound-generation", params={"output_format": "pcm_24000"},
+                      json={"text": "missing", "duration_seconds": 2})
+    assert err.status_code == 409
+    detail = err.json()["detail"]
+    assert detail["status"] == "sfx_not_installed" and detail["message"] == "Install it."
+
+
 def test_the_isolation_checkpoint_matches_the_installed_demucs():
     import os
 

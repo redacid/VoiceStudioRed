@@ -448,7 +448,10 @@
     "gatedAccessReady": "पहुँच की पुष्टि हो गई है। अब यह मॉडल स्थापित किया जा सकता है।",
     "gatedAccessStillRequired": "पहुँच की अनुमति या टोकन अभी भी नहीं है। चरण पूरे करके फिर जाँचें।",
     "checkAccess": "पहुँच जाँचें",
-    "mirrorGatedAccess": "यह मॉडल प्रतिबंधित है, और मिरर को आपका Hugging Face टोकन कभी नहीं मिलता। मिरर सेटिंग्स में Hugging Face (official) पर स्विच करें, फिर दोबारा प्रयास करें।"
+    "mirrorGatedAccess": "यह मॉडल प्रतिबंधित है, और मिरर को आपका Hugging Face टोकन कभी नहीं मिलता। मिरर सेटिंग्स में Hugging Face (official) पर स्विच करें, फिर दोबारा प्रयास करें।",
+    "engineDeleteTitle": "इंजन हटाएं",
+    "engineDeleteConfirm": "{{name}} और VoiceStudioRed द्वारा इसके लिए इंस्टॉल की गई फ़ाइलें हटाएं? साझा डाउनलोड कैश में मौजूद मॉडल बने रहेंगे। आप इसे बाद में फिर से इंस्टॉल कर सकते हैं।",
+    "engineDeleteFailed": "हटाया नहीं जा सका"
   },
   "transcriptions": {
     "mode_label": "प्रतिलेखन गुणवत्ता",

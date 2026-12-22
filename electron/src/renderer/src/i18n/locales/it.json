@@ -450,7 +450,10 @@
     "gatedAccessReady": "L'accesso è pronto. Questo modello può ora essere installato.",
     "gatedAccessStillRequired": "Manca ancora l'accesso o un token. Completa i passaggi, quindi controlla di nuovo.",
     "checkAccess": "Verifica accesso",
-    "mirrorGatedAccess": "Questo modello è ad accesso limitato e i mirror non ricevono mai il tuo token Hugging Face. Passa a Hugging Face (official) nelle impostazioni del mirror, poi riprova."
+    "mirrorGatedAccess": "Questo modello è ad accesso limitato e i mirror non ricevono mai il tuo token Hugging Face. Passa a Hugging Face (official) nelle impostazioni del mirror, poi riprova.",
+    "engineDeleteTitle": "Elimina motore",
+    "engineDeleteConfirm": "Eliminare {{name}} e i file che VoiceStudioRed ha installato per esso? I modelli nella cache di download condivisa vengono mantenuti. Potrai reinstallarlo in seguito.",
+    "engineDeleteFailed": "Impossibile eliminare"
   },
   "transcriptions": {
     "mode_label": "Qualità della trascrizione",

@@ -46,6 +46,7 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
 | `POST /v1/text-to-dialogue` and `/stream` | Several voices taking turns in one recording: each line is spoken in its `voice_id`, with a short pause between lines. Up to 50 lines and 4,096 characters in total. |
 | `POST /v1/speech-to-speech/{voice_id}` | Voice changer: says the uploaded speech in a voice profile's voice, keeping its timing and intonation (the app's Convert → Keep my delivery). Without a voice-conversion engine it transcribes and re-speaks the clip instead and sets `X-OmniVoice-Fallback: respoken`. Also answers at `/v1/voice-changer/{voice_id}` (the path the ElevenLabs SDKs use) and at the `/stream` form of either path. It takes audio; a video file returns `415 unsupported_file_type`. |
 | `POST /v1/speech-to-text` | Uses the active speech-recognition engine; returns `words` with `spacing` items. `diarize=true` adds `speaker_id` to each word; if speaker identification can't run, the transcript comes back without labels and `X-OmniVoice-Diarization-Error` says why. |
+| `POST /v1/sound-generation` | Sound effects from a description; needs Tools → Sound effects installed. `prompt_influence` and `loop` are accepted without effect. |
 | `POST /v1/audio-isolation` | The voice from a recording, with music and background removed (Demucs, as in Dubbing). The request never downloads a model: until vocals have been separated once in the app (Dubbing), it returns `409 audio_isolation_model_missing`. Either Demucs model cache counts: the Hugging Face cache Demucs 4.1 uses, or the torch hub checkpoint older versions use. |
 | `POST /v1/dubbing`, `GET /v1/dubbing/{dubbing_id}`, `GET /v1/dubbing/{dubbing_id}/audio/{language_code}`, `DELETE /v1/dubbing/{dubbing_id}` | Dubs an uploaded video into `target_lang` on the app's batch queue, where it also appears on the Batch page. Poll until `status` is `dubbed`, then download the video. Upload the video as `file`; `source_url` links are not fetched. `drop_background_audio=true` replaces the soundtrack instead of keeping the music. Deleting needs administrator access. |
 | `GET /v1/history`, `GET /v1/history/{id}`, `GET /v1/history/{id}/audio`, `DELETE /v1/history/{id}` | The takes saved in the app's generation history (newest first, paged with `page_size` and `start_after_history_item_id`, filtered by `voice_id`), their WAV audio, and deletion (administrator access). |
@@ -80,8 +81,6 @@ curl http://127.0.0.1:3900/elevenlabs/v1/text-to-speech/default?output_format=pc
   Long-form page for longer scripts), 2 GB per recording for speech to text and voice isolation, and 64 MB for
   the voice changer. An upload over 2 GB is refused with `413 file_too_large` as it arrives,
   before it is saved.
-- **Not available:** sound effects (`/v1/sound-generation`); the app has no
-  sound-effect engine.
 - **Errors** use ElevenLabs' shape, `{"detail": {"status": "...", "message": "..."}}`.
 
 Generated audio carries VoiceStudioRed's AI watermark, as on every other route.

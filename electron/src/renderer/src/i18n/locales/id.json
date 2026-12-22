@@ -448,7 +448,10 @@
     "gatedAccessReady": "Akses siap. Model ini sekarang dapat dipasang.",
     "gatedAccessStillRequired": "Akses atau token masih belum ada. Selesaikan langkahnya, lalu periksa lagi.",
     "checkAccess": "Periksa akses",
-    "mirrorGatedAccess": "Model ini dibatasi aksesnya, dan mirror tidak pernah menerima token Hugging Face Anda. Beralih ke Hugging Face (official) di pengaturan mirror, lalu coba lagi."
+    "mirrorGatedAccess": "Model ini dibatasi aksesnya, dan mirror tidak pernah menerima token Hugging Face Anda. Beralih ke Hugging Face (official) di pengaturan mirror, lalu coba lagi.",
+    "engineDeleteTitle": "Hapus mesin",
+    "engineDeleteConfirm": "Hapus {{name}} dan file yang dipasang VoiceStudioRed untuknya? Model di cache unduhan bersama tetap disimpan. Anda dapat memasangnya lagi nanti.",
+    "engineDeleteFailed": "Tidak dapat menghapus"
   },
   "transcriptions": {
     "mode_label": "Kualitas transkripsi",

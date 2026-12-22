@@ -448,7 +448,10 @@
     "gatedAccessReady": "Toegang is klaar. Dit model kan nu worden geïnstalleerd.",
     "gatedAccessStillRequired": "Toegang of een token ontbreekt nog. Voltooi de stappen en controleer opnieuw.",
     "checkAccess": "Toegang controleren",
-    "mirrorGatedAccess": "Dit model is afgeschermd en mirrors ontvangen je Hugging Face-token nooit. Schakel in de mirror-instellingen over naar Hugging Face (official) en probeer het opnieuw."
+    "mirrorGatedAccess": "Dit model is afgeschermd en mirrors ontvangen je Hugging Face-token nooit. Schakel in de mirror-instellingen over naar Hugging Face (official) en probeer het opnieuw.",
+    "engineDeleteTitle": "Engine verwijderen",
+    "engineDeleteConfirm": "{{name}} en de bestanden die VoiceStudioRed ervoor heeft geïnstalleerd verwijderen? Modellen in de gedeelde downloadcache blijven bewaard. Je kunt de engine later opnieuw installeren.",
+    "engineDeleteFailed": "Verwijderen mislukt"
   },
   "transcriptions": {
     "mode_label": "Transcriptiekwaliteit",

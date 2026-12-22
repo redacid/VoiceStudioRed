@@ -468,7 +468,10 @@
     "gatedAccessReady": "تم تأكيد الوصول. يمكنك الآن تثبيت هذا النموذج.",
     "gatedAccessStillRequired": "لا تزال صلاحية الوصول أو الرمز مفقودة. أكمل الخطوات ثم تحقق مجددًا.",
     "checkAccess": "التحقق من الوصول",
-    "mirrorGatedAccess": "هذا النموذج مقيّد الوصول، ولا تتلقى المرايا رمز Hugging Face الخاص بك أبدًا. انتقل إلى Hugging Face (official) في إعدادات المرآة، ثم أعد المحاولة."
+    "mirrorGatedAccess": "هذا النموذج مقيّد الوصول، ولا تتلقى المرايا رمز Hugging Face الخاص بك أبدًا. انتقل إلى Hugging Face (official) في إعدادات المرآة، ثم أعد المحاولة.",
+    "engineDeleteTitle": "حذف المحرك",
+    "engineDeleteConfirm": "هل تريد حذف {{name}} والملفات التي ثبّتها VoiceStudioRed له؟ تبقى النماذج الموجودة في ذاكرة التنزيل المشتركة. يمكنك تثبيته مرة أخرى لاحقًا.",
+    "engineDeleteFailed": "تعذّر الحذف"
   },
   "transcriptions": {
     "mode_label": "جودة النسخ",

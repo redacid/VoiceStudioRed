@@ -448,7 +448,10 @@
     "gatedAccessReady": "Truy cập đã sẵn sàng. Mô hình này bây giờ có thể được cài đặt.",
     "gatedAccessStillRequired": "Quyền truy cập hoặc mã thông báo vẫn bị thiếu. Hoàn tất các bước rồi kiểm tra lại.",
     "checkAccess": "Kiểm tra quyền truy cập",
-    "mirrorGatedAccess": "Mô hình này bị giới hạn truy cập và các mirror không bao giờ nhận token Hugging Face của bạn. Chuyển sang Hugging Face (official) trong cài đặt mirror rồi thử lại."
+    "mirrorGatedAccess": "Mô hình này bị giới hạn truy cập và các mirror không bao giờ nhận token Hugging Face của bạn. Chuyển sang Hugging Face (official) trong cài đặt mirror rồi thử lại.",
+    "engineDeleteTitle": "Xóa công cụ",
+    "engineDeleteConfirm": "Xóa {{name}} và các tệp VoiceStudioRed đã cài đặt cho nó? Các mô hình trong bộ nhớ đệm tải xuống dùng chung được giữ lại. Bạn có thể cài đặt lại sau.",
+    "engineDeleteFailed": "Không thể xóa"
   },
   "transcriptions": {
     "mode_label": "Chất lượng phiên âm",
