@@ -8,6 +8,54 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.4] — 2026-12-22
+
+**Apps built for ElevenLabs can now run on your own computer, and pauses and pace are yours to set.** Point an ElevenLabs app or SDK at VoiceStudioRed's `/elevenlabs` address and it speaks, transcribes, clones voices, streams and dubs locally. Text on the Voice page, the API and MCP can add silence between paragraphs and slow down, speed up, emphasize or spell out a phrase with tags.
+
+This release also closes gaps on servers opened to a network: generation history, dubbed audio, transcripts and batch results now need a credential even when the server was started without an API key or PIN. Set `OMNIVOICE_API_KEY` on any server other people can reach, and send it with each request from scripts that read these files.
+
+Sound effects are new and need an NVIDIA GPU and about 22 GB of disk space. We have not yet run this engine on an NVIDIA GPU ourselves, so please report how it works for you.
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.4-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- ElevenLabs apps and SDKs work with VoiceStudioRed through `/elevenlabs`
+- Silence between paragraphs, plus tags for pace, emphasis and spelling
+- Sound effects from a text description (opt-in, NVIDIA only)
+- Reading history, dubs and batch results from another computer needs a credential
+- Remote MCP can require your API key and work through Tailscale
+
+### Changed
+
+- Docker Hub overview syncs from `deploy/dockerhub-overview.md` automatically, with `make dockerhub-overview` for a manual run
+- Docker image publishing retries a push that a registry drops, so one failed upload no longer fails the build
+
+### Added
+
+- Remote MCP can require the API key (`OMNIVOICE_MCP_REQUIRE_API_KEY=1`), and `OMNIVOICE_MCP_OVER_TAILSCALE=1` lets MCP answer through a Tailscale Serve share instead of 421 Invalid Host; both are off by default (#4758, #4753) — thanks @dutch2005!
+- ElevenLabs-compatible API: apps and SDKs built for ElevenLabs work with VoiceStudioRed by setting their base URL to `/elevenlabs` (#4467)
+- ElevenLabs-compatible API adds text-to-dialogue, character timestamps, instant voice cloning, dubbing, input streaming and history (#4497)
+- Generate and the MCP generate_speech tool can add silence between paragraphs, trim engine edge silence, and understand [slow], [fast], [emphasis] and [spell] (#4254) — thanks @velixio!
+- Tools > Sound effects generates sound effects from a text description with the opt-in MOSS-SoundEffect v2.0 engine (NVIDIA GPU, Apache-2.0, desktop and web only; installs only when you click Install) (#3577)
+
+### Fixed
+
+- `python -m backend.mcp_server --sse` starts the standalone MCP server instead of crashing (#3865)
+- Generation history and its encoded audio now need a real access tier, so a bare server-mode port no longer hands over the render inventory or an on-demand encode of anyone's take; the longform and audiobook files served by the /audio mount are unchanged (#4750) — thanks @DeryFerd!
+- Punctuation cut off by a pause, such as a lone ellipsis, is no longer spoken as babble (#4630, #4667)
+- Dubbed audio, transcript exports and the shared job list now require a credential, including on a server started without an API key or PIN (#4638) — thanks @DeryFerd!
+- Settings → Models and Tools → Sound effects can delete an engine VoiceStudioRed installed and report a busy engine or locked files (#4490) — thanks @nicolas-machugounot!
+- MCP tools preserve remote caller permissions across local and HTTP backends, including failed transport lookups (#4128) — thanks @DeryFerd!
+- MCP tools now say why VoiceStudioRed refused a request, such as a model licence to accept, instead of a bare HTTP status, with secrets and home paths removed (#3916) — thanks @meosbrand!
+- Batch dubbing jobs and finished videos require a credential, even on a server with no API key or PIN (#4638)
+
 ## [0.6.3] — 2026-12-22
 
 **Phones pair with the desktop again, and Sortformer diarisation installs on more computers.** A phone paired with a share PIN could not finish connecting to the desktop: it stopped with "loopback origin required". It now reads voices, history and saved audio and starts clones, translations and dubs on the desktop, while editing or deleting stored content stays on the desktop itself.
