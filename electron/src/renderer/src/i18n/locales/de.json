@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "Soundeffekte benötigen eine NVIDIA-GPU. Deine anderen Engines sind nicht betroffen.",
     "reason_weights_missing": "Die Modelldateien für Soundeffekte fehlen oder sind unvollständig. Lade sie mit Reparieren herunter.",
     "reason_not_installed": "Soundeffekte sind noch nicht installiert.",
-    "reason_sidecar_missing": "Die Soundeffekt-Komponente fehlt. Installiere VoiceStudio neu.",
+    "reason_sidecar_missing": "Die Soundeffekt-Komponente fehlt. Installiere VoiceStudioRed neu.",
     "reason_unknown": "Soundeffekte sind derzeit nicht verfügbar.",
     "error_prompt_too_long": "Die Beschreibung ist zu lang (höchstens {{max_chars}} Zeichen).",
     "error_bad_duration": "Die Dauer muss zwischen {{min}} und {{max}} Sekunden liegen.",

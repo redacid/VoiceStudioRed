@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "音效需要 NVIDIA GPU。你的其他引擎不受影響。",
     "reason_weights_missing": "音效模型檔案遺失或不完整。請使用「修復」下載。",
     "reason_not_installed": "音效尚未安裝。",
-    "reason_sidecar_missing": "音效元件遺失。請重新安裝 VoiceStudio。",
+    "reason_sidecar_missing": "音效元件遺失。請重新安裝 VoiceStudioRed。",
     "reason_unknown": "音效目前無法使用。",
     "error_prompt_too_long": "描述太長（最多 {{max_chars}} 個字元）。",
     "error_bad_duration": "時長必須介於 {{min}} 到 {{max}} 秒之間。",

@@ -4585,7 +4585,7 @@
     "reason_host_unsupported": "المؤثرات الصوتية تحتاج إلى وحدة معالجة رسومات NVIDIA. محركاتك الأخرى غير متأثرة.",
     "reason_weights_missing": "ملفات نموذج المؤثرات الصوتية مفقودة أو غير مكتملة. استخدم الإصلاح لتنزيلها.",
     "reason_not_installed": "المؤثرات الصوتية غير مثبتة بعد.",
-    "reason_sidecar_missing": "مكوّن المؤثرات الصوتية مفقود. أعد تثبيت VoiceStudio.",
+    "reason_sidecar_missing": "مكوّن المؤثرات الصوتية مفقود. أعد تثبيت VoiceStudioRed.",
     "reason_unknown": "المؤثرات الصوتية غير متاحة حاليًا.",
     "error_prompt_too_long": "الوصف طويل جدًا (الحد الأقصى {{max_chars}} حرفًا).",
     "error_bad_duration": "يجب أن تكون المدة بين {{min}} و{{max}} ثانية.",

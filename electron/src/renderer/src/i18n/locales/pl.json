@@ -4563,7 +4563,7 @@
     "reason_host_unsupported": "Efekty dźwiękowe wymagają karty graficznej NVIDIA. Twoje pozostałe silniki nie są dotknięte.",
     "reason_weights_missing": "Brakuje plików modelu efektów dźwiękowych lub są niekompletne. Użyj Napraw, aby je pobrać.",
     "reason_not_installed": "Efekty dźwiękowe nie są jeszcze zainstalowane.",
-    "reason_sidecar_missing": "Brakuje składnika efektów dźwiękowych. Zainstaluj VoiceStudio ponownie.",
+    "reason_sidecar_missing": "Brakuje składnika efektów dźwiękowych. Zainstaluj VoiceStudioRed ponownie.",
     "reason_unknown": "Efekty dźwiękowe są teraz niedostępne.",
     "error_prompt_too_long": "Opis jest za długi (maksymalnie {{max_chars}} znaków).",
     "error_bad_duration": "Czas trwania musi mieścić się między {{min}} a {{max}} s.",

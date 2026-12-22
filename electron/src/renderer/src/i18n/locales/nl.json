@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "Geluidseffecten hebben een NVIDIA-GPU nodig. Je andere engines worden niet beïnvloed.",
     "reason_weights_missing": "De modelbestanden voor geluidseffecten ontbreken of zijn onvolledig. Gebruik Herstellen om ze te downloaden.",
     "reason_not_installed": "Geluidseffecten zijn nog niet geïnstalleerd.",
-    "reason_sidecar_missing": "Het onderdeel voor geluidseffecten ontbreekt. Installeer VoiceStudio opnieuw.",
+    "reason_sidecar_missing": "Het onderdeel voor geluidseffecten ontbreekt. Installeer VoiceStudioRed opnieuw.",
     "reason_unknown": "Geluidseffecten zijn nu niet beschikbaar.",
     "error_prompt_too_long": "De beschrijving is te lang (maximaal {{max_chars}} tekens).",
     "error_bad_duration": "De duur moet tussen {{min}} en {{max}} seconden liggen.",

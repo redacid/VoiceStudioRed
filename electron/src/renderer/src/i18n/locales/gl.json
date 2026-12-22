@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "Os efectos de son necesitan unha GPU NVIDIA. Os teus outros motores non se ven afectados.",
     "reason_weights_missing": "Faltan ficheiros do modelo de efectos de son ou están incompletos. Usa Reparar para descargalos.",
     "reason_not_installed": "Os efectos de son aínda non están instalados.",
-    "reason_sidecar_missing": "Falta o compoñente de efectos de son. Reinstala VoiceStudio.",
+    "reason_sidecar_missing": "Falta o compoñente de efectos de son. Reinstala VoiceStudioRed.",
     "reason_unknown": "Os efectos de son non están dispoñibles agora mesmo.",
     "error_prompt_too_long": "A descrición é demasiado longa (máximo {{max_chars}} caracteres).",
     "error_bad_duration": "A duración debe estar entre {{min}} e {{max}} segundos.",

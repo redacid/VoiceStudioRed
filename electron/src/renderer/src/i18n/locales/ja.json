@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "効果音にはNVIDIA GPUが必要です。他のエンジンには影響しません。",
     "reason_weights_missing": "効果音のモデルファイルが見つからないか不完全です。「修復」でダウンロードしてください。",
     "reason_not_installed": "効果音はまだインストールされていません。",
-    "reason_sidecar_missing": "効果音のコンポーネントが見つかりません。VoiceStudioを再インストールしてください。",
+    "reason_sidecar_missing": "効果音のコンポーネントが見つかりません。VoiceStudioRedを再インストールしてください。",
     "reason_unknown": "効果音は現在利用できません。",
     "error_prompt_too_long": "説明が長すぎます（最大{{max_chars}}文字）。",
     "error_bad_duration": "長さは{{min}}秒から{{max}}秒の間で指定してください。",

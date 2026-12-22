@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "효과음에는 NVIDIA GPU가 필요합니다. 다른 엔진에는 영향이 없습니다.",
     "reason_weights_missing": "효과음 모델 파일이 없거나 불완전합니다. 복구를 눌러 다운로드하세요.",
     "reason_not_installed": "효과음이 아직 설치되지 않았습니다.",
-    "reason_sidecar_missing": "효과음 구성 요소가 없습니다. VoiceStudio를 다시 설치하세요.",
+    "reason_sidecar_missing": "효과음 구성 요소가 없습니다. VoiceStudioRed를 다시 설치하세요.",
     "reason_unknown": "지금은 효과음을 사용할 수 없습니다.",
     "error_prompt_too_long": "설명이 너무 깁니다(최대 {{max_chars}}자).",
     "error_bad_duration": "길이는 {{min}}초에서 {{max}}초 사이여야 합니다.",

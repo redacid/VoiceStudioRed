@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "Ses efektleri bir NVIDIA GPU gerektirir. Diğer motorlarınız etkilenmez.",
     "reason_weights_missing": "Ses efekti model dosyaları eksik veya tamamlanmamış. İndirmek için Onar'ı kullanın.",
     "reason_not_installed": "Ses efektleri henüz yüklenmedi.",
-    "reason_sidecar_missing": "Ses efektleri bileşeni eksik. VoiceStudio'yu yeniden yükleyin.",
+    "reason_sidecar_missing": "Ses efektleri bileşeni eksik. VoiceStudioRed'yu yeniden yükleyin.",
     "reason_unknown": "Ses efektleri şu anda kullanılamıyor.",
     "error_prompt_too_long": "Açıklama çok uzun (en fazla {{max_chars}} karakter).",
     "error_bad_duration": "Süre {{min}} ile {{max}} saniye arasında olmalıdır.",

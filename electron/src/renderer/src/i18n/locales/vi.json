@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "Hiệu ứng âm thanh cần GPU NVIDIA. Các engine khác của bạn không bị ảnh hưởng.",
     "reason_weights_missing": "Tệp mô hình hiệu ứng âm thanh bị thiếu hoặc chưa đầy đủ. Dùng Sửa chữa để tải xuống.",
     "reason_not_installed": "Hiệu ứng âm thanh chưa được cài đặt.",
-    "reason_sidecar_missing": "Thiếu thành phần hiệu ứng âm thanh. Hãy cài đặt lại VoiceStudio.",
+    "reason_sidecar_missing": "Thiếu thành phần hiệu ứng âm thanh. Hãy cài đặt lại VoiceStudioRed.",
     "reason_unknown": "Hiệu ứng âm thanh hiện không khả dụng.",
     "error_prompt_too_long": "Mô tả quá dài (tối đa {{max_chars}} ký tự).",
     "error_bad_duration": "Thời lượng phải nằm trong khoảng {{min}} đến {{max}} giây.",

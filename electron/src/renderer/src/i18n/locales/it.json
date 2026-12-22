@@ -4539,7 +4539,7 @@
     "reason_host_unsupported": "Gli effetti sonori richiedono una GPU NVIDIA. Gli altri motori non sono interessati.",
     "reason_weights_missing": "I file del modello degli effetti sonori mancano o sono incompleti. Usa Ripara per scaricarli.",
     "reason_not_installed": "Gli effetti sonori non sono ancora installati.",
-    "reason_sidecar_missing": "Il componente degli effetti sonori manca. Reinstalla VoiceStudio.",
+    "reason_sidecar_missing": "Il componente degli effetti sonori manca. Reinstalla VoiceStudioRed.",
     "reason_unknown": "Gli effetti sonori non sono disponibili al momento.",
     "error_prompt_too_long": "La descrizione è troppo lunga (massimo {{max_chars}} caratteri).",
     "error_bad_duration": "La durata deve essere compresa tra {{min}} e {{max}} secondi.",

@@ -4537,7 +4537,7 @@
     "reason_host_unsupported": "ध्वनि प्रभावों के लिए NVIDIA GPU चाहिए। आपके अन्य इंजन प्रभावित नहीं होते।",
     "reason_weights_missing": "ध्वनि प्रभाव के मॉडल फ़ाइलें गायब या अधूरी हैं। उन्हें डाउनलोड करने के लिए मरम्मत का उपयोग करें।",
     "reason_not_installed": "ध्वनि प्रभाव अभी इंस्टॉल नहीं हैं।",
-    "reason_sidecar_missing": "ध्वनि प्रभाव का घटक गायब है। VoiceStudio को दोबारा इंस्टॉल करें।",
+    "reason_sidecar_missing": "ध्वनि प्रभाव का घटक गायब है। VoiceStudioRed को दोबारा इंस्टॉल करें।",
     "reason_unknown": "ध्वनि प्रभाव अभी उपलब्ध नहीं हैं।",
     "error_prompt_too_long": "विवरण बहुत लंबा है (अधिकतम {{max_chars}} अक्षर)।",
     "error_bad_duration": "अवधि {{min}} और {{max}} सेकंड के बीच होनी चाहिए।",
