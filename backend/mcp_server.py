@@ -193,7 +193,7 @@ def _raise_for_backend_status(response) -> None:
                 phrase = ""
             raise httpx.HTTPStatusError(
                 _public_error_text(
-                    f"VoiceStudio returned HTTP {response.status_code} {phrase} for "
+                    f"VoiceStudioRed returned HTTP {response.status_code} {phrase} for "
                     f"{response.request.method} {response.request.url.path}"
                 ), request=error.request, response=error.response,
             ) from None
