@@ -77,6 +77,8 @@ the workflows that run on nothing else.
   (`stable-*` on a stable `v*` tag) on `main` and `v*` tag pushes; publishing
   a release builds nothing. The upstream CUDA/ROCm/arm64 `docker.yml` was
   removed. Tags: [install/docker.md](install/docker.md#image-tags).
+  Every push goes through `scripts/docker_push.sh`, which retries a dropped
+  upload up to four times.
 - **Docker Hub overview:** `dockerhub-overview.yml` syncs
   `deploy/dockerhub-overview.md` to the Docker Hub repository when that file
   changes on `main` (same script as `make dockerhub-overview`).

@@ -139,7 +139,7 @@ jobs:
             make docker-base-"$FLAVOR" IMAGE="$IMAGE"
             docker tag "$IMAGE:base-$FLAVOR" "$keyed"
             make docker-push-base-"$FLAVOR" IMAGE="$IMAGE"
-            docker push "$keyed"
+            scripts/docker_push.sh "$keyed"
           fi
 
       - name: Build and push the app image
@@ -155,7 +155,7 @@ jobs:
           make docker-push-app-"$FLAVOR" IMAGE="$IMAGE" IMAGE_TAG="$TAG"
           if [[ "$STABLE" == "true" ]]; then
             docker tag "$IMAGE:$TAG-$FLAVOR" "$IMAGE:stable-$FLAVOR"
-            docker push "$IMAGE:stable-$FLAVOR"
+            scripts/docker_push.sh "$IMAGE:stable-$FLAVOR"
           fi
 
       - name: Mirror to GHCR
@@ -175,7 +175,7 @@ jobs:
           for mirror in $MIRRORS; do
             for t in "${tags[@]}"; do
               docker tag "$IMAGE:$t" "$mirror:$t"
-              docker push "$mirror:$t"
+              scripts/docker_push.sh "$mirror:$t"
             done
           done
 

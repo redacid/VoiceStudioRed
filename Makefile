@@ -149,12 +149,12 @@ docker-build: docker-base docker-app ## Build everything: both bases, then both 
 docker-push-base: $(addprefix docker-push-base-,$(FLAVORS)) ## Push both base images
 
 docker-push-base-cpu docker-push-base-gpu: docker-push-base-%: ## Push one base image
-	$(DOCKER) push $(IMAGE):base-$*
+	DOCKER="$(DOCKER)" scripts/docker_push.sh $(IMAGE):base-$*
 
 docker-push-app: $(addprefix docker-push-app-,$(FLAVORS)) ## Push both app images (<version>-* and latest-*)
 
 docker-push-app-cpu docker-push-app-gpu: docker-push-app-%: ## Push one app image (<version>-* and latest-*)
-	$(DOCKER) push $(IMAGE):$(IMAGE_TAG)-$* && $(DOCKER) push $(IMAGE):latest-$*
+	DOCKER="$(DOCKER)" scripts/docker_push.sh $(IMAGE):$(IMAGE_TAG)-$* && DOCKER="$(DOCKER)" scripts/docker_push.sh $(IMAGE):latest-$*
 
 # Everything a base image is built from; CI reuses a pushed base while this is unchanged.
 BASE_INPUTS := deploy/Dockerfile.base deploy/torch-constraints.txt deploy/uv-overrides.txt pyproject.toml
@@ -266,7 +266,7 @@ runpod-terminate: ## Delete the pod and its pod volume
 	$(RUNPOD) terminate
 
 runpod-deploy: docker-app-gpu ## Build and push the GPU app image, then create the pod
-	$(DOCKER) push $(IMAGE):$(IMAGE_TAG)-gpu
+	DOCKER="$(DOCKER)" scripts/docker_push.sh $(IMAGE):$(IMAGE_TAG)-gpu
 	RUNPOD_IMAGE=$(IMAGE):$(IMAGE_TAG)-gpu $(RUNPOD) create
 
 # ── Release ──────────────────────────────────────────────────────────────
