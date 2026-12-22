@@ -38,7 +38,8 @@ Electron publication uses these GitHub Actions secrets:
   `APP_STORE_CONNECT_API_KEY` and `APPLE_TEAM_ID` let `mobile-release.yml` also
   sign an iOS IPA (`signed_ios=true`); nothing is uploaded to App Store Connect.
 - The repository `GITHUB_TOKEN` for draft creation and asset uploads.
-- `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` for the Docker Hub mirror.
+- `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` for the Docker Hub mirror. The
+  overview sync also needs the token to have Read, Write, Delete access.
 
 The archived `TAURI_SIGNING_PRIVATE_KEY*` secrets are retained only so the final
 Tauri release can be audited. The Tauri release workflow has been removed; every
@@ -158,7 +159,7 @@ After publication, verify each maintained channel:
 | Phone downloads     | `electron-release.yml` → `mobile-release.yml` | Signed Android APK/AAB and unsigned iOS sideload IPA from the same tag |
 | GHCR CPU / GPU      | `docker-images.yml` (`v*` tag push) | `ghcr.io/redacid/voicestudiored`: `:X.Y.Z-cpu`, `:X.Y.Z-gpu`, `:stable-cpu`, `:stable-gpu`, `:latest-*` manifests |
 | Docker Hub          | `docker-images.yml` (`v*` tag push) | Same tags on `vars.DOCKERHUB_IMAGE` (default `redacid/voicestudiored`), only when the Docker Hub secrets are set |
-| Docker Hub overview | manual                              | Paste `deploy/dockerhub-overview.md` into the repository overview; no workflow syncs it in the fork |
+| Docker Hub overview | `dockerhub-overview.yml` (`main` push touching the overview) | Sets the repository overview to `deploy/dockerhub-overview.md`; run `make dockerhub-overview` locally with the same credentials in `.env` |
 | Rolling containers  | `docker-images.yml` on `main` pushes | `:sha-<short>-*` and `:latest-*` move; `:stable-*` never moves without a stable tag |
 
 A missing channel is a release bug. There are no RC tags; the one prerelease is

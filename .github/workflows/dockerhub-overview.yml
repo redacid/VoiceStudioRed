@@ -1,0 +1,50 @@
+name: Docker Hub overview
+
+# Keeps the Docker Hub repository overview equal to deploy/dockerhub-overview.md.
+# Same script as `make dockerhub-overview`. Skipped when the Docker Hub secrets
+# are not set; DOCKERHUB_TOKEN needs Read, Write, Delete access for this call.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "deploy/dockerhub-overview.md"
+      - "scripts/dockerhub_overview.py"
+      - ".github/workflows/dockerhub-overview.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dockerhub-overview
+  cancel-in-progress: true
+
+jobs:
+  overview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Docker Hub credentials
+        id: credentials
+        env:
+          HUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          HUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: |
+          enabled=false
+          if [ -n "$HUB_USERNAME" ] && [ -n "$HUB_TOKEN" ]; then enabled=true; fi
+          echo "enabled=$enabled" >> "$GITHUB_OUTPUT"
+      - name: Validate the overview
+        env:
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE || 'redacid/voicestudiored' }}
+        run: python3 scripts/dockerhub_overview.py --dry-run
+      - name: Update the Docker Hub overview
+        if: steps.credentials.outputs.enabled == 'true'
+        env:
+          DOCKERHUB_IMAGE: ${{ vars.DOCKERHUB_IMAGE || 'redacid/voicestudiored' }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+        run: python3 scripts/dockerhub_overview.py

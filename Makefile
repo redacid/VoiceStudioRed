@@ -6,7 +6,7 @@ export $(shell sed -n 's/^[[:space:]]*\(export[[:space:]]\+\)\?\([A-Za-z_][A-Za-
 BUN_BIN ?= $(shell command -v bun 2>/dev/null || printf '%s/.bun/bin/bun' "$$HOME")
 export PATH := $(dir $(BUN_BIN)):$(PATH)
 
-.PHONY: help release release-dry release-publish virustotal test test-backend test-electron \
+.PHONY: help release release-dry release-publish virustotal dockerhub-overview dockerhub-overview-dry test test-backend test-electron \
 	setup dev web api deps deps-check native native-check \
 	docker-base docker-base-cpu docker-base-gpu docker-app docker-app-cpu docker-app-gpu \
 	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
@@ -162,6 +162,12 @@ docker-base-hash: ## Print the base-image input hash for FLAVOR=cpu|gpu (CI tag 
 	@{ cat $(BASE_INPUTS); echo "$(BASE_FROM_$(FLAVOR)) $(call torch_flavor,$(FLAVOR))"; } | sha256sum | cut -c1-12
 
 docker-push: docker-push-base docker-push-app ## Push all images to Docker Hub (run docker login first)
+
+dockerhub-overview: ## Sync deploy/dockerhub-overview.md to Docker Hub (DOCKERHUB_USERNAME/DOCKERHUB_TOKEN in .env)
+	DOCKERHUB_IMAGE=$(IMAGE) $(PYTHON) scripts/dockerhub_overview.py
+
+dockerhub-overview-dry: ## Validate the Docker Hub overview without sending it
+	DOCKERHUB_IMAGE=$(IMAGE) $(PYTHON) scripts/dockerhub_overview.py --dry-run
 
 # Local runs reuse one admin key, generated on first run and kept in the
 # git-ignored .env (an exported OMNIVOICE_API_KEY wins).

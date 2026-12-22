@@ -38,6 +38,7 @@ flowchart LR
   subgraph RELG[Release]
     EREL[electron-release.yml<br/>validate→omnivoice-tts→package<br/>validate→mobile<br/>→release]
     DIMG[docker-images.yml<br/>cpu/gpu images: GHCR + Docker Hub]
+    DHO[dockerhub-overview.yml<br/>Docker Hub overview]
     SNAP[snap-store.yml<br/>package→upload; promote]
   end
 
@@ -53,7 +54,7 @@ flowchart LR
   end
 
   PR --> CI & SEC & MOB & INST & COSY & GAL & TTS
-  PUSH --> CI & SEC & MOB & INST & TTS & DIMG
+  PUSH --> CI & SEC & MOB & INST & TTS & DIMG & DHO
   MG --> CI & MQ
   PRT --> CID & CANC
   TAG --> EREL & DIMG & SNAP
@@ -76,6 +77,9 @@ the workflows that run on nothing else.
   (`stable-*` on a stable `v*` tag) on `main` and `v*` tag pushes; publishing
   a release builds nothing. The upstream CUDA/ROCm/arm64 `docker.yml` was
   removed. Tags: [install/docker.md](install/docker.md#image-tags).
+- **Docker Hub overview:** `dockerhub-overview.yml` syncs
+  `deploy/dockerhub-overview.md` to the Docker Hub repository when that file
+  changes on `main` (same script as `make dockerhub-overview`).
 - **Phone apps:** `electron-release.yml` builds them through
   `mobile-release.yml` only when the `MOBILE_RELEASE` variable is `true`; iOS
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).
