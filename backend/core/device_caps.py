@@ -723,6 +723,40 @@ def requested_device_override() -> str:
     return val if val in DEVICE_OVERRIDE_CHOICES else "auto"
 
 
+_GPU_VISIBILITY_ENV = ("CUDA_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES")
+#: The adapter selection replaced by :func:`hide_gpus_when_cpu_pinned`; None
+#: while GPUs are not hidden.
+_replaced_visibility: "dict[str, str | None] | None" = None
+
+
+def hide_gpus_when_cpu_pinned() -> bool:
+    """Hide NVIDIA and AMD GPUs from this process and its engine processes when
+    the user chose CPU. Call once at startup, after saved settings are restored.
+
+    ``torch.cuda.is_available()`` initialises the graphics driver, and many
+    callers (speech recognition, translation, memory checks, third-party
+    libraries) ask it directly. After a driver crash any of them could crash the
+    engine again. With no visible device and the NVML-based check, torch answers
+    "no GPU" from the environment alone. "-1", not "": Windows deletes a
+    variable that is set to an empty value."""
+    global _replaced_visibility
+    if requested_device_override() != "cpu":
+        return False
+    if _replaced_visibility is None:
+        _replaced_visibility = {key: os.environ.get(key) for key in _GPU_VISIBILITY_ENV}
+    for key in _GPU_VISIBILITY_ENV:
+        os.environ[key] = "-1"
+    os.environ["PYTORCH_NVML_BASED_CUDA_CHECK"] = "1"
+    return True
+
+
+def selected_cuda_devices() -> "str | None":
+    """The user's ``CUDA_VISIBLE_DEVICES``, also while a CPU choice hides GPUs."""
+    if _replaced_visibility is not None:
+        return _replaced_visibility["CUDA_VISIBLE_DEVICES"]
+    return os.environ.get("CUDA_VISIBLE_DEVICES")
+
+
 #: Note on a host pinned to CPU, where no accelerator is probed.
 CPU_PINNED_NOTE = (
     "compute device pinned to 'cpu' by user override; GPUs were not probed "

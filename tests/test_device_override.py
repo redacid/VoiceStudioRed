@@ -10,6 +10,7 @@ Settings panel can show restart-required truthfully.
 """
 from __future__ import annotations
 
+import os
 import types
 from unittest.mock import patch
 
@@ -253,3 +254,45 @@ def test_cpu_choice_reports_as_the_users_choice_not_a_gpu_failure():
     # A probed host with no CPU choice is never reported as pinned.
     probed = device_caps.HostCaps(family="cpu", available_families=("cpu",))
     assert gpu_report.classify_host(probed, nvidia, cuda_build)[0] != "pinned_cpu"
+
+
+@pytest.fixture
+def gpu_visibility(monkeypatch):
+    from core import device_caps
+
+    monkeypatch.setattr(device_caps, "_replaced_visibility", None)
+    # setenv first: teardown then also undoes values the code under test sets.
+    for key in ("CUDA_VISIBLE_DEVICES", "HIP_VISIBLE_DEVICES", "PYTORCH_NVML_BASED_CUDA_CHECK"):
+        monkeypatch.setenv(key, "")
+        monkeypatch.delenv(key)
+    return device_caps
+
+
+def test_cpu_choice_hides_gpus_without_initialising_the_driver(monkeypatch, gpu_visibility):
+    """Callers ask torch directly; a CPU choice must keep them off the driver."""
+    torch = pytest.importorskip("torch")
+    if not hasattr(torch.cuda, "_parse_visible_devices"):
+        pytest.skip("torch stub")
+    monkeypatch.setenv("OMNIVOICE_DEVICE", "cpu")
+    monkeypatch.setenv("CUDA_VISIBLE_DEVICES", "GPU-chosen")
+
+    def driver():
+        pytest.fail("the graphics driver was initialised")
+
+    monkeypatch.setattr(torch.cuda, "_is_compiled", lambda: True)
+    monkeypatch.setattr(torch.cuda, "_cached_device_count", None)
+    monkeypatch.setattr(torch._C, "_cuda_getDeviceCount", driver, raising=False)
+
+    assert gpu_visibility.hide_gpus_when_cpu_pinned() is True
+    assert torch.cuda.is_available() is False
+    # A repeated start keeps the user's adapter for the Settings picker.
+    assert gpu_visibility.hide_gpus_when_cpu_pinned() is True
+    assert gpu_visibility.selected_cuda_devices() == "GPU-chosen"
+
+
+@pytest.mark.parametrize("choice", ["auto", "cuda"])
+def test_other_device_choices_leave_gpus_visible(monkeypatch, gpu_visibility, choice):
+    monkeypatch.setenv("OMNIVOICE_DEVICE", choice)
+    assert gpu_visibility.hide_gpus_when_cpu_pinned() is False
+    assert "CUDA_VISIBLE_DEVICES" not in os.environ
+    assert gpu_visibility.selected_cuda_devices() is None

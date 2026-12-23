@@ -425,13 +425,12 @@ def _cuda_devices() -> list[dict]:
 
 def _cuda_device_state() -> dict:
     from core import prefs
+    from core.device_caps import selected_cuda_devices
 
     external = prefs.is_env_shadowed(_CUDA_VISIBLE_DEVICES)
     saved = str(prefs.get(f"env.{_CUDA_VISIBLE_DEVICES}", "") or "").strip()
-    applied = (
-        os.environ[_CUDA_VISIBLE_DEVICES].strip() or "disabled"
-        if _CUDA_VISIBLE_DEVICES in os.environ else "auto"
-    )
+    selected = selected_cuda_devices()
+    applied = "auto" if selected is None else selected.strip() or "disabled"
     value = applied if external else saved
     return {
         "value": value or "auto",

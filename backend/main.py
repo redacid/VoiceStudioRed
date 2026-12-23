@@ -651,6 +651,11 @@ def _phase_a_build_inner() -> None:
         restore_env(_load_all_prefs())
     except Exception:
         pass
+    # Restart on CPU after a graphics driver crash: nothing started from here on
+    # may initialise that driver again.
+    from core.device_caps import hide_gpus_when_cpu_pinned
+    if hide_gpus_when_cpu_pinned():
+        logger.info("Compute device is CPU: GPUs are hidden from the engine.")
     # MIOpen's default find mode runs an exhaustive algorithm search the first
     # time it sees each convolution *shape*, and shape-varying vocoders pay it
     # again on nearly every call — ~18 s per new BigVGAN input shape on an
