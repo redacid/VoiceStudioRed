@@ -100,7 +100,14 @@ i18next.on('languageChanged', (locale) => {
   if (normalized) void loadLocale(normalized).catch(() => {});
 });
 applyDocumentLanguage(selectedLocale);
-void loadLocale(selectedLocale).catch(() => {});
+// i18next resolved the language before its bundle arrived, so it still reports the
+// English fallback; select it again or language pickers and dates stay English.
+void loadLocale(selectedLocale)
+  .then(async () => {
+    if (i18next.language === selectedLocale && i18next.resolvedLanguage !== selectedLocale)
+      await i18next.changeLanguage(selectedLocale);
+  })
+  .catch(() => {});
 
 export const APP_LANGUAGES = SUPPORTED_LOCALES.map((code) => {
   try {
