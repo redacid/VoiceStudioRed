@@ -11,7 +11,7 @@ const base =
 const output = resolve('docs/media/electron');
 await mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true, ...(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}) });
-const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1, colorScheme: 'dark', recordVideo: { dir: '/tmp/voicestudio-readme-video', size: { width: 1440, height: 960 } } });
+const context = await browser.newContext({ viewport: { width: 1440, height: 960 }, deviceScaleFactor: 1, colorScheme: 'dark' });
 await context.addInitScript(() => {
   localStorage.setItem('voicestudio.setup.complete.v1', '1');
   localStorage.setItem('voicestudio.theme.v2', JSON.stringify({mode:'dark',light:'signal',dark:'signal'}));
@@ -53,7 +53,4 @@ try {
     await page.screenshot({path:resolve(output,`${file}.png`)});
     console.log(file, (await page.locator('h1,h2').allTextContents()).slice(0,5));
   }
-  await page.evaluate(()=>{location.hash='/clone';});
-  await page.waitForTimeout(1800);
-  console.log('Video:',await page.video().path());
 } finally { await context.close(); await browser.close(); }

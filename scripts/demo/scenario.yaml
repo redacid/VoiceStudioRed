@@ -1,0 +1,92 @@
+# The README tour, recorded by `make demo-gif` into docs/media/electron/voicestudio.gif (English
+# captions) and voicestudio-uk.gif (Ukrainian).
+#
+# A step is a caption and its actions: point (frame a part of the screen), click, fill, wait
+# (for/gone; timelapse fast-forwards), watch (film for N seconds) and pause. A target is an
+# accessible role with its English name (button, link, tab, switch, textbox, heading, region,
+# group), or placeholder, text or css; within, nth and partial narrow it; click with stay:
+# true keeps a hover menu open.
+name: voicestudio
+window: { width: 1280, height: 853 }
+
+# Models the tour runs. They must be installed, with their licences accepted in your own app.
+models:
+  - k2-fsa/OmniVoice
+  - eustlb/higgs-audio-v2-tokenizer
+
+vars:
+  script: Every voice has a story. Bring yours to life, on your own machine.
+  design_script: Beyond the city lights, a quieter world begins.
+
+# The app's own localStorage: past first-run setup, in English, dark.
+storage:
+  voicestudio.setup.complete.v1: "1"
+  voicestudio.locale: en
+  voicestudio.theme.v2: { mode: dark, light: signal, dark: signal }
+  omnivoice.demoClonePrompted: "1"
+
+# Offline, the star badge shows a number built into the app, not this repository's.
+css: ".github-star-shortcut { display: none !important }"
+
+# Shown once the interface has loaded.
+ready: { link: Voice cloning, partial: true }
+
+steps:
+  - caption:
+      en: "VoiceStudioRed: an open-source voice studio that runs on your own computer"
+      uk: "VoiceStudioRed: відкрита студія голосу, що працює на вашому комп'ютері"
+    actions:
+      - pause: 1
+
+  - caption:
+      en: "Voice cloning: pick a saved voice, or add one from 5–15 seconds of speech"
+      uk: "Клонування: оберіть збережений голос або додайте новий із 5–15 секунд мовлення"
+    actions:
+      - click: { link: Voice cloning, partial: true }
+      - point: { button: "Drop audio here — or click. WAV, MP3, M4A…" }
+      - click: { button: Demo Voice, within: main }
+
+  - caption:
+      en: "Type a script and synthesize it in that voice, locally"
+      uk: "Введіть текст і озвучте його цим голосом, локально"
+    actions:
+      - fill: { textbox: Script, text: "${script}" }
+      - click: { button: Synthesize audio, partial: true }
+      - wait: { for: { button: Save as, partial: true }, timeout: 900, timelapse: true }
+
+  - caption:
+      en: "Voice design: describe a voice, or start from a ready-made one"
+      uk: "Дизайн голосу: опишіть голос або почніть із готового"
+    actions:
+      - click: { button: Voice, stay: true, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Design }
+      - point: { placeholder: "e.g. a warm elderly British storyteller, slightly raspy" }
+      - click: { button: Narrator }
+      - fill: { textbox: Script, text: "${design_script}" }
+
+  - caption:
+      en: "Video dubbing: translate a video and voice it in another language"
+      uk: "Дубляж відео: переклад і озвучення іншою мовою"
+    actions:
+      - click: { button: Dubbing, stay: true, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Dubbing }
+      - point: { button: Choose file… }
+      - click: { button: Français }
+      - click: { button: Play, nth: 1 }
+      - watch: 3
+
+  - caption:
+      en: "Transcribe: turn recordings and dictation into text"
+      uk: "Транскрипція: записи й диктування стають текстом"
+    actions:
+      - click: { link: Transcribe }
+      - point: { button: Upload audio }
+
+  - caption:
+      en: "Models: pick a set for your computer; once downloaded, it works offline"
+      uk: "Моделі: оберіть набір для свого комп'ютера; після завантаження працює офлайн"
+    actions:
+      - click: { link: Settings }
+      - click: { link: Models }
+      - click: { button: Quality }
+      - click: { button: Balanced }

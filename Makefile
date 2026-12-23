@@ -12,7 +12,7 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
 	docker-push-base-cpu docker-push-base-gpu docker-push-app-cpu docker-push-app-gpu \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
-	deb rpm linux-packages linux-packages-check test \
+	deb rpm linux-packages linux-packages-check test demo-build demo-gif demo-try \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
 
 .DEFAULT_GOAL := help
@@ -120,6 +120,25 @@ native-check: ## Check the tools and libraries the native helper needs
 
 native: native-check ## Build the native helper used by `make dev` (shortcut, typing, tray)
 	cargo build --manifest-path $(NATIVE_MANIFEST)
+
+# ── README tour ──────────────────────────────────────────────────────────
+# docs/media/electron/voicestudio.gif (English captions) and voicestudio-uk.gif,
+# recorded from scripts/demo/scenario.yaml by scripts/demo/record.mjs. The app
+# runs on data of its own in tmp/demo; without a display it runs in xvfb-run.
+DEMO_SCENARIO ?= scripts/demo/scenario.yaml
+DEMO_OUT      ?= docs/media/electron
+DEMO_ARGS     ?=
+DEMO_RECORD    = $(if $(or $(DISPLAY),$(WAYLAND_DISPLAY)),,xvfb-run -a -s "-screen 0 1920x1080x24") \
+	node --no-warnings scripts/demo/record.mjs --scenario "$(DEMO_SCENARIO)" --out "$(DEMO_OUT)"
+
+demo-build:
+	cd electron && "$(BUN_BIN)" run build
+
+demo-gif: demo-build ## Re-record the README tour GIFs [DEMO_ARGS="--lang en --var script='Hello'"]
+	BUN_BIN="$(BUN_BIN)" $(DEMO_RECORD) $(DEMO_ARGS)
+
+demo-try: demo-build ## Try some tour steps without touching the README GIFs: make demo-try STEPS=4,5
+	BUN_BIN="$(BUN_BIN)" $(DEMO_RECORD) --out tmp/demo-try $(if $(STEPS),--steps $(STEPS)) $(DEMO_ARGS)
 
 web: ## Run backend (:3900) + renderer in a browser (:3901)
 	"$(BUN_BIN)" run dev:web
