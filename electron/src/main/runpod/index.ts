@@ -26,7 +26,12 @@ export const RUNPOD_CHANNELS = {
 export function startRunPod(
   backend: BackendLike,
   getMainWindow: () => BrowserWindow | null,
-): { resume: () => void; stopOnQuit: () => Promise<void>; close: () => void } {
+): {
+  resume: () => void;
+  stopsWithApp: (backendUrl: string) => boolean;
+  stopOnQuit: () => Promise<void>;
+  close: () => void;
+} {
   const store = new RunPodStore(
     join(app.getPath('userData'), 'runpod.json'),
     safeStorage,
@@ -66,6 +71,7 @@ export function startRunPod(
   return {
     /** After the backend starts: a pod that was the app's backend is started and re-authenticated. */
     resume: () => void ctl.resume().catch(() => {}),
+    stopsWithApp: (backendUrl) => ctl.stopsWithApp(backendUrl),
     stopOnQuit: () => ctl.stopOnQuit(),
     close: () => {
       unsubscribe();

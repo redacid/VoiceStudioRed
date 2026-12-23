@@ -299,6 +299,11 @@ export function BackendGate({ children, repairDock }: BackendGateProps) {
           ) : null}
           <div className="space-y-1">
             <p className={cn('text-base font-medium', failed && 'text-destructive')}>{stageText}</p>
+            {status.stage === 'crashed' && status.autoRestartAt ? (
+              <p className="text-sm font-medium" data-testid="backend-auto-restart">
+                {t('backend.auto_restarting')}
+              </p>
+            ) : null}
             {(failed || setup) && status.message && !status.diagnosis && !(cause && !setup) ? (
               <p className="text-sm text-muted-foreground">
                 {status.message === 'VOICESTUDIO_PROXY_BYPASS_UNSUPPORTED'

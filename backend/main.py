@@ -1168,6 +1168,13 @@ async def _phase_b(app: FastAPI) -> None:
         await _await_profile_reconcile(app)
     app.state.idle_task = asyncio.create_task(idle_worker())
     app.state.worker_task = asyncio.create_task(task_manager.worker())
+    # Batches a quit, crash or update restart cut short continue where they were.
+    try:
+        from api.routers import batch as batch_router
+
+        await batch_router.restore_interrupted_jobs()
+    except Exception:
+        logger.exception("Restoring the batch queue failed (non-fatal).")
     # Warm the TTS model in the background so first /generate is instant.
     async def _preload_after_reconcile():
         await _await_profile_reconcile(app)
@@ -2035,6 +2042,9 @@ app.add_middleware(UploadSizeLimitMiddleware)
 # Registered FIRST → innermost: the startup gate holds every request except
 # the two probe paths until the deferred startup completes (and is a no-op
 # forever after).
+from core.activity import ActivityMiddleware
+# Innermost: only requests that passed every gate count as use of the backend.
+app.add_middleware(ActivityMiddleware)
 from core.render_trace import RenderTraceMiddleware
 app.add_middleware(RenderTraceMiddleware)
 app.add_middleware(StartupGateMiddleware)
@@ -2224,6 +2234,14 @@ async def health():
         "engine": engine,
         "version": APP_VERSION,
     }
+
+
+# The desktop app asks this before a quit would stop running work
+# (see core/activity.py).
+@app.get("/system/activity", include_in_schema=False)
+async def system_activity():
+    from core import activity
+    return activity.snapshot()
 
 
 # ── Startup progress ────────────────────────────────────────────────────

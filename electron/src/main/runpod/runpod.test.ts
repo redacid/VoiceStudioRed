@@ -274,6 +274,16 @@ describe('RunPodController', () => {
     expect(backend.useRemote).not.toHaveBeenCalled();
   });
 
+  it('says a quit stops the work of the pod in use, but not of another remote engine', async () => {
+    const { ctl, store } = setup();
+    expect(ctl.stopsWithApp('https://pod1-3900.proxy.runpod.net')).toBe(false);
+    store.update({ podId: 'pod1' });
+    expect(ctl.stopsWithApp('https://pod1-3900.proxy.runpod.net')).toBe(true);
+    expect(ctl.stopsWithApp('https://studio.example')).toBe(false);
+    store.update({ settings: { ...store.get().settings, stopOnQuit: false } });
+    expect(ctl.stopsWithApp('https://pod1-3900.proxy.runpod.net')).toBe(false);
+  });
+
   it('a failed pod is reported, not connected', async () => {
     const { ctl, store, backend } = setup(['ERROR']);
     store.update({ podId: 'pod1', backendKey: 'k' });

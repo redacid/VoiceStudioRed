@@ -71,6 +71,8 @@ const bridge: VoiceStudioBridge = {
     onNavigate: (callback) => subscribe<string>('app:navigate', callback),
     isFullScreen: () => ipcRenderer.invoke('app:is-fullscreen'),
     onFullScreen: (callback) => subscribe<boolean>('app:fullscreen', callback),
+    setQuitGuardLabels: (labels) =>
+      ipcRenderer.invoke('app:set-quit-guard-labels', labels) as Promise<void>,
     onPersistenceFlush: (callback) => {
       const listener = (_event: IpcRendererEvent, token: string) => {
         void (async () => {

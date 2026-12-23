@@ -6,15 +6,24 @@ import { isTrustedRenderer } from './trusted-renderer';
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { app, BrowserWindow, ipcMain, Menu, nativeImage, session, shell, Tray } from 'electron';
+import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, session, shell, Tray } from 'electron';
 import { electronApp, is, optimizer } from '@electron-toolkit/utils';
 import { BackendSupervisor, backendRoot } from './backend';
 import { applySavedTorchVariant } from './torch-choice';
-import { registerIpc, wireWindowMaximizeEvents } from './ipc';
+import { assertTrustedMainFrame, registerIpc, wireWindowMaximizeEvents } from './ipc';
 import { startRunPod } from './runpod';
 import { APP_ORIGIN, installAppProtocol, registerAppScheme } from './protocol';
 import { electronProxyPort, startDevBackendProxy } from './dev-backend-proxy';
 import { DesktopUpdater, registerUpdateIpc } from './updater';
+import {
+  busyForQuit,
+  createQuitGuard,
+  DEFAULT_QUIT_GUARD_LABELS,
+  parseBackendActivity,
+  parseQuitGuardLabels,
+  type BackendActivity,
+  type QuitGuardLabels,
+} from './quit-guard';
 import { registerRepairAgents } from './repair-agents';
 import { installRendererPermissions } from './media-permissions';
 import { installBlankWindowGuard } from './blank-window-guard';
@@ -65,6 +74,9 @@ let closeRepairAgents: (() => void) | null = null;
 let runpod: ReturnType<typeof startRunPod> | null = null;
 let closeAccount: (() => void) | null = null;
 let quitPreparation: Promise<void> | null = null;
+// Windows log off or shutdown: never held up by a question.
+let sessionEnding = false;
+let quitGuardLabels: QuitGuardLabels = DEFAULT_QUIT_GUARD_LABELS;
 
 const PERSISTENCE_FLUSH_REQUEST = 'app:flush-persistence';
 const PERSISTENCE_FLUSHED = 'app:persistence-flushed';
@@ -133,11 +145,81 @@ function beginOrderlyQuit(flushPersistence = true): Promise<void> {
   return quitPreparation;
 }
 
+/** The work the engine reports, or null when it could not say. */
+async function readBackendActivity(backend: BackendSupervisor): Promise<BackendActivity | null> {
+  // A remote engine outlives this app, unless it is a RunPod pod that stops with it.
+  if (backend.connection.remote && !runpod?.stopsWithApp(backend.baseUrl))
+    return { inflight: 0, busy: [] };
+  try {
+    const response = await fetch(`${backend.baseUrl}/system/activity`, {
+      headers: backend.requestHeaders(),
+      signal: AbortSignal.timeout(5000),
+    });
+    return response.ok ? parseBackendActivity(await response.json()) : null;
+  } catch {
+    return null;
+  }
+}
+
+const confirmQuitWithRunningWork = createQuitGuard({
+  readBusy: async () => {
+    const backend = supervisor;
+    if (!backend || !['ready', 'unresponsive'].includes(backend.status.stage)) return [];
+    const activity = await readBackendActivity(backend);
+    return activity ? busyForQuit(activity) : null;
+  },
+  confirm: async () => {
+    const labels = quitGuardLabels;
+    const options: Electron.MessageBoxOptions = {
+      type: 'warning',
+      title: labels.title,
+      message: labels.message,
+      detail: labels.detail,
+      buttons: [labels.keep, labels.quit],
+      defaultId: 0,
+      cancelId: 0,
+      noLink: true,
+    };
+    const owner = isLiveWindow(mainWindow) ? mainWindow : null;
+    if (owner && !owner.isVisible()) owner.show();
+    const { response } = owner
+      ? await dialog.showMessageBox(owner, options)
+      : await dialog.showMessageBox(options);
+    return response === 1;
+  },
+});
+
+/**
+ * A quit the user asked for (Cmd+Q, the tray, closing the last window). It
+ * asks first when the engine is running work; quits from an OS shutdown or one
+ * already under way do not. An update install is `quitting` before it gets here.
+ */
+function requestUserQuit(): void {
+  if (quitPreparation || sessionEnding) {
+    observeMainProcessTask(beginOrderlyQuit(), mainErrors, 'Orderly quit');
+    return;
+  }
+  observeMainProcessTask(
+    (async () => {
+      if (await confirmQuitWithRunningWork()) await beginOrderlyQuit();
+    })(),
+    mainErrors,
+    'Orderly quit',
+  );
+}
+
 function brandIconPath(file: string): string {
   return app.isPackaged
     ? join(process.resourcesPath, 'brand', file)
     : join(backendRoot(), 'electron', 'build', 'icons', file);
 }
+
+ipcMain.handle('app:set-quit-guard-labels', (event, raw: unknown) => {
+  assertTrustedMainFrame(event, mainWindow);
+  const labels = parseQuitGuardLabels(raw);
+  if (!labels) throw new Error('Invalid quit dialog labels');
+  quitGuardLabels = labels;
+});
 
 ipcMain.handle(
   'app:is-fullscreen',
@@ -186,7 +268,10 @@ function createWindow(): BrowserWindow {
       );
       return;
     }
-    observeMainProcessTask(beginOrderlyQuit(), mainErrors, 'Orderly quit');
+    requestUserQuit();
+  });
+  win.on('session-end', () => {
+    sessionEnding = true;
   });
   win.on('closed', () => {
     if (mainWindow === win) mainWindow = null;
@@ -377,6 +462,6 @@ if (process.env.VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES !== '1' && !app.requestSing
   app.on('before-quit', (event) => {
     if (quitting) return;
     event.preventDefault();
-    observeMainProcessTask(beginOrderlyQuit(), mainErrors, 'Orderly quit');
+    requestUserQuit();
   });
 }

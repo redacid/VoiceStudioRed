@@ -220,6 +220,12 @@ export class RunPodController {
     await this.connect();
   }
 
+  /** Whether quitting the app stops the pod that serves `url`, and with it any running work. */
+  stopsWithApp(url: string): boolean {
+    const { settings, podId, apiKey } = this.deps.store.get();
+    return Boolean(settings.stopOnQuit && podId && apiKey) && url === backendUrl(podId!);
+  }
+
   /** On quit: a running pod is stopped when the settings say so, so it is not billed. */
   async stopOnQuit(): Promise<void> {
     const saved = this.deps.store.get();
