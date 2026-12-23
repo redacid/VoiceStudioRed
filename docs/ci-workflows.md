@@ -11,6 +11,7 @@ flowchart LR
     PUSH[push main]
     TAG[push tag v*]
     MTAG[push tag mobile-v*]
+    REL[release published]
     MG[merge_group]
     PRT[pull_request_target]
     SCH[schedule]
@@ -39,6 +40,7 @@ flowchart LR
     EREL[electron-release.yml<br/>validate→omnivoice-tts→package<br/>validate→mobile<br/>→release]
     DIMG[docker-images.yml<br/>cpu/gpu images: GHCR + Docker Hub]
     DHO[dockerhub-overview.yml<br/>Docker Hub overview]
+    DOCS[docs-site.yml<br/>GitHub Pages]
     SNAP[snap-store.yml<br/>package→upload; promote]
   end
 
@@ -53,11 +55,12 @@ flowchart LR
     SCAM[scam-guard.yml]
   end
 
-  PR --> CI & SEC & MOB & INST & COSY & GAL & TTS
-  PUSH --> CI & SEC & MOB & INST & TTS & DIMG & DHO
+  PR --> CI & SEC & MOB & INST & COSY & GAL & TTS & DOCS
+  PUSH --> CI & SEC & MOB & INST & TTS & DIMG & DHO & DOCS
   MG --> CI & MQ
   PRT --> CID & CANC
   TAG --> EREL & DIMG & SNAP
+  REL --> DOCS
   MTAG --> MREL
   SCH --> SEC & DRIFT & EVALS
   ISS --> SCAM
@@ -65,6 +68,7 @@ flowchart LR
 
   EREL -- uses --> TTS
   EREL -- uses --> MREL
+  EREL -- uses --> DOCS
   EBUILD -- uses --> TTS
 ```
 
@@ -82,6 +86,11 @@ the workflows that run on nothing else.
 - **Docker Hub overview:** `dockerhub-overview.yml` syncs
   `deploy/dockerhub-overview.md` to the Docker Hub repository when that file
   changes on `main` (same script as `make dockerhub-overview`).
+- **Documentation site:** `docs-site.yml` runs `make docs-publish` for every
+  published stable release: MkDocs builds `docs/` from the release tag and pushes
+  it to the `gh-pages` branch, which GitHub Pages serves at
+  <https://redacid.github.io/VoiceStudioRed/>. Pull requests and `main` pushes
+  that touch the docs only build it (`make docs`), which fails on a broken link.
 - **Phone apps:** `electron-release.yml` builds them through
   `mobile-release.yml` only when the `MOBILE_RELEASE` variable is `true`; iOS
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).

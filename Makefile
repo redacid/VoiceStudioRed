@@ -13,6 +13,7 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 	docker-push-base-cpu docker-push-base-gpu docker-push-app-cpu docker-push-app-gpu \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
 	deb rpm linux-packages linux-packages-check test demo-build demo-gif demo-tour demo-try \
+	docs docs-serve docs-publish \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
 
 .DEFAULT_GOAL := help
@@ -120,6 +121,20 @@ native-check: ## Check the tools and libraries the native helper needs
 
 native: native-check ## Build the native helper used by `make dev` (shortcut, typing, tray)
 	cargo build --manifest-path $(NATIVE_MANIFEST)
+
+# ── Documentation site ───────────────────────────────────────────────────
+# mkdocs.yml + docs/ → https://redacid.github.io/VoiceStudioRed/. The date also
+# pins what MkDocs itself depends on; move it together with the version.
+MKDOCS = uvx --exclude-newer 2026-12-01 mkdocs@1.6.1
+
+docs: ## Build the documentation site into tmp/site; fails on broken links
+	$(MKDOCS) build --strict
+
+docs-serve: ## Preview the documentation site at http://127.0.0.1:8000 with live reload
+	$(MKDOCS) serve
+
+docs-publish: ## Build the documentation site and push it to the gh-pages branch (CI does it on every release)
+	$(MKDOCS) gh-deploy --strict --force --message "Documentation {sha}"
 
 # ── Tour GIFs ──────────────────────────────────────────────────────────
 # docs/media/electron/voicestudio.gif (English captions) and voicestudio-uk.gif,

@@ -432,3 +432,13 @@ jobs:
           else
             gh release edit "$TAG" --draft=false --prerelease=false --latest
           fi
+
+  docs-site:
+    # Publishing with GITHUB_TOKEN raises no `release` event, so publish the docs here.
+    needs: [validate, release]
+    if: ${{ !cancelled() && needs.release.result == 'success' && github.event_name == 'workflow_dispatch' && inputs.publish && needs.validate.outputs.channel == 'stable' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/docs-site.yml
+    with:
+      ref: ${{ inputs.release_tag || github.ref_name }}

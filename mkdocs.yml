@@ -1,0 +1,181 @@
+# The documentation site, https://redacid.github.io/VoiceStudioRed/: `make docs` builds it,
+# `make docs-publish` puts it on GitHub Pages (.github/workflows/docs-site.yml does, per release).
+# The home page is README.md; scripts/mkdocs_hooks.py adapts the repository's Markdown to the site.
+site_name: VoiceStudioRed
+site_description: The local voice studio. Clone, design, dub, dictate, transcribe and narrate.
+site_url: https://redacid.github.io/VoiceStudioRed/
+repo_url: https://github.com/redacid/VoiceStudioRed
+edit_uri: edit/main/docs/
+copyright: AGPL-3.0-only. Based on <a href="https://github.com/debpalash/VoiceStudio">VoiceStudio</a>.
+docs_dir: docs
+site_dir: tmp/site
+theme:
+  name: readthedocs
+  logo: logo.png
+# Pages keep the folder of their source, so links in raw HTML work as they do on GitHub.
+use_directory_urls: false
+hooks: [scripts/mkdocs_hooks.py]
+markdown_extensions:
+  - toc: { permalink: true }
+  - tables
+  - fenced_code
+  - sane_lists
+validation:
+  links:
+    anchors: warn
+
+# Development notes and plans: links to them lead to GitHub.
+exclude_docs: |
+  /adr/
+  /agents/
+  /licensing/pyav-*
+  /maintainers/
+  /media/**/*.md
+  /perf/
+  /playbooks/
+  /specs/
+  /store-publishing/
+  /superpowers/
+  /DESKTOP_RELEASE.md
+  /RELEASING.md
+  /ROADMAP.md
+  /STRUCTURE.md
+  /audio-quality-handoff.md
+  /branding.md
+  /ci-workflows.md
+  /code-scanning.md
+  /competitive-analysis.md
+  /css-to-tailwind-migration.md
+  /electron-parity.md
+  /engine-acceptance.md
+  /macos-signing-verification.md
+  /maintenance-pages-modularization.md
+  /profile-wav-validation.md
+  /shadcn-migration.md
+  /support-page.md
+
+nav:
+  - Home: index.md
+  - Install:
+      - Linux: install/linux.md
+      - Windows: install/windows.md
+      - Windows with an AMD GPU: install/windows-rocm.md
+      - WSL with an AMD GPU: install/wsl-amd-rocm.md
+      - macOS: install/macos.md
+      - Docker: install/docker.md
+      - Nix: install/nix.md
+      - Install script: install/script.md
+      - Install with an AI agent: install/agent.md
+      - Dependencies: install/dependencies.md
+      - Updates: update-channels.md
+      - Moving to Electron: electron-migration.md
+      - Uninstall: install/uninstall.md
+      - Troubleshooting: install/troubleshooting.md
+  - RunPod and remote GPUs:
+      - RunPod and your own GPU machine: remote-gpu.md
+      - Sharing and remote access: sharing.md
+      - Tesla T4 notes: hardware-notes-tesla-t4.md
+  - Features:
+      - Features and engines: feature-catalog.md
+      - Launchpad: electron-launchpad.md
+      - Languages: languages.md
+      - Voice design: electron-voice-design.md
+      - Voice design attributes: voice-design.md
+      - Voice gallery: electron-gallery.md
+      - Expressive speech: expressive-speech.md
+      - Audio quality: audio-quality.md
+      - Generation parameters: generation-parameters.md
+      - Voice profiles: profile-portraits.md
+      - Portable personas: persona-format.md
+      - Stories and Audiobooks: electron-longform.md
+      - Dictation: features/dictation.md
+      - Transcriptions: electron-transcriptions.md
+      - Speaker diarization: features/diarization.md
+      - Projects: electron-projects.md
+      - Tools: electron-tools.md
+      - Playback: electron-playback.md
+      - Phone apps: mobile.md
+  - Dubbing:
+      - Dubbing workspace: electron-dubbing.md
+      - Several speakers, step by step: dubbing/multi-speaker-guide.md
+      - Translation engines: dubbing/translation-engines.md
+      - Export: dubbing/export.md
+      - Batch dubbing: electron-batch.md
+  - Workflows and calls:
+      - Workflows: electron-workflows.md
+      - Workflows and Calls: calls.md
+      - Call agent: integrations/calls.md
+      - Twilio: integrations/twilio.md
+      - n8n: integrations/n8n.md
+      - Integration directory: integration-directory.md
+  - API and agents:
+      - Speech platform: speech-platform.md
+      - Authentication: api-auth.md
+      - Production API service: production-private-api.md
+      - ElevenLabs-compatible API: elevenlabs-api.md
+      - MCP server: mcp.md
+      - Agentic voice: agentic-voice.md
+  - Engines:
+      - All engines: engines/README.md
+      - VoiceStudioRed — audio.cpp Engines (Breeze-TTS-2, dots.tts): engines/audio-cpp.md
+      - Confucius4-TTS (opt-in engine): engines/confucius4-tts.md
+      - CosyVoice 3 GGUF on Vulkan: engines/cosyvoice-gguf.md
+      - 'VoiceStudioRed: CosyVoice Engine': engines/cosyvoice.md
+      - Engine venvs & disk usage: engines/disk-usage.md
+      - VoiceStudioRed — dots.tts Engine: engines/dots-tts.md
+      - VoiceStudioRed — Faster-Whisper (Crash-Isolated) Engine: engines/faster-whisper-isolated.md
+      - VoiceStudioRed — Faster-Whisper Engine: engines/faster-whisper.md
+      - VoiceStudioRed — FunASR (SenseVoice) Engine: engines/funasr.md
+      - VoiceStudioRed — GPT-SoVITS Engine: engines/gpt-sovits.md
+      - VoiceStudioRed — IndexTTS 2.5: engines/indextts.md
+      - VoiceStudioRed — KittenTTS Engine: engines/kittentts.md
+      - VoiceStudioRed — MLX-Audio Engine (Apple Silicon): engines/mlx-audio.md
+      - VoiceStudioRed — MLX Whisper Engine: engines/mlx-whisper.md
+      - VoiceStudioRed — Moonshine Engine: engines/moonshine.md
+      - VoiceStudioRed — MOSS-SoundEffect v2.0 (sound effects): engines/moss-soundeffect.md
+      - VoiceStudioRed — MOSS-TTS-Nano Engine: engines/moss-tts-nano.md
+      - VoiceStudioRed — MOSS-TTS-v1.5 Engine: engines/moss-tts-v15.md
+      - VoiceStudioRed — Parakeet TDT (NVIDIA NeMo) Engine: engines/nemo-parakeet.md
+      - VoiceStudioRed — OmniVoice GGUF Engine: engines/omnivoice-gguf.md
+      - OmniVoice (subprocess-isolated) Engine: engines/omnivoice-subprocess.md
+      - VoiceStudioRed — OmniVoice Engine (default): engines/omnivoice.md
+      - 'VoiceStudioRed: OpenAI-Compatible ASR': engines/openai-compatible-asr.md
+      - VoiceStudioRed — Parakeet TDT v3 (MLX) Engine: engines/parakeet-mlx.md
+      - VoiceStudioRed — PocketTTS Engine: engines/pockettts.md
+      - VoiceStudioRed — PyTorch Whisper Engine: engines/pytorch-whisper.md
+      - VoiceStudioRed — Sherpa-ONNX Dictation Engine: engines/sherpa-onnx-asr.md
+      - VoiceStudioRed — Sherpa-ONNX Engine: engines/sherpa-onnx.md
+      - VoiceStudioRed — Supertonic-3 Engine: engines/supertonic3.md
+      - VoiceStudioRed — VoxCPM2 Engine: engines/voxcpm2.md
+      - VoiceStudioRed — whisper.cpp Speech Recognition: engines/whisper-cpp.md
+      - VoiceStudioRed — WhisperX Engine: engines/whisperx.md
+  - Models and performance:
+      - Downloading models: downloading-models.md
+      - Hugging Face token: setup/huggingface-token.md
+      - Performance guide: performance.md
+      - Benchmarks: benchmarks.md
+      - Model licences: licensing/model-inventory.md
+      - Reviewing model notices: licensing/model-review-workflow.md
+      - Model credits: model-credits.md
+  - Settings:
+      - Runtime setup: electron-runtime.md
+      - Language: electron-language-picker.md
+      - Performance: electron-performance.md
+      - Network and credentials: electron-connections.md
+      - LLM providers: electron-llm-providers.md
+      - Privacy and retention: electron-privacy.md
+      - Storage: electron-storage.md
+      - Diagnostics: electron-logs.md
+      - VoiceStudioRed Agent: electron-repair.md
+      - macOS shell: electron-macos-shell.md
+  - Training:
+      - Training: training.md
+      - Data preparation: data_preparation.md
+      - Advanced data preparation: data_preparation_advanced.md
+      - Evaluation: evaluation.md
+      - From Real-Time-Voice-Cloning: migration/real-time-voice-cloning.md
+  - Other languages:
+      - Українська: readme/README_UK.md
+      - 简体中文: readme/README_CN.md
+      - 日本語: readme/README_JA.md
+      - 한국어: readme/README_KO.md

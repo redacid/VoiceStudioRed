@@ -1,0 +1,75 @@
+name: Documentation site
+
+# Publishes docs/ to GitHub Pages (https://redacid.github.io/VoiceStudioRed/) from
+# the release tag: Pages serves the gh-pages branch that `make docs-publish` pushes.
+# A release published by hand raises `release`; one published by electron-release.yml
+# does not (its GITHUB_TOKEN starts no workflows), so that workflow calls this one.
+# Pull requests and main only build the site, which fails on a broken link.
+on:
+  release:
+    types: [published]
+  workflow_call:
+    inputs:
+      ref:
+        description: Release tag whose documentation to publish
+        type: string
+        required: true
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: Tag or branch whose documentation to publish
+        type: string
+        default: main
+  pull_request:
+    branches: [main]
+    paths: &paths
+      - "docs/**"
+      - "README.md"
+      - "mkdocs.yml"
+      - "scripts/mkdocs_hooks.py"
+      - ".github/workflows/docs-site.yml"
+  push:
+    branches: [main]
+    paths: *paths
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    concurrency:
+      group: docs-site-build-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - run: make docs
+
+  publish:
+    # Stable releases only: betas and phone-only releases are prereleases.
+    if: >-
+      github.repository == 'redacid/VoiceStudioRed'
+      && github.event_name != 'pull_request' && github.event_name != 'push'
+      && (github.event_name != 'release' || !github.event.release.prerelease)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write # push gh-pages
+    concurrency:
+      group: docs-site-publish
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
+      - name: Build and push gh-pages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          make docs-publish
