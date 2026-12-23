@@ -33,6 +33,7 @@ _CONTROL_TAG_RE = re.compile(
     r"\[\s*(?:"
     r"pause(?:\s[^\[\]\n]{0,64})?"
     r"|voice\s*:[^\[\]\n]{0,128}"
+    r"|emotion\s*:[^\[\]\n]{0,200}"
     r"|speed\s*:[^\[\]\n]{0,32}"
     r"|rate(?:\s[^\[\]\n]{0,32})?"
     r"|/?(?:slow|fast|emphasis|spell)"

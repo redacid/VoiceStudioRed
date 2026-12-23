@@ -124,3 +124,9 @@ def test_stored_transcripts_for_dub_audiobook_and_stream():
     assert stored({**locked, "ref_text": "x" * 100}) is None
     assert stored({**locked, "ref_text": "One. [pause 1s] Two."}) == "One. Two."
     assert stored({"is_locked": 0, "ref_text": ""}) is None
+
+
+def test_line_emotion_is_never_part_of_a_transcript():
+    from services.reference_transcript import strip_script_markup
+
+    assert strip_script_markup("[Emotion:quietly terrified] Did you hear that?") == "Did you hear that?"
