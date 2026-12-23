@@ -23,9 +23,9 @@ def test_no_push_bypasses_the_retry():
 def test_push_retries_then_gives_up(tmp_path, failures, code, calls):
     log = tmp_path / "calls"
     fake = tmp_path / "docker"
-    fake.write_text(f'#!/usr/bin/env bash\necho "$*" >> "{log}"\n[ "$(wc -l < "{log}")" -gt {failures} ]\n')
+    fake.write_text(f'#!/usr/bin/env bash\necho "$*" >> "{log}"\n[ "$(wc -l < "{log}")" -gt {failures} ]\n', encoding="utf-8")
     fake.chmod(0o755)
     env = {**os.environ, "DOCKER": str(fake), "DOCKER_PUSH_RETRY_DELAY": "0"}
     result = subprocess.run(["bash", str(SCRIPT), "img:tag"], env=env, capture_output=True, text=True)
     assert result.returncode == code
-    assert log.read_text().splitlines() == ["push img:tag"] * calls
+    assert log.read_text(encoding="utf-8").splitlines() == ["push img:tag"] * calls

@@ -10,7 +10,7 @@ MOBILE = ROOT / ".github" / "workflows" / "mobile.yml"
 
 
 def load(path):
-    return yaml.load(path.read_text(), Loader=yaml.BaseLoader)
+    return yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
 
 
 def test_signed_android_release_uses_the_shared_build_number_and_serializes():
@@ -62,7 +62,7 @@ def test_build_number_bounds(minutes, accepted):
 
 
 def test_gradle_signs_release_only_with_the_upload_key_and_parses_beta_versions():
-    source = GRADLE.read_text()
+    source = GRADLE.read_text(encoding="utf-8")
     assert 'Regex("""(\\d+)\\.(\\d+)\\.(\\d+)(?:-beta\\.\\d+)?""")' in source
     assert 'appVersion.split(".")' not in source
     assert "if (uploadKeystore != null)" in source
@@ -80,4 +80,4 @@ def test_app_id_matches_on_both_platforms():
     ios = load(ROOT / "mobile" / "ios" / "VoiceStudio" / "project.yml")
     bundle_id = ios["targets"]["VoiceStudio"]["settings"]["base"]["PRODUCT_BUNDLE_IDENTIFIER"]
     assert bundle_id == "com.voicestudiored.mobile"
-    assert f'applicationId = "{bundle_id}"' in GRADLE.read_text()
+    assert f'applicationId = "{bundle_id}"' in GRADLE.read_text(encoding="utf-8")

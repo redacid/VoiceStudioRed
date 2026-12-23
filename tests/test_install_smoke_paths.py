@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_install_sh_installs_under_the_product_name():
     product = json.loads((ROOT / "config/app.json").read_text(encoding="utf-8"))["productName"]
-    assert re.search(rf"(?m)^APP={re.escape(product)}$", (ROOT / "scripts/install.sh").read_text())
+    assert re.search(rf"(?m)^APP={re.escape(product)}$", (ROOT / "scripts/install.sh").read_text(encoding="utf-8"))
 
 
 def test_smoke_checks_the_installed_product_paths():

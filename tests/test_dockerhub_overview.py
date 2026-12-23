@@ -73,7 +73,7 @@ def test_refused_update_names_the_token_scope(monkeypatch):
 
 
 def test_workflow_and_make_target_use_the_script():
-    workflow = yaml.safe_load((ROOT / ".github/workflows/dockerhub-overview.yml").read_text())
+    workflow = yaml.safe_load((ROOT / ".github/workflows/dockerhub-overview.yml").read_text(encoding="utf-8"))
     trigger = workflow.get("on") or workflow.get(True)
     assert "deploy/dockerhub-overview.md" in trigger["push"]["paths"]
     steps = workflow["jobs"]["overview"]["steps"]
@@ -81,5 +81,5 @@ def test_workflow_and_make_target_use_the_script():
     assert "python3 scripts/dockerhub_overview.py" in runs
     update = next(step for step in steps if step.get("run") == "python3 scripts/dockerhub_overview.py")
     assert update["if"] == "steps.credentials.outputs.enabled == 'true'"
-    makefile = (ROOT / "Makefile").read_text()
+    makefile = (ROOT / "Makefile").read_text(encoding="utf-8")
     assert "dockerhub-overview:" in makefile and "scripts/dockerhub_overview.py" in makefile

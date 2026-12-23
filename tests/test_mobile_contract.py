@@ -183,7 +183,7 @@ def test_mobile_models_registry_licence_gates_and_fingerprints():
         assert licence["terms"] == model_acceptance.terms(info, model["repo"])
         assert licence["credit"] and licence["rights_holder"] and licence["id"]
     omni = next(model for model in catalogue["models"] if model["capability"] == "clone")
-    desktop = json.loads((ROOT / "backend/engines/omnivoice_gguf/quant_map.json").read_text())["_meta"]
+    desktop = json.loads((ROOT / "backend/engines/omnivoice_gguf/quant_map.json").read_text(encoding="utf-8"))["_meta"]
     assert (omni["repo"], omni["revision"]) == (desktop["source_model"], desktop["source_commit_sha"])
     assert omni["licence"]["category"] == "non-commercial"
     assert omni["licence"]["requires_acceptance"] is True
@@ -311,9 +311,9 @@ def test_mobile_models_check_command_detects_stale_output(monkeypatch, tmp_path,
     assert mobile_models.main() == 0
     monkeypatch.setattr(sys, "argv", ["export_mobile_models.py", "--check"])
     assert mobile_models.main() == 0
-    data = json.loads(output.read_text())
+    data = json.loads(output.read_text(encoding="utf-8"))
     data["models"][0]["total_bytes"] += 1
-    output.write_text(json.dumps(data))
+    output.write_text(json.dumps(data), encoding="utf-8")
     assert mobile_models.main() == 1
 
 
@@ -321,7 +321,7 @@ def test_mobile_models_pin_retains_desktop_omnivoice_revision(monkeypatch):
     source = _mobile_models_source()
     source["models"] = [next(row for row in source["models"] if row["capability"] == "clone")]
     model = source["models"][0]
-    expected = json.loads((ROOT / "backend/engines/omnivoice_gguf/quant_map.json").read_text())["_meta"]
+    expected = json.loads((ROOT / "backend/engines/omnivoice_gguf/quant_map.json").read_text(encoding="utf-8"))["_meta"]
     requests = []
 
     def request(path):
@@ -423,8 +423,8 @@ def test_android_native_fetch_rejects_unsafe_archives(tmp_path, monkeypatch, dat
 
 def test_both_phone_homes_credit_the_upstream_project_instead_of_contributors():
     """VoiceStudioRed shows no contributor portraits; both apps link the original project."""
-    kotlin = (ROOT / "mobile/android/features/src/main/kotlin/com/voicestudio/mobile/features/HomeScreen.kt").read_text()
-    swift = (ROOT / "mobile/ios/VoiceStudio/Features/HomeView.swift").read_text()
+    kotlin = (ROOT / "mobile/android/features/src/main/kotlin/com/voicestudio/mobile/features/HomeScreen.kt").read_text(encoding="utf-8")
+    swift = (ROOT / "mobile/ios/VoiceStudio/Features/HomeView.swift").read_text(encoding="utf-8")
     upstream = "https://github.com/debpalash/VoiceStudio"
     for source in (kotlin, swift):
         assert upstream in source and "homeUi.basedOn" in source
@@ -436,8 +436,8 @@ def test_both_phone_homes_credit_the_upstream_project_instead_of_contributors():
 def test_mobile_voice_design_traits_match_electron():
     result = subprocess.run([_bun(), "scripts/export-mobile-design.ts", "--check"], cwd=ROOT, capture_output=True, text=True, timeout=60)
     assert result.returncode == 0, result.stderr
-    catalogue = json.loads((CONTRACT / "design.json").read_text())
-    locales = [json.loads(path.read_text()) for path in (ROOT / "electron/src/renderer/src/i18n/locales").glob("*.json")]
+    catalogue = json.loads((CONTRACT / "design.json").read_text(encoding="utf-8"))
+    locales = [json.loads(path.read_text(encoding="utf-8")) for path in (ROOT / "electron/src/renderer/src/i18n/locales").glob("*.json")]
     for category in catalogue["categories"]:
         for key in [category["label"], *[option["label"] for option in category["options"]]]:
             for locale in locales:
@@ -448,7 +448,7 @@ def test_mobile_voice_design_traits_match_electron():
 
 
 def test_speech_catalogue_offers_native_model_families_with_honest_reference_requirements():
-    models=json.loads((CONTRACT / "models.json").read_text())["models"]
+    models=json.loads((CONTRACT / "models.json").read_text(encoding="utf-8"))["models"]
     families={m["config"].get("model_type"):m for m in models if m["capability"] in {"tts","clone"}}
     assert {"kitten","kokoro","vits","supertonic","pocket","zipvoice"} <= families.keys()
     for family in ("pocket","zipvoice"):
