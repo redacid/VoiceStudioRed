@@ -1,0 +1,90 @@
+/* The documentation website only: section cards on the home page and fixes to the theme. */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.cards > div {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+.cards h3 {
+  margin-top: 0;
+}
+
+/* The theme breaks long titles in the middle of a word and leaves code blocks unframed. */
+h1 {
+  word-break: normal !important;
+  overflow-wrap: anywhere;
+}
+article pre,
+main pre {
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--muted) !important;
+}
+
+/* Wide tables and code scroll on their own instead of widening the page on a phone. */
+@media (max-width: 1023px) {
+  main table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+main pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+main :is(div, article):has(pre, table) {
+  min-width: 0;
+}
+
+.phone-menu {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 1rem 1.5rem 3rem;
+  overflow-y: auto;
+  color: var(--foreground);
+  background: var(--background);
+}
+.phone-menu form {
+  text-align: right;
+}
+.phone-menu :is(a, summary) {
+  display: block;
+  padding-block: 0.6rem;
+  cursor: pointer;
+}
+.phone-menu summary,
+.phone-menu > a {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.phone-menu p {
+  margin-top: 0.75rem;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.phone-menu details a {
+  padding-left: 0.75rem;
+}
+.phone-menu a[aria-current] {
+  border-left: 2px solid var(--theme-accent);
+}
+
+main :not(pre) > code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+main :is(p, li, h2, h3, h4) {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 639px) {
+  main h1 {
+    font-size: 1.6rem !important;
+  }
+}

@@ -92,7 +92,8 @@ The same flows have `make` shortcuts (`make help` lists them): `make setup`,
 `make native`, `make dev`, `make web` and `make api` (backend only on `:3900`).
 `make demo-gif` re-records the README tour and `make demo-tour` the full one (see `docs/media/electron/README.md`).
 `make docs` builds the documentation site and `make docs-serve` previews it; a new page
-in `docs/` goes into the menu in `mkdocs.yml`, or into its `exclude_docs` if it is a development note.
+in `docs/` goes into a group of the menu in `mkdocs.yml`, or into its `exclude_docs` if it is a
+development note; the build fails until it does.
 
 `bun run dev:web` starts both services:
 

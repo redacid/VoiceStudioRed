@@ -124,8 +124,8 @@ native: native-check ## Build the native helper used by `make dev` (shortcut, ty
 
 # ── Documentation site ───────────────────────────────────────────────────
 # mkdocs.yml + docs/ → https://redacid.github.io/VoiceStudioRed/. The date also
-# pins what MkDocs itself depends on; move it together with the version.
-MKDOCS = uvx --exclude-newer 2026-12-01 mkdocs@1.6.1
+# pins what they depend on; move it together with the versions.
+MKDOCS = uvx --exclude-newer 2026-12-01 --with mkdocs-shadcn==0.13.0 mkdocs@1.6.1
 
 docs: ## Build the documentation site into tmp/site; fails on broken links
 	$(MKDOCS) build --strict

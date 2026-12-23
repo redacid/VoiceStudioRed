@@ -90,7 +90,8 @@ the workflows that run on nothing else.
   published stable release: MkDocs builds `docs/` from the release tag and pushes
   it to the `gh-pages` branch, which GitHub Pages serves at
   <https://redacid.github.io/VoiceStudioRed/>. Pull requests and `main` pushes
-  that touch the docs only build it (`make docs`), which fails on a broken link.
+  that touch the docs only build it (`make docs`), which fails on a broken link or a
+  page missing from the menu.
 - **Phone apps:** `electron-release.yml` builds them through
   `mobile-release.yml` only when the `MOBILE_RELEASE` variable is `true`; iOS
   jobs also need `IOS_BUILDS` (see [FORK.md](../FORK.md)).

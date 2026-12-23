@@ -63,7 +63,7 @@ New in VoiceStudioRed: no GPU at home, or need a bigger one for a long dub? Rent
 - **Stop pod** halts billing and returns to the local backend; **Start and connect** resumes it. By default the pod also stops when you quit the app.
 - Keep voices and models on a **network volume** so they outlive the pod.
 
-It is opt-in: RunPod is contacted only after you enter your own RunPod API key, and only when you act there. The key is stored encrypted with the OS keychain and never reaches the pod. RunPod bills you directly. Setup, images and the `make runpod-*` CLI: [RunPod GPU pod guide](docs/remote-gpu.md#runpod-gpu-pod).
+It is opt-in: RunPod is contacted only after you enter your own RunPod API key, and only when you act there. The key is stored encrypted with the OS keychain and never reaches the pod. RunPod bills you directly. Setup, images and the `make runpod-*` CLI: [RunPod GPU pod guide](docs/runpod.md).
 
 See it in action, then every other section of the app: [full tour (GIF)](docs/media/electron/tour.gif). The pod in it is simulated and the prices are samples.
 

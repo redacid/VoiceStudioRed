@@ -1,0 +1,19 @@
+{# The menu on phones, in place of the theme's own, which leaves out pages that are in a group. #}
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    {% for section in nav %}
+    {% if section.is_page %}
+    <a href="{{ section.url | url }}">{{ section.title }}</a>
+    {% else %}
+    <details name="section" {% if section.active %}open{% endif %}>
+        <summary>{{ section.title }}</summary>
+        {% for group in section.children %}
+        <p>{{ group.title }}</p>
+        {% for item in group.children %}
+        <a href="{{ item.url | url }}" {% if item.active %}aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}
+        {% endfor %}
+    </details>
+    {% endif %}
+    {% endfor %}
+</dialog>

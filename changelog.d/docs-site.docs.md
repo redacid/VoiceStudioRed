@@ -1,1 +1,1 @@
-The documentation is published as a website on every stable release; `make docs` builds it locally
+The documentation is a website with sections and search, published on every stable release; `make docs` builds it locally

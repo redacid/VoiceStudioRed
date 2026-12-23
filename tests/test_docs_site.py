@@ -35,9 +35,17 @@ def test_pull_requests_build_the_site_without_write_access():
     assert "github.event_name != 'pull_request'" in workflow["jobs"]["publish"]["if"]
 
 
+def test_the_menu_is_sections_of_groups_of_pages():
+    # The phone menu (docs/.theme) shows exactly these levels.
+    for section in yaml.safe_load((ROOT / "mkdocs.yml").read_text(encoding="utf-8"))["nav"][1:]:
+        for groups in section.values():
+            for group in groups:
+                for pages in group.values():
+                    assert isinstance(pages, list), f"{group} must be a group of pages"
+
+
 def test_every_page_in_the_menu_exists():
     text = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
     pages = re.findall(r": ([\w/.-]+\.md)$", text[text.index("\nnav:") :], re.MULTILINE)
     assert len(pages) > 50
-    # README.md is the home page (scripts/mkdocs_hooks.py).
-    assert [page for page in pages if page != "index.md" and not (ROOT / "docs" / page).is_file()] == []
+    assert [page for page in pages if not (ROOT / "docs" / page).is_file()] == []
