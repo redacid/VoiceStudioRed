@@ -5,9 +5,14 @@ backend: **Settings → Sharing & Remote Access → RunPod GPU pod**. RunPod is 
 you enter your RunPod API key, and only when you act there. RunPod bills you
 directly.
 
-![Choosing a GPU by memory, hourly price and availability](media/electron/runpod-gpu-picker.png)
+The tour below starts with these steps, then opens the rest of the app. The pod in it is
+simulated and the prices are samples.
+
+<img src="media/electron/tour.gif" alt="The full tour: renting a GPU on RunPod, then every section of the app" width="100%" loading="lazy" />
 
 ## Create a pod
+
+![Choosing a GPU by memory, hourly price and availability](media/electron/runpod-gpu-picker.png)
 
 1. Build and push the GPU image to a registry RunPod can pull from
    (`make docker-app-gpu && make docker-push-app`, see [Docker](install/docker.md)),

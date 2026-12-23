@@ -68,6 +68,8 @@ The local voice studio: clone, design, dub, dictate, transcribe and narrate in 6
 
 ## See RunPod in action
 
-The [full tour](media/electron/tour.gif) (GIF, 9 MB) starts with renting a GPU, then opens every other section of the app. The pod in it is simulated and the prices are samples.
+The full tour starts with [renting a GPU](runpod.md), then opens every other section of the app. The pod in it is simulated and the prices are samples.
+
+<img src="media/electron/tour.gif" alt="The full tour: renting a GPU on RunPod, then every section of the app" width="100%" loading="lazy" />
 
 VoiceStudioRed is an independent project based on [VoiceStudio](https://github.com/debpalash/VoiceStudio) by Palash Debnath and the VoiceStudio contributors. It is not affiliated with or endorsed by them.

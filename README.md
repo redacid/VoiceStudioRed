@@ -65,7 +65,9 @@ New in VoiceStudioRed: no GPU at home, or need a bigger one for a long dub? Rent
 
 It is opt-in: RunPod is contacted only after you enter your own RunPod API key, and only when you act there. The key is stored encrypted with the OS keychain and never reaches the pod. RunPod bills you directly. Setup, images and the `make runpod-*` CLI: [RunPod GPU pod guide](docs/runpod.md).
 
-See it in action, then every other section of the app: [full tour (GIF)](docs/media/electron/tour.gif). The pod in it is simulated and the prices are samples.
+See it in action, then every other section of the app. The pod in this tour is simulated and the prices are samples.
+
+<img src="docs/media/electron/tour.gif" alt="The full tour: renting a GPU on RunPod, then every section of the app" width="100%" loading="lazy" />
 
 <table>
   <tr>

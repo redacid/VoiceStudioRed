@@ -2,6 +2,8 @@
 
 Engine availability depends on installed models, hardware, and configured providers.
 
+<img src="media/electron/tour.gif" alt="The full tour: renting a GPU on RunPod, then every section of the app" width="100%" loading="lazy" />
+
 ## Features
 
 - **Voice Cloning** - [Audio quality, export precision, and local checks](audio-quality.md)

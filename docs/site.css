@@ -88,3 +88,16 @@ main :is(p, li, h2, h3, h4) {
     font-size: 1.6rem !important;
   }
 }
+
+/* Six sections and the search box fit the top bar of a small laptop window. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  header nav .button {
+    padding-inline: 0.3rem;
+    font-size: 0.75rem;
+  }
+  header .search {
+    width: 7rem !important;
+    min-width: 0;
+    overflow: hidden;
+  }
+}
