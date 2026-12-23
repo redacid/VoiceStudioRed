@@ -144,6 +144,8 @@ https://github.com/redacid/VoiceStudioRed/blob/main/docs/install/agent.md
 
 ## Documentation
 
+Everything below is also a searchable website: **[redacid.github.io/VoiceStudioRed](https://redacid.github.io/VoiceStudioRed/)**, updated with every stable release.
+
 | Need | Start here |
 |---|---|
 | Setup help | [Troubleshooting](docs/install/troubleshooting.md) · [Model downloads](docs/downloading-models.md) |

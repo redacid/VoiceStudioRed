@@ -175,7 +175,7 @@ nav:
       - Evaluation: evaluation.md
       - From Real-Time-Voice-Cloning: migration/real-time-voice-cloning.md
   - Other languages:
-      - Українська: readme/README_UK.md
-      - 简体中文: readme/README_CN.md
-      - 日本語: readme/README_JA.md
-      - 한국어: readme/README_KO.md
+      - Ukrainian: readme/README_UK.md
+      - Chinese (Simplified): readme/README_CN.md
+      - Japanese: readme/README_JA.md
+      - Korean: readme/README_KO.md
