@@ -193,3 +193,4 @@ backend/assets/samples/demo/dubbing/*.src.wav
 .runpod.json
 /.serena/
 /.idea/
+/tmp/
