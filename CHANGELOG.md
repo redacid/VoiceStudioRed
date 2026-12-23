@@ -8,6 +8,82 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.5] — 2026-12-23
+
+**A crashed engine now comes back on its own, and unfinished batch jobs carry on after a restart.** VoiceStudioRed restarts the local engine when it dies, asks before you quit while work is running, and keeps the batch queue, so a crash no longer costs you an evening of dubbing.
+
+On Linux, GeForce GTX 900 and 1000 cards can use the GPU again: setup downloads a matching PyTorch build once (about 3 GB, NVIDIA driver 525 or newer) and keeps your voices, projects and models. We have not run this build on one of these cards ourselves, so please report how it works for you.
+
+If other computers use your server, note that saved projects, voice samples, audiobook lists, export history and glossaries now need a credential, like generation history since 0.6.4. Set `OMNIVOICE_API_KEY` on the server and send it with each request.
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.5-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- A crashed engine restarts itself, and the batch queue survives a restart
+- GPU support for GTX 900 and 1000 cards on Linux
+- A direction for each line in Audiobook and Stories, such as `[emotion:scared]`
+- Fewer Windows crashes on the first launch, with clearer explanations when one happens
+- From this version on, Windows and Linux AppImage updates download only the changed parts
+
+### Added
+
+- A crashed local engine restarts on its own, quitting asks first while work is running, and unfinished batch jobs continue after a restart (#4623)
+- Linux x64 PCs whose NVIDIA cards are all GTX 900/1000-series (driver 525 or newer) now run on the GPU with a CUDA 12.6 PyTorch build, a one-time ~3 GB download when setup next runs; voices, projects and models are kept (#4242)
+- Dub, batch dub and Tools → Translate offer Kabyle (Taqbaylit) as a translation target (#3740) — thanks @Aksel103!
+- Clone takes can be saved as MP3 as well as WAV from the save button's format menu (#3694) — thanks @lucassmonn!
+- Audiobook and Stories scripts take a per-line `[emotion:...]` direction (one line scared, the next excited) on IndexTTS2, CosyVoice 3 and VoxCPM2; other engines and the phone apps skip the tag instead of reading it aloud (#3664) — thanks @sidmax7!
+
+### Docs
+
+- The documentation is a website with sections and search, published on every stable release; `make docs` builds it locally
+- `make demo-tour` records a full tour of the app, RunPod GPU pods included, with English and Ukrainian captions
+- `make demo-gif` re-records the README tour of the app, with English and Ukrainian captions
+
+### Fixed
+
+- The setup screen shows how much of a large PyTorch download has arrived instead of staying at 0 KB (#4836) — thanks @felixpy!
+- Windows now loads model weights one at a time by default, so the first launch no longer hits the threaded-loader crash (#3767, #3772, #4024, #4026)
+- Restart on CPU after a graphics driver crash no longer loads the GPU driver again, including for speech recognition, translation and separately installed engines (#4006)
+- Windows engine crashes now name the fault and the library that crashed, offer Restart on CPU after a graphics driver crash, and load model weights one at a time after a crash in the weight loader (#4002)
+- The warning about an older NVIDIA card shows in the warning style instead of looking like a plain notice (#3978)
+- The Model Catalogue licence dialog now lists every licence an engine needs, so one acceptance covers all of them (#3863) — thanks @InesZenkri!
+- Desktop updates download only the changed parts of the installer on Windows, macOS and the Linux AppImage instead of the whole app, and the offered size no longer counts every installer in the release (#3861)
+- mlx-audio Kokoro now lists its preset voices and speaks with a voice of the requested language instead of always using af_heart (#3833) — thanks @teehihi!
+- Verbalize Portuguese clock times (14h30) and Brazilian currency (R$ 1.250,00) before synthesis (#3832) — thanks @vanshsingh3711-wq, and @iurymagano for the report!
+- Fixed 20 dubbing, subtitle, dictation, TTS, translation and download bugs from the November community batch (#3819) — thanks @rudycelekli!
+- VoxCPM2 now runs on CPU instead of failing on GPUs its PyTorch build no longer supports, such as the GTX 10 series (#3792) — thanks @vandyahmad24!
+- Model install time estimates move to the next unit when rounding up reaches it (#3763) — thanks @kevin9327!
+- Preserve dub separation failure diagnostics, including interrupted progress, while redacting private paths (#3762) — thanks @DPhngNam!
+- Byte sizes in Settings move to the next unit when rounding reaches 1024, so you no longer see "1024 MB" (#3733) — thanks @kevin9327!
+- Backend deaths from an external kill (exit code 4294967295 / -1) are now explained as a termination from outside the app instead of a bare crash code (#3727) — thanks @meutex!
+- Relative times in the voice library move to the next unit when rounding reaches it, so you no longer see "60 minutes ago" (#3719) — thanks @kevin9327!
+- On Windows, crash reports, account settings and the PyTorch build choice are saved reliably even while antivirus is scanning the file (#3708) — thanks @samay-hash!
+- Dictation now ends a Chinese or Japanese sentence with its full stop when it closes on a bracket or quote (#3703) — thanks @kevin9327!
+- The language picker and batch dates follow your language after a restart instead of showing English (#3700)
+- The first setup screen explains what is installed and what still downloads, shows the disk space your computer needs, and can connect to a remote backend straight away (#3700) — thanks @EriconYu!
+- OmniVoice dubs into Arabic, Chinese and Kurdish instead of stopping with "Choose a supported language" after translation (#3692, #3651) — thanks @hkarmoush!
+- OpenAI-compatible transcriptions no longer fail with HTTP 500 when MLX Whisper reports NaN or infinite segment scores (#3678) — thanks @filip-gooddata!
+- /health names the device the active engine generates on (vulkan, cuda, rocm, xpu, mps or cpu) and the engine itself, without reporting an unverified native device as cpu (#3675) — thanks @dutch2005!
+- Explicit num_step and guidance_scale unsupported by the engine, or steps outside its documented range, now get a 400 naming the parameter instead of silently altered audio (#3654, #3667) — thanks @swadhinbiswas!
+- Voice profiles whose reference clip the OmniVoice GGUF runtime cannot read (a non-WAV, or a WAV in a sample format it does not decode) now clone instead of failing the spawn (#3655, #3666) — thanks @RerankerGuo!
+- The setup GPU check no longer tells NVIDIA users to update a driver that already qualifies; it names the CPU or ROCm PyTorch build instead (#3657) — thanks @ColinCee!
+- English keeps a space-grouped number like 10 000 whole instead of speaking "ten" and leaving "000" behind (#3656) — thanks @kevin9327!
+- Windows Smart App Control and other launch blocks during engine setup now name the blocked program instead of a bare "spawn UNKNOWN" (#3652) — thanks @ColinCee!
+- Diarisation models that need licence acceptance, such as Sortformer, now show the licence button so you can accept it (#3642, #3647) — thanks @hkarmoush!
+- Saved projects, voice samples, audiobook lists, export history and glossaries require a credential, even on a server with no API key or PIN (#4638)
+
+### CI
+
+- Read release notes and test fixtures as UTF-8 on Windows (#3766) — thanks @Bl0ck154!
+- Update the Python and Gradle setup actions, keeping the open-source Gradle cache (#3757, #3758, #3760)
+
 ## [0.6.4] — 2026-12-22
 
 **Apps built for ElevenLabs can now run on your own computer, and pauses and pace are yours to set.** Point an ElevenLabs app or SDK at VoiceStudioRed's `/elevenlabs` address and it speaks, transcribes, clones voices, streams and dubs locally. Text on the Voice page, the API and MCP can add silence between paragraphs and slow down, speed up, emphasize or spell out a phrase with tags.
