@@ -5,6 +5,7 @@ Links to files the site does not have lead to GitHub, and GitHub's callouts beco
 
 import posixpath
 import re
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,3 +61,16 @@ def on_page_markdown(markdown, page, config, files):
         parts += [adapt(markdown[end : code.start()]), code[0]]
         end = code.end()
     return "".join([*parts, adapt(markdown[end:])])
+
+
+def on_page_content(html, page, config, files):
+    """Let whole commands and checksums wrap in a table; site.css keeps shorter code on one line."""
+
+    def mark(cell):
+        return re.sub(
+            r"<code>([^<]*)</code>",
+            lambda m: f'<code class="long">{m[1]}</code>' if len(unescape(m[1])) > 52 else m[0],
+            cell[0],
+        )
+
+    return re.sub(r"<td.*?</td>", mark, html, flags=re.DOTALL)

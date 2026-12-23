@@ -27,11 +27,9 @@ main pre {
 }
 
 /* Wide tables and code scroll on their own instead of widening the page on a phone. */
-@media (max-width: 1023px) {
-  main table {
-    display: block;
-    overflow-x: auto;
-  }
+main .table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
 }
 main pre {
   max-width: 100%;
@@ -80,6 +78,16 @@ main :not(pre) > code {
   white-space: normal;
   overflow-wrap: anywhere;
 }
+/* In a table, code such as an endpoint stays on one line and the text beside it wraps. */
+main :is(td, th) {
+  white-space: normal !important;
+}
+main :is(td, th) code:not(.long) {
+  white-space: nowrap;
+}
+main :is(td:nth-child(2):last-child, td:has(code.long)) {
+  min-width: 14rem;
+}
 main :is(p, li, h2, h3, h4) {
   overflow-wrap: anywhere;
 }
@@ -99,5 +107,45 @@ main :is(p, li, h2, h3, h4) {
     width: 7rem !important;
     min-width: 0;
     overflow: hidden;
+  }
+}
+
+/* The theme's text column is too narrow for tables of endpoints and commands. */
+@media (min-width: 1280px) {
+  main article {
+    max-width: 52rem !important;
+  }
+}
+
+main td {
+  vertical-align: top !important;
+}
+/* On a small laptop, code in the last column, the descriptions, wraps between words. */
+@media (max-width: 1439px) {
+  main td:last-child code:not(.long) {
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+  main :is(td, th) code {
+    font-size: 0.75rem;
+  }
+}
+/* On a phone, a table of two columns puts the second one under the first. */
+@media (max-width: 639px) {
+  main table:not(:has(img, td:nth-child(3), th:nth-child(3))) {
+    & thead {
+      display: none;
+    }
+    & :is(tbody, tr, td) {
+      display: block;
+      width: 100%;
+      min-width: 0;
+    }
+    & td {
+      padding-block: 0.4rem;
+    }
+    & code {
+      white-space: normal !important;
+    }
   }
 }
