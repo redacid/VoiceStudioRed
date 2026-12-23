@@ -12,7 +12,7 @@ export PATH := $(dir $(BUN_BIN)):$(PATH)
 	docker-build docker-push-base docker-push-app docker-push docker-base-hash \
 	docker-push-base-cpu docker-push-base-gpu docker-push-app-cpu docker-push-app-gpu \
 	docker-run docker-run-cpu docker-run-gpu docker-up docker-logs docker-stop \
-	deb rpm linux-packages linux-packages-check test demo-build demo-gif demo-try \
+	deb rpm linux-packages linux-packages-check test demo-build demo-gif demo-tour demo-try \
 	runpod-gpus runpod-create runpod-status runpod-start runpod-stop runpod-terminate runpod-deploy
 
 .DEFAULT_GOAL := help
@@ -121,9 +121,10 @@ native-check: ## Check the tools and libraries the native helper needs
 native: native-check ## Build the native helper used by `make dev` (shortcut, typing, tray)
 	cargo build --manifest-path $(NATIVE_MANIFEST)
 
-# ── README tour ──────────────────────────────────────────────────────────
+# ── Tour GIFs ──────────────────────────────────────────────────────────
 # docs/media/electron/voicestudio.gif (English captions) and voicestudio-uk.gif,
-# recorded from scripts/demo/scenario.yaml by scripts/demo/record.mjs. The app
+# recorded from scripts/demo/scenario.yaml by scripts/demo/record.mjs; demo-tour
+# records tour.yaml, the whole app with RunPod played by a local fake. The app
 # runs on data of its own in tmp/demo; without a display it runs in xvfb-run.
 DEMO_SCENARIO ?= scripts/demo/scenario.yaml
 DEMO_OUT      ?= docs/media/electron
@@ -137,7 +138,10 @@ demo-build:
 demo-gif: demo-build ## Re-record the README tour GIFs [DEMO_ARGS="--lang en --var script='Hello'"]
 	BUN_BIN="$(BUN_BIN)" $(DEMO_RECORD) $(DEMO_ARGS)
 
-demo-try: demo-build ## Try some tour steps without touching the README GIFs: make demo-try STEPS=4,5
+demo-tour: ## Re-record the full tour of the app, RunPod included, into tour.gif and tour-uk.gif
+	$(MAKE) demo-gif DEMO_SCENARIO=scripts/demo/tour.yaml
+
+demo-try: demo-build ## Try some steps without touching the GIFs: make demo-try STEPS=4,5 [DEMO_SCENARIO=scripts/demo/tour.yaml]
 	BUN_BIN="$(BUN_BIN)" $(DEMO_RECORD) --out tmp/demo-try $(if $(STEPS),--steps $(STEPS)) $(DEMO_ARGS)
 
 web: ## Run backend (:3900) + renderer in a browser (:3901)

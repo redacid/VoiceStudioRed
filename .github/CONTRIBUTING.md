@@ -90,7 +90,7 @@ bun run dev:web     # maintained Electron renderer in a browser + backend
 
 The same flows have `make` shortcuts (`make help` lists them): `make setup`,
 `make native`, `make dev`, `make web` and `make api` (backend only on `:3900`).
-`make demo-gif` re-records the README tour (see `docs/media/electron/README.md`).
+`make demo-gif` re-records the README tour and `make demo-tour` the full one (see `docs/media/electron/README.md`).
 
 `bun run dev:web` starts both services:
 

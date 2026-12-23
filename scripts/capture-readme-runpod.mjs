@@ -6,6 +6,7 @@
  */
 import { chromium } from 'playwright';
 import { DEFAULT_WEB_PORT } from '../config/app-config.mjs';
+import { runpodCatalog } from './demo/fake-runpod.mjs';
 import { mkdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
 
@@ -38,15 +39,11 @@ const states = {
   connected: { settings, apiKeySet: true, persistent: true, podId: pod.id, pod, phase: 'connected', error: null, connected: true, backendDevice: 'cuda (NVIDIA GeForce RTX 4090)' },
 };
 const catalog = {
-  gpus: [
-    ['NVIDIA GeForce RTX 4090', 24, 0.69, 'HIGH'],
-    ['NVIDIA RTX A5000', 24, 0.27, 'HIGH'],
-    ['NVIDIA GeForce RTX 3090', 24, 0.46, 'MEDIUM'],
-    ['NVIDIA L40S', 48, 0.86, 'MEDIUM'],
-    ['NVIDIA RTX 6000 Ada Generation', 48, 0.77, 'LOW'],
-    ['NVIDIA A100 80GB PCIe', 80, 1.64, 'LOW'],
-    ['NVIDIA H100 80GB HBM3', 80, 2.99, 'NONE'],
-  ].map(([id, memory, price, availability]) => ({ id, memory, price, availability, dataCenters: ['EU-RO-1', 'US-TX-3'] })),
+  gpus: runpodCatalog.gpus.map((gpu) => ({
+    ...gpu,
+    price: gpu.price.secure,
+    dataCenters: gpu.dataCenters.map((center) => center.id),
+  })),
   volumes: [],
 };
 

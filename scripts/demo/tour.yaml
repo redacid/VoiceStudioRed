@@ -1,0 +1,266 @@
+# The full tour, recorded by `make demo-tour` into docs/media/electron/tour.gif (English captions)
+# and tour-uk.gif (Ukrainian): every section of the app and what it is for, with RunPod in detail.
+# The format is explained in scenario.yaml.
+name: tour
+window: { width: 1280, height: 853 }
+
+# Installed, with their licences accepted: without them the pages say speech is not ready.
+models:
+  - k2-fsa/OmniVoice
+  - eustlb/higgs-audio-v2-tokenizer
+
+# RunPod is played by scripts/demo/fake-runpod.mjs: no account, pod or payment is involved.
+fake_runpod: true
+
+vars:
+  runpod_key: rpa_demo_key_for_the_recording
+
+storage:
+  voicestudio.setup.complete.v1: "1"
+  voicestudio.locale: en
+  voicestudio.theme.v2: { mode: dark, light: signal, dark: signal }
+  omnivoice.demoClonePrompted: "1"
+
+css: ".github-star-shortcut { display: none !important }"
+
+ready: { link: Voice cloning, partial: true }
+
+steps:
+  - caption:
+      en: "VoiceStudioRed: every section of the app in one tour"
+      uk: "VoiceStudioRed: усі розділи застосунку в одному турі"
+    actions:
+      - pause: 1
+
+  - caption:
+      en: "No GPU at home? Rent one on RunPod, right from the app"
+      uk: "Немає потужної відеокарти? Орендуйте її на RunPod просто із застосунку"
+    actions:
+      - click: { link: Settings }
+      - click: { link: Sharing & Remote Access }
+      - scroll: { heading: RunPod GPU pod }
+
+  - caption:
+      en: "Enter your RunPod API key: it is stored encrypted and never reaches the pod (demo key here)"
+      uk: "Введіть свій ключ RunPod API: він зберігається зашифрованим і не потрапляє на под (тут демо-ключ)"
+    actions:
+      - fill: { textbox: RunPod API key, text: "${runpod_key}" }
+      - click: { button: Save key }
+
+  - caption:
+      en: "Load GPUs: memory, hourly price and what is free now, best offers first (sample prices)"
+      uk: "Load GPUs: пам'ять, ціна за годину та що вільне зараз, найкраще зверху (ціни для прикладу)"
+    actions:
+      - click: { button: Load GPUs }
+      - click: { combobox: GPU }
+      - pause: 2
+      - click: { option: L40S, partial: true }
+
+  - caption:
+      en: "Data: a pod volume lives with the pod; a network volume outlives it"
+      uk: "Data: том пода видаляється разом із ним, мережевий том зберігається"
+    actions:
+      - click: { combobox: Data }
+      - pause: 1
+      - press: Escape
+      - point: { switch: Stop the pod when the app quits, partial: true }
+
+  - caption:
+      en: "Create pod: the app starts it, waits for its backend and connects by itself (simulated pod)"
+      uk: "Create pod: застосунок сам запускає под, чекає на його бекенд і під'єднується (под імітовано)"
+    actions:
+      - click: { button: Create pod }
+      - wait: { for: { text: This app uses the pod }, timeout: 180, timelapse: true }
+      - scroll: { heading: RunPod GPU pod }
+      - point: { text: "Backend device:", partial: true }
+
+  - caption:
+      en: "Every section now works on the pod's GPU, with the same screens"
+      uk: "Тепер усі розділи працюють на відеокарті пода, екрани ті самі"
+    actions:
+      - hover: { button: Voice, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Clone }
+      - point: { button: Drop audio here, partial: true }
+
+  - caption:
+      en: "Stop pod: billing for the GPU ends and the app returns to this computer; start it again any time"
+      uk: "Stop pod: оплата за GPU припиняється, застосунок повертається на цей комп'ютер; запустити под можна знову"
+    actions:
+      - click: { link: Settings }
+      - click: { link: Sharing & Remote Access }
+      - scroll: { heading: RunPod GPU pod }
+      - click: { button: Stop pod }
+      - wait: { for: { button: Start and connect }, timeout: 120, timelapse: true }
+      - scroll: { heading: RunPod GPU pod }
+      - point: { button: Start and connect }
+      - point: { button: Terminate pod }
+
+  - caption:
+      en: "Or use your own GPU machine as the backend, and share the app on your network"
+      uk: "Або підключіть власний комп'ютер з GPU як бекенд і відкрийте застосунок у своїй мережі"
+    actions:
+      - scroll: { heading: Remote backend }
+      - point: { textbox: Backend URL }
+      - scroll: { heading: Local network }
+      # The local backend is starting again after the pod was stopped.
+      - wait:
+          for: { button: Engine ready, partial: true }
+          timeout: 120
+          timelapse: true
+      - point: { button: Share on your network }
+
+  - caption:
+      en: "Voice: clone a voice from 5–15 seconds of speech, or record one"
+      uk: "Voice: клонуйте голос із 5–15 секунд мовлення або запишіть його"
+    actions:
+      - hover: { button: Voice, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Clone }
+      - point: { button: Drop audio here, partial: true }
+      - click: { button: Demo Voice, within: main }
+      - point: { button: Emotion }
+
+  - caption:
+      en: "Design: describe a new voice in words, or start from a preset"
+      uk: "Design: опишіть новий голос словами або почніть із заготовки"
+    actions:
+      - hover: { button: Voice, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Design }
+      - click: { button: Storyteller }
+      - point: { placeholder: Profile name… }
+
+  - caption:
+      en: "Gallery: hundreds of ready-made voices, filtered by use, age, pitch and accent"
+      uk: "Gallery: сотні готових голосів із фільтрами за призначенням, віком, висотою й акцентом"
+    actions:
+      - hover: { button: Voice, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Gallery }
+      - click: { button: Characters & Animation }
+      - point: { button: Use voice }
+
+  - caption:
+      en: "Stories: write line by line and give every character its own voice"
+      uk: "Stories: пишіть репліка за реплікою й дайте кожному персонажу свій голос"
+    actions:
+      - hover: { button: Stories, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Stories }
+      - click: { button: Load sample }
+
+  - caption:
+      en: "Audiobook: chapters, pauses and voices in the script, exported as M4B or MP3"
+      uk: "Audiobook: розділи, паузи й голоси просто в тексті, експорт у M4B або MP3"
+    actions:
+      - hover: { button: Stories, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Audiobook, within: "[role=dialog]" }
+      - click: { button: Load sample }
+      - point: { css: "[role=toolbar]" }
+
+  - caption:
+      en: "Dubbing: transcribe a video, translate it and voice it in another language"
+      uk: "Dubbing: розпізнайте відео, перекладіть і озвучте іншою мовою"
+    actions:
+      - hover: { button: Dubbing, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Dubbing }
+      - point: { button: Choose file… }
+      - click: { button: Autofit }
+      - click: { button: Français }
+
+  - caption:
+      en: "Batch Dubbing: a queue of videos, each into several languages"
+      uk: "Batch Dubbing: черга відео, кожне кількома мовами"
+    actions:
+      - hover: { button: Dubbing, within: "nav[aria-label=Workspaces]" }
+      - click: { link: Batch Dubbing }
+      - point: { button: Add Videos }
+
+  - caption:
+      en: "Transcribe: dictate, record or upload audio and get text"
+      uk: "Transcribe: диктуйте, записуйте або завантажуйте аудіо й отримуйте текст"
+    actions:
+      - click: { link: Transcribe }
+      - click: { button: Accurate }
+      - point: { button: Upload audio }
+
+  - caption:
+      en: "Workflows: chain speech, transcription, translation and export into one run"
+      uk: "Workflows: з'єднайте озвучення, розпізнавання, переклад і експорт в один запуск"
+    actions:
+      - click: { link: Workflows }
+      - point: { css: "[role=toolbar]" }
+      - click: { button: Add Translate }
+
+  - caption:
+      en: "Projects: dubs, stories, voices, transcripts and exports in one place"
+      uk: "Projects: дубляжі, історії, голоси, транскрипти й експорт в одному місці"
+    actions:
+      - click: { link: Projects }
+      - click: { button: Voice profiles, partial: true }
+
+  - caption:
+      en: "Tools: direction hints, speech rate, voice comparison, conversion and sound effects"
+      uk: "Tools: режисерські підказки, темп мовлення, порівняння голосів, конвертація та звукові ефекти"
+    actions:
+      - click: { link: Tools }
+      - click: { button: A/B Voice Comparison }
+      - click: { button: Convert }
+      - click: { button: Sound effects }
+
+  - caption:
+      en: "Integrations: phone calls, n8n, MCP agents and an API that OpenAI clients can use"
+      uk: "Integrations: дзвінки, n8n, агенти MCP та API, сумісний з клієнтами OpenAI"
+    actions:
+      - click: { link: Integrations }
+      - click: { button: MCP }
+
+  - caption:
+      en: "Settings: the interface language and themes"
+      uk: "Settings: мова інтерфейсу й теми оформлення"
+    actions:
+      - click: { link: Settings }
+      - click: { link: General }
+      - point: { combobox: Language }
+      - click: { link: Appearance }
+      - click: { button: Light }
+      - pause: 1
+      - click: { button: Dark }
+
+  - caption:
+      en: "Models: install a tuned set, or pick speech, dictation and translation models one by one"
+      uk: "Models: встановіть готовий набір або оберіть моделі мовлення, диктування й перекладу окремо"
+    actions:
+      - click: { link: Models }
+      - click: { button: Max }
+      - click: { link: TTS }
+
+  - caption:
+      en: "Performance: trade speed for quality, and choose the processing device"
+      uk: "Performance: баланс швидкості та якості й вибір пристрою для обчислень"
+    actions:
+      - click: { link: Performance }
+      - point: { heading: Speed / quality }
+      - scroll: { heading: Processing device }
+      - point: { button: Auto (recommended) }
+
+  - caption:
+      en: "Pronunciation dictionary: teach it names and terms. Privacy: invisible watermark, history limit"
+      uk: "Pronunciation dictionary: навчіть вимовляти назви й терміни. Privacy: водяний знак і ліміт історії"
+    actions:
+      - click: { link: Pronunciation dictionary }
+      - fill: { textbox: Term, text: GIF }
+      - fill: { textbox: Replacement, text: jiff }
+      - click: { link: Privacy }
+      - point: { switch: Invisible watermark }
+
+  - caption:
+      en: "Also here: tokens, network, storage, updates, permissions, the API reference and logs"
+      uk: "Тут також: токени, мережа, сховище, оновлення, дозволи, довідка API та журнали"
+    actions:
+      - point: { link: Credentials }
+      - point: { link: Storage }
+      - point: { link: VoiceStudioRed API }
+
+  - caption:
+      en: "VoiceStudioRed: on your own computer, or on a GPU you rent by the second"
+      uk: "VoiceStudioRed: на вашому комп'ютері або на орендованій відеокарті з посекундною оплатою"
+    actions:
+      - open: /
+      - pause: 1

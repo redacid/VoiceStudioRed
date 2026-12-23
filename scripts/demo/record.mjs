@@ -18,6 +18,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { _electron } from 'playwright';
+import { startFakeRunPod } from './fake-runpod.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '../..');
@@ -137,12 +138,15 @@ function carryOverLicences(dataDir, rows) {
 const CURSOR_SVG =
   '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">' +
   '<path d="M4 2l16 10.5-7 1.2 4.2 7.6-3 1.6-4.2-7.7L4 20z" fill="#111" stroke="#fff" stroke-width="1.5"/></svg>';
-const ROLES = ['button', 'link', 'tab', 'switch', 'textbox', 'heading', 'region', 'group'];
+const ROLES = ['button', 'link', 'tab', 'switch', 'textbox', 'heading', 'region', 'group', 'combobox', 'option'];
 
 class Recorder {
-  constructor(page, frameDir) {
+  constructor(page, frameDir, css = '') {
     this.page = page;
     this.frameDir = frameDir;
+    this.css = css;
+    // The app reloads its page when it switches to another backend.
+    page.on('load', () => this.injectOverlay().catch(() => {}));
     this.frames = []; // { file, ms, step, speed? }
     this.step = 0;
     this.count = 0;
@@ -150,9 +154,10 @@ class Recorder {
   }
 
   /** The fake pointer (Playwright's clicks do not move the real one) and the highlight frame. */
-  async injectOverlay(css = '') {
+  async injectOverlay() {
     await this.page.evaluate(
       ({ svg, css, x, y }) => {
+        if (document.getElementById('demo-cursor')) return;
         const style = document.createElement('style');
         style.textContent =
           css +
@@ -171,13 +176,22 @@ class Recorder {
         highlight.id = 'demo-highlight';
         document.body.append(cursor, highlight);
       },
-      { svg: CURSOR_SVG, css, ...this.cursor },
+      { svg: CURSOR_SVG, css: this.css, ...this.cursor },
     );
   }
 
   async shot(ms) {
     const file = path.join(this.frameDir, `raw-${String(++this.count).padStart(5, '0')}.png`);
-    await this.page.screenshot({ path: file });
+    // A screenshot that meets a page reload never finishes: take it again.
+    for (let attempt = 1; ; attempt++) {
+      try {
+        await this.page.screenshot({ path: file, timeout: 5000 });
+        break;
+      } catch (error) {
+        if (attempt === 6) throw error;
+        await this.injectOverlay().catch(() => {});
+      }
+    }
     const frame = { file, ms, step: this.step };
     this.frames.push(frame);
     return frame;
@@ -257,14 +271,50 @@ class Recorder {
     await this.shot(POINT_MS + Number(hold) * 1000);
   }
 
-  /** stay keeps the real mouse on the target, for menus that close when it leaves. */
-  async click({ stay = false, ...spec }) {
+  /** Opens a menu that opens on hover and closes when the mouse leaves: a click could toggle it back. */
+  async hover(spec) {
+    const locator = this.locate(spec);
+    await this.moveTo(locator, false);
+    await locator.hover();
+    await sleep(500);
+    await this.shot(AFTER_ACTION_MS);
+  }
+
+  async click(spec) {
     const locator = this.locate(spec);
     await this.moveTo(locator, true);
     await locator.click();
     // The real (invisible) mouse would leave hover styles and tooltips wherever it rests.
-    if (!stay) await this.page.mouse.move(0, 0);
+    await this.page.mouse.move(0, 0);
     await sleep(700);
+    await this.shot(AFTER_ACTION_MS);
+  }
+
+  /** Scrolls the pane an element is in until the element is near its top. */
+  async scroll(spec) {
+    const locator = this.locate(spec);
+    await locator.waitFor({ state: 'visible', timeout: 30_000 });
+    // Not scrollIntoView: it also shifts the window's own fixed layout.
+    await locator.evaluate((el) => {
+      let pane = el.parentElement;
+      while (pane && !(pane.scrollHeight > pane.clientHeight && /auto|scroll/.test(getComputedStyle(pane).overflowY)))
+        pane = pane.parentElement;
+      if (pane) pane.scrollTop += el.getBoundingClientRect().top - pane.getBoundingClientRect().top - 24;
+    });
+    await sleep(300);
+    await this.shot(AFTER_ACTION_MS);
+  }
+
+  /** Opens a page of the app by its route, where no button leads there. */
+  async open(route) {
+    await this.page.evaluate((route) => (location.hash = route), route);
+    await sleep(700);
+    await this.shot(AFTER_ACTION_MS);
+  }
+
+  async press(key) {
+    await this.page.keyboard.press(key);
+    await sleep(400);
     await this.shot(AFTER_ACTION_MS);
   }
 
@@ -335,12 +385,17 @@ class Recorder {
 
   async run(action) {
     const [kind, arg] = Object.entries(action)[0];
+    await this.injectOverlay();
     // A frame drawn by point stays until the next action.
     if (kind !== 'pause') await this.highlight(null);
     switch (kind) {
       case 'point':
       case 'click':
+      case 'hover':
       case 'fill':
+      case 'scroll':
+      case 'press':
+      case 'open':
       case 'wait':
       case 'watch':
         return this[kind](arg);
@@ -423,7 +478,8 @@ function makeGif(frames, dir, output, width) {
 
 // ---- Main ---------------------------------------------------------------------------------------
 
-async function launch(workDir, port, scenario) {
+/** The environment of the demo's app: data of its own, offline, and none of the user's secrets. */
+function demoEnv(workDir, port) {
   const env = {
     ...process.env,
     ELECTRON_RENDERER_URL: '',
@@ -431,12 +487,19 @@ async function launch(workDir, port, scenario) {
     OMNIVOICE_ENV_FILE: path.join(workDir, 'env'),
     OMNIVOICE_PORT: String(port),
     HF_HUB_OFFLINE: '1',
+    // Settings → Credentials shows part of a token found here.
+    HF_TOKEN_PATH: path.join(workDir, 'no-token'),
     VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES: '1',
     VOICESTUDIO_DISABLE_UPDATER: '1',
     VOICESTUDIO_ELECTRON_PROXY_PORT: '0',
   };
+  for (const name of Object.keys(env)) if (/(TOKEN|KEY|SECRET|PASSWORD)$/i.test(name)) delete env[name];
   // VS Code terminals export it, which makes Electron boot as plain Node.
   delete env.ELECTRON_RUN_AS_NODE;
+  return env;
+}
+
+async function launch(workDir, env, scenario) {
   const app = await _electron.launch({
     executablePath: electronPath,
     args: [
@@ -498,7 +561,19 @@ async function main() {
   const frameDir = path.join(workDir, 'frames');
 
   const port = await freePort();
-  const app = await launch(workDir, port, scenario);
+  const env = demoEnv(workDir, port);
+  let runpod = null;
+  if (scenario.fake_runpod) {
+    const onReady = (dataDir) => carryOverLicences(dataDir, licences);
+    runpod = await startFakeRunPod({ repo, dir: workDir, env, port: await freePort(), onReady });
+    Object.assign(env, runpod.env);
+    // An unpackaged app does not know its version; the image name should show it.
+    const { version } = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
+    const settings = { image: `redacid/voicestudiored:${version}-gpu` };
+    fs.mkdirSync(path.join(workDir, 'profile'));
+    fs.writeFileSync(path.join(workDir, 'profile/runpod.json'), JSON.stringify({ v: 1, settings }));
+  }
+  const app = await launch(workDir, env, scenario);
   let page;
   try {
     page = await app.firstWindow();
@@ -509,10 +584,10 @@ async function main() {
       BrowserWindow.getAllWindows()[0].setContentSize(size.width, size.height);
     }, scenario.window);
     await page.reload();
-    const recorder = new Recorder(page, frameDir);
+    const recorder = new Recorder(page, frameDir, scenario.css);
     await recorder.locate(scenario.ready).waitFor({ timeout: 60_000 });
     await sleep(1500);
-    await recorder.injectOverlay(scenario.css);
+    await recorder.injectOverlay();
 
     for (const [i, step] of scenario.steps.entries()) {
       recorder.step = i;
@@ -552,6 +627,7 @@ async function main() {
     process.exitCode = 1;
   } finally {
     await app.close().catch(() => {});
+    runpod?.close();
   }
 }
 

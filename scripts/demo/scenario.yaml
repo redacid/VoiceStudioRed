@@ -1,11 +1,11 @@
 # The README tour, recorded by `make demo-gif` into docs/media/electron/voicestudio.gif (English
 # captions) and voicestudio-uk.gif (Ukrainian).
 #
-# A step is a caption and its actions: point (frame a part of the screen), click, fill, wait
-# (for/gone; timelapse fast-forwards), watch (film for N seconds) and pause. A target is an
+# A step is a caption and its actions: point (frame a part of the screen), click, hover
+# (opens a hover menu), fill, scroll, press (a key), open (a route), wait (for/gone; timelapse
+# fast-forwards), watch (film for N seconds) and pause. A target is an
 # accessible role with its English name (button, link, tab, switch, textbox, heading, region,
-# group), or placeholder, text or css; within, nth and partial narrow it; click with stay:
-# true keeps a hover menu open.
+# group, combobox, option), or placeholder, text or css; within, nth and partial narrow it.
 name: voicestudio
 window: { width: 1280, height: 853 }
 
@@ -58,7 +58,7 @@ steps:
       en: "Voice design: describe a voice, or start from a ready-made one"
       uk: "Дизайн голосу: опишіть голос або почніть із готового"
     actions:
-      - click: { button: Voice, stay: true, within: "nav[aria-label=Workspaces]" }
+      - hover: { button: Voice, within: "nav[aria-label=Workspaces]" }
       - click: { link: Design }
       - point: { placeholder: "e.g. a warm elderly British storyteller, slightly raspy" }
       - click: { button: Narrator }
@@ -68,7 +68,7 @@ steps:
       en: "Video dubbing: translate a video and voice it in another language"
       uk: "Дубляж відео: переклад і озвучення іншою мовою"
     actions:
-      - click: { button: Dubbing, stay: true, within: "nav[aria-label=Workspaces]" }
+      - hover: { button: Dubbing, within: "nav[aria-label=Workspaces]" }
       - click: { link: Dubbing }
       - point: { button: Choose file… }
       - click: { button: Français }
