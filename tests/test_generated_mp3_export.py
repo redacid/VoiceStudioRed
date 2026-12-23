@@ -23,7 +23,7 @@ def _sample_wav():
     return buf.getvalue()
 
 
-def _client(monkeypatch, outputs):
+def _client(monkeypatch, outputs, host="127.0.0.1"):
     from api.routers import generation
     from fastapi import FastAPI
     from fastapi.testclient import TestClient
@@ -31,7 +31,7 @@ def _client(monkeypatch, outputs):
     monkeypatch.setattr(generation, "OUTPUTS_DIR", str(outputs))
     app = FastAPI()
     app.include_router(generation.router)
-    return TestClient(app)
+    return TestClient(app, client=(host, 50000))
 
 
 def test_mp3_url_serves_the_render_as_mp3(monkeypatch, tmp_path):
@@ -125,3 +125,14 @@ def test_non_render_names_fall_through_to_the_outputs_files(monkeypatch, tmp_pat
     assert client.get("/audio/take.opus").content == b"OggSfake"
     assert client.get("/audio/missing.mp3").status_code == 404
     assert client.get("/audio/..%2Fsecret.mp3").status_code == 404
+
+
+def test_bare_server_mp3_needs_the_same_access_as_the_render(monkeypatch, tmp_path):
+    """A render's MP3 copy is as private as its WAV; other output files stay on the mount."""
+    for name in ("OMNIVOICE_API_KEY", "OMNIVOICE_SHARE_PIN"):
+        monkeypatch.delenv(name, raising=False)
+    (tmp_path / "ab12cd34.wav").write_bytes(_sample_wav())
+    (tmp_path / "audiobook_deadbeef.mp3").write_bytes(b"ID3fake")
+    client = _client(monkeypatch, tmp_path, host="192.168.1.50")
+    assert client.get("/audio/ab12cd34.mp3").status_code == 403
+    assert client.get("/audio/audiobook_deadbeef.mp3").status_code == 200
