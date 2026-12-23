@@ -1,5 +1,6 @@
-import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
+import { renameSyncWithRetry } from '../rename-retry';
 import type { SafeStorageLike } from '../account/token-store';
 import type { RunPodSettings } from '../../preload/index.d';
 
@@ -131,6 +132,6 @@ export class RunPodStore {
       backendKey: this.encrypt(this.saved.backendKey),
     };
     writeFileSync(temporary, JSON.stringify(body, null, 2), { encoding: 'utf8', mode: 0o600 });
-    renameSync(temporary, this.path);
+    renameSyncWithRetry(temporary, this.path);
   }
 }
