@@ -120,6 +120,7 @@ const bridge: VoiceStudioBridge = {
     chooseRuntimeLocation: (title) => ipcRenderer.invoke('backend:chooseRuntimeLocation', title),
     useDefaultRuntimeLocation: () => ipcRenderer.invoke('backend:useDefaultRuntimeLocation'),
     restart: () => ipcRenderer.invoke('backend:restart') as Promise<void>,
+    restartOnCpu: () => ipcRenderer.invoke('backend:restartOnCpu') as Promise<void>,
     getConnection: () => ipcRenderer.invoke('backend:getConnection'),
     getHostSnapshot: () => ipcRenderer.invoke('backend:hostSnapshot'),
     getSetupDiagnostics: () => ipcRenderer.invoke('backend:setupDiagnostics'),
