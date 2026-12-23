@@ -378,6 +378,7 @@ def test_dub_and_shared_job_reads_require_the_consumer_tier(live_auth_routes):
 
 # Stored recordings, transcripts and project content outside the dub/job routers.
 _STORED_AUDIO_READS: dict[str, str] = {
+    "GET /audio/{audio_id}.mp3": "require_generated_render_tier",
     "GET /audio/{audio_id}.ogg": "require_generated_render_tier",
     "GET /audio/{audio_id}.opus": "require_generated_render_tier",
     "GET /audio/{audio_id}/quality": "require_consumer_credential",

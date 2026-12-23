@@ -188,7 +188,7 @@ def test_a_payload_without_its_blockmap_fails_closed(tmp_path: Path, target: str
     """Without `<payload>.blockmap` electron-updater cannot patch; every update is full."""
     release = _release(tmp_path)
     _, os_token, arch, extension = TARGETS[target]
-    blockmap = f"VoiceStudio-0.5.3-{os_token}-{arch}{extension}.blockmap"
+    blockmap = f"VoiceStudioRed-0.5.3-{os_token}-{arch}{extension}.blockmap"
     release["assets"] = [a for a in release["assets"] if a["name"] != blockmap]
     with pytest.raises(ReleaseContractError, match="differential blockmap"):
         verify_release(release, tmp_path, channel="stable", version="0.5.3")
