@@ -54,7 +54,10 @@ jobs:
           java-version: "21"
 
       # Validates the committed wrapper jar and caches Gradle state.
-      - uses: gradle/actions/setup-gradle@42ebad84b0585498c0413b0967cf4e80ec0e1d19 # v4.4.1
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          # The default provider is proprietary and accepts Gradle's Terms of Use; basic is MIT.
+          cache-provider: basic
 
       - name: SDK location
         run: printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
@@ -257,7 +260,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@42ebad84b0585498c0413b0967cf4e80ec0e1d19 # v4.4.1
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          # The default provider is proprietary and accepts Gradle's Terms of Use; basic is MIT.
+          cache-provider: basic
 
       - name: SDK, NDK and CMake
         run: |
@@ -307,7 +313,10 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - uses: gradle/actions/setup-gradle@42ebad84b0585498c0413b0967cf4e80ec0e1d19 # v4.4.1
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          # The default provider is proprietary and accepts Gradle's Terms of Use; basic is MIT.
+          cache-provider: basic
 
       - name: SDK, NDK and CMake
         run: |

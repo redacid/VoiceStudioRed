@@ -112,3 +112,16 @@ def test_dependabot_tracks_github_actions():
     cfg = yaml.safe_load((_GITHUB / "dependabot.yml").read_text(encoding="utf-8"))
     ecosystems = {u.get("package-ecosystem") for u in cfg.get("updates", [])}
     assert "github-actions" in ecosystems
+
+
+def test_gradle_cache_stays_open_source():
+    """setup-gradle 6 defaults to a proprietary cache whose use accepts Gradle's terms."""
+    seen = 0
+    for path in _files():
+        doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        for job in (doc.get("jobs") or {}).values():
+            for step in job.get("steps") or []:
+                if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@"):
+                    seen += 1
+                    assert (step.get("with") or {}).get("cache-provider") == "basic", path.name
+    assert seen
