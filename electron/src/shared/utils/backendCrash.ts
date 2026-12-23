@@ -398,7 +398,7 @@ export function crashCauseHint(
     return i18next.t('errors.crash_external_kill', {
       defaultValue:
         'The backend process was ended from outside the app — most often security software, an OS ' +
-        'policy, or another program — not by a fault in VoiceStudio. Check your ' +
+        'policy, or another program — not by a fault in VoiceStudioRed. Check your ' +
         'antivirus and any app-control or system policy that may have stopped it, then relaunch.',
     });
   }

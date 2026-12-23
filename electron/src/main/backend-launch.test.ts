@@ -197,7 +197,7 @@ it('restarts a crashed engine on CPU through the stored Settings choice', async 
   };
   expect(supervisor.status.cpuRestartAvailable).toBeUndefined();
   await expect(supervisor.restartOnCpu()).rejects.toThrow();
-  // A custom backend command may not read VoiceStudio's settings.
+  // A custom backend command may not read VoiceStudioRed's settings.
   internals.launchLog = { env: { OMNIVOICE_DATA_DIR: data }, cwd: data, startedAt: 1 };
   vi.stubEnv('OMNIVOICE_BACKEND_CMD', '["custom-python", "server.py"]');
   expect(supervisor.status.cpuRestartAvailable).toBeUndefined();

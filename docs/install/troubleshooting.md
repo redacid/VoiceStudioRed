@@ -126,7 +126,7 @@ The engine hit an instruction this computer could not run (`0xC000001D` or `SIGI
 
 ### `NATIVE_IN_PAGE_ERROR`
 
-Windows could not read part of a file the engine had mapped into memory (`0xC0000006 STATUS_IN_PAGE_ERROR`), usually a model file. The most common cause is a disk or paging-file read error; a failed write to a mapped file or memory pressure can also raise it, so the code alone does not rule out a defect. Keep VoiceStudio and its models on an internal drive (not a USB, network or sleeping external drive), check that drive for errors (`chkdsk`), and let Windows manage the paging file size. Then retry, and send the in-app report if it keeps happening on a healthy drive.
+Windows could not read part of a file the engine had mapped into memory (`0xC0000006 STATUS_IN_PAGE_ERROR`), usually a model file. The most common cause is a disk or paging-file read error; a failed write to a mapped file or memory pressure can also raise it, so the code alone does not rule out a defect. Keep VoiceStudioRed and its models on an internal drive (not a USB, network or sleeping external drive), check that drive for errors (`chkdsk`), and let Windows manage the paging file size. Then retry, and send the in-app report if it keeps happening on a healthy drive.
 
 ### `NATIVE_CRASH`
 
@@ -1671,7 +1671,7 @@ information when reporting them. The name identifies the failure category, not
 its cause: it does not by itself prove a driver, model, or memory problem.
 
 Python's fault dump names the Python line that was running, not the library that
-crashed. On Windows, VoiceStudio therefore reads the Windows Error Reporting
+crashed. On Windows, VoiceStudioRed therefore reads the Windows Error Reporting
 event for the crashed backend (Event Viewer → Windows Logs → Application,
 "Application Error", event 1000) and adds the faulting module, its version and
 the offset to the report's install-failure facts. This happens only after a
