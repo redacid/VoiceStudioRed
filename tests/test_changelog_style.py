@@ -58,6 +58,7 @@ _REF_ALLOWLIST = (
     "The browser and Docker builds download generated audio",
     "The exported setup log hides passwords",
     "macOS installers are paused",
+    "The Ukrainian translation is proofread throughout",
     # owner commit 7036e101 — first-run consent prompt, committed straight to main
     "First-run consent question for the existing opt-in analytics",
     # owner commits ce842737 + dc766baf — Colab notebook, committed straight to main

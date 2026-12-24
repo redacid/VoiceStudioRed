@@ -8,6 +8,43 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.6] — 2026-12-24
+
+**Use a model that is already on your disk, and read the app in a proofread Ukrainian translation.** Point OmniVoice or MLX-Audio at a folder with a complete checkpoint and VoiceStudioRed loads it from there: nothing is downloaded again, copied or changed. See [Local model folders](https://github.com/redacid/VoiceStudioRed/blob/main/docs/local-model-folders.md).
+
+This is a small update on top of 0.6.5. Your voices, projects, models and settings stay as they are.
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.6-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- Local model folders for OmniVoice and MLX-Audio, with a search for compatible ones
+- A fully proofread Ukrainian interface
+- A readable log: a missing speaker model no longer writes the same line every few seconds
+
+### Changed
+
+- Saving the same local model folder again keeps the engine loaded (#4043)
+
+### Added
+
+- OmniVoice and MLX-Audio can use a model folder already on your disk: choose it, or search a parent folder, in Settings → Models → TTS; the files are only read (#3702) — thanks @EriconYu!
+
+### Fixed
+
+- Checking for the Sortformer speaker model no longer fills the log with the same line every few seconds (#4599)
+- The Ukrainian translation is proofread throughout, with consistent terms and clearer wording
+
+### CI
+
+- Android build jobs keep separate Gradle caches, so a busy Maven server is less likely to fail them (#3757)
+
 ## [0.6.5] — 2026-12-23
 
 **A crashed engine now comes back on its own, and unfinished batch jobs carry on after a restart.** VoiceStudioRed restarts the local engine when it dies, asks before you quit while work is running, and keeps the batch queue, so a crash no longer costs you an evening of dubbing.
