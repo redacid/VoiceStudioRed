@@ -30,7 +30,7 @@ const FALLBACK_COPY: Record<string, FallbackCopy> = {
   sv: { title: 'Något gick fel', retry: 'Försök igen' },
   th: { title: 'มีบางอย่างผิดพลาด', retry: 'ลองอีกครั้ง' },
   tr: { title: 'Bir şeyler ters gitti', retry: 'Tekrar dene' },
-  uk: { title: 'Щось пішло не так', retry: 'Спробуйте знову' },
+  uk: { title: 'Щось пішло не так', retry: 'Спробувати ще раз' },
   vi: { title: 'Đã xảy ra lỗi', retry: 'Thử lại' },
   'zh-CN': { title: '出现了问题', retry: '再试一次' },
   'zh-TW': { title: '出了點問題', retry: '再試一次' },
