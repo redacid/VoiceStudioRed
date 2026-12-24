@@ -530,6 +530,7 @@
     "h_ago": "{{count}}h temu",
     "failed": "Transkrypcja nie powiodła się",
     "identify_speakers": "Rozpoznaj mówców",
+    "interrupted": "Wynik tej transkrypcji nie jest już dostępny: wygasł lub VoiceStudioRed uruchomił się ponownie. Przetranskrybuj plik ponownie.",
     "speakers_unavailable": "Rozpoznawanie mówców jest niedostępne. Transkrypcję zapisano bez etykiet mówców.",
     "missing_model": "Nie zainstalowano modelu zamiany mowy na tekst — ta funkcja wymaga go do transkrypcji dźwięku.",
     "original_transcript": "Oryginalna transkrypcja",

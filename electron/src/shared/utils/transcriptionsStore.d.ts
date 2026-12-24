@@ -13,6 +13,8 @@ export interface TranscriptEntry {
   segments: TranscriptSegment[];
   speakers?: string[];
   timestamp: string;
+  /** The retained request that produced this row, so it is saved only once. */
+  request_id?: string;
 }
 export const TRANSCRIPTIONS_KEY: string;
 export const TRANSCRIPTION_EVENT: string;

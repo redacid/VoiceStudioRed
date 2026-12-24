@@ -29,7 +29,27 @@ failures appear once with direct Retry and Dismiss actions.
 Recordings use the existing capture/cleanup helpers. Playback uses Vidstack.
 A file transcription keeps running when you leave the workspace: only Cancel
 aborts it, the result is always saved to History, and a toast links back when it
-finishes or fails while you are on another page. A renderer reload still ends it.
+finishes or fails while you are on another page. It also survives a window
+reload: the request carries an `X-VoiceStudio-Request-Id`, the backend keeps its
+answer for an hour (`GET /system/requests/{id}`), and the reloaded window shows
+the job as running again and saves the result when it lands. If the connection
+drops mid-job (the computer slept), the window collects the same kept answer.
+Cancel also cancels the backend's work (`DELETE /system/requests/{id}`), not
+just the wait. A decode call already running inside the engine cannot be
+interrupted: faster-whisper stops at its next segment and speaker identification
+at its next batch, but MLX Whisper, WhisperX and other in-process engines that
+decode a file in one call finish that call first, so the next job can wait for
+it. The response says so (`work_may_continue`). Kept answers exist only in
+memory, only for transcriptions, bounded to 64 requests and 64 MB together. They
+are kept only for a caller that may read them back: a Docker deployment with no
+API key or share PIN gets its result over the live connection only, so a reload
+there loses the job. A job started on another backend is collected when the
+window connects to that backend again. If the backend restarted before the job
+finished, the window says so.
+
+While any work is running, the desktop app keeps the computer from idle sleep
+(the display can still sleep, and closing a laptop lid still sleeps it), so a
+long job is not frozen part-way.
 
 In accurate mode, **Identify speakers** (off by default) asks `/transcribe` to
 label who spoke each segment (API callers can also pass `num_speakers`). It uses

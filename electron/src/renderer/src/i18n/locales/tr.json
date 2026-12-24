@@ -520,6 +520,7 @@
     "h_ago": "{{count}}sa önce",
     "failed": "Transkripsiyon başarısız oldu",
     "identify_speakers": "Konuşmacıları belirle",
+    "interrupted": "Bu transkripsiyonun sonucu artık kullanılamıyor: süresi doldu veya VoiceStudioRed yeniden başladı. Dosyayı yeniden yazıya dökün.",
     "speakers_unavailable": "Konuşmacı belirleme kullanılamıyor. Transkript konuşmacı etiketleri olmadan kaydedildi.",
     "missing_model": "Yüklü bir konuşmadan metne modeli yok — bu özellik sesi yazıya dökmek için bir model gerektirir.",
     "original_transcript": "Orijinal transkript",

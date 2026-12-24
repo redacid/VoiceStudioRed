@@ -6,7 +6,19 @@ import { isTrustedRenderer } from './trusted-renderer';
 import { dirname, join } from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { app, BrowserWindow, dialog, ipcMain, Menu, nativeImage, session, shell, Tray } from 'electron';
+import {
+  app,
+  BrowserWindow,
+  dialog,
+  ipcMain,
+  Menu,
+  nativeImage,
+  powerSaveBlocker,
+  session,
+  shell,
+  Tray,
+} from 'electron';
+import { createSleepGuard } from './sleep-guard';
 import { electronApp, is, optimizer } from '@electron-toolkit/utils';
 import { BackendSupervisor, backendRoot } from './backend';
 import { applySavedTorchVariant } from './torch-choice';
@@ -161,13 +173,23 @@ async function readBackendActivity(backend: BackendSupervisor): Promise<BackendA
   }
 }
 
+/** Running work a quit would stop (or idle sleep would freeze); null when the engine could not say. */
+async function readRunningWork(): Promise<string[] | null> {
+  const backend = supervisor;
+  if (!backend || !['ready', 'unresponsive'].includes(backend.status.stage)) return [];
+  const activity = await readBackendActivity(backend);
+  return activity ? busyForQuit(activity) : null;
+}
+
+const SLEEP_GUARD_INTERVAL_MS = 30_000;
+const sleepGuard = createSleepGuard({
+  readBusy: readRunningWork,
+  blocker: powerSaveBlocker,
+  log: (message) => console.log(message),
+});
+
 const confirmQuitWithRunningWork = createQuitGuard({
-  readBusy: async () => {
-    const backend = supervisor;
-    if (!backend || !['ready', 'unresponsive'].includes(backend.status.stage)) return [];
-    const activity = await readBackendActivity(backend);
-    return activity ? busyForQuit(activity) : null;
-  },
+  readBusy: readRunningWork,
   confirm: async () => {
     const labels = quitGuardLabels;
     const options: Electron.MessageBoxOptions = {
@@ -348,6 +370,7 @@ if (process.env.VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES !== '1' && !app.requestSing
       app.on('browser-window-created', (_event, window) => optimizer.watchWindowShortcuts(window));
 
       applySavedTorchVariant();
+      setInterval(() => void sleepGuard.check(), SLEEP_GUARD_INTERVAL_MS).unref();
       const backend = new BackendSupervisor();
       supervisor = backend;
       console.log(`[supervisor] backend root: ${backendRoot()} (packaged=${app.isPackaged})`);
@@ -459,6 +482,7 @@ if (process.env.VOICESTUDIO_ALLOW_MULTIPLE_INSTANCES !== '1' && !app.requestSing
 
   // The first pass gives renderer persistence a bounded chance to settle, then
   // tears native resources down. The second pass exits without re-entering.
+  app.on('will-quit', () => sleepGuard.release());
   app.on('before-quit', (event) => {
     if (quitting) return;
     event.preventDefault();

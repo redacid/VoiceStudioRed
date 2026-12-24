@@ -41,6 +41,8 @@ from abc import ABC, abstractmethod
 from collections import OrderedDict
 from typing import Optional
 
+from services.inference_cancellation import InferenceCancelled, raise_if_cancelled
+
 logger = logging.getLogger("omnivoice.asr")
 
 # A single ASR transcribe must never block a request indefinitely. The chunked
@@ -146,6 +148,16 @@ def _isolated_engine_hint(streak: int) -> str:
         "reclaim a hung transcribe and its VRAM. VoiceStudioRed never switches "
         "engines automatically."
     )
+
+
+def _collect_segments(segments_iter) -> list:
+    """Drain faster-whisper's lazy segment generator, stopping between segments
+    once the request was cancelled (each segment is a separate native decode)."""
+    segments = []
+    for segment in segments_iter:
+        raise_if_cancelled()
+        segments.append(segment)
+    return segments
 
 
 async def run_transcribe_guarded(executor, fn, *, what: str = "ASR",
@@ -1087,6 +1099,7 @@ class WhisperXBackend(ASRBackend):
             logger.info("whisperx found no speech segments")
             result = {"segments": [], "language": language or "en"}
         lang = result.get("language", "en")
+        raise_if_cancelled()
 
         # Forced alignment when available — drastically improves word boundary
         # accuracy (±10-30 ms vs Whisper's ±100-300 ms). Skip for rare-language
@@ -1292,7 +1305,7 @@ class FasterWhisperBackend(ASRBackend):
             **WHISPER_LONG_FORM_OPTIONS,
             **whisper_request_options(language, initial_prompt, temperature, task),
         )
-        segments = list(segments_iter)
+        segments = _collect_segments(segments_iter)
         # Normalise to the shape segment_transcript(...) expects: a dict with
         # `chunks` (for backwards compat with mlx output) AND `segments` +
         # `language` (so callers that peek at language metadata keep working).
@@ -1402,6 +1415,9 @@ class MLXWhisperBackend(ASRBackend):
         # mlx_whisper runs a bare `ffmpeg` from PATH, which a from-source
         # install may not have (same fix WhisperX got in #479).
         audio = _decode_audio_16k_mono(audio_path)
+        # mlx_whisper decodes the whole file in one call with no hook, so a
+        # cancelled request can only stop before it and before alignment.
+        raise_if_cancelled()
         result = mlx_whisper.transcribe(
             audio,
             path_or_hf_repo=_local_model_source(self._model_name),
@@ -1409,6 +1425,7 @@ class MLXWhisperBackend(ASRBackend):
             **WHISPER_LONG_FORM_OPTIONS,
             **whisper_request_options(language, initial_prompt, temperature, task),
         )
+        raise_if_cancelled()
         if word_timestamps and result.get("segments"):
             # wav2vec2 alignment gives ~10-30 ms word edges vs Whisper's
             # 100-300 ms, which matters for dub lip-sync. Reuses `audio`.
@@ -3714,6 +3731,8 @@ def _try_reference_candidates(
                 return candidate_text
         except ModelLicenceNotAccepted:
             logger.info("transcribe_reference: %s skipped — model licence not accepted", backend.id)
+        except InferenceCancelled:
+            raise  # the caller stopped waiting: no other engine should run
         except Exception:  # noqa: BLE001 - try the next local engine
             logger.warning("transcribe_reference: %s failed", backend.id)
         finally:

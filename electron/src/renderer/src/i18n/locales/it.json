@@ -522,6 +522,7 @@
     "h_ago": "{{count}}h fa",
     "failed": "Trascrizione non riuscita",
     "identify_speakers": "Identifica i parlanti",
+    "interrupted": "Il risultato di questa trascrizione non è più disponibile: è scaduto o VoiceStudioRed si è riavviato. Trascrivi di nuovo il file.",
     "speakers_unavailable": "L'identificazione dei parlanti non è disponibile. La trascrizione è stata salvata senza etichette dei parlanti.",
     "missing_model": "Nessun modello di riconoscimento vocale è installato — questa funzione ne richiede uno per trascrivere l'audio.",
     "original_transcript": "Trascrizione originale",
