@@ -87,6 +87,7 @@ nav:
           - Launchpad: electron-launchpad.md
           - Runtime setup: electron-runtime.md
           - Downloading models: downloading-models.md
+          - Local model folders: local-model-folders.md
           - Hugging Face token: setup/huggingface-token.md
       - Keep it up to date:
           - Updates: update-channels.md

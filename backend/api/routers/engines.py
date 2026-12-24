@@ -73,10 +73,7 @@ def _family_payload(family: str, module):
             from services.model_manager import resolve_omnivoice_checkpoint
             model = resolve_omnivoice_checkpoint()
         elif active == "mlx-audio":
-            from core import prefs
-            cls = tts_backend.MLXAudioBackend
-            key = prefs.resolve("mlx_audio_model_id", env="OMNIVOICE_MLX_AUDIO_MODEL", default=cls.DEFAULT_MODEL_KEY)
-            model = cls.CURATED_MODELS.get(key, key)
+            model = tts_backend.MLXAudioBackend.configured_identity()
         else:
             instance = getattr(tts_backend, "_active_instance", None)
             if instance is not None and getattr(tts_backend, "_active_instance_id", None) == active:

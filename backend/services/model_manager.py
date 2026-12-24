@@ -2499,7 +2499,15 @@ def resolve_omnivoice_checkpoint() -> str:
     and is not a valid model identifier listed on huggingface.co/models"* (#693).
     Fall back to the default rather than 500 on every launch.
     """
-    checkpoint = os.environ.get("OMNIVOICE_MODEL", _DEFAULT_OMNIVOICE_CHECKPOINT).strip()
+    checkpoint = os.environ.get("OMNIVOICE_MODEL", "").strip()
+    if not checkpoint:
+        from services.local_model_paths import get
+        local = get("tts", "omnivoice")
+        if local:
+            # Inventory must remain accessible to repair missing local folders.
+            # The actual load path validates before opening weights.
+            return local
+        checkpoint = _DEFAULT_OMNIVOICE_CHECKPOINT
     if not checkpoint:
         return _DEFAULT_OMNIVOICE_CHECKPOINT
     if checkpoint == "test":
@@ -2709,6 +2717,12 @@ def _load_model_sync():
         from omnivoice.utils.dtype import tts_dtype_name
 
         checkpoint = resolve_omnivoice_checkpoint()
+        local_fingerprint = None
+        if not os.environ.get("OMNIVOICE_MODEL", "").strip():
+            from services.local_model_paths import get, loading_fingerprint, validate
+            if checkpoint == get("tts", "omnivoice"):
+                validate("tts", "omnivoice", checkpoint)
+                local_fingerprint = loading_fingerprint(checkpoint)
         _set_loading("loading_weights", f"Loading TTS weights on {device}…")
         logger.info("Loading VoiceStudioRed model on device: %s", device)
         preload_asr = should_preload_tts_asr()
@@ -3020,6 +3034,9 @@ def _load_model_sync():
             # back to the effective configured checkpoint below.
             logger.debug("Could not attach resident model identity", exc_info=True)
 
+        if local_fingerprint is not None:
+            from services.local_model_paths import note_loaded
+            note_loaded("tts", "omnivoice", checkpoint, local_fingerprint)
         _set_loading("ready", "Model ready", progress=100)
         logger.info("VoiceStudioRed model loaded successfully.")
         return _model
