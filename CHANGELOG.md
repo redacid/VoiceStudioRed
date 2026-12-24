@@ -8,6 +8,33 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.7] — 2026-12-24
+
+**A security update: please install it, especially if you use local model folders or share VoiceStudioRed on your network.** In 0.6.6 a model folder could contain `.bin` weights, and a crafted file of that kind can run code while it loads. VoiceStudioRed now accepts only `.safetensors` weights from a folder.
+
+Your voices, projects, downloaded models and settings stay as they are. If your model folder has only `.bin` weights, it stops loading: use a `.safetensors` version of that model, or let the app download it. See [Local model folders](https://github.com/redacid/VoiceStudioRed/blob/main/docs/local-model-folders.md).
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.7-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- Model folders with unsafe `.bin` weights are refused
+- Better protection for the share PIN and for audio previews on a remote server
+- Updated components with known security flaws, and a smaller installer
+
+### Fixed
+
+- Local model folders accept only `.safetensors` weights, because a crafted `.bin` file could run code while it loads (#3702)
+- Voice and community audio previews on a remote server need its API key or share PIN, like saved audio (#4804) — thanks @DeryFerd!
+- The LAN share PIN cookie is HttpOnly and SameSite=Strict, with Secure behind a TLS proxy (#4552)
+- Known security flaws are closed in the PDF reader, file locking and the desktop shell, and the installer no longer ships unused developer packages (#4580, #4899)
+
 ## [0.6.6] — 2026-12-24
 
 **Use a model that is already on your disk, and read the app in a proofread Ukrainian translation.** Point OmniVoice or MLX-Audio at a folder with a complete checkpoint and VoiceStudioRed loads it from there: nothing is downloaded again, copied or changed. See [Local model folders](https://github.com/redacid/VoiceStudioRed/blob/main/docs/local-model-folders.md).
