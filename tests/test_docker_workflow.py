@@ -75,7 +75,7 @@ def test_arm64_base_stage_installs_the_pinned_cu129_torch_trio():
     end = dockerfile.index("FROM ${BASE_IMAGE} AS runtime")
     assert start < end
     stage = dockerfile[start:end]
-    # cu128 has no aarch64 torch 2.8.0. cu129 is the only index, so PyPI can
+    # cu129 is the only index, so PyPI can
     # never substitute a different torch build.
     assert "--index-url https://download.pytorch.org/whl/cu129" in stage
     assert "--extra-index-url" not in stage

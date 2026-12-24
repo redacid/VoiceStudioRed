@@ -7,6 +7,7 @@ cover: the happy path, the disk-space preflight, the git-absent tarball
 fallback, partial-install repair, already-installed detection, uninstall
 safety (never delete a user's own clone), and the router wiring.
 """
+import dataclasses
 import io
 import os
 import subprocess
@@ -1670,7 +1671,7 @@ def test_rocm_host_installs_rocm_torch_for_indextts2(monkeypatch):
     assert "torch==2.8.0+rocm6.4" in pip
     assert "torchaudio==2.8.0+rocm6.4" in pip
     i = pip.index("--extra-index-url")
-    assert pip[i + 1] == rocm_index
+    assert pip[i + 1] == rocm_index.rsplit("/", 1)[0] + "/rocm6.4"
     assert PYTORCH_CU128_INDEX_URL not in pip
 
 
@@ -1695,15 +1696,15 @@ def test_rocm_torch_never_leaks_to_other_hosts(monkeypatch):
 
 
 def test_rocm_args_never_reach_engines_without_a_known_torch(monkeypatch):
-    """Only an engine whose torch version is known (spec pins, a declared
-    upstream pin, or IndexTTS's shared stack) is given a ROCm torch: guessing
+    """Only an engine whose torch version is known (spec pins or a declared
+    upstream pin) is given a ROCm torch: guessing
     a version for any other engine could break its resolution."""
     monkeypatch.delenv("OMNIVOICE_TORCH_VARIANT", raising=False)
     monkeypatch.setattr(si.sys, "platform", "linux")
     argvs = _capture_install_argvs(monkeypatch, family="rocm")
     for engine_id in _ALL_SPEC_IDS:
         spec = si.get_spec(engine_id)
-        if spec.uses_rocm_index or si._spec_torch_versions(spec) is not None:
+        if si._spec_torch_versions(spec) is not None:
             continue
         argvs.clear()
         si._step_install_deps(spec, si._new_job(engine_id))
@@ -1779,11 +1780,11 @@ def test_rocm_index_env_is_the_index_uv_resolves_against(monkeypatch):
     but the index appended to uv stayed the hard-coded public one — a
     mirror's pins looked up on someone else's server, bypassing the mirror
     a restricted network depends on."""
-    mirror = "https://mirror.example.com/pytorch/rocm6.4"
+    mirror = "https://mirror.example.com/pytorch/rocm7.1"
     monkeypatch.setenv("OMNIVOICE_TORCH_INDEX", mirror)
     pip, public = _capture_rocm_install(monkeypatch, family="rocm")
     assert "--no-sources" in pip
-    assert "torch==2.8.0+rocm6.4" in pip  # tag still from the mirror's tail
+    assert "torch==2.8.0+rocm6.4" in pip  # the engine's own ROCm build
     assert mirror in pip
     assert public not in pip
 
@@ -2548,3 +2549,30 @@ def test_deleting_never_changes_a_symlinked_interpreter_outside_the_tree(monkeyp
             bin_dir.chmod(0o755)
     assert stat_mod.S_IMODE(shared.stat().st_mode) == 0o755
     assert not si.managed_root(spec).exists()
+
+
+# Upstream's own torch pin at each spec's reviewed source revision. A ROCm
+# host must install a build that satisfies it, or `uv pip install` fails to
+# resolve on every retry (#4760: IndexTTS pins 2.8.*, the installer forced
+# the app's 2.10 ROCm stack).
+_UPSTREAM_TORCH_MINOR = {"indextts2": "2.8", "voxcpm2": "2.11",
+                         "cosyvoice": "2.7", "confucius4-tts": "2.7",
+                         "moss-tts-nano": "2.7"}
+
+
+@pytest.mark.parametrize(("engine_id", "minor"), sorted(_UPSTREAM_TORCH_MINOR.items()))
+def test_rocm_torch_satisfies_upstream_pin_4760(monkeypatch, engine_id, minor):
+    monkeypatch.delenv("OMNIVOICE_TORCH_INDEX", raising=False)
+    monkeypatch.setattr(si.sys, "platform", "linux")
+    monkeypatch.setattr(si, "_host_family", lambda: "rocm")
+    args = si._spec_rocm_torch_args(si.get_spec(engine_id))
+    torch_pin = next(a for a in args if a.startswith("torch=="))
+    audio_pin = next(a for a in args if a.startswith("torchaudio=="))
+    assert torch_pin.startswith(f"torch=={minor}."), torch_pin
+    assert audio_pin.startswith(f"torchaudio=={minor}."), audio_pin
+
+
+def test_no_sidecar_takes_the_app_rocm_stack_4760():
+    """The shared-stack switch let a spec force a torch its upstream rejects;
+    every sidecar now declares its own version instead."""
+    assert "uses_rocm_index" not in {f.name for f in dataclasses.fields(si.SidecarSpec)}

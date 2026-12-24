@@ -68,11 +68,11 @@ const SOURCES = [
 ];
 export const UV_VERSION = '0.12.13';
 export const CUDNN8_COMPAT_PIN = 'nvidia-cudnn-cu12==8.9.7.29';
-export const ROCM_TORCH_INDEX = 'https://download.pytorch.org/whl/rocm6.4';
+export const ROCM_TORCH_INDEX = 'https://download.pytorch.org/whl/rocm7.1';
 export const ROCM_TORCH_PINS = [
-  'torch==2.8.0',
-  'torchaudio==2.8.0',
-  'torchvision==0.23.0',
+  'torch==2.10.0',
+  'torchaudio==2.10.0',
+  'torchvision==0.25.0',
 ] as const;
 /**
  * `uv pip install` arguments that swap the main venv's torch stack for the
@@ -83,7 +83,7 @@ export const ROCM_TORCH_PINS = [
  * PyTorch's index, which carries no Pillow 13, so the project's
  * `pillow>=13.0.0` override made the swap unsatisfiable and a ROCm install
  * never finished (#3158, #3418). The local tag comes from the index name
- * (`…/rocm6.4` → `+rocm6.4`), mirroring `sidecar_install._rocm_pin_args`; a
+ * (`…/rocm7.1` → `+rocm7.1`), mirroring `sidecar_install._rocm_pin_args`; a
  * mirror without such a name keeps the bare pins, and the tagged build still
  * wins by PEP 440 ordering. Kept equal to `scripts/setup.py`.
  */
@@ -128,9 +128,9 @@ export function rocmTorchOptIn(platform: NodeJS.Platform = process.platform): bo
  */
 export const CPU_TORCH_INDEX = 'https://download.pytorch.org/whl/cpu';
 export const CPU_TORCH_PINS = [
-  'torch==2.8.0+cpu',
-  'torchaudio==2.8.0+cpu',
-  'torchvision==0.23.0+cpu',
+  'torch==2.10.0+cpu',
+  'torchaudio==2.10.0+cpu',
+  'torchvision==0.25.0+cpu',
 ] as const;
 export const CPU_TORCH_ARGS = [
   '--extra-index-url',
@@ -140,17 +140,17 @@ export const CPU_TORCH_ARGS = [
 ] as const;
 /**
  * CUDA 12.6 PyTorch for NVIDIA cards below compute capability 7.0 (#4242). The
- * lock's Linux cu128 build has no sm_50-sm_61 kernels (PyTorch dropped them in
- * 2.8); the cu126 builds keep them through PyTorch 2.14. Installed as an overlay like
+ * lock's cu128 build has no sm_50-sm_61 kernels (PyTorch dropped them in 2.8 on
+ * Linux and after 2.8 on Windows); the cu126 builds keep them through PyTorch 2.14. Installed as an overlay like
  * the CPU build, so the lock and the Docker images stay on cu128. Pins are kept
  * equal to the `torch==` constraints in pyproject.toml by
  * tests/test_rocm_torch_pins_match_pyproject.py.
  */
 export const LEGACY_CUDA_INDEX = 'https://download.pytorch.org/whl/cu126';
 export const LEGACY_CUDA_PINS = [
-  'torch==2.8.0+cu126',
-  'torchaudio==2.8.0+cu126',
-  'torchvision==0.23.0+cu126',
+  'torch==2.10.0+cu126',
+  'torchaudio==2.10.0+cu126',
+  'torchvision==0.25.0+cu126',
 ] as const;
 export const LEGACY_CUDA_ARGS = [
   '--extra-index-url',
@@ -158,14 +158,9 @@ export const LEGACY_CUDA_ARGS = [
   '--index-strategy',
   'unsafe-best-match',
 ] as const;
-/**
- * Linux x64 only. PyTorch 2.8 builds its Windows cu126 and cu128 wheels with the
- * same floor (sm_61), so cu128 already drives GTX 1000 cards there and cu126 adds
- * nothing for older ones. Newer PyTorch drops sm_61 from the Windows cu128 build:
- * revisit this when the pins move (tests/test_rocm_torch_pins_match_pyproject.py).
- */
+/** Windows and Linux x64: the platforms whose cu128 wheel lacks sm_50-sm_61 and cu126 has them. */
 export function legacyCudaApplies(platform: NodeJS.Platform, arch: string): boolean {
-  return platform === 'linux' && arch === 'x64';
+  return (platform === 'linux' || platform === 'win32') && arch === 'x64';
 }
 /** Why the last legacy-CUDA install fell back to CPU; read by the backend's GPU report. */
 export const LEGACY_CUDA_FALLBACK_MARKER = '.runtime-torch-fallback';

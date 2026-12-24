@@ -89,11 +89,11 @@ describe('resolveTorchVariant for legacy NVIDIA cards', () => {
       explicit: false,
     });
   });
-  // PyTorch 2.8's Windows cu128 build has the same sm_61 floor as its cu126 one.
-  it('keeps cu128 on Windows, without reading the card', () => {
-    const probe = vi.fn(pascal);
-    expect(resolveTorchVariant({}, 'win32', 'x64', gpu, probe).variant).toBe('default');
-    expect(probe).not.toHaveBeenCalled();
+  // PyTorch 2.10's Windows cu128 build starts at sm_70; its cu126 build at sm_50.
+  it('picks cu126 on Windows x64 too, but never on Windows arm64', () => {
+    expect(resolveTorchVariant({}, 'win32', 'x64', gpu, pascal).variant).toBe('cu126');
+    expect(resolveTorchVariant({}, 'win32', 'x64', gpu, modern).variant).toBe('default');
+    expect(resolveTorchVariant({}, 'win32', 'arm64', gpu, pascal).variant).not.toBe('cu126');
   });
   it('keeps the default build for Volta and newer', () => {
     expect(resolveTorchVariant({}, 'linux', 'x64', gpu, modern).variant).toBe('default');
@@ -324,7 +324,7 @@ m.cuda = types.SimpleNamespace(
 sys.modules['torch'] = m
 `;
 describe.skipIf(!python)('LEGACY_CUDA_PROBE', () => {
-  // As compiled into the Linux torch 2.8.0 wheels.
+  // As compiled into the Linux torch 2.10.0 wheels.
   const cu126 = ['sm_50', 'sm_60', 'sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90'];
   const cu128 = ['sm_70', 'sm_75', 'sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_120'];
   it('accepts a cu126 build on a GTX 1070 (sm_61) and a GTX 980 (sm_52)', () => {
@@ -379,15 +379,16 @@ describe('non-blocking GPU probe', () => {
     await primeTorchVariantProbe('linux', 'x64', () => false, prime);
     await primeTorchVariantProbe('darwin', 'arm64', () => true, prime);
     await primeTorchVariantProbe('win32', 'arm64', () => true, prime);
-    await primeTorchVariantProbe('win32', 'x64', () => true, prime);
     expect(prime).toHaveBeenCalledTimes(1);
+    await primeTorchVariantProbe('win32', 'x64', () => true, prime);
+    expect(prime).toHaveBeenCalledTimes(2);
     // `auto` and an empty value reach the sync reader too, so they prime as well.
     vi.stubEnv('OMNIVOICE_TORCH_VARIANT', 'AUTO');
     await primeTorchVariantProbe('linux', 'x64', () => true, prime);
-    expect(prime).toHaveBeenCalledTimes(2);
+    expect(prime).toHaveBeenCalledTimes(3);
     vi.stubEnv('OMNIVOICE_TORCH_VARIANT', 'cuda');
     await primeTorchVariantProbe('linux', 'x64', () => true, prime);
-    expect(prime).toHaveBeenCalledTimes(2);
+    expect(prime).toHaveBeenCalledTimes(3);
   });
   it('installRuntime and runtimeReady prime before the first variant resolution', async () => {
     const order: string[] = [];

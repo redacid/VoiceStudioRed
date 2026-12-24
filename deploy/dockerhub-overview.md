@@ -90,7 +90,7 @@ only needs the `amdgpu` kernel driver:
 
 ```bash
 docker build -f deploy/Dockerfile \
-  --build-arg BASE_IMAGE=rocm/pytorch:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.8.0 \
+  --build-arg BASE_IMAGE=rocm/pytorch:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.10.0 \
   --build-arg GPU_FLAVOR=rocm -t voicestudiored:rocm .
 ```
 

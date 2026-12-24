@@ -35,7 +35,7 @@ PLATFORM     ?= linux/amd64
 DOCKER       ?= docker
 DOCKER_BUILD_ARGS ?=
 BASE_FROM_cpu ?= python:3.12-slim-bookworm
-BASE_FROM_gpu ?= pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+BASE_FROM_gpu ?= pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime
 FLAVORS      := cpu gpu
 # AGPL-3.0 §6: every image names its licence and the exact source commit (FORK.md).
 SOURCE_URL   ?= https://github.com/redacid/VoiceStudioRed

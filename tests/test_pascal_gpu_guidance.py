@@ -199,7 +199,7 @@ def test_gpu_report_surfaces_the_legacy_cuda_fallback_reason(tmp_path):
 
 
 def test_repair_eligibility_finds_nvidia_smi_outside_path(monkeypatch):
-    """The shared lookup is used, and Windows never promises cu126 (PyTorch 2.8)."""
+    """The shared lookup is used, on Windows too: its cu128 build lost sm_61 after 2.8."""
     import platform
     import subprocess
 
@@ -226,9 +226,11 @@ def test_repair_eligibility_finds_nvidia_smi_outside_path(monkeypatch):
         monkeypatch.setattr(nvidia_smi, "find_nvidia_smi", lambda: None)
         dc.legacy_cuda_repair_eligible.cache_clear()
         assert dc.legacy_cuda_repair_eligible() is False
-        # Windows cu126 and cu128 share the sm_61 floor in 2.8: nothing to switch to.
         monkeypatch.setattr(nvidia_smi, "find_nvidia_smi", lambda: nvsmi)
         monkeypatch.setattr(sys, "platform", "win32")
+        dc.legacy_cuda_repair_eligible.cache_clear()
+        assert dc.legacy_cuda_repair_eligible() is True
+        monkeypatch.setattr(sys, "platform", "darwin")
         dc.legacy_cuda_repair_eligible.cache_clear()
         assert dc.legacy_cuda_repair_eligible() is False
     finally:

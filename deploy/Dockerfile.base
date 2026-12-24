@@ -4,7 +4,7 @@
 #  Two flavors from one file; `make docker-build-base-cpu` / `-gpu` pass the
 #  right pair:
 #    FLAVOR=cpu   BASE_IMAGE=python:3.12-slim-bookworm  (CPU torch wheels)
-#    FLAVOR=cuda  BASE_IMAGE=pytorch/pytorch:2.8.0-cuda12.8-cudnn9-runtime
+#    FLAVOR=cuda  BASE_IMAGE=pytorch/pytorch:2.10.0-cuda12.8-cudnn9-runtime
 #
 #  Holds everything slow to build and rarely changing: apt packages, uv,
 #  torch and every dependency from pyproject.toml. The app image

@@ -125,11 +125,14 @@ def test_electron_legacy_cuda_pins_match_project_constraints():
     assert _typescript_assignment("LEGACY_CUDA_INDEX") == "https://download.pytorch.org/whl/cu126"
 
 
-def test_legacy_cuda_stays_linux_only_while_torch_is_2_8():
-    """PyTorch 2.8 is the last release whose Windows cu128 wheel still has sm_61.
+def test_legacy_cuda_covers_windows_and_linux():
+    """PyTorch's cu128 wheels lack sm_50-sm_61 on both systems (Windows since 2.9).
 
-    When this fails because the pin moved, read the new Windows wheel's arch list
-    and extend ``legacyCudaApplies`` (runtime-project.ts) and
-    ``legacy_cuda_repair_eligible`` (device_caps.py) to Windows if sm_61 is gone.
+    Read from the wheels: torch 2.10.0+cu128 win_amd64 starts at sm_70 while
+    2.10.0+cu126 keeps sm_50, sm_60 and sm_61. Setup and the backend's advice
+    must agree, or a GTX 1000 card on Windows silently runs on the CPU.
     """
-    assert _constraints()["torch"].startswith("2.8.")
+    setup = (ROOT / "electron/src/main/runtime-project.ts").read_text(encoding="utf-8")
+    assert "(platform === 'linux' || platform === 'win32') && arch === 'x64'" in setup
+    advice = (ROOT / "backend/core/device_caps.py").read_text(encoding="utf-8")
+    assert 'sys.platform not in ("win32", "linux")' in advice

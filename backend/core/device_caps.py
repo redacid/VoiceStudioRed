@@ -291,7 +291,7 @@ _CUDA_ARCH_TAG = re.compile(r"^(sm|compute)_(\d+)([a-z]?)$")
 
 # Stamped onto the English advice for a pre-Volta NVIDIA card (Maxwell sm_5x,
 # Pascal sm_6x). The cu128 build cannot cover it, so a "reinstall a cu128
-# build" remedy is wrong for it; on Linux the CUDA 12.6 build (#4242) can. Callers key
+# build" remedy is wrong for it; the CUDA 12.6 build (#4242) can. Callers key
 # their wording off this.
 LEGACY_NVIDIA_MARKER = "no longer supports this GPU generation"
 
@@ -343,9 +343,8 @@ def legacy_cuda_from_smi(output: str) -> bool:
 def legacy_cuda_repair_eligible() -> bool:
     """Will desktop runtime setup pick the CUDA 12.6 build for this host (#4242)?
 
-    Same rules as ``resolveTorchVariant``: Linux x64 (PyTorch 2.8 gives the Windows
-    cu126 and cu128 builds the same sm_61 floor), all NVIDIA cards in range,
-    driver >= 525. False when the build is already cu126 (nothing to switch
+    Same rules as ``resolveTorchVariant``: Windows/Linux x64, all NVIDIA cards in
+    range, driver >= 525. False when the build is already cu126 (nothing to switch
     to) or when nvidia-smi cannot say. An explicit OMNIVOICE_TORCH_VARIANT pin
     overrides this selection, so the advice tells the user to clear it first.
     """
@@ -353,7 +352,7 @@ def legacy_cuda_repair_eligible() -> bool:
     import subprocess
     import sys
 
-    if sys.platform != "linux" or platform.machine().lower() not in ("x86_64", "amd64"):
+    if sys.platform not in ("win32", "linux") or platform.machine().lower() not in ("x86_64", "amd64"):
         return False
     try:
         import torch
