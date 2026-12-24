@@ -98,8 +98,10 @@ def _has_weights(root: Path, *, budget: dict | None = None) -> bool:
         files = budget["files"].get(root)
         if files is None:
             files = [Path(entry.path) for entry in _scan(root, budget)]
-    indexes = (list(root.glob("*.safetensors.index.json")) + list(root.glob("pytorch_model.bin.index.json"))
-               if files is None else [p for p in files if p.name.endswith(".safetensors.index.json") or p.name == "pytorch_model.bin.index.json"])
+    # Only safetensors: a .bin file is a pickle, and a crafted one can run code
+    # while it loads (CVE-2026-24747), even through PyTorch's restricted loader.
+    indexes = (list(root.glob("*.safetensors.index.json"))
+               if files is None else [p for p in files if p.name.endswith(".safetensors.index.json")])
     if indexes:
         for index in indexes:
             mapping = _metadata(root, index.name, budget=budget).get("weight_map")
@@ -110,11 +112,12 @@ def _has_weights(root: Path, *, budget: dict | None = None) -> bool:
                 if isinstance(name, str) and Path(name).name == name:
                     _safe_asset(root / name)
                 if (not isinstance(name, str) or Path(name).name != name
+                        or not name.endswith(".safetensors")
                         or not (root / name).is_file()
                         or (root / name).stat().st_size <= 0):
                     return False
         return True
-    weights = (p for pattern in ("*.safetensors", "pytorch_model.bin") for p in root.glob(pattern)) if files is None else (p for p in files if p.name.endswith(".safetensors") or p.name == "pytorch_model.bin")
+    weights = root.glob("*.safetensors") if files is None else (p for p in files if p.name.endswith(".safetensors"))
     weights = [_safe_asset(p) for p in weights]
     return any(p.is_file() and p.stat().st_size > 0 for p in weights)
 
@@ -150,7 +153,7 @@ def validate(family: str, engine_id: str, raw_path: str, *, _budget: dict | None
                 raise LocalModelError("Choose a quantized MLX Qwen3-TTS VoiceDesign checkpoint, not native Qwen or Base weights")
             asset = "speech_tokenizer"
         if not _has_weights(path, budget=_budget):
-            raise LocalModelError("The selected local model folder has missing or unsupported weight files")
+            raise LocalModelError("The selected local model folder has missing or unsupported weight files; only .safetensors weights are accepted")
         if not _safe_asset(path / "tokenizer.json").is_file():
             raise LocalModelError("The local checkpoint is missing tokenizer.json")
         if not (path / asset).is_dir():

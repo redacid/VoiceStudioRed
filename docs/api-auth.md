@@ -60,7 +60,7 @@ present it. Supply it any one of three ways:
 |---|---|
 | Header | `X-OmniVoice-Pin: <pin>` |
 | Query param | `?pin=<pin>` |
-| Cookie | `ov_pin=<pin>` — the backend sets this automatically after the first valid PIN, so browser sessions only prove it once |
+| Cookie | `ov_pin=<pin>` — the backend sets this automatically after the first valid PIN, so browser sessions only prove it once. It is set `HttpOnly; SameSite=Strict` (plus `Secure` on a TLS hop), so scripts in the page cannot read it |
 
 ```bash
 # From another device on the LAN — with the PIN
@@ -505,6 +505,12 @@ call the API directly need their origin in `OMNIVOICE_ALLOWED_ORIGINS`.
 | **401** | Consumption auth failed — `{"detail": "PIN required"}` or `{"detail": "API key required"}`. | Supply the PIN / key (header, cookie, or query param above). A refused WebSocket handshake returns HTTP **403**; browsers may expose a generic connection failure. |
 | **403** | Authorization failed: the request came from another website or used an unrecognized host name ([details](#requests-from-other-websites-and-host-names)), loopback/native access was required, cookie Origin/CSRF validation failed, a server-mode mutation lacked an admin credential, or a native path capability was invalid/expired. | A PIN cannot grant admin or filesystem access. Re-authenticate the UI; scripts should use the API-key header; run native operations from the desktop app. The admin gate names the key only when one can satisfy it: server mode with `OMNIVOICE_API_KEY` configured answers `{"detail": "loopback origin or admin API key required"}` (the bundled UI routes it to the API-key login form); PIN-only/no-key server mode and the desktop build answer `{"detail": "loopback origin required"}` (only loopback can satisfy the gate). |
 | **429** | A failed administrator-session exchange exceeded its per-client limit, the GPU pool is saturated, or a model download is rate-limited. Ships with `Retry-After`; workload throttles also carry `X-VoiceStudio-Retryable: true`. | Back off for `Retry-After` seconds. For authentication, verify the master before retrying; a correct master is never locked out. |
+
+### Gallery audio previews
+
+Archetype and community preview requests can render and cache audio. On a
+remote server they need a consumer credential, such as the configured API key
+or share PIN. Browsing the lists stays open on a server without credentials.
 
 ---
 

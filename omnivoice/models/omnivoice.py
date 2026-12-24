@@ -549,6 +549,8 @@ class OmniVoice(PreTrainedModel):
             raise FileNotFoundError("The local OmniVoice checkpoint no longer exists")
         if local_checkpoint:
             kwargs["local_files_only"] = True
+            # Never fall back to pickled .bin weights from a folder (CVE-2026-24747).
+            kwargs["use_safetensors"] = True
         train_mode = kwargs.pop("train", False)
         load_asr = kwargs.pop("load_asr", False)
         asr_model_name = kwargs.pop("asr_model_name", _DEFAULT_ASR_MODEL)
@@ -610,6 +612,7 @@ class OmniVoice(PreTrainedModel):
                     model.audio_tokenizer = _audio_tokenizer_cls().from_pretrained(
                         audio_tokenizer_path, device_map=tokenizer_device,
                         local_files_only=local_checkpoint,
+                        **({"use_safetensors": True} if local_checkpoint else {}),
                     )
                     model.feature_extractor = AutoFeatureExtractor.from_pretrained(
                         audio_tokenizer_path, local_files_only=local_checkpoint

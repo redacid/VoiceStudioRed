@@ -382,6 +382,8 @@ _STORED_AUDIO_READS: dict[str, str] = {
     "GET /audio/{audio_id}.ogg": "require_generated_render_tier",
     "GET /audio/{audio_id}.opus": "require_generated_render_tier",
     "GET /audio/{audio_id}/quality": "require_consumer_credential",
+    "GET /archetypes/{archetype_id}/preview": "require_consumer_credential",
+    "GET /community/items/{item_id}/preview": "require_consumer_credential",
     "GET /history": "require_consumer_credential",
     "GET /audiobook/jobs": "require_consumer_credential",
     "GET /export/history": "require_consumer_credential",

@@ -306,3 +306,21 @@ def test_missing_sub_checkpoint_folder_is_named(tmp_path, engine, asset):
     shutil.rmtree(model / asset)
     result = paths._validation("tts", engine, str(model))
     assert result["code"] == "missing_assets" and asset in result["message"]
+
+
+@pytest.mark.parametrize("budgeted", [False, True], ids=["choose", "discover"])
+@pytest.mark.parametrize("layout", ["bin", "bin_index", "safetensors_index_to_bin", "sub_checkpoint"])
+def test_pickled_weights_are_refused(tmp_path, layout, budgeted):
+    """A .bin checkpoint is a pickle that can run code on load (CVE-2026-24747)."""
+    model = checkpoint(tmp_path / "model")
+    target = model / "audio_tokenizer" if layout == "sub_checkpoint" else model
+    (target / "model.safetensors").rename(target / "pytorch_model.bin")
+    index = {"bin_index": "pytorch_model.bin.index.json", "safetensors_index_to_bin": "model.safetensors.index.json"}.get(layout)
+    if index:
+        (target / index).write_text(json.dumps({"weight_map": {"layer": "pytorch_model.bin"}}))
+    if budgeted:
+        found = paths.discover("tts", "omnivoice", str(tmp_path))["candidates"][0]["validation"]
+        assert found["status"] == "invalid" and found["code"] == "missing_assets"
+    else:
+        with pytest.raises(paths.LocalModelError):
+            paths.validate("tts", "omnivoice", str(model))
