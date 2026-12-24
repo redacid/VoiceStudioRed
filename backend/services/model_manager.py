@@ -634,6 +634,23 @@ def _memory_bound_accelerator(
     )
 
 
+def supervised_request_timeout_s(budget_s: float) -> float:
+    """Socket timeout for one request to a server under ``supervise_child``.
+
+    Inside a job, whoever owns it decides when the server is stuck and cancels,
+    which kills the server. The socket timeout is then only a ceiling: a fixed
+    *budget_s* would cut off a server that is still working. Without a job
+    nothing else ends the request, so *budget_s* stands.
+    """
+    from services.inference_cancellation import current_cancellation
+
+    if current_cancellation() is None:
+        return budget_s
+    return budget_s + max(
+        MODEL_LOAD_EXTRA_TIMEOUT_S, PROGRESS_EXTENSION_BUDGETS * budget_s,
+    )
+
+
 def generate_timeout_s(
     text: "str | None", *, engine: object = None, execution_device: "str | None" = None,
     min_vram_gb: float = 0.0, hardware_family: "str | None" = None,
@@ -1009,6 +1026,12 @@ async def run_on_gpu_pool_guarded(fn, *, what: str = "GPU job",
                 # minutes apart on slow hardware).
                 _beat = _MODEL_LOAD_ACTIVITY.get(_ident_box.get("ident"))
                 _last, _grace = _beat if _beat else (None, 0.0)
+                # An engine process computing for this job counts the same.
+                _child = cancellation.last_patch
+                if _child is not None and (
+                        _last is None
+                        or _child + GENERATE_PROGRESS_GRACE_S > _last + _grace):
+                    _last, _grace = _child, GENERATE_PROGRESS_GRACE_S
                 if (_last is None
                         or _now - _last > _grace
                         or _now >= _hard_deadline):
@@ -1070,6 +1093,7 @@ async def run_on_gpu_pool_guarded(fn, *, what: str = "GPU job",
         raise GpuJobTimeoutError(
             _timeout_guidance(
                 what, timeout, min_vram_gb, wedged=_stack_shows_a_wedge(stacks),
+                stopped=cancellation.stops_child,
             )
         ) from timeout_exc
 
@@ -1249,6 +1273,7 @@ def _stack_shows_a_wedge(stacks: "str | None") -> bool:
 
 def _timeout_guidance(
     what: str, timeout: float, min_vram_gb: float = 0.0, *, wedged: bool = False,
+    stopped: bool = False,
 ) -> str:
     """Device-aware timeout message (#896): a CPU-only host must never be told
     to "set the engine to CPU" or blamed on VRAM — on CPU the job is simply
@@ -1289,7 +1314,11 @@ def _timeout_guidance(
     common = (
         f"{what} ran for more than {timeout:.0f}s of actual compute time and "
         "was abandoned — the backend is running, but this job was too heavy "
-        "for the available compute. The abandoned job cannot be killed: it "
+        "for the available compute. "
+    ) + (
+        "Its engine process is being stopped, so you can retry in a moment; "
+        if stopped else
+        "The abandoned job cannot be killed: it "
         "keeps running and keeps holding the device until it finishes on its "
         "own, so an immediate retry competes with it. Wait for the current "
         "job to drain (or restart the backend) before retrying; "

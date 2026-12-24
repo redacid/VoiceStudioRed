@@ -1337,22 +1337,38 @@ def _make_backend_class():
                 InvalidBinaryError,
                 validate_executable,
             )
+            from services.inference_cancellation import (
+                current_cancellation,
+                run_cancellable,
+            )
+
             validate_executable(Path(argv[0]), hint=_binary_repair_hint())
             timeout_s = _generate_timeout_s()
+            scope = current_cancellation()
+            options = dict(
+                input=stdin_text,
+                text=True,
+                encoding="utf-8",
+                errors="replace",
+                timeout=timeout_s,
+                # See probe_load: keep ggml's backend scan inside bin/.
+                cwd=str(_binary_path().parent),
+            )
             try:
-                proc = subprocess.run(
-                    argv,
-                    input=stdin_text,
-                    text=True,
-                    encoding="utf-8",
-                    errors="replace",
-                    capture_output=True,
-                    timeout=timeout_s,
-                    check=False,
-                    env=_spawn_env(),
-                    # See probe_load: keep ggml's backend scan inside bin/.
-                    cwd=str(_binary_path().parent),
-                )
+                if scope is not None:
+                    proc = run_cancellable(
+                        scope, argv,
+                        # A limit the user set is exact. The built-in one only
+                        # reaps a dead process, so a working one may outlast it.
+                        extend_while_busy=not os.environ.get(
+                            "OMNIVOICE_GGUF_GENERATE_TIMEOUT_S"),
+                        env=_spawn_env(), **options,
+                    )
+                else:
+                    proc = subprocess.run(
+                        argv, capture_output=True, check=False,
+                        env=_spawn_env(), **options,
+                    )
             except subprocess.TimeoutExpired as exc:
                 raise RuntimeError(
                     f"GGUF subprocess timed out after "
