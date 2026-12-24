@@ -8,6 +8,48 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.9] — 2026-12-24
+
+**Long jobs now finish, and Cancel now stops them.** A file transcription survives a window reload or a dropped connection, a long audiobook chapter is no longer abandoned at the very end, and slow engines are not cut off while they are still working.
+
+Your voices, projects, downloaded models and settings stay as they are. **Updating from 0.6.7 or older downloads PyTorch again** (several GB on NVIDIA and AMD cards, about 200 MB on the CPU build); from 0.6.8 it does not.
+
+We tested recovering and cancelling a transcription, and cancelling OmniVoice speech, on a Linux CPU. The GGUF and audio.cpp changes are covered by automated tests only: if one of those engines stops too early or keeps running, please [open an issue](https://github.com/redacid/VoiceStudioRed/issues).
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.9-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- A long file transcription is no longer lost when the window reloads or the connection drops
+- Cancel stops the work itself, not just the waiting
+- Long audiobook chapters and slow GGUF engines are no longer cut off while they work
+- Prices are read naturally: "$1.5 million", "£2.3 billion"
+- The Docker `latest` and `stable` tags are up to date again
+
+### Changed
+
+- A `/generate` request now stops when its client disconnects, instead of holding the device to finish audio nobody receives; that unfinished take is no longer saved to history, except for the phone apps (#4957)
+
+### Added
+
+- Bengali numbers are spoken as words (#4873)
+
+### Fixed
+
+- Docker `:latest` and `:stable` are published again, as the `-gpu` images; `:latest` no longer stays on an old build without security fixes (#249)
+- OmniVoice GGUF, CosyVoice GGUF and audio.cpp no longer give up on slow text while their engine process is still working, and a cancelled or timed-out generation now stops that process instead of leaving it on the device (#4803)
+- Long transcriptions no longer vanish when the window reloads or the computer sleeps, Cancel stops the work at the engine's next safe point, and the computer stays awake while a job runs (#4900) — thanks @greenwoodc!
+- A long audiobook chapter is no longer abandoned at 100% while it is being watermarked and saved, and a timeout now says finished segments are reused (#4903)
+- Speech on slow computers is no longer stopped at the time limit while OmniVoice is still generating a long passage (#4955)
+- Cancelling a generation in the app, or running out of time, now stops OmniVoice at its next step instead of letting it finish the text in the background (#4956)
+- Prices are spoken naturally with their scale and in pounds and euros: "$1.5 million", "£2.3 billion", "R$ 1,5 milhão" (#4970) — thanks @Roshan-w!
+
 ## [0.6.8] — 2026-12-24
 
 **PyTorch, the engine behind most voices, moves to version 2.10 and closes a security flaw.** A crafted model file could run code through the older version (CVE-2026-24747).
