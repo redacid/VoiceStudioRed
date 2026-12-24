@@ -315,9 +315,10 @@ CUDA build** of PyTorch (the `pytorch-cuda` index in `pyproject.toml`), so on
 an AMD-only machine `torch.cuda.is_available()` is `False` and VoiceStudioRed runs
 on CPU until you opt into the ROCm variant.
 
-> **Running in Docker or Podman instead?** Build the ROCm image from source; no
-> prebuilt one is published. See [docker.md](docker.md#pull-and-run-amd-gpu--rocm). The rest of this
-> section is about source/desktop installs. Windows has its own opt-in ROCm
+> **Running in Docker or Podman instead?** The published
+> `ghcr.io/redacid/voicestudiored` images are CPU and CUDA only, so build the
+> ROCm image from source; see
+> [docker.md](docker.md#pull-and-run-amd-gpu--rocm). The rest of this section is about source/desktop installs. Windows has its own opt-in ROCm
 > setup; see [windows-rocm.md](windows-rocm.md).
 
 **Radeon RX 9000 series (RDNA4: RX 9060 / 9070 / 9070 XT, `gfx1200`/`gfx1201`)**
