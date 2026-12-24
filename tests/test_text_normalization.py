@@ -58,6 +58,55 @@ _CHANGE_CASES = [
     ("English", "It costs $5.99.", "It costs five dollars, ninety-nine cents."),
     ("English", "$12.34, $56.78, and $9.",
      "twelve dollars, thirty-four cents, fifty-six dollars, seventy-eight cents, and nine dollars."),
+    # A scale word after the amount is read before the unit, not after it
+    # ("five dollars million").
+    ("English", "The deal was worth $5 million.", "The deal was worth five million dollars."),
+    ("English", "They raised $20 billion", "They raised twenty billion dollars"),
+    ("English", "a $1 million prize", "a one million dollars prize"),
+    ("English", "a $3 Trillion economy", "a three Trillion dollars economy"),
+    ("English", "about $250 thousand", "about two hundred and fifty thousand dollars"),
+    ("English", "up to $2.50 million", "up to two point five million dollars"),
+    # Before a scale word the decimals are not cents, so any count is read.
+    ("English", "a $1.5 million deal", "a one point five million dollars deal"),
+    ("English", "worth £2.3 billion.", "worth two point three billion pounds."),
+    ("English", "€1.234 million", "one point two three four million euros"),
+    ("English", "$0.5 million", "zero point five million dollars"),
+    ("English", "$1.05 million", "one point zero five million dollars"),
+    ("English", "$1.0 million", "one million dollars"),
+    ("English", "$1.5 billion dollars", "one point five billion dollars"),
+    ("English", "$1.5 million-$2.5 million",
+     "one point five million dollars-two point five million dollars"),
+    ("English", "$1.5-2 million", "$1.5-2 million"),
+    ("English", "a $1.5 millionaire", "a $1.5 millionaire"),
+    ("English", "a $1.5 million-dollar deal", "a $1.5 million-dollar deal"),
+    ("English", "a $5 millionaire", "a five dollars millionaire"),
+    ("English", "worth $5 million dollars", "worth five million dollars"),
+    ("English", "worth $5\nmillion today", "worth five million dollars today"),
+    # A range reads both amounts; a capitalised new line is not a wrap; a
+    # unit repeated after a wrap is not said twice; a leading minus stays.
+    ("English", "$5 million-$10 million", "five million dollars-ten million dollars"),
+    ("English", "$5-$10", "five dollars-ten dollars"),
+    ("English", "Ticket: $5\nMillion Dollar Baby", "Ticket: five dollars\nMillion Dollar Baby"),
+    ("English", "worth $5 million\ndollars today", "worth five million dollars today"),
+    ("English", "a $5-dollar bill", "a $5-dollar bill"),
+    ("English", "$5-10 million", "$5-10 million"),
+    # Pounds and euros are read like dollars, not as "£three point five zero".
+    ("English", "It costs £20.", "It costs twenty pounds."),
+    ("English", "a £3.50 coffee", "a three pounds, fifty pence coffee"),
+    ("English", "only £1.01 more", "only one pound, one penny more"),
+    ("English", "just £0.01 more", "just one penny more"),
+    ("English", "It costs €5", "It costs five euros"),
+    ("English", "only €1.00.", "only one euro."),
+    ("English", "€1.50 off", "one euro, fifty cents off"),
+    ("English", "a £5 million deal", "a five million pounds deal"),
+    ("English", "worth €2.50 billion euros", "worth two point five billion euros"),
+    ("English", "worth $5 million pounds", "worth five million dollars pounds"),
+    ("English", "£5-£10", "five pounds-ten pounds"),
+    ("English", "$5 million-€10 million", "five million dollars-ten million euros"),
+    ("English", "£5-$10", "five pounds-ten dollars"),
+    ("English", "€5 million-$10 million", "five million euros-ten million dollars"),
+    # A measurement after the price is not part of it.
+    ("English", "It costs $5 250ml", "It costs five dollars 250ml"),
     ("English", "rated 3.5 stars", "rated three point five stars"),
     # The written trailing zeros are spoken, not dropped by the float.
     ("English", "version 3.0 ships", "version three point zero ships"),
@@ -110,6 +159,9 @@ _CHANGE_CASES = [
     ("Portuguese", "custa R$ 1 250", "custa mil, duzentos e cinquenta reais"),
     ("Portuguese", "custa R$ 1\u00a0250,00", "custa mil, duzentos e cinquenta reais"),
     ("Portuguese", "custa R$ 1", "custa um real"),
+    ("Portuguese", "R$ 5 2024", "cinco reais dois mil e vinte e quatro"),
+    ("Portuguese", "R$ 5 250ml", "cinco reais 250ml"),
+    ("Portuguese", "R$ 5,00 100 unidades", "cinco reais cem unidades"),
     ("Portuguese", "custa R$ 1,00", "custa um real"),
     ("Portuguese", "apenas R$ 0,50", "apenas cinquenta centavos"),
     ("Portuguese", "apenas R$ 0,01", "apenas um centavo"),
@@ -130,6 +182,31 @@ _CHANGE_CASES = [
     ("Portuguese", "sai às 22h15", "sai às vinte e duas e quinze"),
     ("Portuguese", "ganhou R$ 1.000.000,00", "ganhou um milhão de reais"),
     ("Portuguese", "ganhou R$ 2.000.000,00", "ganhou dois milhões de reais"),
+    ("Portuguese", "ganhou R$ 5 milhões", "ganhou cinco milhões de reais"),
+    ("Portuguese", "ganhou R$ 1 milhão", "ganhou um milhão de reais"),
+    ("Portuguese", "ganhou R$ 1,5 milhão", "ganhou um vírgula cinco milhão de reais"),
+    ("Portuguese", "R$ 2,3 bilhões de reais", "dois vírgula três bilhões de reais"),
+    ("Portuguese", "R$ 1,5 mil", "um vírgula cinco mil reais"),
+    ("Portuguese", "custa R$ 1,5", "custa R$ 1,5"),
+    # Exact even where a float would round the last digit.
+    ("Portuguese", "R$ 300.000.000,000003 mil",
+     "trezentos milhões vírgula zero zero zero zero zero três mil reais"),
+    ("Portuguese", "ganhou R$ 3 bilhões", "ganhou três bilhões de reais"),
+    ("Portuguese", "ganhou R$ 1.500 milhões", "ganhou mil e quinhentos milhões de reais"),
+    ("Portuguese", "custa R$ 2 mil", "custa dois mil reais"),
+    ("Portuguese", "custa R$ 1 mil", "custa mil reais"),
+    ("Portuguese", "custa R$ 2 Mil", "custa dois Mil reais"),
+    ("Portuguese", "ganhou R$ 5 milhões de reais", "ganhou cinco milhões de reais"),
+    ("Portuguese", "custa R$ 10 mil reais", "custa dez mil reais"),
+    ("Portuguese", "ganhou R$ 5\nmilhões", "ganhou cinco milhões de reais"),
+    ("Portuguese", "R$ 5 milhões-R$ 10 milhões", "cinco milhões de reais-dez milhões de reais"),
+    ("Portuguese", "ganhou R$ 5 milhões\nreais", "ganhou cinco milhões de reais"),
+    ("Portuguese", "R$ 5\nMil coisas", "cinco reais\nMil coisas"),
+    ("Portuguese", "ganhou R$ 5 milhões de\nreais", "ganhou cinco milhões de reais"),
+    ("Portuguese", "ganhou R$ 5 milhões de\r\nreais", "ganhou cinco milhões de reais"),
+    ("English", "worth $5\r\nmillion\r\ndollars today", "worth five million dollars today"),
+    ("English", "Ticket: $5\r\nMillion Dollar Baby", "Ticket: five dollars \nMillion Dollar Baby"),
+    ("Portuguese", "R$ 5-10 milhões", "R$ 5-10 milhões"),
     ("pt-BR", "reunião às 14h30", "reunião às catorze e trinta"),
     ("pt-PT", "O orçamento ficou em R$ 1.250,00", "O orçamento ficou em mil duzentos e cinquenta reais"),
     ("French", "il a 42 chats", "il a quarante-deux chats"),
@@ -142,6 +219,7 @@ _CHANGE_CASES = [
     # Narrow and no-break spaces (what French keyboards and word processors
     # insert) collapse to a plain space, and the group stays whole.
     ("French", "soit 1\u202f234\u00a0567 euros", "soit 1 234 567 euros"),
+    ("English", "It costs £12\u00a0000", "It costs £12 000"),
     # English keeps reading separate numbers: "2 100" is not a group there.
     ("English", "room 2 100 meters away", "room two one hundred meters away"),
     ("Russian", "у меня 42 кота", "у меня сорок два кота"),
@@ -165,6 +243,9 @@ _CHANGE_CASES = [
     # "انیس سو سپنس" OmniVoice produced from raw digits).
     ("Urdu", "سن 1956 میں 10 لوگ", "سن انیس سو چھپن میں دس لوگ"),
     ("Urdu", "عمر 55 سال", "عمر پچپن سال"),
+    ("Bengali", "২০২৬ সালে ১৫০ জন", "দুই হাজার ছাব্বিশ সালে একশো পঞ্চাশ জন"),
+    ("Bangla", "১৯৭১ সালের ১৬ই ডিসেম্বর", "উনিশশো একাত্তর সালের ষোলোই ডিসেম্বর"),
+    ("bn-BD", "3.5 কেজি, ৫০% ছাড়", "তিন দশমিক পাঁচ কেজি, পঞ্চাশ শতাংশ ছাড়"),
     ("Urdu", "قیمت 150 روپے", "قیمت ایک سو پچاس روپے"),
     ("Urdu", "سال 2026 میں", "سال دو ہزار چھبیس میں"),
     ("Urdu", "سال 2000 تک", "سال دو ہزار تک"),
@@ -225,6 +306,42 @@ def test_normalizes(language, raw, expected):
     assert normalize_text(raw, language) == expected
 
 
+@pytest.mark.parametrize(
+    "raw,expected",
+    [
+        # Non-asterisk outputs match upstream main.
+        ("R$ 5 250ml", "cinco reais 250ml"),
+        ("R$ 5,00 100 unidades", "cinco reais cem unidades"),
+        ("R$ 5 250/ano", "cinco reais 250/ano"),
+        ("R$ 5 2024", "cinco reais dois mil e vinte e quatro"),
+        ("R$ 1 250", "mil, duzentos e cinquenta reais"),
+        # A complete grouped amount glued to an asterisk stays untouched.
+        ("R$ 1 250*3", "R$ 1 250*3"),
+        # ... with cents or more groups too, never just its first groups.
+        ("R$ 1 250,00*3", "R$ 1 250,00*3"),
+        ("R$ 1 250 300*3", "R$ 1 250 300*3"),
+        ("R$ 1 250 000*3", "R$ 1 250 000*3"),
+        ("R$ 1 250 000,00*3", "R$ 1 250 000,00*3"),
+        # An ungrouped amount does not take the next number as its group.
+        ("R$ 1250 300*3", "mil, duzentos e cinquenta reais 300*3"),
+    ],
+)
+def test_brl_currency_boundary_cases_are_idempotent(raw, expected):
+    first = normalize_text(raw, "Portuguese")
+    second = normalize_text(first, "Portuguese")
+    assert (first, second) == (expected, expected)
+
+
+@pytest.mark.parametrize(
+    "language,raw",
+    [("English", "a $5 million-year-old fossil"), ("Portuguese", "um R$ 5 milhões-recorde")],
+)
+def test_currency_scale_word_in_a_hyphenated_compound_stays_put(language, raw):
+    # The scale word belongs to the compound, so it is not moved before the unit.
+    out = normalize_text(raw, language)
+    assert "million-year-old" in out or "milhões-recorde" in out
+
+
 def test_unsafe_control_filter_has_exact_boundaries():
     """Delete the security control set without widening into adjacent text."""
     expected_codepoints = {
@@ -259,9 +376,31 @@ _UNCHANGED_CASES = [
     ("English", "order 1,000 units"),           # thousands separator: ambiguous
     ("English", "The crowd was 10 000 strong."),  # space-grouped: zeros never start a number
     ("English", "up 12 000% on the year"),
+    ("English", "worth 12 345 000 dollars"),    # the whole run, not just "345 000"
+    ("English", "only 5 000 left of 12 345 000"),
     ("English", "worth 1 000 000 dollars"),
     ("English", "It costs $1,000."),            # a dollar amount with a separator
     ("English", "It costs $5.5."),              # one decimal digit: not cents
+    # A number is not split from the currency sign in front of it.
+    ("English", "It costs £1,000."),
+    ("English", "It costs £5.5."),
+    # Space-grouped amounts stay whole, like "10 000" does.
+    ("English", "It costs $1 000."),
+    ("English", "It costs £1 000."),
+    ("English", "It costs €12 345 000 now"),
+    ("English", "It costs €1 000.50."),
+    # Behind a currency sign that holds for any last group, not only "000".
+    ("English", "It costs $1 250."),
+    ("English", "It costs £1 234 567 now"),
+    ("English", "It costs €12 345.50 now"),
+    ("English", "a ₹250 fare"),
+    ("English", "a ₹1 250 fare"),
+    ("English", "a ₩12 000 345 fare"),
+    ("English", "a ₹1 250.50 fare"),
+    ("English", "a £5-note"),
+    ("Dutch", "Het kost €5."),
+    ("German", "nur €20 heute"),
+    ("Turkish", "sadece ₺50"),
     ("English", "pages 3-5 tonight"),           # range
     ("English", "agent 007 reporting"),         # leading-zero code
     ("English", "see 3.5.1 in the docs"),       # version string
@@ -367,6 +506,20 @@ _UNCHANGED_CASES = [
     ("English", "a lone * stays"),
     # Unspaced arithmetic keeps its multiplication signs
     (None, "2*3*4 and 10**2"),
+    # ... even where digits would verbalize. A number glued to a surviving
+    # `*` must stay as written: verbalizing it emits "<word>*<word>", which a
+    # second pass reads as intraword emphasis and strips ("two*three*four" ->
+    # "twothreefour"), breaking the idempotency contract the module docstring
+    # promises. Same glued-expressions-stay-unchanged rule as "1/2", "3-5".
+    ("English", "2*3*4 and 10**2"),
+    ("English", "The answer is 2*3*4."),
+    ("English", "a 3rd*place finish"),
+    ("English", "50%* growth"),
+    ("English", "pay $5*3"),
+    ("English", "12:30* midnight"),
+    ("Portuguese", "2*1:01*3"),
+    ("Portuguese", "2*R$ 5"),
+    ("Portuguese", "R$ 1 250*3"),
     ("English", "[**bold**] markers inside brackets stay untouched"),
     # Plain text is byte-identical
     ("English", "The quick brown fox jumps."),
@@ -550,6 +703,21 @@ def test_long_runs_and_many_controls_stay_fast(raw):
     start = time.perf_counter()
     _strip_markdown_emphasis(raw)
     assert time.perf_counter() - start < 10
+
+
+def test_long_run_of_three_digit_numbers_stays_fast():
+    """A run of 3-digit groups without "000" was rescanned from each group, so
+    this text took over 20 s. The 10 s bound only trips on quadratic blowup."""
+    import time
+    raw = "123 " * 25000
+    start = time.perf_counter()
+    assert normalize_text(raw, "English").split(" one ")[0] == "one hundred and twenty-three"
+    assert time.perf_counter() - start < 10
+
+
+def test_space_group_ends_at_the_last_000_of_a_longer_run():
+    assert normalize_text("123 456 000 123 456", "English") == (
+        "123 456 000 one hundred and twenty-three four hundred and fifty-six")
 
 
 # ── Toggle: default ON + env override ────────────────────────────────────────
