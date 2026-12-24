@@ -40,12 +40,13 @@ ARM64 NVIDIA variant locally instead.
 > | Tag | What you get |
 > |-----|--------------|
 > | `:stable-cpu` / `:stable-gpu` | Most recent stable release — moves on a `vX.Y.Z` tag, never on a beta. Use this in production. |
-> | `:0.5.6-cpu` / `:0.5.6-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
+> | `:0.6.8-cpu` / `:0.6.8-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
 > | `:latest-cpu` / `:latest-gpu` | **Rolling preview** — newest image from any build, including every push to `main` |
+> | `:latest` / `:stable` | The same images as `:latest-gpu` / `:stable-gpu`. They also run without a GPU, but `-cpu` is a much smaller download |
 > | `:sha-xxxxxxx-cpu` / `-gpu` | Exact commit — every `main` push and manual run |
 >
-> There are no unsuffixed tags (`:stable`, `:latest`), no `:X.Y` minor tags,
-> and no published `-rocm` or `-cuda-arm64` images in VoiceStudioRed.
+> There are no `:X.Y` minor tags, no unsuffixed version tags (`:X.Y.Z`), and no
+> published `-rocm` or `-cuda-arm64` images in VoiceStudioRed.
 >
 > **Note on desktop-only controls:** Electron updates, global shortcuts, native
 > file pickers, and runtime management do **not** apply to Docker. To update a
@@ -181,8 +182,8 @@ and on manual runs:
 
 | Trigger | App tags (per flavor) |
 |---|---|
-| push to `main`, manual run | `:sha-<short>-cpu` / `-gpu`, `:latest-cpu` / `-gpu` |
-| `vX.Y.Z` tag (must equal `package.json`) | `:X.Y.Z-cpu` / `-gpu`, `:latest-cpu` / `-gpu` |
+| push to `main`, manual run | `:sha-<short>-cpu` / `-gpu`, `:latest-cpu` / `-gpu`, `:latest` |
+| `vX.Y.Z` tag (must equal `package.json`) | `:X.Y.Z-cpu` / `-gpu`, `:latest-cpu` / `-gpu`, `:latest`; without `-beta.N` also `:stable-cpu` / `-gpu`, `:stable` |
 
 The base is reused as `:base-<flavor>-<hash>` (`make docker-base-hash
 FLAVOR=cpu|gpu`) and rebuilt only when its inputs change, or on a manual run
@@ -523,7 +524,7 @@ as root, so files it adds there are root-owned on the host.
 - **"Enter access PIN" on the Docker host:** see [Recovering from a lost share PIN](#recovering-from-a-lost-share-pin) below.
 - **Container reports an older or newer version than expected:** `:latest`
   follows `main`, not releases. For a released version, pull `:stable` or the
-  exact `:X.Y.Z` tag and recreate the container. The running version is shown
+  exact `:X.Y.Z-cpu` / `:X.Y.Z-gpu` tag and recreate the container. The running version is shown
   in **Settings → About → Version** (read live from the backend).
 - **Checking which version is running:** `docker exec <container> python3 -c "import importlib.metadata; print(importlib.metadata.version('omnivoice'))"`, or hit the `/health` endpoint — it returns `{"status": "ok", "device": ..., "engine": ..., "version": "0.3.x"}`, where `device` is what the active TTS engine generates on (`vulkan (...)`, `cuda (...)`, `rocm (...)`, `xpu (...)`, `mps` or `cpu`). GPU names are included only when the runtime identifies them or the host has a single accelerator family; otherwise the label is the bare family. An unverified native device is `unknown`; a conservative CPU timeout budget does not establish CPU execution. Explicit native CPU selection still reports `cpu`. Use the container name listed by `docker compose ps` (or `omnivoice` for the `docker run` examples).
 - **Watching startup:** the port answers within about a second of container
@@ -558,8 +559,8 @@ as root, so files it adds there are root-owned on the host.
 - **Media-preview 404 in LAN mode:** see the [LAN access](#lan-access) section
   above — the `window.location.host` fix shipped in v0.3.
 - **GPU not detected (NVIDIA):** verify `docker run --rm --gpus all nvidia/cuda:12.8.0-base-ubuntu22.04 nvidia-smi` succeeds first.
-- **GPU not detected (AMD):** make sure you pulled the `:rocm` tag (the default
-  image is CUDA-only) and passed `--device /dev/kfd --device /dev/dri`. Check
+- **GPU not detected (AMD):** make sure you built and run the `voicestudiored:rocm`
+  image (the published images are CPU and CUDA only) and passed `--device /dev/kfd --device /dev/dri`. Check
   the container sees the card with
   `docker exec omnivoice rocminfo | grep -i gfx`. On consumer cards, run
   **without** any `HSA_OVERRIDE_GFX_VERSION` first — the backend sets it

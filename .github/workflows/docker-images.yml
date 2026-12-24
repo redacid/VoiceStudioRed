@@ -8,6 +8,7 @@
 #   sha-<short>-<flavor>      app image, on every main push or manual run
 #   latest-<flavor>           newest app image
 #   stable-<flavor>           newest stable release (a `v*` tag without `-beta.N`)
+#   latest, stable            aliases of latest-gpu and stable-gpu
 #
 # The base is rebuilt only when its inputs change (Dockerfile.base, pyproject.toml,
 # deploy constraints) or when a manual run sets rebuild_base; otherwise the pushed
@@ -114,11 +115,19 @@ jobs:
           else
             tag="sha-$(git rev-parse --short=7 HEAD)"
           fi
+          # Without these, a pull that names no flavor gets nothing, or whatever
+          # an older pipeline once left under that tag.
+          aliases=""
+          if [[ "$FLAVOR" == "gpu" ]]; then
+            aliases="latest"
+            [[ "$stable" != "true" ]] || aliases="latest stable"
+          fi
           {
             echo "image=$image"
             echo "mirrors=$mirrors"
             echo "tag=$tag"
             echo "stable=$stable"
+            echo "aliases=$aliases"
             echo "hash=$(make --no-print-directory docker-base-hash FLAVOR="$FLAVOR")"
           } >> "$GITHUB_OUTPUT"
 
@@ -148,6 +157,7 @@ jobs:
           IMAGE: ${{ steps.plan.outputs.image }}
           TAG: ${{ steps.plan.outputs.tag }}
           STABLE: ${{ steps.plan.outputs.stable }}
+          ALIASES: ${{ steps.plan.outputs.aliases }}
           FLAVOR: ${{ matrix.flavor }}
         run: |
           set -euo pipefail
@@ -157,6 +167,10 @@ jobs:
             docker tag "$IMAGE:$TAG-$FLAVOR" "$IMAGE:stable-$FLAVOR"
             scripts/docker_push.sh "$IMAGE:stable-$FLAVOR"
           fi
+          for t in $ALIASES; do
+            docker tag "$IMAGE:$TAG-$FLAVOR" "$IMAGE:$t"
+            scripts/docker_push.sh "$IMAGE:$t"
+          done
 
       - name: Mirror to GHCR
         if: steps.plan.outputs.mirrors != ''
@@ -167,11 +181,13 @@ jobs:
           TAG: ${{ steps.plan.outputs.tag }}
           HASH: ${{ steps.plan.outputs.hash }}
           STABLE: ${{ steps.plan.outputs.stable }}
+          ALIASES: ${{ steps.plan.outputs.aliases }}
           FLAVOR: ${{ matrix.flavor }}
         run: |
           set -euo pipefail
           tags=("base-$FLAVOR" "base-$FLAVOR-$HASH" "$TAG-$FLAVOR" "latest-$FLAVOR")
           [[ "$STABLE" != "true" ]] || tags+=("stable-$FLAVOR")
+          for t in $ALIASES; do tags+=("$t"); done
           for mirror in $MIRRORS; do
             for t in "${tags[@]}"; do
               docker tag "$IMAGE:$t" "$mirror:$t"

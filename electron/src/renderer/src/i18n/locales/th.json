@@ -3300,7 +3300,7 @@
     },
     "apiBearerHint": "แบ็กเอนด์นี้อยู่ระยะไกล ให้ตั้งค่า OMNIVOICE_API_KEY ในเชลล์เป็นคีย์ API ของแบ็กเอนด์ ตัวอย่างจะอ่านคีย์จากที่นั่นและไม่มีคีย์อยู่ในตัว",
     "apiInsecureHint": "คีย์ API ต้องใช้ https:// กับแบ็กเอนด์ระยะไกล ให้วางแบ็กเอนด์นี้หลัง https (เช่น Tailscale Serve) ก่อนใช้คีย์",
-    "dockerGpuHint": "GPU: NVIDIA ต้องใช้ --gpus all (ใน Compose คือการจองอุปกรณ์ GPU) ส่วน AMD ใช้แท็ก :stable-rocm กับ /dev/kfd และ /dev/dri ดูคู่มือการติดตั้ง Docker",
+    "dockerGpuHint": "GPU: NVIDIA ต้องใช้ :stable-gpu + --gpus all (ใน Compose คือการจองอุปกรณ์ GPU) ส่วน AMD ไม่มีอิมเมจสำเร็จรูป ให้สร้างอิมเมจ ROCm จากซอร์สโค้ด ดูคู่มือการติดตั้ง Docker",
     "openaiAgentsHint": "ตั้งค่าไปป์ไลน์เสียงของ OpenAI Agents SDK ให้ใช้ VoiceStudioRed สำหรับแปลงเสียงเป็นข้อความและข้อความเป็นเสียง เปิด VoiceStudioRed ไว้ สำหรับแบ็กเอนด์ระยะไกล ให้ตั้งค่า OMNIVOICE_API_KEY ก่อนเรียกใช้ ตั้งค่า AGENT_LLM_BASE_URL และ AGENT_LLM_MODEL เป็นเซิร์ฟเวอร์โมเดลภาษาที่เอเจนต์ควรใช้",
     "category": {
       "all": "ทั้งหมด",

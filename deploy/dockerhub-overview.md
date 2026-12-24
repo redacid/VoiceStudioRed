@@ -121,8 +121,9 @@ see the [Docker install guide](https://github.com/redacid/VoiceStudioRed/blob/ma
 | Tag | What you get |
 |-----|--------------|
 | `:stable-cpu` / `:stable-gpu` | Most recent stable release — moves on a `vX.Y.Z` tag, never on a beta. Pin this for production. |
-| `:0.5.6-cpu` / `:0.5.6-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
+| `:0.6.8-cpu` / `:0.6.8-gpu` | Exact release version (also `:X.Y.Z-beta.N-*` for betas) |
 | `:latest-cpu` / `:latest-gpu` | **Rolling preview** — newest image from any build, including every push to `main` |
+| `:latest` / `:stable` | The same images as `:latest-gpu` / `:stable-gpu`. They also run without a GPU, but `-cpu` is a much smaller download |
 | `:sha-xxxxxxx-cpu` / `-gpu` | Exact commit — every `main` push and manual run |
 
 The same images and tags are mirrored on GHCR at

@@ -3300,7 +3300,7 @@
     },
     "apiBearerHint": "Bu arka uç uzakta: kabuğunuzda OMNIVOICE_API_KEY değerini API anahtarına ayarlayın. Örnekler anahtarı oradan okur ve asla içermez.",
     "apiInsecureHint": "Uzak bir arka uçta API anahtarları https:// gerektirir. Anahtar kullanmadan önce bu arka ucu https arkasına alın (örneğin Tailscale Serve).",
-    "dockerGpuHint": "GPU: NVIDIA için --gpus all gerekir (Compose'da bir GPU cihaz rezervasyonu). AMD, /dev/kfd ve /dev/dri ile :stable-rocm etiketini kullanır. Docker kurulum kılavuzuna bakın.",
+    "dockerGpuHint": "GPU: NVIDIA için :stable-gpu + --gpus all gerekir (Compose'da bir GPU cihaz rezervasyonu). AMD için hazır imaj yoktur: ROCm imajını kaynak koddan derleyin. Docker kurulum kılavuzuna bakın.",
     "openaiAgentsHint": "Konuşmadan metne ve metinden konuşmaya için OpenAI Agents SDK ses hattını VoiceStudioRed'ya yönlendirin. VoiceStudioRed'yu açık tutun. Uzak bir arka uç için çalıştırmadan önce OMNIVOICE_API_KEY ayarlayın. AGENT_LLM_BASE_URL ve AGENT_LLM_MODEL değerlerini ajanınızın kullanacağı dil modeli sunucusuna ayarlayın.",
     "category": {
       "all": "Tümü",

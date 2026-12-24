@@ -3302,7 +3302,7 @@
     },
     "apiBearerHint": "Este backend é remoto: defina OMNIVOICE_API_KEY na shell com a respetiva chave de API. Os exemplos leem-na daí e nunca a contêm.",
     "apiInsecureHint": "As chaves de API exigem https:// num backend remoto. Coloque este backend atrás de https (por exemplo, Tailscale Serve) antes de usar uma chave.",
-    "dockerGpuHint": "GPU: a NVIDIA precisa de --gpus all (no Compose, uma reserva de dispositivo GPU). A AMD usa a etiqueta :stable-rocm com /dev/kfd e /dev/dri. Consulte o guia de instalação do Docker.",
+    "dockerGpuHint": "GPU: a NVIDIA precisa de :stable-gpu + --gpus all (no Compose, uma reserva de dispositivo GPU). A AMD não tem uma imagem pronta: compile a imagem ROCm a partir do código-fonte. Consulte o guia de instalação do Docker.",
     "openaiAgentsHint": "Aponte o pipeline de voz do OpenAI Agents SDK para o VoiceStudioRed para fala em texto e texto em fala. Mantenha o VoiceStudioRed em execução. Para um backend remoto, defina OMNIVOICE_API_KEY antes de executar. Defina AGENT_LLM_BASE_URL e AGENT_LLM_MODEL para o servidor de modelo de linguagem que o agente deve usar.",
     "category": {
       "all": "Todas",

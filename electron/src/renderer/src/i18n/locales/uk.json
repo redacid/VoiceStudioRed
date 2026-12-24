@@ -3324,7 +3324,7 @@
     },
     "apiBearerHint": "Цей backend віддалений: задайте в оболонці OMNIVOICE_API_KEY з його API-ключем. Приклади читають ключ звідти й ніколи його не містять.",
     "apiInsecureHint": "Для віддаленого backend API-ключі потребують https://. Розмістіть backend за https (наприклад, Tailscale Serve), перш ніж використовувати ключ.",
-    "dockerGpuHint": "GPU: для NVIDIA потрібен --gpus all (у Compose — резервування GPU-пристрою). Для AMD використовуйте тег :stable-rocm з /dev/kfd і /dev/dri. Див. посібник зі встановлення Docker.",
+    "dockerGpuHint": "GPU: для NVIDIA потрібен :stable-gpu + --gpus all (у Compose — резервування GPU-пристрою). Для AMD готового образу немає: зберіть образ ROCm із вихідного коду. Див. посібник зі встановлення Docker.",
     "openaiAgentsHint": "Спрямуйте голосовий pipeline OpenAI Agents SDK на VoiceStudioRed для speech-to-text і text-to-speech. Не закривайте VoiceStudioRed. Для віддаленого backend задайте OMNIVOICE_API_KEY перед запуском. Укажіть в AGENT_LLM_BASE_URL і AGENT_LLM_MODEL сервер мовної моделі, який має використовувати агент.",
     "category": {
       "all": "Усі",

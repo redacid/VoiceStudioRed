@@ -144,7 +144,8 @@ unsigned publish. Remove a login to revoke it; an empty variable means owner onl
 
 Docker images come from `docker-images.yml`, not from the release: the `v*` tag
 push builds `:X.Y.Z-cpu` / `:X.Y.Z-gpu` and moves `:latest-cpu` / `:latest-gpu`;
-a stable tag (no `-beta.N`) also moves `:stable-cpu` / `:stable-gpu`.
+a stable tag (no `-beta.N`) also moves `:stable-cpu` / `:stable-gpu`. `:latest`
+and `:stable` are aliases of the `-gpu` images and move with them.
 Publishing the release, by a `publish=true` dispatch of `electron-release.yml`
 or by hand (**Edit → Publish release**, or
 `gh release edit vX.Y.Z --draft=false --latest`), builds no images: they

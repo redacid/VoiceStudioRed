@@ -3302,7 +3302,7 @@
     },
     "apiBearerHint": "Ce backend est distant : définissez OMNIVOICE_API_KEY dans votre shell avec sa clé API. Les exemples la lisent depuis là et ne la contiennent jamais.",
     "apiInsecureHint": "Les clés API exigent https:// sur un backend distant. Placez ce backend derrière https (par exemple Tailscale Serve) avant d'utiliser une clé.",
-    "dockerGpuHint": "GPU : NVIDIA nécessite --gpus all (dans Compose, une réservation de périphérique GPU). AMD utilise le tag :stable-rocm avec /dev/kfd et /dev/dri. Voir le guide d'installation Docker.",
+    "dockerGpuHint": "GPU : NVIDIA nécessite :stable-gpu + --gpus all (dans Compose, une réservation de périphérique GPU). AMD n'a pas d'image prête à l'emploi : construisez l'image ROCm depuis les sources. Voir le guide d'installation Docker.",
     "openaiAgentsHint": "Dirigez le pipeline vocal du OpenAI Agents SDK vers VoiceStudioRed pour la reconnaissance et la synthèse vocales. Laissez VoiceStudioRed en marche. Pour un backend distant, définissez OMNIVOICE_API_KEY avant l'exécution. Définissez AGENT_LLM_BASE_URL et AGENT_LLM_MODEL sur le serveur de modèle de langage que votre agent doit utiliser.",
     "category": {
       "all": "Tout",

@@ -11,8 +11,9 @@
 #  First run downloads ~4 GB of models. Progress is shown in logs.
 #  Open http://localhost:3900 once the health check passes.
 #
-#  Images: `:stable` / `:stable-rocm` are the latest tagged release; use
-#  `:latest` / `:rocm` to follow the rolling preview built from main.
+#  Images: `:stable-cpu` / `:stable-gpu` are the latest tagged release; use
+#  `:latest-cpu` / `:latest-gpu` to follow the rolling preview built from main.
+#  The ROCm image is built locally; no prebuilt one is published.
 #
 #  SECURITY: The port is bound to 127.0.0.1 by default — only this
 #  machine can reach the API. To expose VoiceStudioRed on your LAN (or

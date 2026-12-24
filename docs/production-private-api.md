@@ -9,7 +9,7 @@ internet.
 ```yaml
 services:
   voicestudio:
-    image: ghcr.io/redacid/voicestudiored:0.5.6
+    image: ghcr.io/redacid/voicestudiored:0.6.8-cpu
     restart: unless-stopped
     environment:
       OMNIVOICE_API_KEY: ${OMNIVOICE_API_KEY:?set a long random key}

@@ -3300,7 +3300,7 @@
     },
     "apiBearerHint": "Backend này ở xa: đặt OMNIVOICE_API_KEY trong shell thành khóa API của nó. Các ví dụ đọc khóa từ đó và không bao giờ chứa khóa.",
     "apiInsecureHint": "Khóa API cần https:// với backend ở xa. Hãy đặt backend này sau https (ví dụ Tailscale Serve) trước khi dùng khóa.",
-    "dockerGpuHint": "GPU: NVIDIA cần --gpus all (trong Compose là đặt trước thiết bị GPU). AMD dùng thẻ :stable-rocm với /dev/kfd và /dev/dri. Xem hướng dẫn cài đặt Docker.",
+    "dockerGpuHint": "GPU: NVIDIA cần :stable-gpu + --gpus all (trong Compose là đặt trước thiết bị GPU). AMD không có image dựng sẵn: hãy tự dựng image ROCm từ mã nguồn. Xem hướng dẫn cài đặt Docker.",
     "openaiAgentsHint": "Trỏ pipeline giọng nói của OpenAI Agents SDK tới VoiceStudioRed để chuyển giọng nói thành văn bản và văn bản thành giọng nói. Giữ VoiceStudioRed đang chạy. Với backend từ xa, hãy đặt OMNIVOICE_API_KEY trước khi chạy. Đặt AGENT_LLM_BASE_URL và AGENT_LLM_MODEL thành máy chủ mô hình ngôn ngữ mà agent của bạn sẽ dùng.",
     "category": {
       "all": "Tất cả",
