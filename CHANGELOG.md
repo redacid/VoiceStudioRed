@@ -8,6 +8,42 @@ metadata and the backend fallback mirror it.
 
 ## [Unreleased]
 
+## [0.6.8] — 2026-12-24
+
+**PyTorch, the engine behind most voices, moves to version 2.10 and closes a security flaw.** A crafted model file could run code through the older version (CVE-2026-24747).
+
+**The first start after this update downloads PyTorch again:** several GB on NVIDIA and AMD cards, about 200 MB on the CPU build. Allow time and free disk space for it. Your voices, projects, downloaded models and settings stay as they are.
+
+We tested speech, voice cloning and transcription on an NVIDIA RTX A4000 under Linux. GTX 900/1000 cards, AMD cards, Windows with a GPU and Macs are not tested on real hardware yet: if your card stops being used, please [open an issue](https://github.com/redacid/VoiceStudioRed/issues).
+
+| Download | File |
+| :--- | :--- |
+| Android (phone) | `VoiceStudioRed-0.6.8-android.apk` |
+| Linux | `.AppImage`, `.deb`, `.rpm` |
+| Windows | `.exe` |
+
+macOS installers stay paused in this release; the 0.6.1 `.dmg` keeps working and source builds are unaffected.
+
+**Highlights**
+
+- PyTorch 2.10 closes a security flaw in how model files are loaded
+- An interrupted PyTorch download continues on CPU, Linux AMD and older NVIDIA setups
+- Linux AMD setup no longer downloads the NVIDIA build first
+
+### Changed
+
+- GTX 900 and 1000 cards on Windows get the CUDA 12.6 build of PyTorch, because the standard build no longer covers them (#3884)
+- AMD cards on Linux move to ROCm 7.1 (#3884)
+- Transformers 5.27 and Hugging Face Hub 2 replace older versions; the known flaw in the old Transformers was in a server the app never runs, and downloaded models keep working (#4936)
+
+### Fixed
+
+- PyTorch 2.10 closes a flaw that let a crafted model file run code, CVE-2026-24747 (#3884)
+- An interrupted PyTorch download on CPU, Linux AMD and older NVIDIA setups resumes instead of starting over (#4944)
+- Setup that fails its last check after installing CPU or Linux AMD PyTorch no longer downloads PyTorch again on the next try (#4944)
+- Linux AMD setup skips the NVIDIA downloads and keeps its installed PyTorch when it resumes (#4167) — thanks @khryztiam!
+- VoxCPM2 runs on a supported AMD card instead of the CPU, and IndexTTS 2.5 installs the PyTorch 2.8 build it requires on AMD (#4776) — thanks @Kleei!
+
 ## [0.6.7] — 2026-12-24
 
 **A security update: please install it, especially if you use local model folders or share VoiceStudioRed on your network.** In 0.6.6 a model folder could contain `.bin` weights, and a crafted file of that kind can run code while it loads. VoiceStudioRed now accepts only `.safetensors` weights from a folder.

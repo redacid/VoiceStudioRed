@@ -514,7 +514,7 @@ fine on some Blackwell cards, but the Windows machines in #1931 fault inside
 `import torch` itself, natively, before Python can raise. Torch 2.9 and later
 do not.
 
-**Fix:** update VoiceStudioRed. Versions after 0.6.7 pin torch 2.10.0, torchaudio
+**Fix:** update VoiceStudioRed. 0.6.8 and later pin torch 2.10.0, torchaudio
 2.10.0 and torchvision 0.25.0, which also closes CVE-2026-24747. The cu128 build
 covers `sm_70` through `sm_120`; older cards get the CUDA 12.6 build (see
 [Older NVIDIA cards](#older-nvidia-cards-gtx-9001000-series)). On a source checkout, `git pull`, then:
