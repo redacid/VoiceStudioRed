@@ -149,6 +149,14 @@ except ImportError:
 if sys.platform == "win32":
     os.environ.setdefault("HF_DEACTIVATE_ASYNC_LOAD", "1")
 
+# Transformers 5.25+ depends on the `kernels` package and swaps layers such as
+# GELU for kernels downloaded from the Hub at load time, built for the load
+# device only. The shared TTS model legitimately moves to CPU (offload, failed
+# restore under low VRAM), where such a kernel raises NotImplementedError
+# (#4686). Eager layers run on every device, and nothing extra is downloaded.
+# After .env so a user's own value wins; before any Transformers import.
+os.environ.setdefault("USE_HUB_KERNELS", "0")
+
 # A mirror in HF_ENDPOINT must never receive the Hugging Face token, here or in
 # engine processes that inherit this environment.
 from services.hf_auth import apply_process_token_policy as _apply_hf_token_policy  # noqa: E402
@@ -195,6 +203,10 @@ if sys.platform == "win32":
 # proper hf_xet progress hook — this still streams via the standard tqdm
 # wrapper that our patch intercepts. Override-able by the user.
 os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
+# huggingface_hub 2 can store Xet files in one cross-repo `blobs/` directory.
+# Cache delete, repair, rollback and disk-usage code reads the per-repo layout,
+# so keep it for users who turn Xet back on.
+os.environ.setdefault("HF_HUB_DISABLE_SHARED_BLOBS", "1")
 
 # ── HF network timeouts ─────────────────────────────────────────────────────
 # Bound HF network ops so a stalled metadata HEAD or a dead download socket
@@ -342,6 +354,7 @@ logging.getLogger("huggingface_hub.utils._http").setLevel(logging.ERROR)
 # Silence httpx INFO — every HF Hub API call logs a line; the SSE stream
 # already surfaces download progress to the UI.
 logging.getLogger("httpx").setLevel(logging.WARNING)
+logging.getLogger("httpx2").setLevel(logging.WARNING)
 if _json_logs:
     # Replace every existing handler's formatter with the JSON one.
     for _h in logging.getLogger().handlers:
