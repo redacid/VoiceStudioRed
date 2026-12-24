@@ -198,6 +198,10 @@ holds its VRAM until it does, so a Flush (or a retry) issued seconds after a
 timeout is competing with a job that is still on the device. Wait for it to
 drain, or restart the backend, and then Flush.
 
+The default OmniVoice engine is quicker to let go: a cancelled or timed-out
+render stops after the decoding step it is on. Only a step that is itself stuck
+keeps the device.
+
 Audiobook and Stories chapters are the exception: an abandoned chapter does
 not start another chunk. It stops using the GPU once the chunk it is rendering
 returns. A chunk that is itself stalled still holds the device until it returns.
@@ -207,8 +211,10 @@ reuses every finished line. It re-renders only the line that was interrupted.
 A render that keeps finishing chunks (a long Generate text or an audiobook
 chapter) is not abandoned when it reaches its budget. It gets extra time while
 chunks keep landing, up to three times its own budget or 30 minutes, whichever
-is longer (#2287). A render that finishes no chunk within 5 minutes after its
-budget is still abandoned.
+is longer (#2287). With the default OmniVoice engine, each decoding step inside
+a chunk counts as well, so one long chunk on a slow computer keeps its extra
+time. A render that reports no progress for 5 minutes is still abandoned once
+its budget is used up.
 
 Subprocess-engine unload skips a sidecar while an operation holds its lock, including engine-switch unloads. An idle sidecar is released immediately and respawns on its next request. Explicit shutdown remains the termination path for application exit and failed operations.
 

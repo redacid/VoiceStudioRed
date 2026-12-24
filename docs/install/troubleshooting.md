@@ -1007,7 +1007,8 @@ writes. When the loop does stall, the backend log names the blocking call
   pool reset only stops *new* work from queueing behind it. That is why an
   immediate retry often failed too, and why a long batch could die a few
   segments in. **Give the abandoned job time to drain (or restart the backend)
-  before retrying.** The message now says so.
+  before retrying.** The message now says so. The default OmniVoice engine now
+  stops a cancelled or timed-out render after its current decoding step.
 
 The generation budget also **scales with the length of the text** (the floor is
 `OMNIVOICE_GENERATE_TIMEOUT_S`, plus 1 second per 40 characters past the first

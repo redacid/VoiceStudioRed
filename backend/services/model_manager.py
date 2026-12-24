@@ -513,6 +513,10 @@ GENERATE_PROGRESS_GRACE_S = float(
 #: a torn read only costs one 5s wait slice.
 _MODEL_LOAD_ACTIVITY: dict = {}
 
+#: ``ident`` is the pool job a compile-thread render works for (see
+#: ``_install_compile_thread_affinity``); unset on every other thread.
+_progress_owner = threading.local()
+
 
 def report_model_load_activity() -> None:
     """Record that the CURRENT THREAD's job is making model-load progress.
@@ -539,10 +543,25 @@ def report_generate_progress() -> None:
 
     Carries a longer freshness window than the load heartbeat because chunks
     are coarse: see GENERATE_PROGRESS_GRACE_S.
+
+    OmniVoice also reports after every decoding step (``on_decode_step``), so
+    one long chunk on a slow machine counts as working. On the compile thread
+    the progress belongs to the pool job waiting for it.
     """
-    _MODEL_LOAD_ACTIVITY[threading.get_ident()] = (
+    owner = getattr(_progress_owner, "ident", None) or threading.get_ident()
+    _MODEL_LOAD_ACTIVITY[owner] = (
         time.monotonic(), GENERATE_PROGRESS_GRACE_S,
     )
+
+
+def _on_decode_step() -> None:
+    """OmniVoice finished a decoding step: count it as progress, and end the
+    render here if its request was cancelled or ran out of time. Without this
+    the abandoned render held the device until its text was finished."""
+    from services.inference_cancellation import raise_if_cancelled
+
+    report_generate_progress()
+    raise_if_cancelled()
 
 
 class GpuJobTimeoutError(TimeoutError):
@@ -1798,6 +1817,10 @@ def _is_compile_runtime_failure(exc: BaseException) -> bool:
     """
     import traceback as _tb
 
+    from services.inference_cancellation import InferenceCancelled
+    if isinstance(exc, InferenceCancelled):
+        return False  # stopped on request; its traceback crosses these files
+
     seen: set[int] = set()
     cur: BaseException | None = exc
     while cur is not None and id(cur) not in seen:
@@ -1892,6 +1915,10 @@ def _is_flashinfer_runtime_failure(exc: BaseException) -> bool:
     capture/replay) rather than in the model or the request itself. Same
     chain/traceback walk as ``_is_compile_runtime_failure``."""
     import traceback as _tb
+
+    from services.inference_cancellation import InferenceCancelled
+    if isinstance(exc, InferenceCancelled):
+        return False  # stopped on request; its traceback crosses these files
 
     tb_markers = ("/flashinfer/", "omnivoice_flashinfer")
     msg_markers = ("flashinfer", "cuda graph", "cudagraph")
@@ -2107,7 +2134,24 @@ def _install_compile_thread_affinity(_model) -> None:
     def _generate_on_compile_thread(*args, **kwargs):
         if threading.get_ident() == _compiled_inference_thread_ident:
             return inner_generate(*args, **kwargs)
-        return executor.submit(inner_generate, *args, **kwargs).result()
+        from services.inference_cancellation import (
+            current_cancellation, inherit, raise_if_cancelled,
+        )
+
+        # Both are thread-local: without the hand-over a render on this thread
+        # could neither be cancelled nor show its waiter that it is alive.
+        scope, caller = current_cancellation(), threading.get_ident()
+
+        def _render_for_caller():
+            _progress_owner.ident = caller
+            try:
+                with inherit(scope):
+                    raise_if_cancelled()  # may have waited behind another render
+                    return inner_generate(*args, **kwargs)
+            finally:
+                _progress_owner.ident = None
+
+        return executor.submit(_render_for_caller).result()
 
     _model.generate = _generate_on_compile_thread
 
@@ -2903,6 +2947,8 @@ def _load_model_sync():
             if not _is_corrupt_weights_error(e_corrupt):
                 raise
             _model = _recover_corrupt_weights(e_corrupt)
+
+        _model.on_decode_step = _on_decode_step
 
         if preload_asr:
             # Keep ASR outside `from_pretrained`: if its separate HF cache is

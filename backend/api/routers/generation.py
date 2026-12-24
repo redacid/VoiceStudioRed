@@ -1065,6 +1065,10 @@ def _legacy_nvidia_note() -> str:
 def _oom_friendly_reraise(e):
     """Best-effort cache flush + the user-facing OOM hint shared by both
     inference paths."""
+    from services.inference_cancellation import InferenceCancelled
+    if isinstance(e, InferenceCancelled):
+        raise e  # stopped on request, not an engine failure
+
     import gc
     from services.model_manager import release_device_cache
 

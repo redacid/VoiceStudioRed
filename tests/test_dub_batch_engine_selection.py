@@ -415,3 +415,39 @@ def test_batch_respects_applies_own_mastering(
 
     assert len(fake.calls) == 1
     assert mastering_calls == []
+
+
+@pytest.mark.usefixtures("asr_model_installed")
+def test_batch_line_stopped_at_its_time_limit_is_not_reported_as_silence(
+    batch_job_env, fake_registry, no_omnivoice_model_manager, monkeypatch,
+):
+    """OmniVoice stops a timed-out render between steps. The job fails with the
+    time limit; it must not also say the line "was left silent"."""
+    import threading
+    import time
+
+    from services.inference_cancellation import raise_if_cancelled
+
+    b, make_job = batch_job_env
+    fake = fake_registry("fake-batch-stopped")
+    monkeypatch.setenv("OMNIVOICE_TTS_BACKEND", fake.id)
+    monkeypatch.setattr("services.model_manager.generate_timeout_s", lambda *a, **k: 0.2)
+    stopped = threading.Event()
+
+    def decode(self, text, **kwargs):
+        try:
+            for _step in range(500):
+                time.sleep(0.02)
+                raise_if_cancelled()
+        finally:
+            stopped.set()
+
+    monkeypatch.setattr(fake, "generate", decode)
+    job = make_job("stopped-job")
+    with pytest.raises(RuntimeError, match="silent gap"):
+        asyncio.run(b._run_batch_pipeline("stopped-job", job))
+
+    assert stopped.wait(10)
+    time.sleep(0.2)  # the abandoned worker's own handler runs after the engine returns
+    assert not job.get("warnings")
+    assert not job.get("outputs")
