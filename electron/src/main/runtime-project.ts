@@ -48,6 +48,7 @@ import {
   prefetchConnections,
   prefetchWheels,
 } from './wheel-prefetch';
+import { installTorchOverlay, torchOverlayDir } from './torch-overlay-prefetch';
 import { execFile } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { cp, mkdir, readFile, readdir, rm, stat, statfs, writeFile } from 'node:fs/promises';
@@ -624,6 +625,8 @@ async function ensureCudnn8Compat(
   }
 }
 
+/** The CPU or Linux ROCm PyTorch now installed, verified or not. */
+const TORCH_OVERLAY_MARKER = '.runtime-torch-overlay';
 export const RUNTIME_INSTALLING_MARKER = '.runtime-installing';
 export const RUNTIME_READY_MARKER = '.runtime-ready';
 
@@ -1385,8 +1388,18 @@ export async function installRuntime(
   const torch = resolveTorchVariant();
   const windowsRocm = windowsRocmSelected(torch.variant);
   const requiredBytes = runtimeRequiredGib(process.platform, torch.variant) * 1024 ** 3;
-  const disk = await statfs(project);
-  if (disk.bavail * disk.bsize < requiredBytes) {
+  const lacksSpace = async () => {
+    const disk = await statfs(project);
+    return disk.bavail * disk.bsize < requiredBytes;
+  };
+  let tooSmall = await lacksSpace();
+  // Wheels saved for a resume are worth less than a Retry that can run at all.
+  for (const saved of [runtimeWheelPrefetchDir(project), torchOverlayDir(project)]) {
+    if (!tooSmall || !(await stat(saved).catch(() => null))) continue;
+    await clearPrefetchedWheels(saved);
+    tooSmall = await lacksSpace();
+  }
+  if (tooSmall) {
     throw Object.assign(
       new Error(
         `Runtime setup needs at least ${requiredBytes / 1024 ** 3} GiB of free disk space.`,
@@ -1505,14 +1518,15 @@ export async function installRuntime(
     : ['--managed-python', '--python', managedPythonRequest()];
   if (!existingPython) await interpreterCanary(uv, project, env, run, signal, downloads);
   const cpuTorch = torch.variant === 'cpu';
+  const linuxRocm = process.platform === 'linux' && torch.variant === 'rocm';
   const legacyCuda = torch.variant === 'cu126';
-  // Both lay their own torch wheels over a sync that skips the locked CUDA stack.
-  const overlayTorch = cpuTorch || legacyCuda;
+  // Each lays its own torch wheels over a sync that skips the locked CUDA stack.
+  const overlayTorch = cpuTorch || linuxRocm || legacyCuda;
   // A failed native import may leave distribution metadata intact, so uv's
   // ordinary sync would otherwise consider the broken wheel already satisfied.
   const torchPackages: readonly string[] = RUNTIME_REPAIR_PACKAGES;
-  // An overlay install never syncs the lock's CUDA torch, so its repair goes through
-  // the overlay's pip install below instead of `uv sync --reinstall-package`.
+  // The overlays never sync the lock's CUDA torch. Repair their native
+  // wheels through the matching pip overlay below, not the frozen CUDA sync.
   const repairArgs = repairPackages
     .filter((name) => !overlayTorch || !torchPackages.includes(name))
     .flatMap((name) => ['--reinstall-package', name]);
@@ -1527,26 +1541,45 @@ export async function installRuntime(
     await run(uv, ['cache', 'clean', ...repairPackages], project, env);
     signal.throwIfAborted();
   }
+  const cudaPackages = overlayTorch
+    ? cudaOnlyPackages(await readFile(join(project, 'uv.lock'), 'utf8'))
+    : [];
+  // cu126 needs the nvidia-* runtime wheels it pins; the overlay install below
+  // replaces whichever versions are present, so they are skipped, not removed.
+  if (overlayTorch && !legacyCuda && existingPython && cudaPackages.length) {
+    // A CUDA sync may finish before verification updates .runtime-torch.
+    // Remove its runtime payloads independently of that historical marker,
+    // keeping matching CPU/ROCm torch and shared locked dependencies intact.
+    signal.throwIfAborted();
+    await run(
+      uv,
+      ['pip', 'uninstall', '--python', runtimePython(project), ...cudaPackages],
+      project,
+      env,
+    );
+    signal.throwIfAborted();
+  }
+  // A newly installed overlay supersedes the last verified variant even if
+  // verification was interrupted. Older installs have only .runtime-torch.
+  const keepTorchOverlay =
+    overlayTorch &&
+    existingPython &&
+    (await readFile(join(project, TORCH_OVERLAY_MARKER), 'utf8').catch(() =>
+      readFile(join(project, RUNTIME_TORCH_MARKER), 'utf8').catch(() => ''),
+    )) === torch.variant;
+  if (!keepTorchOverlay) await rm(join(project, TORCH_OVERLAY_MARKER), { force: true });
   // The lock resolves torch to the CUDA build (and, on Linux, ~3 GB of nvidia-*
-  // runtime wheels) for every Linux/Windows x64 host. Keep those out of a CPU
-  // or cu126 install; its own wheels are laid down right after the frozen sync.
+  // runtime wheels) for every Linux/Windows x64 host. CPU and Linux ROCm lay
+  // down their own torch wheels after syncing the remaining locked dependencies.
   const skipArgs = windowsRocm
     ? windowsRocmSyncArgs(await readFile(join(project, 'uv.lock'), 'utf8'))
     : overlayTorch
       ? [
           // Exact sync uninstalls every skipped package, so each Resume or
-          // Repair removed the CPU torch it then had to lay down again (#3475).
-          // Only keep what a CPU install laid down: switching from a CUDA
-          // runtime must still remove its multi-GB CUDA wheels. cu126 needs the
-          // nvidia-* wheels it pins, so its install replaces them in place.
-          ...(legacyCuda ||
-          (await readFile(join(project, RUNTIME_TORCH_MARKER), 'utf8').catch(() => '')) === 'cpu'
-            ? ['--inexact']
-            : []),
-          ...[
-            ...torchPackages,
-            ...cudaOnlyPackages(await readFile(join(project, 'uv.lock'), 'utf8')),
-          ].flatMap((name) => ['--no-install-package', name]),
+          // Repair would remove the matching CPU/ROCm overlay (#3475). A
+          // switch from CUDA must still remove its multi-GB runtime wheels.
+          ...(keepTorchOverlay || legacyCuda ? ['--inexact'] : []),
+          ...[...torchPackages, ...cudaPackages].flatMap((name) => ['--no-install-package', name]),
         ]
       : [];
   const syncArgs = ['sync', '--frozen', '--no-dev', ...pythonArgs, ...repairArgs, ...skipArgs];
@@ -1577,23 +1610,29 @@ export async function installRuntime(
   // The sync succeeded, so uv has every wheel now: prefetched copies and any
   // resume parts left by a failed segmented fetch only take space.
   await clearPrefetchedWheels(runtimeWheelPrefetchDir(project));
-  if (cpuTorch) {
-    await run(
-      uv,
-      [
-        'pip',
-        'install',
-        '--python',
-        runtimePython(project),
-        ...repairPackages
-          .filter((name) => torchPackages.includes(name))
-          .flatMap((name) => ['--reinstall-package', name]),
-        ...CPU_TORCH_PINS,
-        ...CPU_TORCH_ARGS,
-      ],
+  // The PyTorch overlays, fetched resumably where possible before `uv pip install`.
+  const torchOverlay = (args: readonly string[]) =>
+    installTorchOverlay({
+      uv: uv!,
       project,
+      wheelRoot: project,
+      python: runtimePython(project),
+      args,
+      repair: repairPackages,
       env,
-    );
+      run,
+      signal,
+      log: downloads.log,
+      transfer: downloads.transfer,
+    });
+  if (cpuTorch) {
+    await torchOverlay([
+      ...repairPackages
+        .filter((name) => torchPackages.includes(name))
+        .flatMap((name) => ['--reinstall-package', name]),
+      ...CPU_TORCH_PINS,
+      ...CPU_TORCH_ARGS,
+    ]);
     signal.throwIfAborted();
   }
   let legacyFallback = '';
@@ -1601,22 +1640,13 @@ export async function installRuntime(
   await rm(join(project, LEGACY_CUDA_FALLBACK_MARKER), { force: true });
   if (legacyCuda) {
     try {
-      await run(
-        uv,
-        [
-          'pip',
-          'install',
-          '--python',
-          runtimePython(project),
-          ...repairPackages
-            .filter((name) => torchPackages.includes(name))
-            .flatMap((name) => ['--reinstall-package', name]),
-          ...LEGACY_CUDA_PINS,
-          ...LEGACY_CUDA_ARGS,
-        ],
-        project,
-        env,
-      );
+      await torchOverlay([
+        ...repairPackages
+          .filter((name) => torchPackages.includes(name))
+          .flatMap((name) => ['--reinstall-package', name]),
+        ...LEGACY_CUDA_PINS,
+        ...LEGACY_CUDA_ARGS,
+      ]);
       signal.throwIfAborted();
       const verdict = parseLegacyCudaProbe(
         await run(runtimePython(project), ['-c', LEGACY_CUDA_PROBE], project, env, {
@@ -1636,25 +1666,16 @@ export async function installRuntime(
       downloads.log?.(
         `Legacy NVIDIA CUDA 12.6 build rejected (${legacyFallback}); using the CPU build.`,
       );
-      await run(
-        uv!,
-        [
-          'pip',
-          'install',
-          '--python',
-          runtimePython(project),
-          '--reinstall-package',
-          'torch',
-          '--reinstall-package',
-          'torchaudio',
-          '--reinstall-package',
-          'torchvision',
-          ...CPU_TORCH_PINS,
-          ...CPU_TORCH_ARGS,
-        ],
-        project,
-        env,
-      );
+      await torchOverlay([
+        '--reinstall-package',
+        'torch',
+        '--reinstall-package',
+        'torchaudio',
+        '--reinstall-package',
+        'torchvision',
+        ...CPU_TORCH_PINS,
+        ...CPU_TORCH_ARGS,
+      ]);
       signal.throwIfAborted();
       await writeFile(join(project, LEGACY_CUDA_FALLBACK_MARKER), legacyFallback);
     }
@@ -1663,20 +1684,14 @@ export async function installRuntime(
     await run(runtimePython(project), ['-m', WINDOWS_ROCM_MODULE, '--uv', uv], project, env);
     signal.throwIfAborted();
   } else if (torch.variant === 'rocm') {
-    await run(
-      uv,
-      [
-        'pip',
-        'install',
-        '--python',
-        runtimePython(project),
-        ...rocmTorchInstallArgs(process.env.OMNIVOICE_TORCH_INDEX || ROCM_TORCH_INDEX),
-      ],
-      project,
-      env,
-    );
+    await torchOverlay(rocmTorchInstallArgs(process.env.OMNIVOICE_TORCH_INDEX || ROCM_TORCH_INDEX));
     signal.throwIfAborted();
   }
+  // From here a failed check must not cost the PyTorch download again: without
+  // this, the next attempt's exact sync would uninstall the finished overlay.
+  if (cpuTorch || linuxRocm) await writeFile(join(project, TORCH_OVERLAY_MARKER), torch.variant);
+  // Every overlay is installed: any partial left by an earlier attempt is junk.
+  await clearPrefetchedWheels(torchOverlayDir(project));
   await ensureCudnn8Compat(uv, project, run, env, signal, legacyFallback ? 'cpu' : torch.variant);
   signal.throwIfAborted();
   // A non-English profile path in uv's editable .pth crashes Python 3.11 at
@@ -1712,6 +1727,10 @@ export async function installRuntime(
       try {
         await run(runtimePython(project), ['-c', ROCM_TORCH_PROBE], project);
       } catch {
+        // A failed HIP probe invalidates both the new overlay and any
+        // earlier successful ROCm check for this same environment.
+        await rm(join(project, RUNTIME_TORCH_MARKER), { force: true });
+        await rm(join(project, TORCH_OVERLAY_MARKER), { force: true });
         throw new Error(ROCM_TORCH_PROBE_FAILURE);
       }
     }

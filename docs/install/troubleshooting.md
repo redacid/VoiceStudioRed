@@ -76,11 +76,11 @@ The runtime folder is on a drive mounted with `noexec`. Choose a folder on anoth
 
 ### `RUNTIME_DOWNLOAD_STALLED`
 
-A runtime download received no data for a long time. Retry keeps finished packages and resumes large multi-connection downloads, but other partial downloads start again. Try another network, turn off your VPN or choose another download region.
+A runtime download received no data for a long time. Retry keeps finished packages and resumes large multi-connection downloads, including the separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126) setups; other partial downloads start again. Try another network, turn off your VPN or choose another download region.
 
 ### `RUNTIME_DOWNLOAD_INTERRUPTED`
 
-The connection dropped during a runtime download, as in `peer closed connection without sending TLS close_notify`. Retry keeps finished packages and resumes large multi-connection downloads, but other partial downloads start again. The same advice as `RUNTIME_DOWNLOAD_STALLED` applies if it repeats.
+The connection dropped during a runtime download, as in `peer closed connection without sending TLS close_notify`. Retry keeps finished packages and resumes large multi-connection downloads, including the separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126) setups; other partial downloads start again. The same advice as `RUNTIME_DOWNLOAD_STALLED` applies if it repeats.
 
 ### `DISK_FULL`
 
@@ -1361,6 +1361,9 @@ downloads that file as before. The files wait in the runtime's `.wheel-prefetch`
 folder and are deleted once the dependency install succeeds, including the
 partial parts of any file that fell back to uv's own download. Set `OMNIVOICE_SETUP_CONNECTIONS`
 to change the number of connections (up to 16), or to `1` to turn this off.
+The separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126)
+setups works the same way: it is checked against the sha256 on the PyTorch index
+page, and its finished parts wait in `.tmp/torch-overlay-wheels` beside the runtime.
 
 **What Cancel keeps:** every file that finished downloading stays in the
 runtime's `.uv-cache` folder, and the next attempt reuses it, including after

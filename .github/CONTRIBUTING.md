@@ -489,7 +489,10 @@ hard rules from the first prompt.
     of the packages pinned in `uv.lock`, from their locked URLs or the
     regional mirror the user chose or the Auto region selected, including the
     parallel multi-connection wheel prefetch
-    (`electron/src/main/wheel-prefetch.ts`; owner-approved 2026-10-27); the
+    (`electron/src/main/wheel-prefetch.ts`; owner-approved 2026-10-27), with the
+    same prefetch for the CPU, ROCm or cu126 PyTorch wheels, read from the
+    PyTorch index page uv uses and checked against its sha256
+    (`electron/src/main/torch-overlay-prefetch.ts`); the
     Auto region's speed check, which reads the start of one locked wheel from
     files.pythonhosted.org and mirrors.aliyun.com (one ranged request each,
     timed out, no retries) and keeps PyPI on any doubt
