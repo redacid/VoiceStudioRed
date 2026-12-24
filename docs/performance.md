@@ -219,7 +219,9 @@ chunks keep landing, up to three times its own budget or 30 minutes, whichever
 is longer (#2287). With the default OmniVoice engine, each decoding step inside
 a chunk counts as well, so one long chunk on a slow computer keeps its extra
 time. A render that reports no progress for 5 minutes is still abandoned once
-its budget is used up.
+its budget is used up. Finishing a chapter counts too: joining, watermarking
+and writing it report progress, so a long chapter is not dropped after its last
+chunk (#4903).
 
 Subprocess-engine unload skips a sidecar while an operation holds its lock, including engine-switch unloads. An idle sidecar is released immediately and respawns on its next request. Explicit shutdown remains the termination path for application exit and failed operations.
 

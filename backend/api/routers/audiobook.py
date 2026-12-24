@@ -48,6 +48,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from services.audiobook import (
     ExpressiveOptions,
+    _note_chunk_done,
     parse_audiobook_script,
     synthesize_chapter,
 )
@@ -990,7 +991,11 @@ def _render_chapter_cached(chapter, synth, sr, engine_id, resolve, cache_dir, le
     # intermediate assembly inputs, re-marked here on every chapter render.
     # Already runs in the GPU-pool executor; never raises (degrades to
     # unmarked on failure).
+    # Joining, marking and writing a long chapter run after its last chunk:
+    # report each step so the pool guard does not abandon a finished render.
+    _note_chunk_done()
     audio = trace_call("watermark", mark_synthetic, audio, sr, context="longform.chapter")
+    _note_chunk_done()
     # Durable: a power-off right after this chapter must not leave a torn
     # file under its key (#2279).
     atomic_save_wav(wav_path, audio, sr, durable=True)
@@ -1006,7 +1011,7 @@ async def _run_chapter(chapter, *, default_voice, language, opts, voice_map,
 
     ``on_progress`` is called from the GPU thread after every chunk (#3417)."""
     from services import gpu_gateway
-    from services.model_manager import generate_timeout_s
+    from services.model_manager import GpuJobTimeoutError, generate_timeout_s
     from services.tts_backend import get_backend_class
     # Resolve and pin every take before rendering starts.  The former routing
     # setup did this even for local jobs; keeping it explicit prevents a
@@ -1027,16 +1032,22 @@ async def _run_chapter(chapter, *, default_voice, language, opts, voice_map,
     except ValueError:
         engine_class = None
     spoken_text = "\n".join(span.text for span in chapter.spans)
-    return await gpu_gateway.run(
-        local=gpu_gateway.LocalCall(
-            fn=lambda: _render_chapter_cached(
-                chapter, synth, sr, engine_id, resolve, cache_dir, lexicon,
-                language, opts, voice_map, cache_lease, on_progress=on_progress,
-            ),
-            what="Audiobook chapter",
-            timeout=generate_timeout_s(spoken_text, engine=engine_class),
+    try:
+        return await gpu_gateway.run(
+            local=gpu_gateway.LocalCall(
+                fn=lambda: _render_chapter_cached(
+                    chapter, synth, sr, engine_id, resolve, cache_dir, lexicon,
+                    language, opts, voice_map, cache_lease, on_progress=on_progress,
+                ),
+                what="Audiobook chapter",
+                timeout=generate_timeout_s(spoken_text, engine=engine_class),
+            )
         )
-    )
+    except GpuJobTimeoutError as timeout:
+        raise GpuJobTimeoutError(
+            f"{timeout} Segments that finished are saved and reused when you "
+            "render this book again."
+        ) from timeout
 
 class AudiobookPreviewRequest(ExpressiveMixin):
     text: str
