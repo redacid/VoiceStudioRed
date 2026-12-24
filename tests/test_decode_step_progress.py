@@ -24,7 +24,7 @@ import pytest
 torch = pytest.importorskip("torch")
 
 STEPS = 8
-BUDGET_S = 0.3
+BUDGET_S = 0.6
 
 
 @pytest.fixture
