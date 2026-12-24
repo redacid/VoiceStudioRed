@@ -11,6 +11,7 @@ import logging
 from collections import OrderedDict
 import weakref
 
+from core.client_disconnect import ClientGone, NoResponse, run_while_connected
 from core.render_trace import timed as _render_timed
 import threading
 import traceback
@@ -1998,6 +1999,7 @@ async def generate_speech(
     # classic flow, so streaming is purely a delivery channel — engine-agnostic
     # (text-level chunking, no per-engine token streaming).
     stream: bool = Form(False),
+    request: Request = None,
 ):
     """Generate a voice take through the selected TTS engine.
 
@@ -2844,7 +2846,8 @@ async def generate_speech(
                 max_chunk_chars, crossfade_ms, dropped_sink=_dropped_text,
                 joins=joins,
             )
-        audio_tensor = await _run_with_reference_lease(
+        # Only the render stops when the client leaves. A finished one is saved.
+        audio_tensor = await run_while_connected(request, _run_with_reference_lease(
             ref_lease,
                 lambda release: gpu_gateway.run(
                 local=gpu_gateway.LocalCall(
@@ -2861,7 +2864,7 @@ async def generate_speech(
                     on_abandon=release,
                     ),
             )
-        )
+        ))
         # Read after generation: engines with lazy model loading report
         # their real rate only once weights are up.
         sample_rate = (_backend.sample_rate if _backend is not None
@@ -2914,6 +2917,9 @@ async def generate_speech(
             media_type="audio/wav",
             headers=_resp_headers,
         )
+    except ClientGone:
+        logger.info("Generate stopped: the client disconnected before it finished.")
+        return NoResponse()
     except (HTTPException, ModelLicenceNotAccepted):
         raise
     except GpuPoolBusyError as e:
