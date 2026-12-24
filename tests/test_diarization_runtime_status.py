@@ -89,3 +89,33 @@ def test_sortformer_status_rejects_corrupt_model_without_exposing_path(
     assert status["installed"] is False
     assert status["reason"] == "Repair the installed Sortformer model bundle"
     assert str(model) not in repr(status)
+
+
+def test_polling_a_missing_model_logs_only_when_the_outcome_changes(monkeypatch, tmp_path, caplog):
+    """Settings polls the status; an absent optional model must not fill the log."""
+    outcome = {"error": FileNotFoundError("private path")}
+
+    def lookup():
+        if outcome["error"]:
+            raise outcome["error"]
+        return _gguf(tmp_path / "sortformer.gguf")
+
+    monkeypatch.setattr(diarization_runtime, "sortformer_model_path", lookup)
+    monkeypatch.setattr(diarization_runtime, "_last_lookup_error", None)
+    caplog.set_level("INFO", logger=diarization_runtime.__name__)
+
+    def poll():
+        caplog.clear()
+        for _ in range(3):
+            diarization_runtime.sortformer_status()
+        return [record.getMessage() for record in caplog.records]
+
+    message = "Sortformer model not found at its pinned revision ({})".format
+    assert poll() == [message("FileNotFoundError")]
+    assert poll() == []
+    outcome["error"] = PermissionError("private path")
+    assert poll() == [message("PermissionError")]
+    outcome["error"] = None
+    assert poll() == []
+    outcome["error"] = PermissionError("private path")
+    assert poll() == [message("PermissionError")]

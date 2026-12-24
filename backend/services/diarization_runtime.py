@@ -102,8 +102,13 @@ def select_backend(backend: str) -> None:
     prefs.set_("diarization_backend", backend)
 
 
+# Lookup failure already logged; None once the model resolves.
+_last_lookup_error: str | None = None
+
+
 def sortformer_status() -> dict:
     """Return path-free readiness for the model and its native executable."""
+    global _last_lookup_error
     status = {
         "model": SORTFORMER_REPO,
         "model_installed": False,
@@ -119,8 +124,12 @@ def sortformer_status() -> dict:
         # The Model Library can list the bundle as installed while this
         # pinned-revision lookup finds no file; name the class so a report
         # says which of the two disagrees (never the path or message).
-        _logger.info("Sortformer model not found at its pinned revision (%s)", type(exc).__name__)
+        # Settings polls this status, so log only when the outcome changes.
+        if _last_lookup_error != type(exc).__name__:
+            _last_lookup_error = type(exc).__name__
+            _logger.info("Sortformer model not found at its pinned revision (%s)", _last_lookup_error)
         return status
+    _last_lookup_error = None
     try:
         if not is_gguf_path(model):
             return status
