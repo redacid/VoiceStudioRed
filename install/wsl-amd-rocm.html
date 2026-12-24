@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL("..", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="../js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>ROCm in WSL</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/install/wsl-amd-rocm.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="ROCm in WSL">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/install/wsl-amd-rocm.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="ROCm in WSL">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="../logo.svg" rel="icon" />
+
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="../css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="../css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="../site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="../js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="../js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="../">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Install</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="windows.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="macos.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on macOS
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="linux.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Linux
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../mobile.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Phone apps
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="docker.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Docker
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="script.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install script
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="nix.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Nix
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="agent.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        With an AI agent
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        AMD graphics cards</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="windows-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="wsl-amd-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm in WSL
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        First steps</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../feature-catalog.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        What it can do
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-launchpad.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Launchpad
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-runtime.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Runtime setup
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../downloading-models.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Downloading models
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../local-model-folders.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Local model folders
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../setup/huggingface-token.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Hugging Face token
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Keep it up to date</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../update-channels.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Updates
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-migration.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Moving to Electron
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="uninstall.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Uninstall
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        In other languages</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_UK.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Ukrainian
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_CN.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Chinese (Simplified)
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_JA.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Japanese
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_KO.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Korean
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          ROCm in WSL
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/install/wsl-amd-rocm.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="windows-rocm.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="../feature-catalog.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="voicestudiored-on-wsl2-with-an-amd-gpu-rocm-no-docker">VoiceStudioRed on WSL2 with an AMD GPU (ROCm, no Docker)</h1>
+<p>Community-tested path for running VoiceStudioRed's PyTorch engines on a <strong>Radeon
+GPU from Windows</strong>, inside a WSL2 distro, with reusable disk images so the
+setup can be wiped and restored in under a minute.</p>
+<blockquote>
+<p><strong>Status: unsupported, community-tested.</strong> The supported way to use ROCm on
+Windows is now the opt-in native installation in the
+<a href="windows-rocm.html">Windows ROCm guide</a>; prefer it when your card is on its
+matrix. This WSL2 route predates it, and AMD officially validates
+ROCm-on-WSL only for some cards. This guide records one
+working build end to end, including every error hit along the way, so others
+can reproduce or adapt it. If you only need a Radeon-accelerated engine
+without any of this, use <a href="../engines/audio-cpp.html">audio.cpp</a> (Vulkan) on
+Windows instead. The Docker variant of this setup is in
+<a href="docker.html#amd-gpu-on-wsl2">docker.md — AMD GPU on WSL2</a>.</p>
+</blockquote>
+<h2 id="tested-configuration-2026-10-22">Tested configuration (2026-10-22)</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Version</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>AMD Radeon RX 7800 XT (<code>gfx1101</code>, RDNA 3)</td>
+</tr>
+<tr>
+<td>Windows</td>
+<td>Windows 11 IoT Enterprise LTSC 2024 (10.0.26100)</td>
+</tr>
+<tr>
+<td>Windows AMD driver</td>
+<td>32.0.31041.1004</td>
+</tr>
+<tr>
+<td>WSL</td>
+<td>2.7.12.0, kernel 6.18.33.2, <code>networkingMode=Mirrored</code></td>
+</tr>
+<tr>
+<td>Distro</td>
+<td>Ubuntu 24.04 (<code>wsl --install Ubuntu-24.04</code>)</td>
+</tr>
+<tr>
+<td>ROCm</td>
+<td>7.2.4 from <code>repo.radeon.com</code> (no DKMS)</td>
+</tr>
+<tr>
+<td>WSL bridge</td>
+<td><code>librocdxg</code> 1.2.0 (<code>rocdxg-roct</code> .deb)</td>
+</tr>
+<tr>
+<td>PyTorch</td>
+<td><code>torch 2.8.0+rocm7.2.4</code> / <code>torchaudio 2.8.0</code> / <code>torchvision 0.23.0</code> from <code>repo.radeon.com</code></td>
+</tr>
+<tr>
+<td>VoiceStudioRed</td>
+<td>tag <code>v0.5.6</code> validated, run from source; steps target <code>v0.5.7</code> (Electron web UI)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Verified:</strong></p>
+<ul>
+<li><code>rocminfo</code> lists <code>gfx1101</code> / <code>AMD Radeon RX 7800 XT</code>.</li>
+<li><code>torch.cuda.is_available()</code> is <code>True</code>, and a 4096² fp16 matmul runs on the GPU at about 17.5 TFLOPS warm.</li>
+<li>The backend logs <code>ROCm: amd radeon rx 7800 xt (gfx1101) is natively supported by this build; no HSA_OVERRIDE_GFX_VERSION needed</code>, followed by <code>GPU pool sized to 2 worker(s) — 12.9 GB free</code>.</li>
+<li>The web UI loads from Windows.</li>
+<li>A reset from the saved image comes back with a working GPU.</li>
+</ul>
+<p><strong>Also verified:</strong> OmniVoice cloning runs on the GPU in eager mode at 2–5 s per
+sentence once warm (<a href="#8-first-generations-take-minutes-torchcompile-on-rocm">error 8</a>).</p>
+<p><strong>Not yet verified:</strong></p>
+<ul>
+<li>ASR (WhisperX / faster-whisper use CTranslate2, which has no ROCm build here and stays on CPU).</li>
+</ul>
+<h2 id="why-this-route">Why this route</h2>
+<p>AMD's current WSL2 route for ROCm 7.2.x is <strong>ROCDXG</strong>: the normal ROCm
+userspace plus <code>librocdxg</code>, which bridges the ROCr runtime to the Windows driver
+through <code>/dev/dxg</code>. It replaced the older <code>roc4wsl</code> packages
+(<code>amdgpu-install --usecase=wsl,rocm</code>). The
+<a href="https://github.com/ROCm/librocdxg"><code>librocdxg</code> README</a> lists the RX 7800 XT
+under its 1.2.0 / ROCm 7.2.x row, alongside the RX 7900 and RX 9000 series.
+<a href="https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html">AMD's WSL how-to</a>
+names only Ubuntu 22.04 and 24.04 as supported WSL distros.</p>
+<p>PyTorch comes from AMD's <code>repo.radeon.com</code> wheels rather than pytorch.org,
+for two reasons. AMD recommends them for Radeon cards, and they publish
+torch builds for the same line as VoiceStudioRed's pin (this guide was validated with
+<code>torch==2.8.0</code>, before the pin moved to 2.10.0). The pytorch.org <code>rocm7.1</code>
+index that VoiceStudioRed's own <code>OMNIVOICE_TORCH_VARIANT=rocm</code> switch uses
+predates ROCDXG.</p>
+<h2 id="layout-two-reusable-images">Layout: two reusable images</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Contents</th>
+<th>Rebuild time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vs-rocm-base.vhdx</code></td>
+<td>Ubuntu 24.04, ROCm 7.2.4 libraries, librocdxg, user <code>vs</code></td>
+<td>~15 min</td>
+</tr>
+<tr>
+<td><code>vs-0.5.7-ready.vhdx</code></td>
+<td>base + VoiceStudioRed <code>v0.5.7</code>, Python deps, ROCm torch (no models)</td>
+<td>~10 min on top of base</td>
+</tr>
+</tbody>
+</table></div>
+<p>The working distro (<code>VoiceStudioRed</code>) is always a <strong>copy</strong> of one of these
+(<code>wsl --import --vhd</code> copies the file), so breaking it costs nothing: reset and
+you are back. The examples use <code>G:\WSL</code>; change <code>$Root</code> in the scripts for
+another drive. Budget <strong>~60 GB</strong> free: ROCm alone is ~14 GB, because rocBLAS,
+MIOpen and hipBLASLt ship kernels for every GPU architecture.</p>
+<pre class="highlight"><code class="language-text">G:\WSL\
+  images\vs-rocm-base.vhdx       # layer 1
+  images\vs-0.5.7-ready.vhdx     # layer 2
+  VoiceStudioRed\                   # the live distro's disk (a copy)
+  scripts\provision-base.sh      # builds layer 1
+  scripts\provision-voicestudio.sh  # builds layer 2
+  scripts\verify-gpu.sh          # GPU check
+  scripts\vs-wsl.ps1             # reset / start / save / check</code></pre>
+<h2 id="prerequisites-windows">Prerequisites (Windows)</h2>
+<ol>
+<li>Install a current <strong>AMD Adrenalin driver</strong> for your card. AMD's WSL pages reference
+   Adrenalin 26.1.1 or newer for WSL2. Reboot afterwards.</li>
+<li>Install or update WSL to <strong>2.5.6 or newer</strong> (<code>wsl --update</code>). That version is
+   needed for <code>wsl --install --name/--location</code>, <code>--format vhd</code> exports and
+   <code>--set-sparse</code> with the <code>--allow-unsafe</code> flag this guide passes (see the
+   <a href="#sparse-vhd-warning">sparse VHDX warning</a>). Check with <code>wsl --version</code>.</li>
+<li>Make sure <code>%UserProfile%\.wslconfig</code> gives WSL enough memory for the models
+   (16 GB was used here).</li>
+</ol>
+<h2 id="step-1--build-the-base-image">Step 1 — build the base image</h2>
+<p>Save the script below as <code>G:\WSL\scripts\provision-base.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">#!/usr/bin/env bash
+# Layer 1: Ubuntu 24.04 + ROCm 7.2.4 runtime + librocdxg 1.2.0 (AMD ROCDXG path for WSL2).
+# Run as root inside a fresh Ubuntu-24.04 WSL distro.
+set -euxo pipefail
+export DEBIAN_FRONTEND=noninteractive
+
+ROCM_VER=7.2.4
+ROCM_DEB=amdgpu-install_7.2.4.70204-1_all.deb
+# SHA-256 of the file used in the tested build (repo.radeon.com publishes no digest for it).
+ROCM_DEB_SHA256=53c7ec5cace439f1ea97efebd59a3b32aa288c5c0bf76f57ab3cd7159dd98fad
+ROCDXG_VER=1.2.0
+# GitHub's published digest for the release asset; a mismatch stops before dpkg runs.
+ROCDXG_SHA256=3ed9526719290cd8f590150dad8ea0f234fa779bea6a4c9a8449d7ae6b8cfb6e
+USER_NAME=vs
+
+apt-get update
+apt-get -y upgrade
+apt-get install -y --no-install-recommends \
+  ca-certificates curl wget git git-lfs build-essential pkg-config unzip xz-utils \
+  python3 python3-venv python3-dev python3-setuptools python3-wheel \
+  ffmpeg libsndfile1 espeak-ng sox libsox-fmt-all portaudio19-dev libportaudio2 \
+  sudo locales
+
+locale-gen en_US.UTF-8
+
+# Non-root user with passwordless sudo, default for the distro.
+id "$USER_NAME" &gt;/dev/null 2&gt;&amp;1 || useradd -m -s /bin/bash "$USER_NAME"
+echo "$USER_NAME ALL=(ALL) NOPASSWD:ALL" &gt; /etc/sudoers.d/90-$USER_NAME
+chmod 0440 /etc/sudoers.d/90-$USER_NAME
+cat &gt; /etc/wsl.conf &lt;&lt;EOF
+[user]
+default=$USER_NAME
+[boot]
+systemd=false
+[interop]
+appendWindowsPath=false
+EOF
+
+# ROCm apt repo (no DKMS: WSL uses the Windows driver through /dev/dxg).
+cd /tmp
+wget -q "https://repo.radeon.com/amdgpu-install/${ROCM_VER}/ubuntu/noble/${ROCM_DEB}"
+echo "${ROCM_DEB_SHA256}  ${ROCM_DEB}" | sha256sum -c -
+apt-get install -y "./${ROCM_DEB}"
+apt-get update
+# Ubuntu's own old ROCm runtime packages shadow /opt/rocm if present.
+apt-get remove -y libhsa-runtime64-1 libhsakmt1 2&gt;/dev/null || true
+apt-get install -y --no-install-recommends rocm-hip-runtime rocminfo
+# AMD's repo.radeon.com torch wheels link these from /opt/rocm instead of bundling them.
+apt-get install -y --no-install-recommends \
+  rocblas rocsolver hipblas hipblaslt hipfft hiprand hipsolver hipsparse hipsparselt \
+  miopen-hip rccl roctracer rocm-smi-lib libsox-dev
+groupadd -f render; groupadd -f video
+usermod -a -G render,video "$USER_NAME"
+
+# librocdxg: the WSL bridge between ROCr and the Windows driver.
+wget -q "https://github.com/ROCm/librocdxg/releases/download/v${ROCDXG_VER}/rocdxg-roct_${ROCDXG_VER}_amd64.deb"
+echo "${ROCDXG_SHA256}  rocdxg-roct_${ROCDXG_VER}_amd64.deb" | sha256sum -c -
+dpkg -i "rocdxg-roct_${ROCDXG_VER}_amd64.deb"
+
+# Make the ROCm libraries (incl. librocdxg) visible to every process.
+echo /opt/rocm/lib &gt; /etc/ld.so.conf.d/rocm.conf
+ldconfig
+cat &gt; /etc/profile.d/rocm-wsl.sh &lt;&lt;'EOF'
+# ROCm 7.2.x on WSL2 needs DXG detection switched on (dropped from ROCm 7.13).
+export HSA_ENABLE_DXG_DETECTION=1
+export PATH=/opt/rocm/bin:$PATH
+EOF
+
+apt-get clean
+rm -rf /var/lib/apt/lists/* /tmp/*.deb
+echo "BASE PROVISION OK"</code></pre>
+<p>Then, in PowerShell:</p>
+<pre class="highlight"><code class="language-powershell">New-Item -ItemType Directory -Force G:\WSL\images, G:\WSL\scripts, G:\WSL\build | Out-Null
+wsl --install Ubuntu-24.04 --name VSBase --location G:\WSL\build\VSBase --no-launch
+# Scripts saved from Windows have CRLF line endings; strip them on the way in.
+wsl -d VSBase -u root -- bash -c "sed 's/\r$//' /mnt/g/WSL/scripts/provision-base.sh | bash"
+wsl --terminate VSBase
+wsl -d VSBase -- bash -lc "rocminfo | grep -E 'Marketing Name|Name: +gfx'"</code></pre>
+<p>The last command must list your Radeon card (here <code>gfx1101</code> /
+<code>AMD Radeon RX 7800 XT</code>). <strong>Do not continue until it does.</strong></p>
+<p><a id="sparse-vhd-warning"></a></p>
+<blockquote>
+<p><strong>Sparse VHDX warning.</strong> WSL only enables sparse mode with <code>--allow-unsafe</code>,
+because Microsoft flags it as a possible cause of virtual disk corruption.
+Use it only on distros you can rebuild, and keep a known-good exported image:
+anything changed since your last export can be lost if the disk corrupts.
+The layout here relies on that: the live distro is always a copy of an image.</p>
+</blockquote>
+<p>Export the image. Run <code>wsl --shutdown</code> first (see
+<a href="#3-wsl---export-sharing-violation-even-with-the-distro-stopped">error 3</a>), and <strong>only delete the build
+distro after the export succeeds</strong>:</p>
+<pre class="highlight"><code class="language-powershell">wsl --manage VSBase --set-sparse true --allow-unsafe
+wsl -d VSBase -u root -- fstrim -av
+wsl --shutdown
+wsl --export VSBase G:\WSL\images\vs-rocm-base.vhdx --format vhd
+if ($LASTEXITCODE -eq 0) { wsl --unregister VSBase; Remove-Item -Recurse G:\WSL\build }</code></pre>
+<h2 id="step-2--install-voicestudiored-and-build-the-ready-image">Step 2 — install VoiceStudioRed and build the ready image</h2>
+<p>Save as <code>G:\WSL\scripts\provision-voicestudio.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">#!/usr/bin/env bash
+# Layer 2: VoiceStudioRed v0.5.7 from source + PyTorch 2.8.0 for ROCm 7.2.4.
+# Run as the default user (vs) inside a distro imported from the base image.
+set -euxo pipefail
+source /etc/profile.d/rocm-wsl.sh
+
+VS_TAG=v0.5.7
+VS_DIR="$HOME/VoiceStudio"
+ROCM_WHEELS=https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/
+
+# Toolchain: uv (Python) and bun (JS), both per-user.
+command -v uv  &gt;/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
+command -v bun &gt;/dev/null || curl -fsSL https://bun.sh/install | bash
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+
+[ -d "$VS_DIR/.git" ] || git clone --branch "$VS_TAG" --depth 1 https://github.com/redacid/VoiceStudioRed.git "$VS_DIR"
+cd "$VS_DIR"
+git -c advice.detachedHead=false checkout "$VS_TAG"
+
+bun install --frozen-lockfile
+bun run setup:api   # uv sync (locked CUDA torch) + scripts/setup.py
+
+# Swap the locked CUDA torch for AMD's ROCm 7.2.4 build of the same versions.
+uv pip install \
+  --reinstall-package torch --reinstall-package torchaudio --reinstall-package torchvision \
+  "torch==2.8.0+rocm7.2.4.lw.gitd618db82" "torchaudio==2.8.0+rocm7.2.4.git6e1c7fe9" \
+  "torchvision==0.23.0+rocm7.2.4.git824e8c87" \
+  --find-links "$ROCM_WHEELS"
+# Drop the CUDA runtime wheels the locked build pulled in (several GB, unused on ROCm).
+uv pip uninstall $(uv pip list --format freeze | grep -oE '^nvidia-[a-z0-9-]+-cu12' || true) 2&gt;/dev/null || true
+uv run --no-sync python -c "import torch; print('torch', torch.__version__, 'hip', torch.version.hip)"
+
+# Launch helper: backend without re-sync (keeps the ROCm torch) + web UI.
+cat &gt; "$HOME/start-voicestudio.sh" &lt;&lt;'EOF'
+#!/usr/bin/env bash
+source /etc/profile.d/rocm-wsl.sh
+export PATH="$HOME/.local/bin:$HOME/.bun/bin:$PATH"
+export OMNIVOICE_TORCH_VARIANT=rocm
+cd "$HOME/VoiceStudio"
+bun run dev:api &amp;
+API=$!
+trap 'kill $API 2&gt;/dev/null' EXIT
+# With networkingMode=Mirrored, Windows reaches WSL on 127.0.0.1 only (::1 hangs).
+bun run wait:api &amp;&amp; echo "Backend ready: http://127.0.0.1:3900  —  UI: http://127.0.0.1:3901"
+bun run dev:frontend
+EOF
+chmod +x "$HOME/start-voicestudio.sh"
+echo "VOICESTUDIO PROVISION OK"</code></pre>
+<p>Notes on this script:</p>
+<ul>
+<li><strong>Why the launcher never re-syncs.</strong> From <code>v0.5.7</code>, <code>scripts/dev-backend.mjs</code>
+  always starts uvicorn with <code>uv run --no-sync</code>, so a launch keeps the ROCm
+  torch installed above instead of restoring the CUDA build from <code>uv.lock</code>
+  (in <code>v0.5.6</code> that needed <code>OMNIVOICE_TORCH_VARIANT=rocm</code>, which the launcher
+  still sets for older checkouts). The torch swap itself is done by hand above, because the
+  built-in swap only accepts a PEP 503 index (<code>OMNIVOICE_TORCH_INDEX</code>), and
+  <code>repo.radeon.com</code> is a <code>--find-links</code> page.</li>
+<li><strong>Exact local versions are pinned.</strong> <code>repo.radeon.com</code> carries two different
+  <code>torch 2.8.0+rocm7.2.4</code> builds (<code>git6bea3e0b</code> and <code>gitd618db82</code>), and pinning
+  keeps the result reproducible. Use <code>python3.11</code> wheels: <code>v0.5.7</code>'s
+  <code>.python-version</code> is <code>3.11</code>, and uv downloads it.</li>
+<li><strong><code>bun run dev:frontend</code> starts the Electron web UI</strong> on port 3901. The
+  community run validated this guide on <code>v0.5.6</code>, whose <code>dev:frontend</code> started
+  the retired web UI; the steps here target <code>v0.5.7</code>, the first release whose
+  <code>dev:frontend</code> is Electron's web entrypoint. Later tags use the same commands.</li>
+</ul>
+<p>Save <code>G:\WSL\scripts\verify-gpu.sh</code>:</p>
+<pre class="highlight"><code class="language-bash">#!/usr/bin/env bash
+# GPU sanity check for the VoiceStudioRed venv: device, arch list, and a real matmul.
+source /etc/profile.d/rocm-wsl.sh
+export PATH="$HOME/.local/bin:$PATH"
+cd ~/VoiceStudio
+uv pip show nvidia-ml-py &gt;/dev/null 2&gt;&amp;1 || uv pip install -q nvidia-ml-py
+uv run --no-sync python - &lt;&lt;'EOF'
+import time, torch
+print("torch", torch.__version__, "hip", torch.version.hip)
+ok = torch.cuda.is_available()
+print("gpu available:", ok)
+if ok:
+    print("device:", torch.cuda.get_device_name(0), "| archs:", torch.cuda.get_arch_list())
+    a = torch.randn(4096, 4096, device="cuda", dtype=torch.float16)
+    torch.cuda.synchronize(); t = time.time()
+    for _ in range(20): a @ a
+    torch.cuda.synchronize()
+    print(f"matmul x20 fp16 4096: {time.time()-t:.3f}s  (~{20*2*4096**3/(time.time()-t)/1e12:.1f} TFLOPS)")
+raise SystemExit(0 if ok else 1)  # a missing GPU fails the check
+EOF</code></pre>
+<p>Create the working distro from the base, install, verify, and save the ready
+image:</p>
+<p><code>--allow-unsafe</code> below carries the same
+<a href="#sparse-vhd-warning">sparse VHDX warning</a>.</p>
+<pre class="highlight"><code class="language-powershell">wsl --import VoiceStudioRed G:\WSL\VoiceStudioRed G:\WSL\images\vs-rocm-base.vhdx --vhd
+wsl --manage VoiceStudioRed --set-sparse true --allow-unsafe
+wsl -d VoiceStudioRed -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/provision-voicestudio.sh | bash"
+wsl -d VoiceStudioRed -- bash -lc "sed 's/\r$//' /mnt/g/WSL/scripts/verify-gpu.sh | bash"</code></pre>
+<p>Expected output:</p>
+<pre class="highlight"><code class="language-text">torch 2.8.0+rocm7.2.4.gitd618db82 hip 7.2.53211-97f5574fe2
+gpu available: True
+device: AMD Radeon RX 7800 XT | archs: [..., 'gfx1100', 'gfx1101', ...]</code></pre>
+<p>Then reclaim space and save. <code>uv cache clean</code> is safe: the venv keeps its
+hard-linked files.</p>
+<pre class="highlight"><code class="language-powershell">wsl -d VoiceStudioRed -- bash -lc 'export PATH=$HOME/.local/bin:$PATH; uv cache clean; rm -rf ~/.bun/install/cache; sudo fstrim -av'
+wsl --shutdown
+wsl --export VoiceStudioRed G:\WSL\images\vs-0.5.7-ready.vhdx --format vhd</code></pre>
+<h2 id="day-to-day-vs-wslps1">Day to day: <code>vs-wsl.ps1</code></h2>
+<p>Save as <code>G:\WSL\scripts\vs-wsl.ps1</code>:</p>
+<pre class="highlight"><code class="language-powershell"># VoiceStudio-on-WSL2 image manager (ROCm 7.2.4 + librocdxg).
+#
+#   .\vs-wsl.ps1 reset            # wipe "VoiceStudioRed" and re-import the ready image (fast)
+#   .\vs-wsl.ps1 reset -From base # re-import the ROCm-only base and reinstall VoiceStudioRed v0.5.7
+#   .\vs-wsl.ps1 start            # launch VoiceStudioRed, then open http://127.0.0.1:3901
+#   .\vs-wsl.ps1 save             # snapshot the current "VoiceStudioRed" as the new ready image
+#   .\vs-wsl.ps1 check            # GPU check (rocminfo + torch)
+param(
+    [Parameter(Mandatory)][ValidateSet('reset', 'start', 'save', 'check')][string]$Action,
+    [ValidateSet('ready', 'base')][string]$From = 'ready'
+)
+$ErrorActionPreference = 'Stop'
+$Root    = Split-Path $PSScriptRoot          # the folder above scripts\, e.g. G:\WSL
+$Distro  = 'VoiceStudioRed'
+$Images  = @{ base = "$Root\images\vs-rocm-base.vhdx"; ready = "$Root\images\vs-0.5.7-ready.vhdx" }
+$Install = "$Root\$Distro"
+# Windows path of scripts\ as seen from WSL, e.g. G:\WSL\scripts -&gt; /mnt/g/WSL/scripts
+$Scripts = '/mnt/' + $PSScriptRoot.Substring(0, 1).ToLower() + ($PSScriptRoot.Substring(2) -replace '\\', '/')
+
+function Stop-Distro($name) {
+    wsl --terminate $name | Out-Null
+    # The VM keeps the VHDX open for a few seconds after terminate.
+    for ($i = 0; $i -lt 30; $i++) {
+        $row = (wsl -l -v) -replace "`0", '' | Where-Object { $_ -match "\s$name\s" }
+        if ($row -match 'Stopped') { Start-Sleep 3; return }
+        Start-Sleep 1
+    }
+    throw "$name did not stop"
+}
+
+function Export-Image($name, $dest) {
+    Stop-Distro $name
+    $tmp = $dest -replace '\.vhdx$', '.partial.vhdx'   # wsl insists on a .vhdx extension
+    for ($try = 1; $try -le 3; $try++) {
+        wsl --export $name $tmp --format vhd
+        if ($LASTEXITCODE -eq 0 -and (Test-Path $tmp)) { Move-Item -Force $tmp $dest; return }
+        # The utility VM can hold the disk even with the distro stopped; stop the VM.
+        wsl --shutdown; Start-Sleep 5
+    }
+    throw "export of $name failed; nothing was removed"
+}
+
+switch ($Action) {
+    'reset' {
+        if (-not (Test-Path $Images[$From])) { throw "missing image $($Images[$From])" }
+        if (((wsl -l -q) -replace "`0", '') -contains $Distro) { wsl --unregister $Distro }
+        wsl --import $Distro $Install $Images[$From] --vhd   # copies; the image stays untouched
+        if ($LASTEXITCODE -ne 0) { throw "import of $($Images[$From]) failed" }
+        # Sparse VHDX gives freed space back to the host drive (run `sudo fstrim -av` inside after big deletes).
+        # WSL calls sparse mode unsafe (possible disk corruption): the images stay the known-good copy.
+        wsl --manage $Distro --set-sparse true --allow-unsafe
+        if ($LASTEXITCODE -ne 0) { throw "enabling sparse mode on $Distro failed" }
+        if ($From -eq 'base') {
+            wsl -d $Distro -- bash -lc "sed 's/\r$//' '$Scripts/provision-voicestudio.sh' | bash"
+        }
+    }
+    'start' { wsl -d $Distro -- bash -lc '~/start-voicestudio.sh' }
+    'save'  { Export-Image $Distro $Images.ready }
+    'check' { wsl -d $Distro -- bash -lc "sed 's/\r$//' '$Scripts/verify-gpu.sh' | bash" }
+}</code></pre>
+<p>Usage:</p>
+<pre class="highlight"><code class="language-powershell">powershell -ExecutionPolicy Bypass -File G:\WSL\scripts\vs-wsl.ps1 start</code></pre>
+<p>Open <strong>http://127.0.0.1:3901</strong>. Use <code>127.0.0.1</code>, not <code>localhost</code>; see
+<a href="#7-ui-unreachable-from-windows-on-localhost">error 7</a>.</p>
+<ul>
+<li><strong><code>reset</code> wipes the live distro.</strong> That includes downloaded models, cloned
+  voices and projects. Run <code>save</code> once you have them, so the ready image
+  includes them.</li>
+<li><strong><code>save</code> and the export retry may run <code>wsl --shutdown</code>.</strong> That stops every
+  running WSL distro, Docker Desktop's included.</li>
+</ul>
+<h2 id="build-log-every-error-hit-and-the-fix">Build log: every error hit, and the fix</h2>
+<p>This is the full record from the first build. All fixes are already in the
+scripts above.</p>
+<h3 id="1-docs-say-no-rocm-on-windows-and-the-docker-wsl-path-is-unverified">1. Docs say "no ROCm on Windows" and the Docker WSL path is unverified</h3>
+<p>When this guide was written, VoiceStudioRed's <a href="windows.html#gpu-support">windows.md</a>
+said PyTorch engines run on CPU on Radeon (the native
+<a href="windows-rocm.html">Windows ROCm guide</a> came later). <a href="docker.html#amd-gpu-on-wsl2">docker.md</a> documents a Docker plus
+ROCDXG route marked <em>Unverified</em>. Research for this guide found:</p>
+<ul>
+<li><strong>The current route is ROCDXG.</strong> AMD documents it in the
+  <a href="https://github.com/ROCm/librocdxg">librocdxg README</a> and the
+  <a href="https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html">WSL how-to</a>.
+  The legacy <code>amdgpu-install --usecase=wsl,rocm</code> path (roc4wsl) stops at ROCm 7.2.</li>
+<li><strong>The RX 7800 XT is listed</strong> in librocdxg's 1.2.0 / ROCm 7.2.x row.
+  Phoronix reports official validation targeting the RX 9000 series
+  (<a href="https://www.phoronix.com/news/AMD-WSL-ROCm-ROCDXG">source</a>).</li>
+<li><strong>A recent issue shows the same card working.</strong>
+  <a href="https://github.com/ROCm/aiter/issues/5957">ROCm/aiter#5957</a> (moved to
+  ROCm/rocm-systems#12495) has an RX 7800 XT on WSL2 Ubuntu 24.04 with the
+  same 32.0.31041.1004 driver running PyTorch on TheRock wheels. Its profiler
+  issue is that only <code>librocdxg.so.1</code> gets installed. The <code>.deb</code> used here
+  installs <code>librocdxg.so</code>, <code>.so.1</code> and <code>.so.1.2.0</code>, so it does not apply.</li>
+</ul>
+<h3 id="2-base-export-failed-and-a-chained-command-then-deleted-the-distro">2. Base export failed, and a chained command then deleted the distro</h3>
+<pre class="highlight"><code class="language-text">The process cannot access the file because it is being used by another process.
+Error code: Wsl/Service/ERROR_SHARING_VIOLATION</code></pre>
+<p><code>wsl --export</code> ran right after <code>wsl --terminate</code>, while the WSL utility VM
+still held the VHDX open. The same PowerShell line went on to run
+<code>wsl --unregister VSBase</code> regardless, and the freshly built base was lost.
+Rebuilding it cost about 10 minutes.</p>
+<p><strong>Fix:</strong> never chain <code>--unregister</code> after <code>--export</code> without checking
+<code>$LASTEXITCODE</code>. <code>Export-Image</code> in <code>vs-wsl.ps1</code> exports to a temp file and
+retries. It removes nothing on failure.</p>
+<h3 id="3-wsl---export-sharing-violation-even-with-the-distro-stopped">3. <code>wsl --export</code> sharing violation even with the distro stopped</h3>
+<p>Polling until <code>wsl -l -v</code> showed <code>Stopped</code> was not enough. The export kept
+failing with <code>ERROR_SHARING_VIOLATION</code> until <strong><code>wsl --shutdown</code></strong> stopped the
+utility VM. <code>Export-Image</code> now runs <code>wsl --shutdown</code> between retries.</p>
+<h3 id="4-export-to-a-partial-file-name-rejected">4. Export to a <code>.partial</code> file name rejected</h3>
+<pre class="highlight"><code class="language-text">The specified file must have the .vhdx file extension.
+Error code: Wsl/Service/WSL_E_EXPORT_FAILED</code></pre>
+<p><code>--format vhd</code> requires the destination to end in <code>.vhdx</code>. The temp file is
+now <code>*.partial.vhdx</code>.</p>
+<h3 id="5-import-torch-fails-missing-rocm-libraries">5. <code>import torch</code> fails: missing ROCm libraries</h3>
+<pre class="highlight"><code class="language-text">ImportError: libroctx64.so.4: cannot open shared object file: No such file or directory</code></pre>
+<p>Unlike pytorch.org wheels, AMD's <code>repo.radeon.com</code> torch wheels <strong>link against
+the system ROCm in <code>/opt/rocm</code></strong>. <code>rocm-hip-runtime</code> alone is not enough. To
+list what is missing:</p>
+<pre class="highlight"><code class="language-bash">cd ~/VoiceStudio/.venv/lib/python3.11/site-packages
+for f in torch/lib/*.so torchaudio/lib/*.so torchvision/*.so; do ldd "$f" | grep 'not found'; done | sort -u</code></pre>
+<p>The <code>lib*.so</code> names that came up, against the packages that provide them:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Missing libraries</th>
+<th>Package</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MIOpen</td>
+<td><code>miopen-hip</code></td>
+</tr>
+<tr>
+<td>hipblas, hipblaslt, hipfft, hiprand, hipsolver, hipsparse, hipsparselt</td>
+<td>the package of the same name</td>
+</tr>
+<tr>
+<td>rccl</td>
+<td><code>rccl</code></td>
+</tr>
+<tr>
+<td>rocblas, rocsolver</td>
+<td><code>rocblas</code>, <code>rocsolver</code></td>
+</tr>
+<tr>
+<td>roctracer64, roctx64</td>
+<td><code>roctracer</code></td>
+</tr>
+<tr>
+<td>rocm_smi64</td>
+<td><code>rocm-smi-lib</code></td>
+</tr>
+<tr>
+<td>sox</td>
+<td><code>libsox-dev</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>These are now part of <code>provision-base.sh</code>. <code>libc10*</code>/<code>libtorch*</code> also show as
+"not found" under plain <code>ldd</code>, but torch resolves them through its own RPATH.
+Ignore them.</p>
+<h3 id="6-disk-full-on-the-image-drive">6. Disk full on the image drive</h3>
+<pre class="highlight"><code class="language-text">There is not enough space on the disk.  Error code: Wsl/Service/0x80070070</code></pre>
+<p>VHDX files only grow. The ready image reached <strong>34 GB</strong> of which ~12 GB was
+uv's cache (the CUDA torch and <code>nvidia-*</code> wheels from <code>uv sync</code> are cached even
+after being uninstalled), and the build distro another 21 GB. Fix:</p>
+<ul>
+<li>Turn on <strong>sparse VHDX</strong> for each distro:
+  <code>wsl --manage &lt;distro&gt; --set-sparse true --allow-unsafe</code> (read the
+  <a href="#sparse-vhd-warning">sparse VHDX warning</a> first).</li>
+<li>Inside, run <code>uv cache clean</code>, remove the bun install cache, and run
+  <code>sudo fstrim -av</code>.</li>
+<li>Then <code>wsl --shutdown</code>.</li>
+</ul>
+<p>That reclaimed ~25 GB. Exports of sparse disks stay sparse.
+Explorer and <code>Get-Item</code> still show the <strong>logical</strong> size, so check real usage with
+the drive's free space instead.</p>
+<h3 id="7-ui-unreachable-from-windows-on-localhost">7. UI unreachable from Windows on <code>localhost</code></h3>
+<p>Inside WSL both ports answered <code>200</code>, but from Windows <code>http://localhost:3900</code>
+and <code>:3901</code> timed out. With <code>networkingMode=Mirrored</code>, IPv6 <code>::1</code> hangs while
+<strong><code>127.0.0.1</code> works</strong>. Use <code>http://127.0.0.1:3901</code>. The UI's backend websocket
+connects normally that way.</p>
+<h3 id="8-first-generations-take-minutes-torchcompile-on-rocm">8. First generations take minutes: <code>torch.compile</code> on ROCm</h3>
+<p>The first voice-clone generation took <strong>101 s</strong> and the second <strong>150 s</strong> for one short
+sentence, with uvicorn at 400 % CPU. Triton is importable in the ROCm torch
+build, so the backend applied <code>torch.compile(mode="reduce-overhead")</code>, and
+Inductor recompiled for every new text length. The fix is to disable it.
+Either turn on <strong>Settings → Performance → Disable torch.compile</strong>, or call:</p>
+<pre class="highlight"><code class="language-bash">curl -X PUT http://127.0.0.1:3900/api/settings/perf/torch-compile-disabled \
+  -H 'Content-Type: application/json' -d '{"enabled":true}'</code></pre>
+<p>Then restart the backend; the model loads at start. Measured on the RX 7800 XT
+in eager mode, for a ~7 s Spanish sentence:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>First few runs</td>
+<td>18–37 s (MIOpen finds and caches kernels in <code>~/.cache/miopen</code>)</td>
+</tr>
+<tr>
+<td>Warm runs</td>
+<td><strong>2–5 s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The many <code>MIOpen(HIP): Warning [IsEnoughWorkspace] ... provided ptr: 0 size: 0</code>
+lines during those first runs are harmless; MIOpen falls back to a solver
+that needs no workspace. Run <code>save</code> after a few generations so the warm MIOpen
+cache is kept in the ready image.</p>
+<h3 id="9-smaller-slips-worth-avoiding">9. Smaller slips worth avoiding</h3>
+<ul>
+<li><strong>The first VoiceStudioRed install stopped partway</strong> because of error 5
+  (<code>set -e</code>), so <code>~/start-voicestudio.sh</code> was never written. Re-running the
+  whole script is safe and fast: the clone is skipped and uv reuses its cache.</li>
+<li><strong>Do not remove every <code>nvidia-*</code> package.</strong> An early <code>grep '^nvidia-'</code> also
+  removed <code>nvidia-ml-py</code>, which is pure Python and expected by the backend's GPU
+  stats. Only <code>nvidia-*-cu12</code> runtime wheels are dead weight on ROCm.
+  <code>verify-gpu.sh</code> reinstalls <code>nvidia-ml-py</code> if it is missing.</li>
+<li><strong>Quoting <code>$PATH</code> or <code>(...)</code> inside <code>wsl -- bash -lc "..."</code> from PowerShell
+  breaks easily</strong>, because PowerShell expands <code>$PATH</code> itself. Put the commands in
+  a <code>.sh</code> file and run that, as the scripts here do.</li>
+<li><strong>Strip CRLF line endings.</strong> Files edited on Windows get them, so pipe
+  scripts through <code>sed 's/\r$//'</code> before running them with <code>bash</code>.</li>
+</ul>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rocminfo</code> shows only the CPU agent</td>
+<td>Is <code>HSA_ENABLE_DXG_DETECTION=1</code> set (<code>/etc/profile.d/rocm-wsl.sh</code>, login shell <code>bash -l</code>)? Is <code>/dev/dxg</code> present? Is the Adrenalin driver current, and did you reboot after installing it?</td>
+</tr>
+<tr>
+<td><code>gpu available: False</code> but <code>rocminfo</code> is fine</td>
+<td>Run <code>ldd</code> on torch's libs to find missing system libraries (error 5). Check that the venv still has the ROCm torch (<code>torch.version.hip</code> not <code>None</code>). A plain <code>uv run</code> without <code>--no-sync</code> restores the CUDA build.</td>
+</tr>
+<tr>
+<td>Backend log says <code>Falling back to CPU:</code></td>
+<td>Read the reason on that line. For an architecture mismatch, try <code>HSA_OVERRIDE_GFX_VERSION=11.0.0</code> only on an RDNA 3 (gfx11xx) card whose <code>gfx</code> ID is missing from <code>torch.cuda.get_arch_list()</code>; never on an RX 9000 (RDNA 4, gfx12xx) card, which needs a ROCm build that lists it.</td>
+</tr>
+<tr>
+<td>Generation takes minutes, high CPU</td>
+<td><code>torch.compile</code> is recompiling: disable it (error 8). The first runs after that still warm up MIOpen.</td>
+</tr>
+<tr>
+<td>Breaks after a Windows driver update</td>
+<td>Test with <code>vs-wsl.ps1 check</code>. If <code>rocminfo</code> lost the GPU, roll back the driver or move to a newer librocdxg/ROCm pair from the librocdxg compatibility table.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://github.com/ROCm/librocdxg">ROCm/librocdxg</a>: README, supported GPUs, releases</li>
+<li><a href="https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/wsl/howto_wsl.html">AMD: Use ROCm on Radeon and Ryzen — WSL how-to</a></li>
+<li><a href="https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.2/docs/install/installrad/wsl/install-radeon.html">AMD: Install Radeon software for WSL with ROCm (7.2)</a>, the legacy roc4wsl path</li>
+<li><a href="https://repo.radeon.com/rocm/manylinux/rocm-rel-7.2.4/">repo.radeon.com ROCm 7.2.4 wheels</a></li>
+<li><a href="https://www.phoronix.com/news/AMD-WSL-ROCm-ROCDXG">Phoronix: AMD ROCDXG for WSL</a></li>
+<li><a href="https://github.com/ROCm/aiter/issues/5957">ROCm/aiter#5957</a>: RX 7800 XT on WSL2 report</li>
+</ul>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="windows-rocm.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">ROCm on Windows</span>
+</a>
+    
+    
+    <a class="button secondary" href="../feature-catalog.html">
+    <span class="max-[500px]:hidden truncate">What it can do</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="../index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" open>
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="windows.html" >Install on Windows</a>
+        
+        <a href="macos.html" >Install on macOS</a>
+        
+        <a href="linux.html" >Install on Linux</a>
+        
+        <a href="../mobile.html" >Phone apps</a>
+        
+        <a href="docker.html" >Docker</a>
+        
+        <a href="script.html" >Install script</a>
+        
+        <a href="nix.html" >Nix</a>
+        
+        <a href="agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="wsl-amd-rocm.html" aria-current="page">ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="../feature-catalog.html" >What it can do</a>
+        
+        <a href="../electron-launchpad.html" >Launchpad</a>
+        
+        <a href="../electron-runtime.html" >Runtime setup</a>
+        
+        <a href="../downloading-models.html" >Downloading models</a>
+        
+        <a href="../local-model-folders.html" >Local model folders</a>
+        
+        <a href="../setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="../update-channels.html" >Updates</a>
+        
+        <a href="../electron-migration.html" >Moving to Electron</a>
+        
+        <a href="uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="../readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="../readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="../readme/README_JA.html" >Japanese</a>
+        
+        <a href="../readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="../electron-voice-design.html" >Voice design</a>
+        
+        <a href="../voice-design.html" >Design attributes</a>
+        
+        <a href="../electron-gallery.html" >Voice gallery</a>
+        
+        <a href="../profile-portraits.html" >Voice profiles</a>
+        
+        <a href="../persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="../expressive-speech.html" >Expressive speech</a>
+        
+        <a href="../audio-quality.html" >Audio quality</a>
+        
+        <a href="../generation-parameters.html" >Generation parameters</a>
+        
+        <a href="../languages.html" >Languages</a>
+        
+        <a href="../electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="../electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="../dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="../dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="../dubbing/export.html" >Export a dub</a>
+        
+        <a href="../electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="../electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="../electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="../features/dictation.html" >Dictation</a>
+        
+        <a href="../features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="../electron-projects.html" >Projects</a>
+        
+        <a href="../electron-tools.html" >Tools</a>
+        
+        <a href="../electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="../electron-performance.html" >Compute and performance</a>
+        
+        <a href="../electron-language-picker.html" >Interface language</a>
+        
+        <a href="../electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="../electron-connections.html" >Network and credentials</a>
+        
+        <a href="../electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="../electron-storage.html" >Storage settings</a>
+        
+        <a href="../electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="../runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="../remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="../sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="../performance.html" >Performance guide</a>
+        
+        <a href="../benchmarks.html" >Benchmarks</a>
+        
+        <a href="../hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="../engines/index.html" >Choose an engine</a>
+        
+        <a href="../engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="../engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="../engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="../engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="../engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="../engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="../engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="../engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="../engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="../engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="../engines/indextts.html" >IndexTTS</a>
+        
+        <a href="../engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="../engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="../engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="../engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="../engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="../engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="../engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="../engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="../engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="../engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="../engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="../engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="../engines/funasr.html" >FunASR</a>
+        
+        <a href="../engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="../engines/moonshine.html" >Moonshine</a>
+        
+        <a href="../engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="../engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="../engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="../engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="../engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="../engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="../licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="../licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="../model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="../training.html" >Training</a>
+        
+        <a href="../data_preparation.html" >Data preparation</a>
+        
+        <a href="../data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="../evaluation.html" >Evaluation</a>
+        
+        <a href="../migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="../speech-platform.html" >Local speech API</a>
+        
+        <a href="../api-auth.html" >Authentication</a>
+        
+        <a href="../elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="../production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="../mcp.html" >MCP server</a>
+        
+        <a href="../agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="../calls.html" >Workflows and Calls</a>
+        
+        <a href="../integrations/calls.html" >Call agent</a>
+        
+        <a href="../integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="../integrations/n8n.html" >n8n</a>
+        
+        <a href="../integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="troubleshooting.html" >Troubleshooting</a>
+        
+        <a href="dependencies.html" >Dependencies</a>
+        
+        <a href="../electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="../electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#tested-configuration-2026-10-22" data-active="false" data-depth="2">
+            Tested configuration (2026-10-22)
+        </a>
+        
+
+        
+        <a href="#why-this-route" data-active="false" data-depth="2">
+            Why this route
+        </a>
+        
+
+        
+        <a href="#layout-two-reusable-images" data-active="false" data-depth="2">
+            Layout: two reusable images
+        </a>
+        
+
+        
+        <a href="#prerequisites-windows" data-active="false" data-depth="2">
+            Prerequisites (Windows)
+        </a>
+        
+
+        
+        <a href="#step-1--build-the-base-image" data-active="false" data-depth="2">
+            Step 1 — build the base image
+        </a>
+        
+
+        
+        <a href="#step-2--install-voicestudiored-and-build-the-ready-image" data-active="false" data-depth="2">
+            Step 2 — install VoiceStudioRed and build the ready image
+        </a>
+        
+
+        
+        <a href="#day-to-day-vs-wslps1" data-active="false" data-depth="2">
+            Day to day: vs-wsl.ps1
+        </a>
+        
+
+        
+        <a href="#build-log-every-error-hit-and-the-fix" data-active="false" data-depth="2">
+            Build log: every error hit, and the fix
+        </a>
+        
+        
+        <a href="#1-docs-say-no-rocm-on-windows-and-the-docker-wsl-path-is-unverified" data-active="false" data-depth="3">
+            1. Docs say "no ROCm on Windows" and the Docker WSL path is unverified
+        </a>
+        
+        <a href="#2-base-export-failed-and-a-chained-command-then-deleted-the-distro" data-active="false" data-depth="3">
+            2. Base export failed, and a chained command then deleted the distro
+        </a>
+        
+        <a href="#3-wsl---export-sharing-violation-even-with-the-distro-stopped" data-active="false" data-depth="3">
+            3. wsl --export sharing violation even with the distro stopped
+        </a>
+        
+        <a href="#4-export-to-a-partial-file-name-rejected" data-active="false" data-depth="3">
+            4. Export to a .partial file name rejected
+        </a>
+        
+        <a href="#5-import-torch-fails-missing-rocm-libraries" data-active="false" data-depth="3">
+            5. import torch fails: missing ROCm libraries
+        </a>
+        
+        <a href="#6-disk-full-on-the-image-drive" data-active="false" data-depth="3">
+            6. Disk full on the image drive
+        </a>
+        
+        <a href="#7-ui-unreachable-from-windows-on-localhost" data-active="false" data-depth="3">
+            7. UI unreachable from Windows on localhost
+        </a>
+        
+        <a href="#8-first-generations-take-minutes-torchcompile-on-rocm" data-active="false" data-depth="3">
+            8. First generations take minutes: torch.compile on ROCm
+        </a>
+        
+        <a href="#9-smaller-slips-worth-avoiding" data-active="false" data-depth="3">
+            9. Smaller slips worth avoiding
+        </a>
+        
+        
+
+        
+        <a href="#troubleshooting" data-active="false" data-depth="2">
+            Troubleshooting
+        </a>
+        
+
+        
+        <a href="#sources" data-active="false" data-depth="2">
+            Sources
+        </a>
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="../search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="../js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="../js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="../js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

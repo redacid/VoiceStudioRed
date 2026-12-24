@@ -1,0 +1,1772 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL(".", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>Phone apps</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/mobile.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="Phone apps">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/mobile.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="Phone apps">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="logo.svg" rel="icon" />
+
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="./">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="install/windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="install/troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Install</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/windows.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/macos.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on macOS
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/linux.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Linux
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="mobile.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Phone apps
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/docker.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Docker
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/script.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install script
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/nix.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Nix
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/agent.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        With an AI agent
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        AMD graphics cards</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/windows-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/wsl-amd-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm in WSL
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        First steps</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="feature-catalog.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        What it can do
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-launchpad.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Launchpad
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-runtime.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Runtime setup
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="downloading-models.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Downloading models
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="local-model-folders.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Local model folders
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="setup/huggingface-token.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Hugging Face token
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Keep it up to date</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="update-channels.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Updates
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-migration.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Moving to Electron
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="install/uninstall.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Uninstall
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        In other languages</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="readme/README_UK.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Ukrainian
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="readme/README_CN.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Chinese (Simplified)
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="readme/README_JA.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Japanese
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="readme/README_KO.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Korean
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          Phone apps
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/mobile.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="install/linux.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="install/docker.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="voicestudiored-on-your-phone-ios-and-android">VoiceStudioRed on your phone (iOS and Android)</h1>
+<p>The iOS and Android apps run VoiceStudioRed <strong>on your phone</strong>: speech, voice
+cloning, dictation and dubbing work offline once their models are downloaded,
+with no computer, account or cloud service. If you also run VoiceStudioRed on a
+computer (desktop app, Docker or a server), you can pair the phone with it and
+choose, per task, to run on <strong>This phone</strong> or <strong>My computer</strong>.</p>
+<blockquote>
+<p><strong>Preview.</strong> VoiceStudioRed does not publish to the App Store or Google Play. Download them
+from <a href="https://github.com/redacid/VoiceStudioRed/releases/latest">Releases</a>
+(<a href="#install">Install</a>) or build them from source (below).</p>
+</blockquote>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th></th>
+<th>iOS</th>
+<th>Android</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum OS</td>
+<td>iOS 17 (iPhone, iPad)</td>
+<td>Android 10 (API 29)</td>
+</tr>
+<tr>
+<td>Source</td>
+<td><a href="https://github.com/redacid/VoiceStudioRed/blob/main/mobile/ios/README.md"><code>mobile/ios/</code></a></td>
+<td><a href="https://github.com/redacid/VoiceStudioRed/blob/main/mobile/android/README.md"><code>mobile/android/</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="install">Install</h2>
+<p>Each release attaches the phone apps next to the desktop installers on the
+<a href="https://github.com/redacid/VoiceStudioRed/releases/latest">Releases page</a>.</p>
+<ul>
+<li><strong>Android:</strong> download <code>VoiceStudioRed-&lt;version&gt;-android.apk</code> on the phone, open
+  it and allow installs from that source when Android asks. Releases before
+  0.6.2 carry no APK.</li>
+<li><strong>iPhone:</strong> iOS builds are paused in VoiceStudioRed, so releases carry no IPA
+  for now. When they return, download <code>VoiceStudioRed-&lt;version&gt;-ios-unsigned.ipa</code>
+  and install it with a sideloading tool that signs it with your own Apple ID (for example
+  Sideloadly). With a free Apple ID the install expires after 7 days; turn on
+  Developer Mode (Settings → Privacy &amp; Security) when iOS asks.</li>
+</ul>
+<p>Check downloads against the release's <code>SHA256SUMS.txt</code>.</p>
+<p>Home keeps its title and feature summary beside a compact contributor column,
+with a stacked layout at accessibility text sizes. “Brought to you by” introduces
+14 contributors, with the smaller portraits in a two-row horizontal scroller. It puts
+<strong>Palash (@debpalash)</strong> and <strong>Shimul (@velixio)</strong> above the smaller
+contributor portraits. Tap either core maintainer to open a native profile sheet
+with their role, website, GitHub and X links. Portraits, brand icons and profile
+metadata are bundled for offline use; external pages open only when tapped.
+Contributor portraits use the public GitHub profile images refreshed on
+2026-10-26. The contributor export also keeps iOS portraits identical to
+Electron and Android.</p>
+<h2 id="what-you-can-do">What you can do</h2>
+<ul>
+<li><strong>Speech</strong>: type text, pick a voice and language, generate, play, share.
+  Switching between the phone and computer keeps your script.</li>
+<li><strong>Voices</strong>: clone a voice from a recording or an audio file. Voices you
+  clone on the phone stay on the phone.
+  Stereo recordings use audio from both channels. Whisper transcribes the sample;
+  OmniVoice generates the cloned preview. Both models must be installed. Saving
+  publishes a voice only after that preview succeeds; playback plays the clone,
+  while the original recording stays separate for reference conditioning.
+  Withdrawing voice consent cancels cloning on the phone or computer; the form
+  stays open so you can review it before trying again.</li>
+<li><strong>Dub</strong>: pick a video or audio file and target languages; the phone
+  transcribes, translates and re-voices it in the original speaker's voice.
+  Play completed dubs directly in the app, including after using Dictate;
+  switching between video results keeps both picture and sound.</li>
+<li><strong>Dictate</strong>: tap the mic and watch the transcript appear live. Completed sessions
+  are saved in <strong>Transcriptions</strong>, including sessions run on a paired computer.</li>
+<li><strong>Transcriptions</strong>: search saved text, edit while retaining the original, copy,
+  delete, and export TXT/JSON or timed SRT/VTT. Import audio/video up to four hours and 1 GiB
+  for on-phone transcription; compress or split larger source files. Completed 20-second sections survive interruption;
+  Resume uses the same installed model and verified source. Subtitle export uses
+  the original timed transcript; restore it after text edits to export subtitles.</li>
+<li><strong>Models</strong>: download, update or delete the on-device models.</li>
+<li><strong>Voice design</strong>: choose voice traits and a seed, generate a sample with
+  OmniVoice, then save it as a phone voice for Speak, Stories and dubbing.</li>
+<li><strong>Stories and Audiobooks</strong>: import UTF-8 text, unencrypted EPUB or text PDFs
+  (up to 64 MB), cast characters, and render on the phone. Scanned PDFs need
+  text recognition first. Share WAV, MP3, AAC/M4A or chaptered M4B; M4B supports up to
+  255 chapters. Use <code># Chapter title</code>, line-leading <code>[voice:Name]</code> and
+  <code>[speed:1.25]</code>, and <code>[pause:0.5]</code> for silence. Pronunciation replacements and
+  unchanged-line caches avoid regenerating unaffected narration. MP3 is encoded
+  locally with the bundled LAME encoder; exports can be canceled. Phone Speak
+  also shares WAV/M4A/MP3, with sample-rate conversion handled automatically.</li>
+<li><strong>Batch dubbing</strong>: pick several audio/video files, choose languages and a
+  voice once, and queue them on the phone. Successfully added files leave the
+  selection; remaining files stay available if a later import fails.</li>
+<li><strong>Edit a completed phone dub</strong>: change source/translated text, timing and
+  individual voices and 0–200% segment volume (including mute); split/merge
+  segments; undo/redo; import/export SRT or VTT;
+  preview original/generated waveforms. Label speakers and assign a saved voice
+  to a cast member while keeping individual line overrides. Export styled or dual
+  ASS subtitles, verified per-line clips, or packages containing dubbed audio and
+  the original audio (which is not an isolated background stem). Video exports can
+  contain multiple language tracks with a chosen default. Generate Dub reuses unchanged segments
+  and keeps the previous completed output until replacement succeeds. Volume
+  changes remix existing speech without running the model again. Sources
+  stay on the phone until you delete the job. Older Android jobs whose sources
+  were already removed must be imported again. Clip/stem package exports check
+  available space on the output volume and stop before writing package media
+  when space is insufficient or cannot be determined.</li>
+<li><strong>Advanced computer dubbing</strong>: use installed speaker-analysis models, review
+  the cast, regenerate a language with the chosen voices and timing mode, and
+  export selected tracks, background-preserving mixes, burned subtitles, dual
+  captions or karaoke. Speaker analysis, background separation and subtitle burn
+  run on the paired computer. Detect reruns the installed speaker model on an
+  already-transcribed project without replacing its text, timing, translations
+  or explicit voice choices. Regeneration keeps saved line volumes, speech rates,
+  delivery instructions and audio effects. Model downloads remain explicit.</li>
+<li><strong>Project transfer</strong>: export/import editable <code>.vsproject</code> archives on either
+  phone or Electron's Projects page. Manuscripts, chapter headings, casts,
+  pronunciation settings, dub timelines, translations, references and assets
+  travel together, including translations that have not been rendered. Imports
+  create new copies and require permission for bundled voice recordings. Engine
+  settings and foreign caches remain in the archive; rendering uses compatible
+  installed models. Pairing also provides a received-project inbox. The computer
+  retains outgoing download archives for up to 24 hours, keeping at most the
+  newest 20 within a 2 GiB budget; export again after expiry. Imported projects
+  and their assets are retained.</li>
+<li><strong>Tools</strong>: convert an audio clip of up to 30 seconds into a saved voice, with
+  optional duration matching, or compare two preset/saved voices reading the same
+  text. Record conversion input directly with microphone permission and voice
+  consent; recording stops by 29 seconds. Conversion transcribes and
+  re-synthesizes; it does not transfer the source's pitch or expression.</li>
+<li><strong>Audio editor</strong>: trim, fade in/out, adjust gain, normalize actual peaks and
+  apply a noise gate without any model download. Processing streams from disk
+  (up to four hours), preserves the original, and shares WAV/M4A/MP3. Existing
+  synthetic provenance stays marked; a natural recording remains unmarked.</li>
+<li><strong>Gallery</strong>: browse installed phone presets offline. My computer browses,
+  previews and imports community voices on the paired host. <strong>Copy to phone</strong>
+  explicitly transfers a reference recording and transcript after voice permission;
+  the phone keeps author and licence details. References are limited to 30 seconds.
+  This does not download a model or generate a preview. Opening the host gallery
+  may refresh its community manifest; preview, host import and phone copy are
+  separate actions.</li>
+<li><strong>Workflows</strong>: connect transcription, translation, speech, voice conversion and
+  normalization steps. Yes/no conditions can rejoin; retries and saved runs retain
+  completed work. Import/export desktop workflow JSON, then choose phone voices
+  and reattach audio. Conversion uses transcription and re-synthesis, up to 30
+  seconds. Desktop agent/call nodes and multiple-source batches are explicitly
+  rejected; supported graphs run offline with installed models.</li>
+<li><strong>Calls</strong>: control the paired computer's configured Twilio agent: confirm a
+  call, follow its transcript, take over, type speech or hang up. Pair with an API
+  key, then enable <strong>Allow paired call control</strong> in the computer's Calls settings.
+  Sharing PINs cannot authorize calls; desktop-mode call settings stay on the computer.
+  Only designed or verified-own voices may place calls. Twilio charges apply.</li>
+<li><strong>Phone speech API</strong>: choose preset or saved-voice speech, and optionally
+  enable transcription and translation using installed models. Speech returns
+  marked WAV or MP3; <code>/mcp</code> offers only the enabled <code>speak</code>, <code>transcribe</code> and
+  <code>translate</code> tools using MCP 2025-11-25. Copy its temporary bearer token to
+  authenticate every request. Loopback is the default; <strong>Allow local network</strong>
+  enables other devices. One model operation runs at a time. The server stops
+  when you leave its screen or background the app.</li>
+<li><strong>System integration</strong>: share text/audio/video into a review screen, then
+  explicitly run a task. Home widgets and shortcuts open Speak or Dictate without
+  starting recording or inference. Saved voice-design recipes reopen for editing.</li>
+</ul>
+<p>Production workspaces are available from <strong>Home</strong> on both iOS and Android.
+Install models in Models first. Voice Design uses OmniVoice. Saved-voice speech
+uses OmniVoice, Pocket TTS or ZipVoice, with each model’s licence gate; translation
+uses the phone translation model. Voice designs save their generated sample, traits and seed. References
+are limited to 30 seconds; longer design results remain playable/shareable.</p>
+<p>Stories, books, workflows and queued dubs keep completed work on disk. Android
+keeps long Stories and Audiobook manuscripts in a scrolling editor and retains
+the complete local draft and its settings across activity recreation. Checkpoints
+are read and written off the UI thread. Rotation keeps pending edits and retries
+failed writes. After process death, a small local reference restores that
+project's last complete checkpoint. If a new project's first checkpoint has not
+succeeded, Retry cannot restore the preceding project through the new reference;
+older files are preserved and explicit New remains available. New drafts save
+only that reference.
+An older app's existing inline recovery snapshot is retained temporarily while
+its checkpoint migration is pending, then replaced by the durable reference;
+explicitly starting or selecting a different project does not carry that old
+snapshot forward. A failed load offers Retry or an
+explicit new draft without deleting the unreadable checkpoint. Retired unsaved
+drafts are removed only after their known recovery references are released;
+unrecognized files are preserved. Autosave and project switching use separate temporary files, preventing save failures when their metadata writes overlap. Deleting a saved project also removes its draft
+checkpoint. Android
+runs these through foreground workers with progress and Cancel. iOS owns running
+jobs independently of screens. On supported iOS 26+ devices, GPU work requests
+continued processing with the signed background GPU entitlement; the UI only
+claims it after the OS grants it. An explicit CPU fallback option can cancel,
+checkpoint and continue on CPU when GPU background execution is unavailable.
+Foreground work retains GPU acceleration. Older systems use limited background
+grants. The OS may still pause work; Resume continues an unchanged saved draft.
+After editing a book or workflow, Generate uses the current settings and reuses
+matching cached work. Low battery or critical thermal conditions pause processing. This sustained job
+support covers dubs, stories/books, workflows and file transcription; short interactive tools and
+the phone API remain foreground tasks. Delete a project/job to remove its media.</p>
+<h2 id="calling-the-phone-speech-api">Calling the phone speech API</h2>
+<p>Open <strong>Home → Phone speech API</strong>, choose enabled capabilities and a preset or
+saved voice, then start
+it. For another device, enable local network access and use a displayed address.
+Copy the bearer token; it changes whenever you start a new server.</p>
+<pre class="highlight"><code class="language-sh">curl http://PHONE_IP:PORT/v1/audio/speech \
+  -H 'Authorization: Bearer YOUR_TOKEN' \
+  -H 'Content-Type: application/json' \
+  -d '{"input":"Hello from my phone","voice":"default","response_format":"wav"}' \
+  --output speech.wav</code></pre>
+<p><code>default</code> uses the preset or saved voice selected on the phone. Set
+<code>response_format</code> to <code>mp3</code> for local MP3 encoding. <code>GET /v1/models</code> lists the
+selected model ID for clients that require <code>model</code>. Speech accepts up to 2,000
+UTF-16 units and a <code>speed</code> from 0.5 to 2. Authenticate
+<code>GET /health</code> too. MCP clients connect to <code>/mcp</code> with the same bearer token;
+<code>speak</code> takes <code>text</code>, optional <code>speed</code> and <code>format</code> (<code>wav</code> or <code>mp3</code>).</p>
+<p>When enabled, <code>POST /v1/audio/transcriptions</code> accepts JSON <code>{"audio":"BASE64_WAV"}</code>
+containing PCM16 mono WAV (8–24 kHz, up to 30 seconds). This is a bounded JSON
+upload, not a multipart upload. <code>POST /v1/text/translations</code> accepts
+<code>{"input":"Hello","language":"fr"}</code>; language codes must be supported by the
+selected model. Both return <code>{"text":"…"}</code>. MCP <code>transcribe</code> takes <code>audio</code>;
+<code>translate</code> takes <code>text</code> and <code>language</code>. Requests never download models, select
+an unapproved voice or open a file/URL. Keep VoiceStudioRed active on this screen.</p>
+<h2 id="on-device-models">On-device models</h2>
+<p>Open <strong>Models</strong> and download what you need. Nothing downloads until you tap
+it; model files come from pinned Hugging Face revisions or an explicitly listed
+GitHub release component and are checked before use. Wi-Fi only unless
+you allow mobile data. Downloads follow VoiceStudioRed’s default network route and
+use an active VPN when its configuration includes VoiceStudioRed. A per-app VPN
+that excludes VoiceStudioRed does not carry its downloads; the app does not change
+network bindings to bypass a tunnel. Android's Wi-Fi-only
+policy requires an unmetered Wi-Fi or Ethernet route, including the VPN's own
+underlying route. A metered tunnel or one whose underlying route is unknown
+remains waiting unless you allow mobile data. Network changes and restored
+queues retain saved partial downloads.</p>
+<p>Concurrent downloads reserve their combined remaining disk space. If they will
+not fit together, finish or cancel one before starting another; completed ranges
+remain available for resume. Saved speech keeps the text submitted for that take,
+even if you edit the next script while synthesis is running.</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>For</th>
+<th>Size</th>
+<th>Recommended phone memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kitten (English) / Kokoro (multi-language)</td>
+<td>Speech</td>
+<td>~170 MB each</td>
+<td>2–3 GB</td>
+</tr>
+<tr>
+<td>Piper Lessac (English)</td>
+<td>Speech, one preset voice</td>
+<td>64 MB</td>
+<td>2 GB</td>
+</tr>
+<tr>
+<td>Supertonic 3 (31 languages)</td>
+<td>Speech, ten preset voices</td>
+<td>145 MB</td>
+<td>3 GB</td>
+</tr>
+<tr>
+<td>Pocket TTS (English)</td>
+<td>Speech with a saved voice</td>
+<td>198 MB</td>
+<td>3 GB</td>
+</tr>
+<tr>
+<td>ZipVoice (English / Chinese)</td>
+<td>Speech with a saved voice and transcript</td>
+<td>187 MB</td>
+<td>3 GB</td>
+</tr>
+<tr>
+<td>Whisper tiny / base</td>
+<td>Transcription, dubbing</td>
+<td>100–160 MB</td>
+<td>2–3 GB</td>
+</tr>
+<tr>
+<td>Zipformer</td>
+<td>Live dictation (English)</td>
+<td>44 MB</td>
+<td>2 GB</td>
+</tr>
+<tr>
+<td>OmniVoice (Q8 / F32 codec)</td>
+<td>Speech with a saved voice, voice design, dubbing</td>
+<td>1.4 GB</td>
+<td>8 GB</td>
+</tr>
+<tr>
+<td>Qwen3 1.7B</td>
+<td>Dub translation</td>
+<td>1.1 GB</td>
+<td>6 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Some models ask you to accept their licence first (for example OmniVoice is
+for non-commercial use), the same as on the desktop. RAM values are
+recommendations: larger models stay selectable, show a warning that they may
+run slowly or close the app, and offer <strong>Try anyway</strong> in their download prompt.
+You can download and run them below the recommendation. Licence acceptance,
+available storage and file verification are still required.</p>
+<p>Speech's model picker shows all seven speech engines before installation. OmniVoice, Pocket
+TTS and ZipVoice need a saved voice; import one from Gallery or create one in
+Voices. Their Generate action stays unavailable until a reference is selected.
+Create a designed voice in Voice Design, save it, then select it in Speech.
+Choosing a preset-only
+engine clears an incompatible saved voice. Selecting a model starts no download.
+Pocket's conversion has conflicting licence statements and is treated as
+non-commercial; Piper's training-data rights remain unresolved. Review the exact
+terms shown before accepting any new pack.</p>
+<h2 id="pair-a-computer-optional">Pair a computer (optional)</h2>
+<ol>
+<li>On the computer, open VoiceStudioRed, click the <strong>Local</strong> pill in the footer
+   and choose <strong>Network</strong> (<a href="sharing.html">how sharing works</a>). On a different network, use
+   <a href="sharing.html">Tailscale</a> or an HTTPS address instead.</li>
+<li>In the app, tap <strong>Scan QR code</strong> and scan the code the panel shows. Or tap
+   <strong>Enter address</strong> and type the address and the 6-digit PIN.</li>
+<li>For a server protected by an <a href="api-auth.html">API key</a>, enter the key once.
+   The app swaps it for a session and never stores the key; <strong>Disconnect</strong>
+   ends the session.</li>
+</ol>
+<p>Plain <code>http://</code> works only for addresses on your own network (home Wi-Fi,
+<code>.local</code>, Tailscale); everything else must be <code>https://</code>.</p>
+<h2 id="report-a-result">Report a result</h2>
+<p>Every generated result (a Speech take, a cloned voice, a finished dub) has a
+<strong>Report</strong> action. Pick what's wrong, optionally add a note or the text you
+typed, and tap <strong>Send report</strong>. It sends only the reason, your note, that text
+if you ticked it, the app version and the model that made the result to the
+VoiceStudioRed team; no audio, account or device ID. Nothing is sent until you tap
+Send, and reports are deleted after 180 days.</p>
+<h2 id="if-something-doesnt-work">If something doesn't work</h2>
+<ul>
+<li><strong>"Accept the licence on your computer"</strong>: some models need their licence
+  accepted first. Open VoiceStudioRed on the computer → <strong>Model Catalogue</strong> and
+  accept it there for the <strong>My computer</strong> route. For <strong>This phone</strong>, review and
+  accept the licence in the phone’s <strong>Models</strong> screen.</li>
+<li><strong>Computer engine shown as unavailable</strong>: install it on the paired computer.
+  For phone tasks, install the model from the phone’s <strong>Models</strong> screen.</li>
+<li><strong>Dictate isn't ready</strong>: install the speech-to-text model the app names, on
+  the phone for <strong>This phone</strong>, or the computer for <strong>My computer</strong>. Remote
+  dictation also needs an API-key session or a trusted
+  network set up on the computer; the share PIN alone isn't enough.</li>
+<li><strong>Can't connect</strong>: make sure the phone and computer are on the same network
+  (or both on Tailscale), sharing is on, and you used the IP address the panel
+  shows. See <a href="install/troubleshooting.html">troubleshooting</a>.</li>
+</ul>
+<h2 id="for-developers">For developers</h2>
+<p>Both apps follow one contract, <a href="https://github.com/redacid/VoiceStudioRed/blob/main/mobile/contract/SPEC.md"><code>mobile/contract/SPEC.md</code></a>:
+a feature ships on both or neither. Colors, the API description and the text
+are generated from the desktop app and backend, never copied by hand:</p>
+<pre class="highlight"><code class="language-sh">bun scripts/export-mobile-tokens.ts        # theme tokens from the Electron theme
+bun scripts/export-mobile-design.ts        # native design traits from Electron
+uv run python scripts/export_openapi.py    # mobile/contract/openapi.json from the backend</code></pre>
+<p><code>tests/test_mobile_contract.py</code> fails when either is stale.</p>
+<p><strong>Reports in test builds.</strong> Every build, debug included, sends reports to
+production. To test against the development API, copy <code>mobile/.env.example</code> to
+<code>mobile/.env</code> (git-ignored) and set
+<code>VOICESTUDIO_CONTENT_REPORTS_URL=https://dev-appapi.voicestudio.sh</code>, or export
+that variable; the environment wins over the file. Rebuild after changing it.</p>
+<p><strong>Try the iPhone app without Xcode.</strong> Each <code>mobile</code> workflow run uploads an
+unsigned build, <code>VoiceStudioRed-ios-unsigned</code> (kept 7 days). Download it from the
+run's Artifacts, then install it with a sideloading tool that signs it with your
+own Apple ID (for example Sideloadly). With a free Apple ID the install expires
+after 7 days; turn on Developer Mode on the iPhone (Settings → Privacy &amp;
+Security) when iOS asks. App text uses the
+Electron locale catalogs (<code>mobile.*</code> keys). The <code>mobile</code> workflow builds and
+tests both apps.</p>
+<h2 id="releasing">Releasing</h2>
+<p>Every desktop release calls <code>mobile-release</code> at the same tag (while the repository
+variable <code>MOBILE_RELEASE</code> is <code>true</code>) and includes the signed Android APK/AAB in the
+same GitHub Release; the unsigned iOS sideload IPA joins it only while <code>IOS_BUILDS</code>
+is <code>true</code>. The phone builds must pass before publication. Android signing uses the
+<code>ANDROID_UPLOAD_KEYSTORE</code>, <code>ANDROID_UPLOAD_KEYSTORE_PASSWORD</code>,
+<code>ANDROID_UPLOAD_KEY_ALIAS</code> and <code>ANDROID_UPLOAD_KEY_PASSWORD</code> secrets of the
+<code>mobile-release</code> environment. VoiceStudioRed has no App Store,
+TestFlight or Google Play upload workflow (FORK.md).</p>
+<ul>
+<li><strong>Run it:</strong> the desktop release runs both phone builds automatically. For recovery,
+  Actions → <code>mobile-release</code> → Run workflow, set <code>release_ref</code> to the release tag
+  and <code>signed_ios=false</code> for sideload artifacts without Apple signing. Manual
+  runs produce artifacts. Rename them to <code>VoiceStudio-X.Y.Z-android.apk</code>,
+  <code>VoiceStudio-X.Y.Z-android.aab</code> and <code>VoiceStudio-X.Y.Z-ios-unsigned.ipa</code> before
+  attaching missing files to the existing release. Preserve existing published
+  binaries. Add the new files' SHA-256 digests to the shared <code>SHA256SUMS.txt</code>,
+  preserving existing entries, and update the release download links and signing
+  status. Verify the uploaded asset digests against the checksum manifest.
+  Legacy <code>mobile-v*</code> tags still draft a separate prerelease.</li>
+<li><strong>Downloads for everyone:</strong> the shared release holds the signed APK and AAB,
+  an unsigned IPA for sideloading, and <code>SHA256SUMS.txt</code>. Manual builds with
+  <code>signed_ios=true</code> additionally produce an Apple-signed IPA; iPhone users
+  sideload the unsigned IPA with their own Apple ID.</li>
+<li><strong>Version:</strong> the root <code>package.json</code> version. Android uses an increasing
+  build code (<code>scripts/android_version_code.py</code>); iOS uses the workflow run number and attempt.</li>
+<li><strong>Secrets</strong> (repository environment <code>mobile-release</code>, with required reviewers,
+  not limited to <code>main</code> so tags can use it): the same values as the store
+  workflows, <code>ANDROID_UPLOAD_KEYSTORE</code>, <code>ANDROID_UPLOAD_KEYSTORE_PASSWORD</code>,
+  <code>ANDROID_UPLOAD_KEY_ALIAS</code>, <code>ANDROID_UPLOAD_KEY_PASSWORD</code>,
+  <code>APP_STORE_CONNECT_KEY_ID</code>, <code>APP_STORE_CONNECT_ISSUER_ID</code>,
+  <code>APP_STORE_CONNECT_API_KEY</code>, <code>APPLE_TEAM_ID</code>, <code>IOS_ARCHIVE_CERTIFICATE</code> and
+  <code>IOS_ARCHIVE_CERTIFICATE_PASSWORD</code> (the last two are required for signed iOS archives).</li>
+</ul>
+<p>Android updates also require the installed app's signing certificate. Google
+Play App Signing may use a different certificate from the APK upload key;
+version codes do not make builds with different signing keys interchangeable.</p>
+<h2 id="dubbing-errors">Dubbing errors</h2>
+<p>Android keeps a failed computer dubbing job visible while you stay on the Dub
+screen. Worker updates do not dismiss the error, and reopening the screen does
+not repeat an error already shown.</p>
+<p>OmniVoice's phone pack uses a Q8_0 language model and full-precision F32 audio
+codec. Earlier Q4 files are kept in the model folder, but the updated pack needs
+its new files downloaded from Models. Existing voice recordings, generated clips
+and licence acceptance are preserved. Speech requires a saved reference; it no
+longer invokes reference-free voice design, which could return noise for short
+text such as “Hi hello”.</p>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="install/linux.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">Install on Linux</span>
+</a>
+    
+    
+    <a class="button secondary" href="install/docker.html">
+    <span class="max-[500px]:hidden truncate">Docker</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" open>
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="install/windows.html" >Install on Windows</a>
+        
+        <a href="install/macos.html" >Install on macOS</a>
+        
+        <a href="install/linux.html" >Install on Linux</a>
+        
+        <a href="mobile.html" aria-current="page">Phone apps</a>
+        
+        <a href="install/docker.html" >Docker</a>
+        
+        <a href="install/script.html" >Install script</a>
+        
+        <a href="install/nix.html" >Nix</a>
+        
+        <a href="install/agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="install/windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="install/wsl-amd-rocm.html" >ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="feature-catalog.html" >What it can do</a>
+        
+        <a href="electron-launchpad.html" >Launchpad</a>
+        
+        <a href="electron-runtime.html" >Runtime setup</a>
+        
+        <a href="downloading-models.html" >Downloading models</a>
+        
+        <a href="local-model-folders.html" >Local model folders</a>
+        
+        <a href="setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="update-channels.html" >Updates</a>
+        
+        <a href="electron-migration.html" >Moving to Electron</a>
+        
+        <a href="install/uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="readme/README_JA.html" >Japanese</a>
+        
+        <a href="readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="electron-voice-design.html" >Voice design</a>
+        
+        <a href="voice-design.html" >Design attributes</a>
+        
+        <a href="electron-gallery.html" >Voice gallery</a>
+        
+        <a href="profile-portraits.html" >Voice profiles</a>
+        
+        <a href="persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="expressive-speech.html" >Expressive speech</a>
+        
+        <a href="audio-quality.html" >Audio quality</a>
+        
+        <a href="generation-parameters.html" >Generation parameters</a>
+        
+        <a href="languages.html" >Languages</a>
+        
+        <a href="electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="dubbing/export.html" >Export a dub</a>
+        
+        <a href="electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="features/dictation.html" >Dictation</a>
+        
+        <a href="features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="electron-projects.html" >Projects</a>
+        
+        <a href="electron-tools.html" >Tools</a>
+        
+        <a href="electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="electron-performance.html" >Compute and performance</a>
+        
+        <a href="electron-language-picker.html" >Interface language</a>
+        
+        <a href="electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="electron-connections.html" >Network and credentials</a>
+        
+        <a href="electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="electron-storage.html" >Storage settings</a>
+        
+        <a href="electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="performance.html" >Performance guide</a>
+        
+        <a href="benchmarks.html" >Benchmarks</a>
+        
+        <a href="hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="engines/index.html" >Choose an engine</a>
+        
+        <a href="engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="engines/indextts.html" >IndexTTS</a>
+        
+        <a href="engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="engines/funasr.html" >FunASR</a>
+        
+        <a href="engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="engines/moonshine.html" >Moonshine</a>
+        
+        <a href="engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="training.html" >Training</a>
+        
+        <a href="data_preparation.html" >Data preparation</a>
+        
+        <a href="data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="evaluation.html" >Evaluation</a>
+        
+        <a href="migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="speech-platform.html" >Local speech API</a>
+        
+        <a href="api-auth.html" >Authentication</a>
+        
+        <a href="elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="mcp.html" >MCP server</a>
+        
+        <a href="agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="calls.html" >Workflows and Calls</a>
+        
+        <a href="integrations/calls.html" >Call agent</a>
+        
+        <a href="integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="integrations/n8n.html" >n8n</a>
+        
+        <a href="integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="install/troubleshooting.html" >Troubleshooting</a>
+        
+        <a href="install/dependencies.html" >Dependencies</a>
+        
+        <a href="electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#install" data-active="false" data-depth="2">
+            Install
+        </a>
+        
+
+        
+        <a href="#what-you-can-do" data-active="false" data-depth="2">
+            What you can do
+        </a>
+        
+
+        
+        <a href="#calling-the-phone-speech-api" data-active="false" data-depth="2">
+            Calling the phone speech API
+        </a>
+        
+
+        
+        <a href="#on-device-models" data-active="false" data-depth="2">
+            On-device models
+        </a>
+        
+
+        
+        <a href="#pair-a-computer-optional" data-active="false" data-depth="2">
+            Pair a computer (optional)
+        </a>
+        
+
+        
+        <a href="#report-a-result" data-active="false" data-depth="2">
+            Report a result
+        </a>
+        
+
+        
+        <a href="#if-something-doesnt-work" data-active="false" data-depth="2">
+            If something doesn't work
+        </a>
+        
+
+        
+        <a href="#for-developers" data-active="false" data-depth="2">
+            For developers
+        </a>
+        
+
+        
+        <a href="#releasing" data-active="false" data-depth="2">
+            Releasing
+        </a>
+        
+
+        
+        <a href="#dubbing-errors" data-active="false" data-depth="2">
+            Dubbing errors
+        </a>
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

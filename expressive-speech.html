@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL(".", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>Expressive speech</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/expressive-speech.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="Expressive speech">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/expressive-speech.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="Expressive speech">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="logo.svg" rel="icon" />
+
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="./">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="install/windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="install/troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Voices</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-voice-design.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Voice design
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="voice-design.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Design attributes
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-gallery.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Voice gallery
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="profile-portraits.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Voice profiles
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="persona-format.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Portable personas
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Speech</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="expressive-speech.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Expressive speech
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="audio-quality.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Audio quality
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="generation-parameters.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Generation parameters
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="languages.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Languages
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-playback.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Playback
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Dubbing</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-dubbing.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Dubbing workspace
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="dubbing/multi-speaker-guide.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Several speakers
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="dubbing/translation-engines.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Translation engines
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="dubbing/export.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Export a dub
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-batch.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Batch dubbing
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Stories and text</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-longform.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Stories and Audiobooks
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-transcriptions.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Transcriptions
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="features/dictation.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Dictation
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="features/diarization.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Speaker diarization
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Projects and tools</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-projects.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Projects
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-tools.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Tools
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-workflows.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Workflows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Settings</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-performance.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Compute and performance
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-language-picker.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Interface language
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-llm-providers.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        LLM providers
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-connections.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Network and credentials
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-privacy.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Privacy and retention
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-storage.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Storage settings
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="electron-macos-shell.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        macOS shell
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          Expressive speech
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/expressive-speech.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="persona-format.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="audio-quality.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="expressive-speech-breaths-laughter-and-style">Expressive speech: breaths, laughter, and style</h1>
+<p>How to direct a performance — laughter, sighs, pauses, whispering, emotion,
+and the community favorite: <em>"how do I make it take a sharp audible breath,
+like a person running out of breath?"</em> Some of this is supported today
+(engine-dependent), some is spec'd but not shipped yet. This page tells you
+exactly which is which, so you don't burn an evening on tags an engine
+ignores.</p>
+<h2 id="the-short-version">The short version</h2>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Do this</th>
+<th>Works on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A pause</td>
+<td>Type <code>[pause]</code>, <code>[pause 500ms]</code>, or <code>[pause 1.5s]</code> in the text</td>
+<td>Every engine</td>
+</tr>
+<tr>
+<td>A pause between paragraphs</td>
+<td><strong>Voice controls → Silence between paragraphs</strong> (or <code>paragraph_gap_ms</code> on <code>/generate</code> and MCP <code>generate_speech</code>). See <a href="#paragraph-gaps">Paragraph gaps</a></td>
+<td>Every engine</td>
+</tr>
+<tr>
+<td>A slower, faster or emphasized phrase</td>
+<td><code>[slow]…[/slow]</code>, <code>[fast]…[/fast]</code>, <code>[emphasis]…[/emphasis]</code>, <code>[spell]…[/spell]</code> in the text</td>
+<td>Every engine</td>
+</tr>
+<tr>
+<td>Laughter or a sigh</td>
+<td>⊕ Insert → <code>[laughter]</code> / <code>[sigh]</code></td>
+<td>Default engine (VoiceStudioRed), CosyVoice 3 (<code>[laughter]</code>)</td>
+</tr>
+<tr>
+<td>An audible breath <strong>on demand</strong></td>
+<td>⊕ Insert → <code>[breath]</code></td>
+<td>CosyVoice 3 only (opt-in) — see <a href="#breaths-specifically">Breaths</a></td>
+</tr>
+<tr>
+<td>Whispering</td>
+<td>Style → <code>whisper</code> (the voice-design/style field)</td>
+<td>Default engine</td>
+</tr>
+<tr>
+<td>Emotion ("scared, then excited", graded intensity)</td>
+<td><strong>Voice Cloning → Emotion</strong>: sliders or a description on IndexTTS2, a written delivery direction on CosyVoice 3 and VoxCPM2. Also Audiobook Production Overrides (IndexTTS2) and the <code>/generate</code> / <code>/ws/tts</code> APIs</td>
+<td>Opt-in engines only</td>
+</tr>
+<tr>
+<td>A different emotion per line in a book</td>
+<td><code>[emotion:quietly terrified]</code> in an Audiobook or Stories script (toolbar → <strong>Emotion</strong>); <code>[emotion:]</code> resets. See <a href="#per-line-emotion-audiobook-and-stories">Per-line emotion</a></td>
+<td>IndexTTS2, CosyVoice 3, VoxCPM2</td>
+</tr>
+<tr>
+<td>The same take again</td>
+<td>Pin the seed / lock the profile</td>
+<td>Default engine</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <strong>Emotion</strong> button sits beside Synthesize on every engine. On an engine
+that can't take emotion it says so and names the engines that can, and the
+⊕ Insert menus (Voice Cloning's script and Audiobook's <strong>Reactions</strong>) gray out
+tags the active engine would read aloud as words. The first take you render
+shows a one-time tip pointing at both.</p>
+<h2 id="recovering-an-interrupted-audiobook">Recovering an interrupted audiobook</h2>
+<p>Leaving the Audiobook tab interrupts synthesis at a chapter boundary. When you
+return, the recovery card can reuse completed chapters and render only the
+remainder; <strong>Open chapter cache</strong> reveals the cached audio folder.</p>
+<p>Cached chapters are matched by their script, voice and render settings, not by where the data folder lives, so they stay reusable after the folder is moved (in <strong>Settings → Storage</strong> or by hand) or the machine loses power. One exception: chapters cached by an earlier version render once more if the folder is moved by hand before this version has been launched from the old location. When a chapter you expected to reuse renders again, the backend log names the input that changed (for example a voice's reference text or the pronunciation lexicon); the diagnostic bundle includes that log.</p>
+<h2 id="why-bracket-tags-work-at-all-and-when-they-dont">Why bracket tags work at all (and when they don't)</h2>
+<p>Everything you type in the text box reaches the active engine <strong>verbatim</strong> —
+the pipeline goes out of its way not to break tags:</p>
+<ul>
+<li>Tilde-separated integer, signed, and decimal ranges get a spoken separator in
+  English, Korean, Japanese, and Chinese; malformed chains and product codes
+  are left unchanged.</li>
+<li>Zero-width joiners and non-joiners used in Persian, Urdu, Indic text and
+  emoji survive normalization; unsafe invisible and direction controls are
+  still removed.</li>
+<li>The text-normalization pass (numbers, abbreviations, markdown emphasis)
+  skips every <code>[…]</code> span (<code>backend/services/text_normalization.py</code>).</li>
+<li>The long-text chunker never cuts inside a bracket tag
+  (<code>backend/services/chunked_tts.py</code>, <code>_BRACKET_TAG_RE</code>).</li>
+</ul>
+<p>The flip side is just as important: <strong>unrecognized tags are not stripped.</strong>
+An engine that doesn't know a tag receives it as literal text and will try to
+speak it. Pasting an ElevenLabs script full of <code>[excited]</code> / <code>[whispers]</code>
+degrades output on every engine we ship — those tags are on the roadmap (see
+<a href="#whats-coming">What's coming</a>), not in the engines. Use only the tags listed
+for your engine below.</p>
+<h2 id="what-each-engine-can-do-today">What each engine can do today</h2>
+<p>Clients read the same answer from <code>GET /engines/tts</code>: each engine carries
+<code>expression_caps</code> — <code>emotion</code> is <code>graded</code> (IndexTTS2), <code>direction</code> (written
+<code>instruct</code> steers a cloned voice: CosyVoice 3, VoxCPM2) or <code>none</code>, and <code>tags</code>
+lists the reaction tags its tokenizer renders.</p>
+<p>For initials in a sentence, try <code>La [spell]API[/spell] funciona.</code> on the
+Voice page. Generate sends <code>La A P I funciona.</code> to the engine in one request
+so the letters keep the surrounding language context. A pause or speed
+change still splits the audio. The engine determines how each letter sounds.</p>
+<h3 id="every-engine">Every engine</h3>
+<ul>
+<li><strong><code>[pause Nms]</code> markers</strong> — <code>[pause]</code> (350 ms default), <code>[pause 500ms]</code>,
+  <code>[pause 1s]</code>, up to 10 s. Rendered as real stitched silence, so it works
+  identically on all engines. <strong>Settings → Pronunciation dictionary → Pauses →
+  Fill pauses with room tone</strong> (off by default; <code>OMNIVOICE_PAUSE_FILL=room_tone</code>
+  wins over the switch) fills these gaps, and audiobook line and paragraph gaps,
+  with noise shaped like the take's own quiet background instead of digital
+  zeros, faded over 40 ms into the lines on each side, so the background no
+  longer cuts out at every pause. It is derived from the generated take, needs
+  no model, is reproducible, and falls back to silence when the take has no
+  usable quiet floor. Long-text chunk joins are not changed.</li>
+<li><strong>SSML-lite tags</strong> — <code>[slow]…[/slow]</code> (0.85× speed), <code>[fast]…[/fast]</code>
+  (1.15×), <code>[emphasis]…[/emphasis]</code> (a gentle 0.92× slow-down) and
+  <code>[spell]…[/spell]</code> (letter by letter) work on the Voice page, <code>/generate</code>,
+  MCP <code>generate_speech</code>, Audiobook and Stories. The speed multiplies the take's
+  own speed. A tagged run is its own engine call, joined with no gap, so tag a
+  whole phrase or sentence rather than one word inside it. Tags are never read
+  aloud.</li>
+</ul>
+<h3 id="paragraph-gaps">Paragraph gaps</h3>
+<p>Long narration in one take can run topic changes together: the engine decides
+the pacing. <strong>Voice controls</strong> (the sliders button beside Synthesize) has
+<strong>Silence between paragraphs</strong> and <strong>Remove engine edge silence</strong>; the API
+fields are <code>paragraph_gap_ms</code> (0–5000 ms) and <code>trim_engine_silence</code> on
+<code>/generate</code> and the MCP <code>generate_speech</code> tool.</p>
+<ul>
+<li>A blank line gets the paragraph gap. An explicit <code>[pause]</code> replaces the gap
+  at its place, and the end of the text never gets one.</li>
+<li>With the gap on, each paragraph is its own engine call (like <code>[pause]</code>
+  spans), so a long script makes more calls and the live preview arrives as one
+  piece. The gaps can add at most 15 minutes of silence to one take.</li>
+<li><strong>Remove engine edge silence</strong> cuts each chunk's own lead-in and tail before
+  joining, so the gap you set is the gap you hear, even with the Raw effect
+  preset.</li>
+<li>Both are off by default, so existing requests render exactly as before.
+  Around 700–1000 ms between paragraphs suits most narration.</li>
+<li><strong>Punctuation</strong> — ellipses, dashes, exclamation marks, and short fragments
+  genuinely shape pacing and intonation. Cheap, underrated.</li>
+<li><strong>The reference clip is a performance direction.</strong> Zero-shot cloning mirrors
+  the <em>delivery</em> of the reference, not just the timbre — a flat reference
+  clones flat, an animated one clones animated (see the tip in
+  <a href="generation-parameters.html">generation-parameters.md</a>). This is the most
+  reliable expressive control in the app.</li>
+<li><strong>Pronunciation overrides</strong> — <code>[[Nuh-VAD-uh]]</code> inline, or the pronunciation
+  dictionary. Not expression, but often what a "it says this weirdly" problem
+  actually needs.</li>
+</ul>
+<p>Pronunciation dictionary matching uses Unicode case-insensitive literal matches. Each matched term uses its own respelling; distinct terms such as Straße and STRASSE can have different respellings. Longer terms win overlaps, and later equal-length case variants retain precedence. Because that precedence follows entry order, reordering such variants re-renders cached longform chapters; reordering unrelated entries does not.</p>
+<h3 id="default-engine-voicestudiored">Default engine (VoiceStudioRed)</h3>
+<p><strong>Non-verbal tags.</strong> The bundled model natively tokenizes 13 reaction tags
+(<code>omnivoice/models/omnivoice.py</code>, <code>_NONVERBAL_PATTERN</code>) — the ⊕ Insert button
+at the corner of the Script box offers them all while this engine is active:</p>
+<p><code>[laughter]</code> <code>[sigh]</code> <code>[confirmation-en]</code> <code>[question-en]</code> <code>[question-ah]</code>
+<code>[question-oh]</code> <code>[question-ei]</code> <code>[question-yi]</code> <code>[surprise-ah]</code>
+<code>[surprise-oh]</code> <code>[surprise-wa]</code> <code>[surprise-yo]</code> <code>[dissatisfaction-hnn]</code></p>
+<p>Honest expectations: <code>[laughter]</code> and <code>[sigh]</code> are the broadly useful ones;
+most of the interjection variants (<code>-ah</code>, <code>-yi</code>, <code>-hnn</code>) are tuned for
+Mandarin-flavored speech. How convincingly a tag renders varies with the
+voice — a tag that lands great on one reference clip can come out subdued on
+another. There is <strong>no intensity control</strong>, and <strong>no <code>[breath]</code> tag</strong> in this
+set.</p>
+<p><strong>Whispering.</strong> <code>whisper</code> is the one delivery style the instruct validator
+accepts (the taxonomy is Gender / Age / Pitch / Style / Accent / Dialect —
+see <a href="voice-design.html">voice-design.md</a>). <code>[happy]</code> / <code>[sad]</code>-style emotion
+direction is <strong>not</strong> something the base model takes.</p>
+<p><strong>Sampling knobs + seed.</strong> The Voice workspace <strong>and the Audiobook tab</strong> each
+carry a Production Overrides panel exposing the sampling surface (defaults in
+parentheses; details in <a href="generation-parameters.html">generation-parameters.md</a>):</p>
+<ul>
+<li><code>position_temperature</code> (5.0) and <code>class_temperature</code> (0.0) — 0 is greedy;
+  higher is more random, which means more expressive variation <em>and</em> more
+  artifacts.</li>
+<li><code>num_step</code> — the Voice page defaults to 16 (fast); Audiobook renders default
+  to 32 (cleaner), overridable in the Audiobook panel. Fewer steps = rougher,
+  occasionally more "human-sounding" edges.</li>
+<li><strong>Seed</strong> — unpinned by default, so every render differs. The history rail
+  shows the seed each take used; "Keep this seed" (Design tab) or locking a
+  profile from history pins reference + seed, making the voice
+  bit-reproducible. The Audiobook panel also takes a book-level seed directly.</li>
+<li><code>postprocess_output</code> (on) — removes long silences from the output. Turn it
+  off when the silence <em>is</em> the performance.</li>
+</ul>
+<p>The Audiobook panel adds two additional production controls:
+IndexTTS2 emotion (also available in Voice Cloning; see below), and <strong>Vary repeated lines</strong> — a cache opt-out
+that gives every identical line its own take instead of replaying one recording
+(off by default, so books stay byte-reproducible unless you ask for variety).</p>
+<p><strong>Joins between lines.</strong> Every engine pads each render with its own lead-in and
+tail, from tens to hundreds of milliseconds, so the pauses you hear between lines
+are whatever the engine happened to add. The Audiobook and Stories production
+controls make that explicit: <strong>Trim engine silence</strong> cuts everything quieter than
+-40 dBFS from both ends of each render (keeping 40 ms), <strong>Gap between lines</strong>
+and <strong>Gap between paragraphs</strong> then insert exactly the silence you choose, up to
+5 seconds each. With both gaps at zero and trimming off, joins are the old hard
+joins and cache keys are unchanged, including renders that use a seed or
+emotion override, so existing books are not re-rendered. An explicit <code>[pause]</code>
+replaces the line gap after its line instead of adding to it. Markup that splits
+one line (<code>[slow]</code>, <code>[fast]</code>, <code>[emphasis]</code>, <code>[spell]</code>) is still one line: there
+is no gap inside it, except that a blank line at the split gets the paragraph gap.
+A <code>[voice:NAME]</code> change is a line boundary and gets the line gap. A paragraph gap
+above zero renders the paragraphs of a line as separate engine calls; at zero a
+line is one call, exactly as before. The join stage adds at most 15 minutes of
+silence to a chapter; a request beyond that fails before any synthesis or cache
+read, with a message to lower the gaps or split the chapter. Values around 250 ms
+for lines and 350 ms for paragraphs suit most narration, but they are explicit
+choices: the defaults are 0.</p>
+<p><strong>Longform-only tags.</strong> Audiobook and Stories additionally parse
+<code>[voice:NAME]</code> for multi-voice scripts and <code>[emotion:TEXT]</code> for per-line emotion
+(<code>backend/services/longform_parser.py</code>). These are not parsed on the Voice page.
+SSML-lite (<code>[slow]</code>, <code>[fast]</code>, <code>[emphasis]</code>, <code>[spell]</code>) works everywhere; see
+<a href="#every-engine">Every engine</a>.</p>
+<h3 id="per-line-emotion-audiobook-and-stories">Per-line emotion (Audiobook and Stories)</h3>
+<p><code>[emotion:TEXT]</code> gives the text after it a delivery direction, written in your
+own words, so one line can be scared and the next excited:</p>
+<pre class="highlight"><code>[voice:Mara] [emotion:quietly terrified] Did you hear that?
+[emotion:] It was only the wind.
+[voice:Cole] [emotion:amused] You always say that.</code></pre>
+<ul>
+<li>It lasts until the next <code>[emotion:]</code>, and an empty <code>[emotion:]</code> goes back
+  to the book's default. Every <code>[voice:]</code> switch and every chapter start
+  neutral, so one character's mood never carries into the next character's
+  line. In Stories, each line starts neutral, and line previews and stem
+  exports apply the tag the same way as the full render.</li>
+<li>The tag is never read aloud, on any engine or on the phone apps. It is
+  case-insensitive, at most 200 characters, and cannot contain brackets.</li>
+<li>A change of emotion inside a line splits it into separate renders that join
+  with no gap, like <code>[slow]</code>. Each render is spoken on its own, so a sentence
+  split mid-way loses its natural intonation: put one tag at the start of a
+  line or sentence.</li>
+<li>How it is applied depends on the engine: IndexTTS2 takes it as its emotion
+  description (at the book's emotion strength, or 0.6), replacing the book-level
+  emotion for that line; CosyVoice 3 and VoxCPM2 add it to the voice's written
+  direction. Other engines skip it, and the script checks say so.</li>
+<li>IndexTTS2 reduces the description to its eight emotions (happy, angry, sad,
+  afraid, disgusted, melancholic, surprised, calm), so only the emotional part
+  is applied: <code>[emotion:terrified, whispering]</code> sounds afraid at normal volume.</li>
+<li>Speaking styles such as whispering come from the <strong>voice</strong>, not the tag. For
+  a frightened whisper: design a voice on the default engine with the Style
+  <code>whisper</code>, save it and click <strong>Lock voice identity</strong> (IndexTTS2 clones from
+  the locked take's audio), cast it to a character in <strong>Cast</strong>, then render with
+  IndexTTS2, which keeps the reference's whispered delivery and adds the
+  emotion: <code>[voice:Whisperer] [emotion:terrified] Did you hear that?</code></li>
+<li>CosyVoice 3 applies a tag through its instruction mode, which takes delivery
+  from the words alone and ignores the reference clip's delivery. A tagged
+  line can therefore sound less like the cloned voice than an untagged one, and
+  a whispered reference voice speaks normally. Style words such as
+  "whispering" were not followed in testing; emotion words fare better.</li>
+<li>Lines without the tag keep their cached audio; a tagged line renders once
+  and is cached like any other.</li>
+</ul>
+<h3 id="cosyvoice-3-opt-in">CosyVoice 3 (opt-in)</h3>
+<p>The most direct paralinguistic control in the app, if you're willing to
+install it. CosyVoice 3 honors, inline in the text:</p>
+<ul>
+<li><code>[breath]</code> — an audible breath, exactly where you put it</li>
+<li><code>[laughter]</code></li>
+<li><code>&lt;strong&gt;word&lt;/strong&gt;</code> — emphasis</li>
+</ul>
+<p>plus <strong>natural-language instruct</strong> ("speak with a Sichuan accent", "sound
+exhausted") — the backend appends the model's required <code>&lt;|endofprompt|&gt;</code>
+terminator for you (<code>backend/services/tts_backend.py</code>,
+<code>CosyVoiceBackend</code>). In <strong>Voice Cloning</strong>, open <strong>Emotion</strong> and write the
+direction in <strong>Delivery direction</strong>; it reaches the model as written. The API
+takes the same text as the <code>instruct</code> form field of <code>POST /generate</code> (or
+<code>/ws/tts</code>).</p>
+<p>Setup: clone + install <a href="https://github.com/FunAudioLLM/CosyVoice">CosyVoice</a>
+(non-trivial: <code>git clone --recursive</code>, its requirements, SoX), then set
+<code>OMNIVOICE_COSYVOICE_MODEL</code> to the model directory and select it in
+Model Catalogue. CUDA or CPU; MPS is unverified upstream.</p>
+<h3 id="voxcpm2-opt-in">VoxCPM2 (opt-in)</h3>
+<p>VoxCPM2's native convention is an instruct prefix inside the text itself:
+<code>(speaking fast, out of breath) I can't stop now.</code> The app maps the
+<code>instruct</code> field onto that prefix (<code>backend/services/tts_backend.py</code>,
+<code>VoxCPM2Backend.generate</code>), and because the convention is literally in-text,
+typing the parenthetical at the start of your text works too. In <strong>Voice
+Cloning</strong>, <strong>Emotion → Delivery direction</strong> fills that field for a cloned
+voice. Treat it as guidance, not a guarantee — adherence varies by voice and
+language.</p>
+<h3 id="indextts2-opt-in">IndexTTS2 (opt-in)</h3>
+<p>The only engine with <strong>graded</strong> emotion control: an 8-value emotion vector
+(happy, angry, sad, afraid, disgusted, melancholic, surprised, calm), an
+emotion <em>reference clip</em> whose delivery is mimicked (with a blend strength),
+or a natural-language emotion description.</p>
+<p>In <strong>Voice Cloning</strong>, select IndexTTS2 and open the <strong>Emotion</strong> (heart-pulse)
+button beside Voice controls. The default is <strong>Off</strong>. Choose <strong>Description</strong>
+for a free-form emotion instruction with an intensity slider (0–0.6, the
+recommended maximum for text emotion in IndexTTS2), or choose <strong>Sliders</strong> for
+the eight individual emotion weights (0–1). The reference audio continues to
+define the speaker's voice.</p>
+<p>The <strong>Audiobook</strong> tab's Production Overrides also support the description and
+intensity; with any other engine those two fields stay visible but disabled. The multipart <strong><code>POST /generate</code></strong> API accepts either <code>emo_text</code>
+plus optional <code>emo_alpha</code>, or <code>emo_vector</code> as a JSON array of exactly eight
+finite numbers between 0 and 1. Mixing the two methods, supplying intensity
+without text, or choosing an unsupported engine returns HTTP 422 before
+loading any model. Classic audio responses and NDJSON streaming previews
+(<code>stream=true</code>) pass the same emotion controls to the engine.</p>
+<p>An independent <strong>emotion reference clip</strong> remains available via the WebSocket
+API <code>/ws/tts</code> (<code>emo_audio</code>, alongside the other controls;
+<code>backend/api/routers/tts_stream.py</code>). It is not yet exposed in Voice
+Cloning's Emotion popover.</p>
+<h2 id="breaths-specifically">Breaths, specifically</h2>
+<p>The honest answer to <em>"how do I invoke a sharp inhale on demand?"</em>:</p>
+<p><strong>On the default engine — you can't yet, not directly.</strong> There is no
+<code>[breath]</code> or <code>[inhale]</code> token in its tag set; <code>[sigh]</code> is the nearest
+neighbor and it's an exhale. An engine-agnostic breath/reaction tag layer is
+spec'd (<a href="https://github.com/redacid/VoiceStudioRed/blob/main/docs/specs/01-expressive-tts.md">specs/01-expressive-tts.md</a>) but not
+shipped — see below.</p>
+<p><strong>The direct route: CosyVoice 3.</strong> Its <code>[breath]</code> tag puts an audible breath
+exactly where you type it. If on-demand breaths matter to your work, this is
+the supported path today.</p>
+<p><strong>The coax-it recipe (default engine).</strong> Breaths <em>can</em> be elicited — this is
+exactly what v0.3.9 was doing by accident. Roughly in order of effectiveness:</p>
+<ol>
+<li><strong>Put the breathing in the reference clip.</strong> Record 8–15 s of yourself (or
+   your speaker) genuinely winded — audible inhales between phrases. The
+   clone mirrors the delivery. This alone gets most of the way there.</li>
+<li><strong>Write for it.</strong> Short gasping fragments with pauses:
+   <code>I can't… [pause 300ms] I can't keep… [pause 200ms] keep running.</code></li>
+<li><strong>Turn off <code>postprocess_output</code></strong> (Production Overrides — Voice tab <em>or</em>
+   Audiobook tab) so the silences — where breath artifacts live — aren't
+   trimmed away.</li>
+<li><strong>Add randomness, then farm takes.</strong> Raise <code>class_temperature</code> to 0.3–0.7
+   (default is 0, fully greedy) and regenerate a few times — the seed is
+   unpinned, so each take differs. Both controls live in the same Production
+   Overrides panel, so this whole recipe now works for an audiobook chapter
+   (audition it with the per-chapter Preview button), not just a single Voice
+   render. In a book, the <strong>Vary repeated lines</strong> toggle farms takes across
+   repeated lines automatically.</li>
+<li><strong>Keep the winner.</strong> When a take breathes right, its seed is on the
+   history entry — lock the profile from there (or set the Audiobook panel's
+   book-level seed) and every future generation uses the same reference + seed.</li>
+</ol>
+<p>Tradeoffs, stated plainly: temperature cuts both ways (the same randomness
+that produces a great gasp produces slurred words and timbre drift), takes
+are non-repeatable until you pin the seed, and postprocess-off keeps <em>all</em>
+long silences, wanted or not. This is a workaround, not a feature — which is
+why the feature is spec'd.</p>
+<h2 id="why-v039-style-random-breaths-faded">Why v0.3.9-style random breaths faded</h2>
+<p>Users of v0.3.9 remember outputs that would spontaneously breathe, gasp, and
+rustle — and noticed v0.3.15+ is smooth. Those breaths were never a feature:
+they were uncontrolled sampling variance (unpinned seed + the default
+<code>position_temperature</code> of 5.0) surviving an output chain that was, at the
+time, less tidy. Then the chain got deliberately cleaner:</p>
+<ul>
+<li><strong>v0.3.12</strong> — the mastering pre-stage was cut down to highpass + compressor
+  after a field report of hidden echo; every generation had been getting a
+  small room reverb baked in, which made outputs sound roomier and
+  breathier (#986).</li>
+<li><strong>Silence post-processing</strong> (<code>postprocess_output</code>, default on) removes long
+  silences — the gaps where stray breath noise lived.</li>
+<li><strong>v0.3.16</strong> — VoxCPM2 reference clips get edge-silence trimming before
+  conditioning, and outputs get a trailing-silence trim (#1055), so that
+  engine stopped inheriting dead air and its artifacts.</li>
+</ul>
+<p>Net effect: the default output is now clean by design, and expressiveness is
+becoming something you <em>ask for</em> (tags, instruct, the recipe above) rather
+than something that happens to you.</p>
+<h2 id="whats-coming">What's coming</h2>
+<p><a href="https://github.com/redacid/VoiceStudioRed/blob/main/docs/specs/01-expressive-tts.md">Spec 01 — Expressive TTS</a> defines the plan: one
+engine-agnostic tag surface (<code>[excited]</code>, <code>[whispers]</code>, reaction tags like
+<code>[breath]</code>) that lowers to whatever the active engine can really do and
+<strong>visibly degrades</strong> where it can't, plus an Expression panel (emotion
+dropdown + intensity + emotion-reference clip) everywhere in the UI. The
+pronunciation phases have shipped (dictionary + <code>[[…]]</code> overrides), and so
+has the capability disclosure: Voice Cloning's <strong>Emotion</strong> button and the
+Audiobook emotion fields appear on every engine and say what the active one
+can do, and the Insert menus offer only the tags it renders. Per-line emotion
+in Audiobook and Stories has shipped as <code>[emotion:TEXT]</code> (see
+<a href="#per-line-emotion-audiobook-and-stories">Per-line emotion</a>). Still spec'd,
+not shipped: emotion inside a single Voice Cloning take, named emotion tags
+such as <code>[excited]</code>, and the emotion-reference clip picker. No
+promised date — when each lands, this page gets updated in the same PR.</p>
+<p>Omitted API join options keep legacy hard joins (zero gaps, no edge trim).
+Clients enable seamless joins by sending their chosen gaps and trim explicitly.</p>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="persona-format.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">Portable personas</span>
+</a>
+    
+    
+    <a class="button secondary" href="audio-quality.html">
+    <span class="max-[500px]:hidden truncate">Audio quality</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" >
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="install/windows.html" >Install on Windows</a>
+        
+        <a href="install/macos.html" >Install on macOS</a>
+        
+        <a href="install/linux.html" >Install on Linux</a>
+        
+        <a href="mobile.html" >Phone apps</a>
+        
+        <a href="install/docker.html" >Docker</a>
+        
+        <a href="install/script.html" >Install script</a>
+        
+        <a href="install/nix.html" >Nix</a>
+        
+        <a href="install/agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="install/windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="install/wsl-amd-rocm.html" >ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="feature-catalog.html" >What it can do</a>
+        
+        <a href="electron-launchpad.html" >Launchpad</a>
+        
+        <a href="electron-runtime.html" >Runtime setup</a>
+        
+        <a href="downloading-models.html" >Downloading models</a>
+        
+        <a href="local-model-folders.html" >Local model folders</a>
+        
+        <a href="setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="update-channels.html" >Updates</a>
+        
+        <a href="electron-migration.html" >Moving to Electron</a>
+        
+        <a href="install/uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="readme/README_JA.html" >Japanese</a>
+        
+        <a href="readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" open>
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="electron-voice-design.html" >Voice design</a>
+        
+        <a href="voice-design.html" >Design attributes</a>
+        
+        <a href="electron-gallery.html" >Voice gallery</a>
+        
+        <a href="profile-portraits.html" >Voice profiles</a>
+        
+        <a href="persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="expressive-speech.html" aria-current="page">Expressive speech</a>
+        
+        <a href="audio-quality.html" >Audio quality</a>
+        
+        <a href="generation-parameters.html" >Generation parameters</a>
+        
+        <a href="languages.html" >Languages</a>
+        
+        <a href="electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="dubbing/export.html" >Export a dub</a>
+        
+        <a href="electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="features/dictation.html" >Dictation</a>
+        
+        <a href="features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="electron-projects.html" >Projects</a>
+        
+        <a href="electron-tools.html" >Tools</a>
+        
+        <a href="electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="electron-performance.html" >Compute and performance</a>
+        
+        <a href="electron-language-picker.html" >Interface language</a>
+        
+        <a href="electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="electron-connections.html" >Network and credentials</a>
+        
+        <a href="electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="electron-storage.html" >Storage settings</a>
+        
+        <a href="electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="performance.html" >Performance guide</a>
+        
+        <a href="benchmarks.html" >Benchmarks</a>
+        
+        <a href="hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="engines/index.html" >Choose an engine</a>
+        
+        <a href="engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="engines/indextts.html" >IndexTTS</a>
+        
+        <a href="engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="engines/funasr.html" >FunASR</a>
+        
+        <a href="engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="engines/moonshine.html" >Moonshine</a>
+        
+        <a href="engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="training.html" >Training</a>
+        
+        <a href="data_preparation.html" >Data preparation</a>
+        
+        <a href="data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="evaluation.html" >Evaluation</a>
+        
+        <a href="migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="speech-platform.html" >Local speech API</a>
+        
+        <a href="api-auth.html" >Authentication</a>
+        
+        <a href="elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="mcp.html" >MCP server</a>
+        
+        <a href="agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="calls.html" >Workflows and Calls</a>
+        
+        <a href="integrations/calls.html" >Call agent</a>
+        
+        <a href="integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="integrations/n8n.html" >n8n</a>
+        
+        <a href="integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="install/troubleshooting.html" >Troubleshooting</a>
+        
+        <a href="install/dependencies.html" >Dependencies</a>
+        
+        <a href="electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#the-short-version" data-active="false" data-depth="2">
+            The short version
+        </a>
+        
+
+        
+        <a href="#recovering-an-interrupted-audiobook" data-active="false" data-depth="2">
+            Recovering an interrupted audiobook
+        </a>
+        
+
+        
+        <a href="#why-bracket-tags-work-at-all-and-when-they-dont" data-active="false" data-depth="2">
+            Why bracket tags work at all (and when they don't)
+        </a>
+        
+
+        
+        <a href="#what-each-engine-can-do-today" data-active="false" data-depth="2">
+            What each engine can do today
+        </a>
+        
+        
+        <a href="#every-engine" data-active="false" data-depth="3">
+            Every engine
+        </a>
+        
+        <a href="#paragraph-gaps" data-active="false" data-depth="3">
+            Paragraph gaps
+        </a>
+        
+        <a href="#default-engine-voicestudiored" data-active="false" data-depth="3">
+            Default engine (VoiceStudioRed)
+        </a>
+        
+        <a href="#per-line-emotion-audiobook-and-stories" data-active="false" data-depth="3">
+            Per-line emotion (Audiobook and Stories)
+        </a>
+        
+        <a href="#cosyvoice-3-opt-in" data-active="false" data-depth="3">
+            CosyVoice 3 (opt-in)
+        </a>
+        
+        <a href="#voxcpm2-opt-in" data-active="false" data-depth="3">
+            VoxCPM2 (opt-in)
+        </a>
+        
+        <a href="#indextts2-opt-in" data-active="false" data-depth="3">
+            IndexTTS2 (opt-in)
+        </a>
+        
+        
+
+        
+        <a href="#breaths-specifically" data-active="false" data-depth="2">
+            Breaths, specifically
+        </a>
+        
+
+        
+        <a href="#why-v039-style-random-breaths-faded" data-active="false" data-depth="2">
+            Why v0.3.9-style random breaths faded
+        </a>
+        
+
+        
+        <a href="#whats-coming" data-active="false" data-depth="2">
+            What's coming
+        </a>
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

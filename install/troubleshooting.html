@@ -1,0 +1,2930 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL("..", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="../js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>Troubleshooting</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/install/troubleshooting.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="Troubleshooting">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/install/troubleshooting.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="Troubleshooting">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="../logo.svg" rel="icon" />
+
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="../css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="../css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="../site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="../js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="../js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="../">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        When something goes wrong</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="troubleshooting.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Troubleshooting
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="dependencies.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Dependencies
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-logs.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Logs and diagnostics
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-repair.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        VoiceStudioRed Agent
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          Troubleshooting
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/install/troubleshooting.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="../integration-directory.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="dependencies.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="voicestudiored--install-troubleshooting">VoiceStudioRed — Install Troubleshooting</h1>
+<p>The top 10 errors users have actually hit on <code>v0.2.x</code>, with their causes and
+fixes. Most have a deeplink anchor that the in-app error UI's "Open docs for
+this error" button targets directly.</p>
+<h2 id="start-here-self-diagnosis">Start here: self-diagnosis</h2>
+<p>Electron native-crash reports preserve the fatal-error header and the current
+thread's first frames, rather than letting a long extension-module list displace
+them. Include the selected engine and GPU/driver when reporting a native crash;
+the excerpt is bounded, so attach the full scrubbed log if more context is needed.
+Home-directory prefixes and credential patterns are scrubbed before the local
+crash journal is written, as well as before reports are displayed or exported.</p>
+<p><a id="self-diagnosis"></a></p>
+<p>Before digging through the entries below, let the app diagnose itself:</p>
+<ul>
+<li><strong>In the app:</strong> <strong>Settings → About → "Run self-check"</strong> verifies your
+  compute device (CUDA/MPS/CPU), ffmpeg, HuggingFace token, disk space,
+  data-directory permissions, RAM, installed TTS engines, and hub
+  reachability — each with a hint when something's off.</li>
+<li><strong>Headless / terminal:</strong></li>
+</ul>
+<pre class="highlight"><code class="language-bash">uv run python backend/main.py --diagnose          # same checks, exits 1 on failure
+uv run python backend/main.py --diagnose --deep   # also loads the active engine
+                                                  # and synthesizes a test utterance</code></pre>
+<p><code>--deep</code> catches "installed but broken" engines. On a fresh install it may
+  cold-load the model (minutes, plus a large download).</p>
+<ul>
+<li><strong>Filing an issue?</strong> <strong>Settings → About → "Save diagnostic bundle"</strong>
+  produces a zip (self-check report, recent classified errors, scrubbed log
+  tails) you can drag straight onto the GitHub issue. Home paths and
+  anything token-shaped are redacted before they leave your machine.
+  Slow renders: include <code>render_traces.json</code> from that bundle; it records local
+  stage timings and counts without scripts or audio (<a href="../performance.html#local-render-diagnostics">details</a>).</li>
+</ul>
+<p>The report's <code>engine_execution</code> rows distinguish declared compatibility
+  from observed runtime state. <code>evidence_state: not_loaded</code> means no actual
+  provider can yet be claimed. Run the deep self-check for TTS, or issue a
+  representative ASR request for ASR evidence. Loaded rows include the execution provider/device, precision
+  or quantization when the engine exposes it, GPU identity, CPU-fallback stage,
+  relevant library versions, and whether parent-process memory counters cover
+  the engine. Subprocess engines report memory visibility as false because
+  their accelerator allocations belong to the child process.</p>
+<h2 id="install-failure-codes">Install failure codes</h2>
+<p>On Windows, the setup screen warns before the download if Smart App Control is on, and setup runs the pinned Python once before downloading packages, so a blocked machine finds out early. If you opt in to anonymous stats, which is off unless you say yes, setup sends the code and setup stage with the app version, platform and install channel. File names, antivirus names and logs are never part of it.</p>
+<p>Install and startup failures show a code on the failure screen and in the in-app report. Reports include the facts behind the code, and you review them on GitHub before submitting. Nothing is sent otherwise. A failure with no code means VoiceStudioRed has no evidence for a specific cause yet; the report still has the raw message.</p>
+<h3 id="windows_app_control_blocked"><code>WINDOWS_APP_CONTROL_BLOCKED</code></h3>
+<p>Windows Smart App Control, WDAC or AppLocker refused to run the engine or load one of its files. Antivirus exclusions cannot help. With Smart App Control, either turn it off (Windows Security → App &amp; browser control → Smart App Control settings), connect VoiceStudioRed to an engine on another computer, or run the engine in WSL or <a href="docker.html">Docker</a>. On a work PC, ask IT to allow the runtime folder.</p>
+<h3 id="antivirus_blocked"><code>ANTIVIRUS_BLOCKED</code></h3>
+<p>Your antivirus quarantined or refused an engine file. Restore the file, add the runtime folder to its exclusions, then retry.</p>
+<h3 id="exec_refused"><code>EXEC_REFUSED</code></h3>
+<p>The OS refused to run the engine and left no evidence of what refused it. Add the runtime folder to your security software's exclusions, make sure it is not in a cloud-synced folder, then retry. If it persists, send the in-app report: it records the program, its signature and any blocks Windows logged.</p>
+<h3 id="gatekeeper_quarantine"><code>GATEKEEPER_QUARANTINE</code></h3>
+<p>macOS quarantined the engine. See <a href="macos.html#gatekeeper-quarantine">Gatekeeper quarantine</a>.</p>
+<h3 id="exec_noexec_mount"><code>EXEC_NOEXEC_MOUNT</code></h3>
+<p>The runtime folder is on a drive mounted with <code>noexec</code>. Choose a folder on another drive, or remount without <code>noexec</code>.</p>
+<h3 id="runtime_download_stalled"><code>RUNTIME_DOWNLOAD_STALLED</code></h3>
+<p>A runtime download received no data for a long time. Retry keeps finished packages and resumes large multi-connection downloads, including the separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126) setups; other partial downloads start again. Try another network, turn off your VPN or choose another download region.</p>
+<h3 id="runtime_download_interrupted"><code>RUNTIME_DOWNLOAD_INTERRUPTED</code></h3>
+<p>The connection dropped during a runtime download, as in <code>peer closed connection without sending TLS close_notify</code>. Retry keeps finished packages and resumes large multi-connection downloads, including the separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126) setups; other partial downloads start again. The same advice as <code>RUNTIME_DOWNLOAD_STALLED</code> applies if it repeats.</p>
+<h3 id="disk_full"><code>DISK_FULL</code></h3>
+<p>The drive holding the runtime is full. Free space or choose another folder, then retry.</p>
+<h3 id="runtime_folder_denied"><code>RUNTIME_FOLDER_DENIED</code></h3>
+<p>VoiceStudioRed cannot write to the runtime folder. Choose another folder, or fix the folder's permissions.</p>
+<h3 id="runtime_files_locked"><code>RUNTIME_FILES_LOCKED</code></h3>
+<p>Another program has runtime files open, usually a second VoiceStudioRed or a security scan. Close it, wait for the scan to finish, then retry.</p>
+<h3 id="runtime_in_synced_folder"><code>RUNTIME_IN_SYNCED_FOLDER</code></h3>
+<p>The runtime is inside OneDrive, Dropbox, iCloud Drive, Google Drive or Nextcloud, whose placeholders and locks break it. Move it to a plain local folder.</p>
+<h3 id="system_library_problem"><code>SYSTEM_LIBRARY_PROBLEM</code></h3>
+<p>A system library the engine needs is missing or too old. The setup screen names it; see the <a href="linux.html">Linux guide</a>.</p>
+<h3 id="unsupported_platform"><code>UNSUPPORTED_PLATFORM</code></h3>
+<p>This computer cannot run the local engine, or this is the wrong download for it. See the <a href="macos.html">macOS guide</a>, or connect to an engine on another computer.</p>
+<h3 id="source_env_incomplete"><code>SOURCE_ENV_INCOMPLETE</code></h3>
+<p>This source checkout's <code>.venv</code> is missing or incomplete. Run <code>bun run setup:api</code> in the checkout, let it finish, then press Retry.</p>
+<h3 id="broken_venv"><code>BROKEN_VENV</code></h3>
+<p>The managed Python environment is damaged and automatic repair did not fix it. Use <strong>Clean &amp; Retry</strong> on the setup screen.</p>
+<h3 id="native_access_violation"><code>NATIVE_ACCESS_VIOLATION</code></h3>
+<p>The engine crashed below Python (<code>0xC0000005</code> or <code>SIGSEGV</code>). Update your GPU driver and try CPU mode. Send the in-app report if it persists. On Windows the report names the library that crashed (see <a href="#native-backend-crashes-in-electron">Native backend crashes in Electron</a>); when it is the graphics driver, the screen says so.</p>
+<p>A crash inside the model weight loader (<code>transformers/core_model_loading.py</code> in the crashed thread, seen on some Windows machines) is avoided on Windows by default: the backend loads weights one at a time (<code>HF_DEACTIVATE_ASYNC_LOAD=1</code>), which only makes loading slower. Set <code>HF_DEACTIVATE_ASYNC_LOAD=0</code> to opt back in to threaded loading. On macOS and Linux the same setting is applied automatically, for later starts of the same version, after such a crash.</p>
+<h3 id="native_illegal_instruction"><code>NATIVE_ILLEGAL_INSTRUCTION</code></h3>
+<p>The engine hit an instruction this computer could not run (<code>0xC000001D</code> or <code>SIGILL</code>). The processor may lack a feature its libraries need, or a driver stopped on purpose. Send the in-app report with your processor model. On Windows it names the library that stopped.</p>
+<h3 id="native_in_page_error"><code>NATIVE_IN_PAGE_ERROR</code></h3>
+<p>Windows could not read part of a file the engine had mapped into memory (<code>0xC0000006 STATUS_IN_PAGE_ERROR</code>), usually a model file. The most common cause is a disk or paging-file read error; a failed write to a mapped file or memory pressure can also raise it, so the code alone does not rule out a defect. Keep VoiceStudioRed and its models on an internal drive (not a USB, network or sleeping external drive), check that drive for errors (<code>chkdsk</code>), and let Windows manage the paging file size. Then retry, and send the in-app report if it keeps happening on a healthy drive.</p>
+<h3 id="native_crash"><code>NATIVE_CRASH</code></h3>
+<p>The engine crashed below Python with another native fault, such as <code>0xC0000374 STATUS_HEAP_CORRUPTION</code> or <code>0xC0000409 STATUS_STACK_BUFFER_OVERRUN</code>. Send the in-app report: it carries the exit code and, on Windows, the library that crashed.</p>
+<h3 id="startup_timeout_silent"><code>STARTUP_TIMEOUT_SILENT</code></h3>
+<p>The engine printed nothing before the startup budget ran out, usually a slow disk or a security scan of new files. Retry, exclude the runtime folder from real-time scanning, or raise <code>OMNIVOICE_STARTUP_BUDGET_S</code>.</p>
+<h3 id="startup_timeout_output"><code>STARTUP_TIMEOUT_OUTPUT</code></h3>
+<p>The engine was still loading when the startup budget ran out. Close memory-heavy apps and retry. Later starts are much faster.</p>
+<h3 id="backend_startup_failed"><code>BACKEND_STARTUP_FAILED</code></h3>
+<p>The engine stopped at a named startup step. The message says which; send the in-app report if it is not something you can change.</p>
+<h3 id="port_in_use"><code>PORT_IN_USE</code></h3>
+<p>Another program holds the engine's port. See <a href="#backend-cannot-bind-its-local-port">Backend cannot bind its local port</a>.</p>
+<h3 id="rocm_not_configured"><code>ROCM_NOT_CONFIGURED</code></h3>
+<p>An AMD GPU needs ROCm, which is missing or incomplete. See <a href="windows-rocm.html">Windows ROCm</a> or the <a href="linux.html">Linux guide</a>.</p>
+<h2 id="backend-cannot-bind-its-local-port">Backend cannot bind its local port</h2>
+<p>Windows can reserve port ranges even when no process is listening. If the OS
+denies binding the default port 3900, Electron's managed backend selects another
+loopback port before launching; its API proxy and health checks follow that port
+automatically. Candidates advance by 1000, up to 16 alternatives, so additional
+app windows discover and attach to the same backend. A fresh launch retries the
+default after a fallback backend stops. This recovery is available on all desktop platforms.
+Occupied fallback ports must carry VoiceStudioRed's backend response marker before
+attachment; unrelated listeners are skipped. This marker distinguishes services,
+not malicious processes running as the same local user.
+If an identified backend is still starting, Electron waits within its startup
+budget instead of launching another process on that occupied port.
+It does not override an explicit <code>OMNIVOICE_PORT</code>, a custom backend command, or an
+externally managed backend. For those configurations, choose an allowed port in
+your launch environment. An ordinary “address already in use” conflict still uses
+the existing backend-attachment/conflict flow; VoiceStudioRed does not stop unrelated
+processes or change firewall rules.</p>
+<p>If the backend log ends with <code>FATAL: the operating system refused to let
+VoiceStudioRed listen on port …</code> (<code>[Errno 13]</code> / WinError 10013), the OS denied the
+bind rather than reporting a taken port. On Windows a possible cause is a
+reserved range (Hyper-V, WSL, Docker and WinNAT reserve them); another process
+holding the port exclusively gives the same error. List the reserved ranges with
+<code>netsh interface ipv4 show excludedportrange protocol=tcp</code> and set
+<code>OMNIVOICE_PORT</code> to a port outside every range that no other app uses. On
+macOS and Linux, ports below 1024 need elevated rights. A default launch already
+skips reserved ports on its own; this message appears only when the port was
+chosen explicitly.</p>
+<h2 id="generation-failure-diagnosis">Generation failure diagnosis</h2>
+<p>OmniVoice's in-process and subprocess engines both reuse an installed speech
+recognizer when reference audio has no transcript, including short clips sent
+through batch or API callers. A supplied transcript is preserved for short
+references. Subprocess reference recognition runs inside the killable child,
+under its synthesis watchdog, releasing reference ASR weights before loading TTS.
+Sidecar stderr is scrubbed for home directories and secrets before logging.
+This does not download an ASR model automatically: if no installed
+recognizer can transcribe the clip and no local model fallback is available,
+provide the matching transcript or explicitly install a speech-to-text model.
+The Clone page offers an <strong>Install</strong> button for the model recommended for your
+hardware (it downloads only after you click it) and then retries the transcript.
+The transcript preview also uses any other installed speech-to-text model when
+the selected one is not on disk.
+Unknown or unverifiable ASR selections are skipped for automatic reference
+transcription. An explicitly selected OpenAI-compatible ASR provider retains its
+opt-in behavior; it does not need local model weights. Default ASR remains local.</p>
+<p>Streaming and HTTP generation failures can identify these causes. Electron and
+web clients show the recovery guidance in the selected language; API clients
+receive a stable <code>docs_topic</code> and a safe fallback message, never private exception text.</p>
+<p>In the desktop app every diagnosed topic (the full list is in
+<code>backend/core/failure.py</code>) shows a short message in the app language and, where
+the app can fix it, a button that does so: <strong>Install speech-to-text model</strong> and
+<strong>Add transcript</strong> for <code>REFERENCE_STT_MISSING</code>, <strong>Free memory</strong> for <code>GPU_OOM</code> and
+<code>HOST_MEMORY_EXHAUSTED</code>, <strong>Open Storage</strong> for a full or unwritable drive,
+<strong>Choose device</strong> for an unsupported GPU, <strong>Open Audio tools</strong> for a missing
+ffmpeg, <strong>Add token</strong> for Hugging Face access errors, and the matching Models
+page for missing or damaged models. <strong>Open docs</strong> and <strong>Copy diagnostic</strong> stay
+next to it, and the backend's English text stays under <strong>Details</strong>.</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Recovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>GPU_ARCH_UNSUPPORTED</code></td>
+<td>The installed PyTorch build cannot run kernels on this GPU. Select CPU in Settings → Performance &amp; Device, or use a PyTorch build compatible with the GPU.</td>
+</tr>
+<tr>
+<td><code>HOST_MEMORY_EXHAUSTED</code></td>
+<td>The machine ran out of system memory, so the engine could not finish. Close other memory-heavy apps, unload unused models with <strong>Flush models</strong>, render a shorter passage, or select a lighter TTS engine. On Windows, enlarging the page file also helps. A CPU-only machine has no GPU memory to free — this is RAM, not VRAM. Preparing a voice-clone reference on the CPU takes about 0.75 GB plus 0.07 GB per second of clip, so VoiceStudioRed refuses up front when free RAM plus swap cannot hold it: use a 3-10 second reference. Set <code>OMNIVOICE_SKIP_REF_MEMORY_CHECK=1</code> to skip that check.</td>
+</tr>
+<tr>
+<td><code>DISK_FULL</code></td>
+<td>The drive holding VoiceStudioRed's data, model cache or temp folder is full (<code>[Errno 28] No space left on device</code>, <code>Disk quota exceeded</code>, or Windows <code>WinError 112</code>). Free space on that drive — Settings → Storage shows disk usage, clears temporary files and lists the largest models — then try again. Transcription, generation and dubbing all report this class instead of a generic internal error.</td>
+</tr>
+<tr>
+<td><code>WINDOWS_APP_CONTROL_BLOCKED</code></td>
+<td>Windows application control blocked a required file. Ask the administrator to allow the trusted VoiceStudioRed runtime, then restart the app.</td>
+</tr>
+<tr>
+<td><code>AUDIO_IO_FAILED</code></td>
+<td>Check the audio format, free disk space, and file permissions; review the folder in Settings → Storage.</td>
+</tr>
+<tr>
+<td><code>ENGINE_DEPENDENCY_MISSING</code></td>
+<td>A Python package the engine imports is not installed. Open Model Catalogue, select the engine and use <strong>Install / Repair</strong>, then restart VoiceStudioRed. Terminal: retrying the same request fails the same way.</td>
+</tr>
+<tr>
+<td><code>REFERENCE_STT_MISSING</code></td>
+<td>The voice has no transcript and no speech-to-text model is installed to write one. Type the reference clip's words into the transcript box (clips up to 20 seconds), or install and select a speech-to-text model in Model Catalogue.</td>
+</tr>
+<tr>
+<td><code>HF_MIRROR_UNREACHABLE</code></td>
+<td>The configured Hugging Face mirror could not be reached while fetching the engine's weights. Restore the official endpoint in Settings → Models → Hugging Face mirror, then retry.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every unclassified 500 also carries <code>error_type</code> (the Python exception class, never
+its message), and bug reports record it as "Backend error class" together with the
+"Backend failure topic". A reverse proxy that times out (<code>502</code>/<code>504</code> with its own HTML
+page) is reported as a proxy problem, not a VoiceStudioRed one: raise its read timeout
+(for nginx, <code>proxy_read_timeout</code>) for long generations. Streamed generations
+(<code>/generate</code> with <code>stream=true</code>) and long-form renders (Audiobook, Stories, resume)
+send a keepalive every 15 seconds of silence (a blank NDJSON line or an SSE comment)
+and ask proxies not to buffer, so an idle cutoff such as Cloudflare's <code>524</code> does not
+end them while a slow chunk or chapter renders. Choosing the best 15-second
+window of a long reference clip happens before the generate time budget starts, so a
+slow CPU speech-to-text model no longer causes <code>TTS generate exceeded 300s</code>.</p>
+<p>Unsupported GPU builds and application-control blocks are terminal for the current
+stream: the client does not automatically render the whole passage again. After
+correcting the cause, start a new generation. Host RAM exhaustion is <em>not</em>
+terminal — freeing memory genuinely repairs it, so a retry can succeed.
+Unknown failures retain generic guidance; a report with only <code>RuntimeError</code> does
+not establish which cause applies.</p>
+<p>An engine downloads its weights the first time it is used, so the first
+generation with a newly selected engine can fail on the download rather than on
+synthesis. Both outcomes are reported the same way: <code>/generate</code> and
+<code>/v1/audio/speech</code> answer <strong>503</strong> (<code>Retry-After</code>, <code>X-OmniVoice-Retryable</code>)
+naming the engine whose model could not be loaded, whether the download stalled
+past its budget or failed outright. A failed download is not a crash and is not
+reported as one; check the engine's <strong>Weights</strong> list in Model Catalogue, then
+retry.</p>
+<h2 id="1-pkg_resources-missing-modulenotfounderror">1. <code>pkg_resources</code> missing (ModuleNotFoundError)</h2>
+<p><a id="pkg_resources-missing"></a></p>
+<p><strong>Symptom:</strong> the setup screen shows <code>ModuleNotFoundError: No module named
+'pkg_resources'</code> during WhisperX import, and the app never advances past the
+"Setting up models" step.</p>
+<p><strong>Cause:</strong> WhisperX (and a couple of its transitive deps) still imports
+<code>pkg_resources</code>, which <code>setuptools &gt;= 80</code> dropped. <code>pyproject.toml</code> pins
+<code>setuptools&gt;=75,&lt;80</code> so it stays present — but the venv can still lose it two
+other ways: <strong>(a)</strong> antivirus (commonly Windows Defender) quarantines
+<code>pkg_resources</code>' files, or <strong>(b)</strong> a partial/interrupted extract. In both cases
+setuptools' <em>metadata</em> remains, so <code>uv</code>/<code>pip</code> report it "already satisfied" and
+a plain install <strong>no-ops</strong> — the files are never restored.</p>
+<p><strong>Fix:</strong> in the backend venv, <strong>force a reinstall</strong> (a plain install won't work
+for the reasons above):</p>
+<pre class="highlight"><code>uv pip install --reinstall 'setuptools&gt;=75,&lt;80'</code></pre>
+<p>then restart. If it recurs, your antivirus is removing the files again — add the
+backend <strong><code>.venv</code></strong> folder to its exclusions (Windows Security → Virus &amp; threat
+protection → Exclusions). The app's auto-repair now uses <code>--reinstall</code> too, so a
+fresh install heals itself.</p>
+<p><strong>Linked issues:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/58">#58</a>,
+<a href="https://github.com/redacid/VoiceStudioRed/issues/248">#248</a></p>
+<h3 id="1a-model-load-fails-errno-2-no-such-file-or-directory-transformersmodeling_py">1a. Model load fails: <code>[Errno 2] No such file or directory: '…/transformers/…/modeling_*.py'</code></h3>
+<p><strong>Symptom:</strong> the System Check / model load fails with e.g.
+<code>[Errno 2] No such file or directory:
+'…/site-packages/transformers/models/qwen3/modeling_qwen3.py'</code>.</p>
+<p><strong>Cause:</strong> same class as §1 — a <strong>corrupted/incomplete <code>transformers</code> install</strong>.
+A model load lazily resolves a module file that's <strong>missing from <code>site-packages</code></strong>
+(an interrupted <code>uv sync</code>, antivirus quarantine, or a partial update). The
+package's metadata is intact, so a plain install no-ops and never restores the
+file. Restarting does <strong>not</strong> help (the file is still gone).</p>
+<p><strong>Fix:</strong> force-reinstall transformers in the backend venv, then restart:</p>
+<pre class="highlight"><code>uv pip install --reinstall transformers</code></pre>
+<p>Or, as a quick workaround, switch ASR to <strong>faster-whisper</strong> in
+<strong>Model Catalogue</strong> (ASR tab → <strong>Use</strong>). If it recurs, add the backend <strong><code>.venv</code></strong> to your
+antivirus exclusions (see §1). Newer builds classify this error and show the
+reinstall hint directly instead of a bare path + "try restarting".</p>
+<h3 id="1a-bis-same-wording-different-cause-torch--torchvision-mismatch">1a-bis. Same wording, different cause: torch ↔ torchvision mismatch</h3>
+<p><strong>Symptom:</strong> identical <code>Could not import module 'AutoFeatureExtractor'</code> /
+<code>'GenerationMixin'</code> errors — but reinstalling transformers alone changes
+nothing.</p>
+<p><strong>Cause:</strong> transformers' lazy importer wraps whatever really failed in that
+generic message. When the real failure is
+<code>RuntimeError: operator torchvision::nms does not exist</code>, the problem is a
+<strong>torch/torchvision version mismatch</strong> (one was upgraded without the other),
+and transformers itself is fine.</p>
+<p><strong>Fix:</strong> reinstall the trio <strong>together, at the pinned versions</strong> — a plain
+unpinned reinstall can itself resolve a drifted pair
+(<a href="https://github.com/redacid/VoiceStudioRed/issues/1357">#1357</a>):</p>
+<pre class="highlight"><code>uv pip install --python .venv --reinstall torch==2.10.0 torchaudio==2.10.0 torchvision==0.25.0 transformers</code></pre>
+<p>run in the project folder. The versions mirror <code>deploy/torch-constraints.txt</code>
+(source checkouts can pass <code>--constraint deploy/torch-constraints.txt</code> instead;
+desktop installs don't ship that file, which is why the literal pins are shown).
+They carry no <code>+cu128</code>/<code>+rocm</code> suffix on purpose — vendor GPU builds match the
+pins rather than being replaced.</p>
+<p><strong>Linked issues:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1357">#1357</a>,
+<a href="https://github.com/redacid/VoiceStudioRed/issues/1376">#1376</a></p>
+<h3 id="1b-dubbing-asr-backend-initialization-failed-no-module-named-lightning_fabric">1b. Dubbing: <code>ASR backend initialization failed: No module named 'lightning_fabric'</code></h3>
+<p><strong>Symptom:</strong> transcription/dubbing fails at the start with
+<code>ASR backend initialization failed: No module named 'lightning_fabric'</code>.</p>
+<p><strong>Cause:</strong> same class as §1 — a <strong>partial/broken install</strong>. <code>lightning_fabric</code>
+ships <em>inside</em> the <code>pytorch-lightning</code> wheel (WhisperX needs it via
+pyannote-audio), and an interrupted install or antivirus quarantine can strip
+it while the package's metadata stays intact — so a plain install no-ops and
+never restores the files.</p>
+<p><strong>Fix:</strong> force-reinstall pytorch-lightning in the backend venv, then restart:</p>
+<pre class="highlight"><code class="language-shell">uv pip install --reinstall pytorch-lightning</code></pre>
+<p>If it recurs, add the backend <strong><code>.venv</code></strong> to your antivirus exclusions (see
+§1). Since this fix landed the app also degrades gracefully: WhisperX is
+marked unavailable (Model Catalogue shows why, with this repair command)
+and dubbing automatically falls through to <strong>faster-whisper</strong> instead of
+failing outright.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1185">#1185</a></p>
+<h2 id="1c-setup-blocked-system-ram--the-app-will-oom-on-first-dub">1c. Setup blocked: "System RAM … The app will OOM on first dub"</h2>
+<p><strong>Symptom:</strong> the setup wizard's System Check shows <strong>System RAM</strong> in red and
+"Resolve blockers to continue" stays disabled — often on an 8 GB machine that
+reports ~7.8 GB usable (firmware and integrated graphics reserve a slice of
+installed RAM).</p>
+<p><strong>Cause:</strong> the preflight compares OS-reported RAM against the 8 GB minimum.
+Since <a href="https://github.com/redacid/VoiceStudioRed/issues/1618">#1618</a> the check
+tolerates that reserved-memory gap, so 8 GB-installed machines pass.</p>
+<p><strong>Fix:</strong> update to the latest release. If your machine is genuinely below the
+minimum and you accept the out-of-memory risk (long dubs may crash), set
+<code>OMNIVOICE_RAM_PREFLIGHT=0</code> before launching — the hard block becomes a
+warning. On Windows run PowerShell
+<code>[Environment]::SetEnvironmentVariable('OMNIVOICE_RAM_PREFLIGHT','0','User')</code>
+and relaunch; on macOS/Linux export it in the shell that starts the app. (The
+in-app Settings panel can't help here — this blocker appears before setup
+completes.)</p>
+<p><strong>Linked issues:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1618">#1618</a></p>
+<h2 id="2-hf-401--pyannote-license-not-accepted">2. HF 401 / pyannote license not accepted</h2>
+<p><strong>Symptom:</strong> dubbing fails with <code>HfHubHTTPError: 401 Client Error: Unauthorized
+for url …pyannote/speaker-diarization-3.1…</code>, or
+diarization silently falls back to a single speaker.</p>
+<p><strong>Cause:</strong> <code>pyannote/speaker-diarization-3.1</code> is a <strong>gated</strong> model — even with a
+valid HF token, you need to accept the model's license on its HuggingFace page
+before the token works for downloads.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Open <strong>Settings → Credentials</strong> in the app and paste a working HF token (or set
+   <code>HF_TOKEN</code> in your env). See <a href="../setup/huggingface-token.html">docs/setup/huggingface-token.md</a>.</li>
+<li>Visit https://huggingface.co/pyannote/speaker-diarization-3.1 while signed
+   in with the same HF account → click <strong>"Agree and access repository"</strong>.</li>
+<li>Retry the job. The token state in <strong>Settings → Credentials</strong> should now show
+   the "App" row with a green check next to your username.</li>
+</ol>
+<p>If the token and license are already valid but an older build still reports
+401 during installation, update VoiceStudioRed and retry. Settings tokens now
+reach both the fast download path and engine-weight installers; no token
+rotation is needed for that fixed client bug.</p>
+<p><strong>Linked issues:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/35">#35</a>,
+<a href="https://github.com/redacid/VoiceStudioRed/issues/2163">#2163</a></p>
+<h3 id="pockettts-gated-weights">PocketTTS gated weights</h3>
+<p><strong>Symptom:</strong> PocketTTS reports <code>POCKETTTS_GATED_WEIGHTS</code>, <code>gated repo</code>, or
+asks you to share your contact information instead of generating audio.</p>
+<p><strong>Cause:</strong> the PocketTTS model files are public but gated. Hugging Face only
+serves them after your account accepts Kyutai's access conditions. A token by
+itself does not grant access.</p>
+<p><strong>Fix:</strong></p>
+<ol>
+<li>Visit https://huggingface.co/kyutai/pocket-tts while signed in, review the
+   license and prohibited-use conditions, share the requested contact details,
+   and accept the conditions.</li>
+<li>Open <strong>Settings → Credentials</strong> and save a read token from that same account.</li>
+<li>Open <strong>Model Catalogue</strong>, review and accept the PocketTTS terms locally,
+   then retry. VoiceStudioRed stores this acknowledgement only on your machine.</li>
+</ol>
+<h2 id="3-gatekeeper-quarantine-on-macos">3. Gatekeeper quarantine on macOS</h2>
+<p><strong>Symptom:</strong> "VoiceStudioRed.app is damaged and can't be opened."</p>
+<p><strong>Cause:</strong> Gatekeeper cannot verify the app's Apple Developer identity — the
+build is unsigned or ad-hoc signed (local <code>bun run dist</code> packages, or a release
+published without notarization; signing and notarization run in
+<code>electron-release.yml</code> when the Apple credentials are configured).</p>
+<p><strong>Fix:</strong> see <a href="macos.html#gatekeeper-quarantine">macos.md#gatekeeper-quarantine</a>.</p>
+<h2 id="4-linux-blank-window-or-gpu-errors">4. Linux: blank window or GPU errors</h2>
+<p><strong>Symptom:</strong> the Linux app window opens blank, or the terminal shows GPU
+process errors.</p>
+<p><strong>Cause:</strong> the Electron app renders with Chromium; some GPU driver and
+compositor combinations fail to initialise hardware acceleration. (The
+<code>WEBKIT_*</code> variables from older versions of this entry applied only to the
+archived Tauri app, which rendered with WebKitGTK.)</p>
+<p><strong>Fix:</strong> launch once with <code>--disable-gpu</code> (and on Wayland, optionally
+<code>--ozone-platform=x11</code>) — see
+<a href="linux.html#appimage-white-screen-on-fedora-44--ubuntu-2404">linux.md#appimage-white-screen-on-fedora-44--ubuntu-2404</a>.</p>
+<h2 id="5-windows-triton--torchcompile-oom">5. Windows Triton / torch.compile OOM</h2>
+<p><strong>Symptom:</strong> the first synthesis call fails with <code>OutOfMemoryError: CUDA out
+of memory</code> or <code>RuntimeError: Triton compilation failed</code>, especially on
+&lt;16 GB VRAM GPUs.</p>
+<p><strong>Cause:</strong> the engine's <code>torch.compile</code> step compiles Triton kernels with a
+peak memory footprint that exceeds free VRAM. Windows-only quirk.</p>
+<p><strong>Fix:</strong> see <a href="windows.html#torch-compile-oom">windows.md#torch-compile-oom</a>.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/65">#65</a></p>
+<h2 id="gpu-self-test-failed">GPU self-test failed</h2>
+<p>On startup, VoiceStudioRed runs a small task on your GPU in a separate process. If that
+task fails or crashes, models load on the CPU so the app keeps working, more slowly,
+and a notice shows the error.</p>
+<ol>
+<li>Update your GPU driver and restart the app. The test runs again on every start
+   until it passes.</li>
+<li>On Linux with an AMD card, see <a href="linux.html#amd-gpu-rocm">AMD GPU (ROCm)</a>.</li>
+<li>To try the GPU anyway, set <code>OMNIVOICE_FORCE_CUDA=1</code> or choose a device in
+   <strong>Settings</strong>. Either one skips the test.</li>
+</ol>
+<p>Sidecar engines, which run in their own environments, don't use this result.</p>
+<h2 id="older-nvidia-cards-gtx-9001000-series">Older NVIDIA cards (GTX 900/1000 series)</h2>
+<p><strong>Symptom:</strong> a Maxwell or Pascal card (GTX 900 and 1000 series, compute capability below 7.0, such as a GTX 970 or 1080 Ti) is found, but the app runs on the CPU. The GPU report in <strong>Settings</strong> says the PyTorch build no longer supports that GPU generation.</p>
+<p><strong>Cause:</strong> the locked PyTorch build (cu128) has no kernels for the card. A driver update does not add them. The CUDA 12.6 build of the same PyTorch version does have them, and the desktop app installs it for these cards.</p>
+<p><strong>Fix (desktop app on Windows or Linux x64):</strong> nothing to do. When every NVIDIA card is compute capability 5.0 to 6.x and the driver is 525 or newer, runtime setup installs <code>torch 2.10.0+cu126</code> from <code>download.pytorch.org/whl/cu126</code> instead of the cu128 build. An existing cu128 runtime is switched the next time the app starts and asks to run setup, which downloads PyTorch again (about 3 GB). Setup then checks that <code>torch.cuda.is_available()</code> is true and that the build has kernels for the card; if not, it installs the CPU build, writes the reason to the setup log and <code>.runtime-torch-fallback</code> in the runtime folder, and the GPU report shows it. Set <code>OMNIVOICE_TORCH_VARIANT=cuda</code> to keep the cu128 build or <code>cpu</code> to force the CPU build. Kepler (3.x) cards, hosts with a Volta or newer card next to an older one, and older drivers keep the standard build. Docker images, source setups and sidecar engines are unchanged.</p>
+<p><strong>What else works:</strong> engines with their own Vulkan runtime (audio.cpp, CosyVoice GGUF, OmniVoice GGUF) can use the GPU; <strong>Settings → GPU acceleration</strong> lists them. Install one under <strong>Settings → Models</strong>. See <a href="../engines/audio-cpp.html">audio.cpp</a>.</p>
+<h2 id="5a-backend-exits-on-the-first-generate-on-an-older-nvidia-gpu">5a. Backend exits on the first <code>/generate</code> on an older NVIDIA GPU</h2>
+<p><strong>Symptom:</strong> the backend starts, <code>/health</code> identifies the GPU, and model preload succeeds, but the first generation ends with <code>RemoteDisconnected</code> or “remote end closed.” Later requests get <code>ConnectionRefused</code>, often without a Python traceback. Tesla T4 machines, including common Colab hosts, are a typical example.</p>
+<p><strong>Cause:</strong> CUDA-graph capture in the graph-oriented compile mode can abort the process natively on pre-Ampere GPUs such as Turing sm_75 and Volta sm_70.</p>
+<p><strong>Fix:</strong> update VoiceStudioRed. Compile mode is selected from the detected GPU, and devices below sm_80 keep compiled kernels without graph capture. If the crash remains, enable <strong>Settings → Performance → Disable torch.compile</strong>, or set <code>TORCH_COMPILE_DISABLE=1</code> before a CLI/source launch. Both in-process and sidecar engines honour this on every platform.</p>
+<p>For diagnosis, the backend arms Python's fatal-signal handler early and writes the dying thread stack to <code>backend_err.log</code>; attach that file to a report. Set <code>OMNIVOICE_DISABLE_FAULTHANDLER=1</code> to turn this diagnostic off. For additional containment, select <strong>OmniVoice (subprocess-isolated)</strong> under <strong>Settings → Engines</strong>, or launch with <code>OMNIVOICE_TTS_BACKEND=omnivoice-subprocess</code>. A native engine failure then becomes an HTTP error and the parent respawns the sidecar. See <a href="https://github.com/redacid/VoiceStudioRed/issues/2135">#2135</a>.</p>
+<h2 id="5b-rtx-50-series-blackwell-sm_120-backend-crashes-during-ml_imports">5b. RTX 50-series (Blackwell, sm_120): backend crashes during <code>ml_imports</code></h2>
+<p><strong>Symptom:</strong> on an RTX 5070 / 5070 Ti / 5080 / 5090, the backend never becomes
+ready. The desktop app sits on "starting backend", <code>/health</code> returns 503, and
+<code>/startup/progress</code> shows <code>ml_imports</code> active. From source you see <code>import
+torch</code> die with a native access violation rather than a Python traceback.</p>
+<p><strong>Cause:</strong> the <code>torch 2.8.0+cu128</code> build that VoiceStudioRed 0.6.7 and earlier
+pinned. It advertises <code>sm_120</code> in <code>torch.cuda.get_arch_list()</code> and runs CUDA
+fine on some Blackwell cards, but the Windows machines in #1931 fault inside
+<code>import torch</code> itself, natively, before Python can raise. Torch 2.9 and later
+do not.</p>
+<p><strong>Fix:</strong> update VoiceStudioRed. 0.6.8 and later pin torch 2.10.0, torchaudio
+2.10.0 and torchvision 0.25.0, which also closes CVE-2026-24747. The cu128 build
+covers <code>sm_70</code> through <code>sm_120</code>; older cards get the CUDA 12.6 build (see
+<a href="#older-nvidia-cards-gtx-9001000-series">Older NVIDIA cards</a>). On a source checkout, <code>git pull</code>, then:</p>
+<pre class="highlight"><code class="language-bash">uv sync</code></pre>
+<p>Confirm the GPU is usable before relaunching:</p>
+<pre class="highlight"><code class="language-bash">uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_capability())"</code></pre>
+<p><code>2.10.0+cu128 True (12, 0)</code> means the kernels are there. If you had hand-edited
+the pins to 2.9.x, as earlier versions of this page suggested, drop that edit:
+the default is newer now.</p>
+<p><strong>Keep the trio together:</strong> <code>torch</code>, <code>torchaudio</code> and <code>torchvision</code> move in one
+step. A partial bump fails with <code>RuntimeError: operator torchvision::nms does
+not exist</code> (covered in the next section). The pins live in two lists that must
+stay identical: <code>[tool.uv] constraint-dependencies</code> in <code>pyproject.toml</code> (for
+<code>uv sync</code>, <code>uv lock</code> and <code>uv run</code>) and <code>deploy/torch-constraints.txt</code> (for the
+<code>uv pip install</code> paths in Docker and the Colab notebook).
+<code>tests/test_torch_constraints_are_applied.py</code> fails if they drift.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1931">#1931</a></p>
+<h2 id="5c-omnivoice-is-not-preloaded-at-startup">5c. OmniVoice is not preloaded at startup</h2>
+<p>Startup only preloads the native OmniVoice model when OmniVoice is the selected
+TTS engine (and the host uses its native backend). Selecting another engine,
+such as VoxCPM2, leaves OmniVoice unloaded at startup to preserve memory for
+that engine. <code>OMNIVOICE_TTS_BACKEND</code>, when set, takes precedence over the saved
+engine choice. Models still load on demand when requested.</p>
+<h2 id="6-uv-venv-python-download-fails-restricted-network">6. <code>uv venv</code> Python download fails (restricted network)</h2>
+<p><strong>Symptom:</strong> during first launch, <code>uv</code> exits with a network error pulling
+<code>python-build-standalone</code> from GitHub. Common in China, intermittently in
+Russia, sometimes on corporate proxies.</p>
+<p><strong>Fix:</strong> see <a href="linux.html#restricted-networks-china--russia">linux.md#restricted-networks-china--russia</a>
+(same env vars work on macOS and Windows — <code>UV_PYTHON_INSTALL_MIRROR</code>,
+<code>UV_HTTP_TIMEOUT=900</code>, <code>UV_HTTP_RETRIES=5</code>, <code>UV_PYTHON_PREFERENCE=only-system</code>).</p>
+<p><strong>Linked issues:</strong>
+<a href="https://github.com/redacid/VoiceStudioRed/issues/57">#57</a>,
+<a href="https://github.com/redacid/VoiceStudioRed/issues/60">#60</a>.</p>
+<h2 id="7-deb-ffprobe-path-conflict-on-upgrade">7. <code>.deb</code> ffprobe path conflict on upgrade</h2>
+<p><strong>Symptom:</strong> after upgrading from a pre-v0.3 .deb, <code>ffprobe -version</code> reports
+"VoiceStudioRed bundled ffprobe" instead of the system ffmpeg, breaking other apps
+that rely on <code>/usr/bin/ffprobe</code>.</p>
+<p><strong>Fix:</strong> see <a href="linux.html#deb-ffprobe-conflict">linux.md#deb-ffprobe-conflict</a>.</p>
+<h2 id="7b-media-engine-unavailable--ffmpeg-questions">7b. "Media engine unavailable" / FFmpeg questions</h2>
+<p>FFmpeg, FFprobe, and yt-dlp are <strong>not</strong> things you install for VoiceStudioRed.
+The app resolves them itself, in order: a path provided by the desktop shell →
+the static build shipped with the Python environment → the app's own
+downloaded build → whatever is on your PATH. When nothing resolves at all
+(some source installs on a fresh machine), the Setup Wizard downloads a
+pinned, checksum-verified static build in the background — you'll see a
+one-line "Preparing media engine…" progress and, only if that download fails,
+a card with <strong>Retry</strong> and <strong>Use a system copy</strong>.</p>
+<p>If a running install ever reports "Media engine unavailable":</p>
+<ol>
+<li>Open <strong>Settings → Audio tools</strong>. Each row shows the binary actually in use
+   (version, path, and origin — Bundled / System / Custom).</li>
+<li>Press <strong>Restore bundled</strong> to re-fetch the app's own build (needs network
+   once), or <strong>Use system copy</strong> / <strong>Choose file…</strong> to point at an FFmpeg you
+   already have. Installing via a package manager (<code>brew install ffmpeg</code>,
+   <code>sudo apt install ffmpeg</code>, <code>winget install ffmpeg</code>) also works — press
+   <strong>Use system copy</strong> afterwards.</li>
+</ol>
+<p>Transcription tells these apart from other failures. If a dub transcription
+reports that it needs ffmpeg, follow the steps above; VoiceStudioRed also exposes
+its resolved FFmpeg under the bare name <code>ffmpeg</code> to the engines it launches, so
+a library that runs plain <code>ffmpeg</code> no longer fails with <code>[Errno 2] No such file
+or directory: 'ffmpeg'</code>. A "lost its output pipe" (<code>[Errno 32] Broken pipe</code>)
+reply means the app that launched the backend closed or relaunched; restart
+VoiceStudioRed.</p>
+<p>The same panel updates <strong>yt-dlp</strong> (video imports): site support changes
+faster than app releases, so when video-URL imports start failing, press
+<strong>Update</strong> there — the new version survives app updates, and <strong>Restore tested
+version</strong> reverts to the build the app shipped with.</p>
+<h3 id="youtube-asks-you-to-sign-in-or-confirm-you-are-not-a-bot">YouTube asks you to sign in or confirm you are not a bot</h3>
+<p>First update yt-dlp under <strong>Settings → Audio tools</strong>. If YouTube still requires
+your signed-in session, export its cookies in Netscape <code>cookies.txt</code> format,
+then open <strong>Advanced</strong> on the dubbing import card and choose that file under
+<strong>YouTube sign-in</strong> before importing. VoiceStudioRed uses
+the export for that import only and makes two best-effort attempts to delete
+its temporary copy.</p>
+<p>Cookie exports are login credentials. VoiceStudioRed never reads a browser's
+cookie database automatically, never saves the export in your project, and
+never uploads it anywhere except to your own VoiceStudioRed backend. Use an export
+limited to YouTube where your browser extension supports domain filtering.
+For a backend on another machine, the picker is enabled only over HTTPS; plain
+HTTP is accepted solely on the desktop app's loopback connection. Electron's
+main process supplies a desktop-origin transport marker for both packaged and
+development requests; renderer-supplied origins and markers are discarded.
+Remote backends must also use <code>OMNIVOICE_API_KEY</code> as the bearer key and remain
+restricted to a private tailnet; see <a href="../api-auth.html">API authentication</a>.</p>
+<h2 id="8-docker-lan-access--media-preview-404">8. Docker LAN access — media preview 404</h2>
+<p><strong>Symptom:</strong> VoiceStudioRed loads on <code>http://&lt;lan-ip&gt;:3900</code> but the audio preview
+pane shows 404s for <code>/media/...</code>.</p>
+<p><strong>Cause:</strong> pre-v0.3, the frontend hardcoded <code>localhost:3900</code> for media-preview
+URLs, which is wrong when the UI is reached from a different LAN host.</p>
+<p><strong>Fix:</strong> the frontend derives its API/media base from the page's own origin.
+When running behind a reverse proxy where the UI and API are on different
+origins, set the runtime override <code>OMNIVOICE_PUBLIC_API_BASE</code> (works on the
+prebuilt image via <code>docker run -e</code>) and list the UI's origin in
+<code>OMNIVOICE_ALLOWED_ORIGINS</code> — see
+<a href="docker.html#lan-access">docker.md#lan-access</a>.</p>
+<h2 id="9-apple-silicon-mlx-whisper-unavailable-on-intel-mac">9. Apple Silicon <code>mlx-whisper</code> unavailable on Intel mac</h2>
+<p><strong>Symptom:</strong> on an Intel mac, VoiceStudioRed logs <code>mlx-whisper backend unavailable;
+falling back to faster-whisper</code>.</p>
+<p><strong>Cause:</strong> <code>mlx-whisper</code> and <code>mlx-audio</code> only build for arm64 (Apple Silicon).</p>
+<p><strong>Fix:</strong> none needed on Apple Silicon setups that log this transiently. Note
+that Intel Macs can no longer run the local backend at all — PyTorch dropped
+Intel-Mac wheels, so this entry only applies to historical installs (see
+<a href="macos.html">macos.md</a> and
+<a href="https://github.com/redacid/VoiceStudioRed/issues/889">#889</a>).</p>
+<h2 id="10-windows-could-not-locate-cudnn_ops_infer64_8dll-during-transcription">10. Windows: <code>Could not locate cudnn_ops_infer64_8.dll</code> during transcription</h2>
+<p><strong>Symptom:</strong> on Windows + NVIDIA, transcription/dubbing fails and the backend
+log shows <code>Could not locate cudnn_ops_infer64_8.dll</code>. Model Catalogue (ASR tab) shows
+WhisperX or faster-whisper selected.</p>
+<p>On builds before this was fixed, the failure looked much worse than a failed
+transcribe: CTranslate2 aborts the <strong>process</strong> rather than raising, so the whole
+backend died with <code>exit code -1073740791</code> (<code>0xC0000409</code>) and no error, the app
+restarted it, and the next attempt killed it again
+(<a href="https://github.com/redacid/VoiceStudioRed/issues/1371">#1371</a>). VoiceStudioRed now
+checks whether cuDNN 8 will load <em>before</em> selecting a CTranslate2 engine and
+falls back to PyTorch Whisper instead, so a missing library costs you WhisperX's
+word-level alignment — not the backend. Direct or already-selected CTranslate2
+adapters also check the CUDA libraries before loading and use their CPU path
+when cuDNN is missing. Hosts with working CUDA libraries keep GPU acceleration.
+The repair below is still worth doing to get WhisperX back.</p>
+<p><strong>Cause:</strong> WhisperX and faster-whisper run on <strong>CTranslate2</strong>, which needs
+<strong>cuDNN 8</strong>, but PyTorch 2.8 ships cuDNN 9. VoiceStudioRed side-loads a cuDNN-8 copy
+from <code>.venv\Lib\site-packages\cudnn8_compat\</code> — but the step that installs that
+folder only ever lived in the dev-loop setup script, which isn't bundled into
+the packaged app. <strong>Packaged installs never had these libraries at all</strong>, so
+reinstalling never fixed it (<a href="https://github.com/redacid/VoiceStudioRed/issues/827">#827</a>).</p>
+<p><strong>Fix:</strong> update to the latest build and relaunch — the app's bootstrap now
+detects a CUDA machine and installs the cuDNN-8 libraries into the backend venv
+automatically at launch (<a href="https://github.com/redacid/VoiceStudioRed/pull/869">#869</a>).
+(The check is skipped — and its negative result cached — on CPU/AMD/Apple
+machines, so non-NVIDIA launches stay instant.)</p>
+<p>If the automatic install can't run (offline / restricted network), install
+manually into the backend venv, then restart:</p>
+<pre class="highlight"><code>uv pip install --no-deps --python .venv\Scripts\python.exe --target .venv\Lib\site-packages\cudnn8_compat nvidia-cudnn-cu12==8.9.7.29</code></pre>
+<p>(On Linux the target is <code>.venv/lib/pythonX.Y/site-packages/cudnn8_compat</code>.)</p>
+<p>Or sidestep cuDNN 8 entirely: switch the ASR backend to <strong>PyTorch Whisper</strong> in
+<strong>Model Catalogue</strong> (ASR tab → <strong>Use</strong>). It runs on PyTorch's own stack (cuDNN 9, bundled with
+torch) and needs no cuDNN-8 DLL — it loads its Whisper pipeline on demand (no
+extra env var).</p>
+<h2 id="11-indextts--cosyvoice--chatterboxtts-clash">11. IndexTTS / CosyVoice / ChatterboxTTS clash</h2>
+<p><strong>Symptom:</strong> installing one of these engines breaks the others — e.g. after
+installing CosyVoice, IndexTTS errors out with import conflicts.</p>
+<p><strong>Cause:</strong> these engines pin incompatible transformer / torch versions inside
+their own engine venvs. Pre-v0.3 they shared a single venv.</p>
+<p><strong>Fix:</strong> Phase 2 ships subprocess isolation per engine (each engine runs in
+its own venv). For v0.3, workaround: install only one of the conflicting
+engines per VoiceStudioRed copy. See <a href="../engines/cosyvoice.html">docs/engines/cosyvoice.md</a>
+for the dedicated CosyVoice path.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/55">#55</a></p>
+<p><strong>Same class, ASR side:</strong> the <code>nemo-parakeet</code> ASR engine has the identical
+problem and currently has <strong>no safe install path</strong> at all — <code>nemo_toolkit[asr]</code>
+hard-pins <code>transformers&gt;=4.57,&lt;4.58</code>, which is unsatisfiable alongside
+VoiceStudioRed's own <code>transformers&gt;=5.3</code> requirement. Installing it into the
+shared venv breaks the backend outright. Do not <code>pip install nemo_toolkit</code>
+into VoiceStudioRed's environment; if you want to try it, use a separate Python
+environment. Isolated-venv support for this engine (matching CosyVoice/
+dots-tts) is tracked in <a href="https://github.com/redacid/VoiceStudioRed/issues/974">#974</a>.</p>
+<h2 id="12-cuda-pytorch-wheel-download-fails-on-first-run">12. CUDA PyTorch wheel download fails on first run</h2>
+<p><strong>Symptom:</strong> first-run setup stops at <strong>Installing dependencies</strong> with a failure
+that mentions <code>torch</code> and a <code>download.pytorch.org</code> (or <code>download-r2.pytorch.org</code>)
+URL — e.g. <code>Failed to download torch==2.10.0+cu128 …win_amd64.whl</code>. The app then
+won't launch.</p>
+<p><strong>Cause:</strong> on Windows/Linux NVIDIA machines, VoiceStudioRed installs the CUDA PyTorch
+build (<code>torch</code> + <code>torchaudio</code>) from PyTorch's own index. That CUDA wheel is
+large (~2.5 GB), so a flaky or restricted network drops it partway. This is a
+download/network problem, <strong>not</strong> a bug in VoiceStudioRed. The install fetches the
+exact URLs pinned in <code>uv.lock</code>, so neither a PyPI mirror (<code>UV_DEFAULT_INDEX</code>)
+nor the <strong>China</strong> download region redirects it: PyTorch's index has no mirror.</p>
+<p><strong>Fix, in order:</strong></p>
+<ol>
+<li><strong>Clean &amp; Retry.</strong> Large downloads frequently succeed on a second attempt —
+   VoiceStudioRed already retries each request 5× with long timeouts, and a fresh
+   attempt reuses every file that finished downloading. The CUDA <code>torch</code> wheel
+   downloads over several connections and resumes from the parts it already
+   has (see below).</li>
+<li><strong>Use a VPN</strong> if your network throttles or blocks the PyTorch CDN.</li>
+<li>See <a href="#first-run-setup-is-slow-or-stalls-on-a-download">First-run setup is slow or stalls on a download</a>
+   for what the setup screen shows and what a retry keeps.</li>
+</ol>
+<p>If it keeps failing, or a download stays stuck for five minutes, click <strong>Install the
+CPU version instead</strong> on the setup screen. It's a much smaller download, and everything
+works, but voices generate more slowly. The choice is saved in
+<code>~/.config/omnivoice/env</code> (<code>%USERPROFILE%\.config\omnivoice\env</code> on Windows). To try
+the GPU build again, launch once with <code>OMNIVOICE_TORCH_VARIANT=cuda</code>.</p>
+<p>If you don't have an NVIDIA GPU, you don't need the CUDA build at all — a CPU /
+Apple-Silicon install skips this index entirely. Electron source and packaged
+setup select CPU wheels when no NVIDIA driver is detected. Set
+<code>OMNIVOICE_TORCH_VARIANT=cpu</code> before <code>bun run setup:api</code> or the packaged install
+action to choose them explicitly; see <a href="https://github.com/redacid/VoiceStudioRed/blob/main/electron/README.md#running-without-a-gpu">CPU setup</a>.
+An unusable NVIDIA driver is a setup warning for CPU-capable engines;
+GPU-only engines still require supported hardware.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/569">#569</a></p>
+<h2 id="12b-my-amd-radeon-gpu-is-not-used-cpu-is-busy-gpu-is-idle">12b. My AMD Radeon GPU is not used (CPU is busy, GPU is idle)</h2>
+<p><strong>Symptom:</strong> generation or transcription is slow, Task Manager shows the CPU
+busy and the Radeon idle, and <strong>Settings → About → Run self-check</strong> says the
+compute device is <code>cpu</code>.</p>
+<p><strong>Cause:</strong> the default install has the NVIDIA CUDA build of PyTorch (or the
+CPU-only build when no NVIDIA driver is present), and neither can drive AMD GPUs. This is not a driver problem on your side.
+ROCm is opt-in on Linux and Windows (macOS has no ROCm), so the installer never
+picks it on its own; the setup screen's GPU check names the installed build and
+the opt-in for your OS. Open
+<strong>Settings → Performance → GPU acceleration</strong>: it names your card, the installed
+PyTorch build and, for every engine, whether it uses the GPU.</p>
+<p><strong>Fix, by platform:</strong></p>
+<ul>
+<li><strong>Windows:</strong> supported Windows 11 Radeon cards, including the RX 9070 /
+  9070 XT (RDNA4), can opt into VoiceStudioRed's ROCm 7.2.1 setup — see the
+  <a href="windows-rocm.html">Windows ROCm guide</a>. Otherwise PyTorch engines stay on the
+  CPU; engines with their own GPU runtime — today audio.cpp (Vulkan) — still use
+  a Radeon: install its runtime from <strong>Settings → Models</strong>.</li>
+<li><strong>Linux:</strong> set <code>OMNIVOICE_TORCH_VARIANT=rocm</code> and run setup again, or use the
+  ROCm Docker image — <a href="linux.html#amd-gpu-rocm">linux.md — AMD GPU (ROCm)</a>. The
+  ROCm build supports RX 9000 (RDNA4) cards natively; do not set
+  <code>HSA_OVERRIDE_GFX_VERSION=11.0.0</code> for them. If the
+  panel says PyTorch has ROCm but cannot open the device, check that the <code>amdgpu</code>
+  driver is loaded and your user can open <code>/dev/kfd</code> (<code>render</code> and <code>video</code>
+  groups).</li>
+</ul>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/2468">#2468</a></p>
+<h2 id="12c-intel-arc-xpu-model-load-fails-or-every-generation-fails-after-one-out-of-memory-error">12c. Intel Arc (XPU): model load fails, or every generation fails after one out-of-memory error</h2>
+<p><strong>Symptom (load):</strong> with a PyTorch <code>+xpu</code> build on Windows, every model load
+fails and the log shows <code>doesn't support querying the available free memory</code>.</p>
+<p><strong>Symptom (after OOM):</strong> one generation fails with
+<code>UR_RESULT_ERROR_OUT_OF_DEVICE_MEMORY</code> or <code>XPU out of memory</code>. After that, every
+generation fails the same way until the app restarts.</p>
+<p><strong>Cause:</strong> the Arc Windows driver does not implement the free-memory query that
+model loading calls. Separately, the failed request's memory used to stay held
+after an out-of-memory error.</p>
+<p><strong>Fix:</strong> update VoiceStudioRed. Free memory is now estimated from total minus
+reserved, and the failed request's memory is released right after the error.
+If generations still run out of memory, use a smaller model or shorter text,
+or press <strong>Flush</strong> to unload models. Intel Arc support is experimental — see
+<a href="windows.html#gpu-support">windows.md — GPU support</a>.</p>
+<h2 id="13-stuck-on-the-download-page--incomplete-model-cache-only-refs">13. Stuck on the download page / incomplete model cache ("only <code>refs/</code>")</h2>
+<p><strong>Symptom:</strong> the setup screen never finishes the model download and you can't
+reach the main app. Looking in the HF cache, a model folder
+(<code>models--k2-fsa--OmniVoice</code>, <code>models--Systran--faster-whisper-large-v3</code>) has
+<code>refs/</code> and maybe <code>config.json</code> but <strong>no weight files</strong> (<code>blobs/</code> empty or tiny).</p>
+<p>A partial cache can also have its weights but be missing
+<code>audio_tokenizer/preprocessor_config.json</code>. In that case synthesis reports
+"Can't load feature extractor" and names that file. VoiceStudioRed now routes
+this error through the existing cache repair and retries loading. With
+<code>HF_HUB_OFFLINE</code> or <code>TRANSFORMERS_OFFLINE</code> enabled, it leaves downloads disabled
+and reports that repair needs network access. If automatic repair fails, use
+the clean re-download steps below.</p>
+<p><strong>Cause:</strong> the download started but the large weight shards never finished —
+almost always the connection <strong>dropping, throttling, or being blocked</strong> mid-pull
+(corporate/school proxy, VPN, antivirus quarantining the multi-GB file, or a
+region where <code>huggingface.co</code> is slow/blocked). The app retries and verifies
+weights, but a connection that <em>trickles</em> rather than dies can stall for a long
+time.</p>
+<p><strong>Fix — force a clean re-download:</strong></p>
+<ol>
+<li><strong>Fully quit VoiceStudioRed.</strong> Check Task Manager (Windows) / Activity Monitor
+   (macOS) and end any leftover <code>omnivoice</code> / <code>python</code> process — a half-running
+   one keeps the cache locked.</li>
+<li><strong>Delete the incomplete model folder(s) entirely</strong> from the HF cache (the
+   whole <code>models--…</code> folder, not just <code>refs/</code>). Leave other models alone:
+   - <code>models--k2-fsa--OmniVoice</code>
+   - <code>models--Systran--faster-whisper-large-v3</code></li>
+<li><strong>Relaunch</strong> — the download page re-pulls from scratch.</li>
+</ol>
+<p><strong>If it stalls again at the same spot</strong>, the download is being blocked — try, in
+order:</p>
+<ul>
+<li><strong>Antivirus/firewall</strong> — temporarily disable it for the download (large model
+  files are a common false-positive quarantine), then re-enable.</li>
+<li><strong>Connection</strong> — use a stable, direct connection; pause any VPN; avoid
+  corporate/school networks.</li>
+<li><strong>Region mirror</strong> — if <code>huggingface.co</code> is slow/blocked where you are,
+  VoiceStudioRed normally handles this automatically: with no endpoint explicitly
+  configured (including with the China region selected) it probes both the official endpoint and the <code>hf-mirror.com</code>
+  community mirror and downloads from whichever works (downloads are
+  checksum-verified either way; see
+  <a href="../downloading-models.html">downloading-models.md</a>). To check or re-test the
+  automatic pick, use <strong>Settings → Models → Hugging Face mirror → Test
+  again</strong>. To pin a mirror yourself, pick one in the same panel (or the
+  quick-pick the first-run system check offers when nothing is reachable), or
+  set it as an env var before launching and relaunch:</li>
+<li>macOS/Linux: <code>export HF_ENDPOINT=https://hf-mirror.com</code></li>
+<li>Windows (PowerShell): <code>[Environment]::SetEnvironmentVariable("HF_ENDPOINT","https://hf-mirror.com","User")</code></li>
+</ul>
+<p>Automatic selection checks model-file metadata, so a mirror that only
+  redirects to the official host without supplying download metadata is not
+  selected. If you pinned a mirror explicitly and downloads fail with an
+  invalid etag or missing metadata, restore automatic selection in the same
+  panel or choose the official endpoint. Old automatic decisions are checked
+  again during setup after this update.</p>
+<p>A segmented download refuses a response whose status or Content-Range does not match the requested bytes and file size. An invalid response is not published as the model file; retry through a server or mirror that supports correct byte ranges.</p>
+<p>Segmented download resume records are reused only with an existing partial file of the expected size and valid byte-range entries. If a partial file is missing, truncated, or oversized, or its sidecar is malformed, the download fetches those bytes again instead of treating preallocated zeros as completed data. Oversized partial files are resized before restarting so old trailing bytes cannot prevent verification of the new download. Stale checkpoints are removed before resizing or recreating partial files, so a failed fetch cannot make the next retry trust stale or zero-filled bytes. If that stale checkpoint cannot be removed, the restart stops before changing the partial file or destination.</p>
+<p><strong>Check space before installing.</strong> The first-run runtime screen lists the folder the Python environment will be installed to together with the free space on that drive (highlighted when it is below the roughly 9 GB needed); use <strong>Change</strong> there to pick a roomier drive before pressing Install.</p>
+<p><strong>Disk filled up mid-install.</strong> A model or engine install that runs out of space stops immediately (it is not retried with backoff) and reports how much space is free and where; free space or move the model cache to a larger volume, then retry. The download resumes from the part that already finished. During first-run setup, the one-time <code>uv</code> installer download is attempted up to three times (two retries) on connection resets, timeouts, and HTTP 5xx/429 before it reports failure.</p>
+<p><strong>Exports named after a video title.</strong> Download and export names built from a video title replace characters Windows rejects (<code>&lt; &gt; : " / \ | ? *</code>, control characters, trailing dots/spaces, device names such as <code>CON</code>) with <code>_</code> on every OS, so <code>How to X: a guide?</code> exports as <code>How to X_ a guide_</code> instead of failing with <code>[Errno 22] Invalid argument</code>.</p>
+<p><strong>Manual fallback</strong> (if downloads keep failing), pull the weights yourself into
+the same cache, then relaunch:</p>
+<pre class="highlight"><code class="language-bash">pip install -U "huggingface_hub[cli]"
+huggingface-cli download k2-fsa/OmniVoice
+huggingface-cli download Systran/faster-whisper-large-v3</code></pre>
+<p>(If VoiceStudioRed uses a custom models directory, set <code>HF_HOME</code> to it first so the
+files land where the app looks.)</p>
+<blockquote>
+<p>Newer builds detect an incomplete cache and re-offer the download instead of
+stranding you on this page — update once the fix is in your channel.</p>
+</blockquote>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/622">#622</a></p>
+<h2 id="14-cant-reach-the-local-backend-during-generation--transcription--dubbing">14. "Can't reach the local backend" <em>during</em> generation / transcription / dubbing</h2>
+<p><strong>Symptom:</strong> the app worked at startup (you reached the main menu and the model
+loaded), but the moment you <strong>generate audio, dub a video, transcribe, or
+dictate</strong>, it spins for a long time and then shows <strong>"Can't reach the local
+backend."</strong> The backend log ends right after a line like <code>whisperx transcribing
+…tmpXXXX.wav</code> (or a generate) with nothing after it — i.e. the backend is
+<strong>alive</strong>, the GPU <em>job</em> is what stalled.</p>
+<p><strong>Cause:</strong> this is <strong>not</strong> a connection, download, or "network mirror" problem —
+the backend started fine. A GPU job (a <strong>generate</strong> on the TTS model, or an ASR
+transcribe with WhisperX/faster-whisper <strong>large-v3</strong>) is too heavy for the
+available compute and runs for minutes; because it wedges its GPU-pool worker,
+every <em>other</em> request — including the next generate and the health check — is
+starved, which the UI surfaces as an unreachable backend. The usual trigger is
+<strong>VRAM starvation on NVIDIA</strong>: models contend for memory on an 8 GB-class GPU
+(the log shows e.g. <code>GPU pool sized … 7.0 GB free</code>). CPU-only machines hit the
+same wall on long clips. This is the same root cause whether the last thing you
+did was <code>generate:start (audio)</code>, a dub, or a dictation.</p>
+<blockquote>
+<p>There is <strong>no "Network → Restricted/Global mirror" toggle</strong> in Settings — that
+control (the footer/Sharing <strong>Network</strong> button) is for <strong>LAN sharing</strong>, not
+downloads. If someone pointed you there for this error, it was the wrong knob.</p>
+</blockquote>
+<p><strong>Fix — reduce ASR load (any one of these):</strong></p>
+<ol>
+<li><strong>Pick a smaller ASR model / engine</strong> in <strong>Model Catalogue</strong> (ASR tab: <strong>Use</strong> an engine, then a smaller model under the engine's <strong>Weights</strong>) — e.g.
+   faster-whisper <strong>medium</strong> or <strong>small</strong>, instead of large-v3. Biggest win on
+   low-VRAM GPUs.</li>
+<li><strong>Free VRAM</strong>: <strong>Flush the TTS model</strong> before dubbing so ASR isn't competing
+   for memory (top toolbar → Flush → "Unload all + flush", or per-model from
+   the engine's Weights list in Model Catalogue under the engine's family tab — see <a href="../performance.html#flush-caches--unload-resident-model">Flush caches / Unload resident model</a>
+   for exactly what it frees and the API equivalents for scripts), or</li>
+<li><strong>Run ASR on CPU</strong> (slower but reliable) if your GPU is small.</li>
+<li><strong>Test with a 10-second clip</strong> first — if that returns quickly, it confirms a
+   compute/VRAM limit rather than a true hang.</li>
+</ol>
+<p>Newer builds <strong>bound</strong> every GPU job — whole-file transcription, <strong>chunked dub
+transcription</strong>, <strong>and</strong> TTS generation: instead of hanging forever and starving
+the backend, a wedged job fails after a timeout with this exact guidance. Tune
+the bounds with <code>OMNIVOICE_ASR_TRANSCRIBE_TIMEOUT_S</code> (whole-file transcription)
+and <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> (generation) — both in seconds, default 300
+— and <code>OMNIVOICE_TRANSCRIBE_CHUNK_TIMEOUT_S</code> (per-chunk dub transcription,
+default 120). <strong>Raise</strong> them for very long single files/generations, <strong>lower</strong>
+them to fail faster on a small machine.</p>
+<p>Saving a cloned voice without a transcript transcribes the reference with an
+installed speech-to-text model for at most 60 seconds
+(<code>OMNIVOICE_PROFILE_TRANSCRIBE_TIMEOUT_S</code>). After that the voice is saved
+without a transcript, and the first generation with it reuses the finished
+transcription. Installed models load from disk, so saving works offline.</p>
+<p>CPU-only hosts use a bounded 600-second generation floor because correct CPU
+synthesis can take longer than the accelerated five-minute budget. Override it
+with <code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code> — an explicit value here always
+governs CPU-family generation, independent of <code>OMNIVOICE_GENERATE_TIMEOUT_S</code>.
+Setting <em>only</em> <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> still governs CPU hosts too, the
+same as it always has (a quick way to lower the watchdog everywhere with one
+var); it only stops doing so once you also set an explicit
+<code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code>, which then takes precedence for CPU jobs.</p>
+<p>Both budgets are also editable from <strong>Settings → Performance &amp; Device →
+Compute-time budget</strong> — no env var or config file needed. A value saved there
+persists across restarts but only takes effect on the <em>next</em> backend restart
+(the running process already read the old value at startup), which the panel
+states — and if an external env var (shell profile, <code>.env</code>, Docker <code>-e</code>,
+systemd unit, …) is already providing the same key, the panel says so instead,
+since that external value keeps winning on every future restart too, not just
+this one.</p>
+<p><strong>While the backend is busy, the app now stays usable.</strong> The desktop shell polls
+the backend's <code>/health</code> endpoint while you work, and a long GPU job can hold the
+Python event loop long enough to miss those probes. The shell knows the process
+is still alive (it checks for an exit before reacting), so it now shows a
+<strong>recoverable busy state</strong> instead of an error: the status-bar dot pulses amber,
+your workspace stays open, and requests wait for the current job to finish
+rather than failing with "Can't reach the local backend". Nothing to do — it
+clears itself as soon as the job releases the event loop. If the dot turns
+<strong>red</strong> and names an exit code, that is a real crash; use the sections above.</p>
+<p>The backend also never waits on its own log output: stdout/stderr go through a
+bounded buffer when the shell reads them through pipes, so a slow log reader (a
+model download's progress bar, a busy shell) can no longer freeze the event
+loop. The request log goes through the same buffer, so it cannot block the loop
+either. If the buffer overflows, the log shows one <code>[log] N output chunk(s)
+dropped</code> line. Set <code>OMNIVOICE_BLOCKING_STDIO=1</code> to restore plain blocking
+writes. When the loop does stall, the backend log names the blocking call
+(<code>OMNIVOICE_LOOP_STALL_S</code>, default 4 s, <code>0</code> disables).</p>
+<p><strong>Two things changed here</strong> (<a href="https://github.com/redacid/VoiceStudioRed/issues/1190">#1190</a>):</p>
+<ul>
+<li><strong>Waiting in line is no longer counted as compute.</strong> The generate budget used
+  to start the moment a job was <em>queued</em>, so on a 1-worker machine a request
+  sitting behind a busy one burned its whole 300s without executing a single
+  instruction and then blamed your hardware. The budget now starts when a
+  worker actually picks the job up. Queue wait has its own, far more generous
+  bound (<code>OMNIVOICE_GPU_QUEUE_TIMEOUT_S</code>, default 1800s); crossing <em>that</em>
+  reports a saturated pool — an explicitly <strong>retryable</strong> condition, not a
+  too-heavy job.</li>
+<li><strong>The old message over-promised.</strong> It said "Capacity was restored
+  automatically". It wasn't: Python can't kill the abandoned worker thread, so
+  it keeps running — and keeps its VRAM — until it finishes on its own. The
+  pool reset only stops <em>new</em> work from queueing behind it. That is why an
+  immediate retry often failed too, and why a long batch could die a few
+  segments in. <strong>Give the abandoned job time to drain (or restart the backend)
+  before retrying.</strong> The message now says so. The default OmniVoice engine now
+  stops a cancelled or timed-out render after its current decoding step.</li>
+</ul>
+<p>The generation budget also <strong>scales with the length of the text</strong> (the floor is
+<code>OMNIVOICE_GENERATE_TIMEOUT_S</code>, plus 1 second per 40 characters past the first
+1200), and every path uses it — the streaming preview the UI tries first, batch
+dubbing, <code>/v1/audio/speech</code>, and dub/archetype previews included. Long inputs
+should not need the env var at all.</p>
+<p><strong>Scripting the API?</strong> <code>/v1/audio/speech</code> now tells you about pressure instead
+of going quiet: a <strong>429</strong> with a <code>Retry-After</code> header means the request was
+<em>refused before it started</em> because the worker pool is already backed up (safe
+to retry verbatim — nothing ran), and a <strong>503</strong> with <code>Retry-After</code> means the
+job was accepted but hit its bound. Both carry
+<code>X-VoiceStudio-Retryable: true</code>, and the streaming NDJSON error frame carries
+<code>"retryable": true</code> with <code>retry_after</code>. Back off on those rather than
+hammering — on a 1-worker machine, concurrent requests serialize by design.</p>
+<p><strong>If transcribe timeouts keep repeating back-to-back</strong>, pool resets aren't
+recovering the underlying hang — the wedged thread keeps its VRAM until the app
+exits. The error message will then recommend switching the ASR engine to
+<strong>Faster-Whisper (crash-isolated subprocess)</strong> (<code>faster-whisper-isolated</code>) in
+<strong>Model Catalogue</strong>: it runs transcription in a separate process that can be
+force-killed to reclaim a hung transcribe <em>and</em> its VRAM, at a small per-call
+overhead. It reuses your existing faster-whisper install (nothing extra to
+download). VoiceStudioRed never switches engines automatically — this stays your
+call.</p>
+<blockquote>
+<p><strong>Seeing "The backend crashed (exit code …)" instead?</strong> That's the other
+failure mode: the backend <strong>process died</strong> (native CUDA abort, out-of-memory
+kill, DLL crash) rather than hanging. Newer desktop builds detect the death,
+restart the backend automatically (giving up after 3 crashes in 10 minutes),
+and show a crash notice with a <strong>View crash details</strong> button (exit code +
+the last error output). Use <strong>Report this bug</strong> from that notice — the crash
+evidence is attached to the prefilled GitHub issue automatically, with home
+paths scrubbed. The raw markers live next to the backend logs in
+<code>backend_crash_markers.json</code>. The report dialog asks for a one-line
+description (required, so issues are never titled just "[Bug]") and lists
+exactly what will be sent before the browser opens; nothing is posted from
+the app. Markers are per-version: after you update the
+app, notices recorded by the previous version are cleaned up rather than
+resurfacing — the update may well have fixed that crash.</p>
+<p>Outside the desktop app (browser dev, Docker, LAN share) the same notice is
+raised by the <strong>backend itself</strong> on its next start — see <strong>section 14c</strong>.</p>
+</blockquote>
+<h2 id="14b-cant-reach-the-local-voicestudiored-backend-flashing-during-startup-or-an-automatic-restart">14b. "Can't reach the local VoiceStudioRed backend" flashing during startup or an automatic restart</h2>
+<p><strong>Symptom (older builds):</strong> while the backend was still starting — or while the
+desktop shell was auto-restarting a crashed backend — every click produced a
+<strong>"Can't reach the local VoiceStudioRed backend"</strong> toast, over and over, even though
+the backend came back on its own a few seconds later.</p>
+<p><strong>Cause:</strong> a real backend start/restart takes <strong>10–20+ seconds</strong> (Python venv
+spawn plus the PyTorch import), but the UI's transport retry only bridged ~3
+seconds before giving up — so every request landing inside that window
+dead-ended with the scary toast, which read as a recurring bug rather than a
+self-heal in progress.</p>
+<p><strong>Fixed:</strong> newer desktop builds ask the shell whether a start/restart is
+actually in progress and simply <strong>wait for it</strong> (up to 2 minutes, matching the
+shell's own restart budget) instead of erroring, and show a single pinned
+<strong>"backend is restarting — hang tight"</strong> banner while it happens, followed by a
+"backend is back" confirmation. A backend that is <em>truly</em> dead (the shell gave
+up, or you're not running the desktop app) still errors promptly. If you see
+the error persistently on a current build, that's section <strong>14</strong> (a wedged GPU
+job), section <strong>14d</strong> (the backend never started), or the crash notice above —
+not this window.</p>
+<p>A startup timeout from an earlier attempt cannot replace the current startup state after <strong>Retry</strong> takes over.</p>
+<p>Desktop startup, <strong>Retry</strong>, storage reset, setup re-entry, in-app uninstall,
+app shutdown, and automatic crash recovery also share one backend lifecycle
+owner. Overlapping start attempts wait and attach to the healthy process,
+while reset/setup/uninstall keep exclusive ownership through teardown and
+disk changes, and shutdown joins any in-progress launch before stopping it.
+They no longer launch a second backend that fails on port 3900, leave a
+misleading crash notice, delete an environment from under a starting child,
+or orphan one on exit. Quitting also interrupts a first-run <code>uv</code> install
+instead of waiting for a long download to finish. Unix builds give backend
+lifespan cleanup a bounded SIGTERM grace period; Windows' hidden backend has no
+console, so its initial stop is best-effort and may proceed directly to the
+bounded forced tree cleanup. Surviving subprocess engines cannot retain ports
+or files (#1635).</p>
+<h2 id="14c-cant-reach-the-backend-in-a-browser--bun-run-dev-docker-or-lan-share">14c. "Can't reach the backend" in a browser — <code>bun run dev</code>, Docker, or LAN share</h2>
+<p><strong>Symptom:</strong> you're using VoiceStudioRed <strong>outside the desktop app</strong> — the dev
+stack (<code>bun run dev</code>), a Docker deployment, or a shared/remote backend — and
+requests fail with a "can't reach the backend" error.</p>
+<p>These deployments have no desktop shell to supervise the backend. Newer builds
+make the backend <strong>self-forensicate</strong>, and the dev runner adds bounded recovery:</p>
+<ul>
+<li><strong>The error tells you what it knows.</strong> It now says whether the backend <em>was
+  answering and stopped</em> ("it was answering 12 s ago … likely crashed or was
+  killed mid-request") or <em>never answered this session</em> ("it may never have
+  started" — a port conflict or failed setup), and points at the right logs
+  for <strong>your</strong> deployment: the <code>bun run dev</code> terminal + <code>omnivoice.log</code> in
+  dev, <code>docker logs &lt;container&gt;</code> / <code>journalctl</code> on a server. (If Docker
+  serves the page itself, the page can go down together with the backend —
+  check the container first.)</li>
+<li><strong>Dev crash recovery and exit banner.</strong> <code>bun run dev</code>'s backend runs through
+  <code>scripts/dev-backend.mjs</code>, which owns Python-file reloads directly so a dead
+  server cannot hide behind a still-running uvicorn reload parent. When the
+  backend dies with a non-zero exit, a boxed
+  banner prints the exit code/signal, the last 20 lines of <code>omnivoice.log</code>,
+  and an OOM-check hint (<code>journalctl -k | grep -i oom</code> on Linux), then restarts
+  it after one second. Three restarts are allowed in a rolling 60-second
+  window; a fourth crash exits and lets <code>concurrently</code> tear down the broken
+  stack. Ctrl+C and other deliberate shutdowns never restart it.</li>
+<li><strong>Crash notice on the next start.</strong> The backend keeps a <strong>run sentinel</strong>
+  (<code>run_sentinel.json</code> in its data folder) while running and clears it on a
+  clean shutdown. If a start finds a stale sentinel whose process is gone,
+  the previous run died uncleanly: a record is written to
+  <code>last_run_crash.json</code> (death window, last activity — e.g. "generate" or
+  "transcribe" — and a scrubbed tail of <code>omnivoice.log</code>), the UI shows the
+  same crash notice the desktop app shows (<strong>View crash details</strong> → the log
+  tail; <strong>Report this bug</strong> → the evidence rides along in the prefilled
+  GitHub issue), and <code>GET /system/last-run-crash</code> exposes it to scripts.
+  Records are capped at the last 3, survive being dismissed (bug reports
+  still need them), and are per-version like the desktop markers — after an
+  update, notices from the previous version don't resurface.</li>
+</ul>
+<p>Where the forensics live: <code>omnivoice.log</code>, <code>run_sentinel.json</code>, and
+<code>last_run_crash.json</code> are all in the backend's data folder
+(<code>~/Library/Application Support/OmniVoice</code> on macOS, <code>%APPDATA%\OmniVoice</code> on
+Windows, <code>~/.omnivoice</code> on Linux, or <code>$OMNIVOICE_DATA_DIR</code> — the Docker image
+mounts it as the <code>omnivoice_data</code> volume).</p>
+<h3 id="google-colab-the-ui-loads-but-every-action-fails-with-403">Google Colab: the UI loads but every action fails with 403</h3>
+<p>The <a href="https://github.com/redacid/VoiceStudioRed/blob/main/notebooks/OmniVoice_Studio_Colab.ipynb">Colab notebook</a> opens the UI
+through Colab's port proxy, on a per-session
+<code>https://&lt;id&gt;-3900-colab.googleusercontent.com</code> address. The backend refuses
+browser API calls from host names and origins it does not know (DNS-rebinding
+and cross-site protection), so the notebook's launch cell (cell 5) asks Colab
+for that proxy address and starts the backend with exactly that origin in
+<code>OMNIVOICE_ALLOWED_ORIGINS</code> and that host in <code>OMNIVOICE_ALLOWED_HOSTS</code>. No other
+origin is trusted. If you see 403s, the backend was started some other way or
+by an older copy of the notebook: stop it (<code>!kill $(lsof -t -i:3900)</code>), then
+re-run cells 5 and 6 from the browser. Most API routes have no <code>/api</code> prefix
+(<code>/generate</code>, <code>/profiles</code>, …), so <code>curl …/api/generate</code> returning 404 is expected.</p>
+<h2 id="14d-cant-reach-the-local-voicestudiored-backend-when-the-backend-never-started">14d. "Can't reach the local VoiceStudioRed backend" when the backend never started</h2>
+<p><strong>Symptom (older builds):</strong> the app opened, but every action failed with
+<strong>"Can't reach the local VoiceStudioRed backend — it may still be starting up, or it
+stopped."</strong> Waiting and retrying never helped, and the message gave you nothing
+to act on or to put in a bug report.</p>
+<p><strong>Cause:</strong> the message was wrong <em>and</em> evidence-free. The backend was not
+starting up and had not merely stopped — it had <strong>failed to start</strong>, and the
+desktop shell knew exactly why: it holds the exit code plus a ~30-line tail of
+the backend's stderr, or the specific reason setup refused (an Intel Mac, a
+failed <code>uv sync</code>, a network blocking GitHub). The UI could not read that
+diagnosis, so every distinct failure collapsed into the same generic sentence.</p>
+<p><strong>Fixed:</strong> the app now surfaces the shell's own diagnosis. When a request fails
+because the backend could not start, you get:</p>
+<ul>
+<li><strong>"The backend couldn't start"</strong> instead of "it may still be starting up" —
+  it names what happened rather than guessing.</li>
+<li><strong>A "See why" notice</strong> whose details dialog shows the exit code and the
+  captured stderr tail verbatim, plus the same actionable hints the setup
+  screen gives (broken venv, blocked GitHub, port in use, unsupported Intel
+  Mac — where retrying can never help, no Retry is suggested).</li>
+<li><strong>A "Report" button</strong> that opens a prefilled GitHub issue with that output
+  already attached, with your home directory path replaced by <code>~</code> and any
+  credential-shaped strings redacted before anything leaves the machine.</li>
+</ul>
+<p>The reason is also <strong>retained</strong> across a Retry or an automatic respawn, so a
+later attempt can't erase the diagnosis of the first one.</p>
+<p><strong>From source (<code>bun run dev</code>)?</strong> Run <code>bun run setup:api</code> first so the
+backend's Python environment exists. If the window never comes up, read the
+terminal output plus <code>omnivoice.log</code> and <code>backend_err.log</code> in your VoiceStudioRed
+data folder. If a packaging build (<code>bun run dist</code>) stops while compiling the
+Rust native helper with a missing <code>pkg-config</code> library, install the package
+block in the <a href="linux.html#building-from-source">Linux source-build guide</a>.</p>
+<p><strong>Still stuck?</strong> Open the details, copy the output, and file it with <strong>Report</strong>
+— that output is the thing that makes the failure diagnosable.</p>
+<h2 id="15-archived-tauri-app-stuck-at-preparing-after-a-crash-windows">15. Archived Tauri app: stuck at "preparing" after a crash (Windows)</h2>
+<p>This entry covered a corrupted WebView2 profile in the archived Tauri app
+(<code>IPC custom protocol failed, Tauri will now use the postMessage interface
+instead</code>, issue #879). The Electron app does not use WebView2. Install Electron
+with the <a href="../electron-migration.html">migration guide</a>; if the Electron app hangs
+at startup, see <a href="#14d-cant-reach-the-local-voicestudiored-backend-when-the-backend-never-started">14d</a>.</p>
+<h2 id="16-macos-microphone-permission-never-prompts-voicestudiored-never-appears-in-system-settings">16. macOS: microphone permission never prompts, VoiceStudioRed never appears in System Settings</h2>
+<p><strong>Symptom:</strong> clicking record shows "Microphone access denied. macOS: open
+System Settings → Privacy &amp; Security → Microphone and enable VoiceStudioRed" —
+but VoiceStudioRed never appears in that list, so there's nothing to enable.
+<code>NSMicrophoneUsageDescription</code> is present in the app's <code>Info.plist</code>, and
+resetting the permission (<code>tccutil reset Microphone
+com.voicestudiored.desktop</code>; builds before VoiceStudioRed used
+<code>com.voicestudio.desktop</code>) followed by a relaunch changes nothing — no
+system prompt ever appears.</p>
+<p><strong>Cause:</strong> the app bundle was missing the Hardened Runtime <em>entitlement</em> for
+microphone access. Hardened Runtime blocks microphone hardware access unless
+<code>com.apple.security.device.audio-input</code> is present in the signed binary's
+entitlements — regardless of <code>Info.plist</code>'s <code>NSMicrophoneUsageDescription</code>
+(that only supplies the prompt <em>text</em>). Without the entitlement, macOS's TCC
+layer never registers a request, which is exactly why the app never appears in
+the System Settings list. (Diagnosed in the archived Tauri app by
+<a href="https://github.com/MahdiHedhli">@MahdiHedhli</a>.)</p>
+<p><strong>Fix:</strong> fixed since the release after v0.3.12
+(<a href="https://github.com/redacid/VoiceStudioRed/pull/1016">#1016</a>); the Electron app
+signs with the same entitlement (<code>electron/build/entitlements.mac.plist</code>).
+Update and live recording works, with a normal macOS permission prompt on
+first use.</p>
+<p><strong>Workaround on older builds (≤ v0.3.12):</strong> record your voice sample in any
+other app (Voice Memos, QuickTime, etc.) and upload the resulting file in
+VoiceStudioRed instead of using live recording — upload-based cloning is
+unaffected and works normally.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1013">#1013</a></p>
+<blockquote>
+<p><strong>Tip:</strong> current builds surface the live OS grant state in-app — <strong>Settings →
+Permissions</strong> shows whether the microphone (and, on macOS, Accessibility) is
+granted, denied, or not asked yet, with an <strong>Open Settings</strong> button that
+deep-links the exact OS pane described above. The dictation blocker rechecks
+Accessibility while it is visible and closes as soon as macOS reports the grant.</p>
+</blockquote>
+<h2 id="17-windows-backend-wont-start-with-a-non-english-cjk-username--unicodedecodeerror-in-site">17. Windows: backend won't start with a non-English (CJK) username — <code>UnicodeDecodeError</code> in <code>site</code></h2>
+<p><strong>Symptom:</strong> the app never gets past first-run setup / "starting_backend", and
+the backend log shows the interpreter dying before any VoiceStudioRed code runs:</p>
+<pre class="highlight"><code>Fatal Python error: init_import_site: Failed to import the site module
+  File "&lt;frozen site&gt;", line 188, in addpackage
+UnicodeDecodeError: 'gbk' codec can't decode byte 0x80 in position 11: illegal multibyte sequence</code></pre>
+<p><strong>Cause:</strong> Python 3.11's <code>site</code> module opens every <code>.pth</code> file in
+<code>site-packages</code> using the ANSI code page — even with <code>PYTHONUTF8=1</code> set. When
+the managed environment lives under a Windows user profile whose account name
+contains non-ASCII characters (most commonly CJK), <code>uv sync</code>'s editable
+install <code>.pth</code> embeds that path in UTF-8, which is rarely a valid byte
+sequence in the active ANSI code page (<code>gbk</code>, <code>shift_jis</code>, etc.), and the
+interpreter can never start (#1783).</p>
+<p><strong>Fix:</strong> VoiceStudioRed now rewrites those <code>.pth</code> entries to ASCII-only paths after
+each runtime install and before each launch, so existing environments recover
+on the next start. If the backend still cannot start, keep the app
+environment on an ASCII-only path. On the first-run
+setup screen, press <strong>Change…</strong> beside <strong>App environment</strong> and pick a folder
+such as <code>C:\VoiceStudioRed</code> before setup starts. An environment that cannot start
+fails VoiceStudioRed's runtime check, so setup opens again: choose an ASCII-only
+App environment location there. The broken environment is left in place for
+manual removal.</p>
+<p>The archived Tauri app's automatic 8.3 short-path relocation and its
+<code>env_dir</code> / <code>portable.path</code> overrides do not apply to the Electron app.</p>
+<p>Re-enabling 8.3 short filenames (<code>fsutil 8dot3name</code>) is deliberately <strong>not</strong>
+recommended: the setting is per-volume and only affects directories created
+<em>after</em> it's changed, so it does nothing for a folder that already exists.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1783">#1783</a> (auto-captured from <a href="https://github.com/redacid/VoiceStudioRed/issues/1771">#1771</a>)</p>
+<h2 id="dub-translation-engine-needs-the-optional--package">Dub: "translation engine needs the optional … package"</h2>
+<p><strong>Symptom:</strong> in the Dub tab, translating fails with e.g. <em>"The 'google'
+translation engine needs the optional <code>deep_translator</code> Python package, which
+isn't installed in this backend."</em></p>
+<p><strong>Cause:</strong> the online translation engines (Google / DeepL / Microsoft / MyMemory
+via <code>deep_translator</code>, and the LLM provider via <code>openai</code>) are <strong>optional</strong> and
+not bundled. Only <strong>Argos</strong> and <strong>NLLB</strong> work out of the box.</p>
+<p><strong>Fix:</strong>
+- <strong>From-source / Docker install:</strong> click the highlighted <strong>Install</strong> button next
+  to the <em>Engine</em> label in the Dub tab (or run <code>uv pip install deep_translator</code>
+  in the backend venv) and restart the backend.
+- <strong>Packaged installer build:</strong> in-app install is disabled (read-only signed
+  environment). Click the highlighted button to open the popover and <strong>Switch to
+  Argos (bundled, offline)</strong> — or copy the command to run it in a from-source
+  checkout.</p>
+<p>Full guide: <a href="../dubbing/translation-engines.html#installing-optional-translation-engines-from-source-vs-packaged-build">dubbing/translation-engines.md</a>.</p>
+<h2 id="first-run-setup-fails-on-a-restricted-network-githubpypi-blocked">First-run setup fails on a restricted network (GitHub/PyPI blocked)</h2>
+<p>On networks that block or can't resolve <strong>GitHub</strong>, the first-run bootstrap may
+fail to download the managed Python (<code>uv venv ... failed</code>, often a DNS error).
+VoiceStudioRed now tries, in order: the default GitHub host → a gh-proxy mirror → your
+<strong>system Python</strong> (if 3.11+ is installed). If all three fail:</p>
+<ol>
+<li><strong>Install Python 3.11+</strong> from <a href="https://www.python.org/downloads/">https://www.python.org/downloads/</a> (on Windows,
+   tick <em>"Add Python to PATH"</em>), then relaunch — VoiceStudioRed will use it.</li>
+<li><strong>Point at a reachable mirror</strong> for the Python download:
+   - <code>UV_PYTHON_INSTALL_MIRROR=https://gh-proxy.com/https://github.com/astral-sh/python-build-standalone/releases/download</code></li>
+<li><strong>In China, keep Auto-detect or pick the China download region</strong> on the
+   setup screen. Auto-detect uses the Aliyun mirror when a quick speed check
+   finds it faster; China always uses it. Packaged setup then downloads the PyPI wheels pinned in <code>uv.lock</code> from the Aliyun
+   PyPI mirror (<code>mirrors.aliyun.com</code>). PyTorch wheels still come from
+   <code>download-r2.pytorch.org</code>.</li>
+<li><strong>Use a VPN or proxy for the dependency install.</strong> The install downloads
+   the exact wheel URLs pinned in <code>uv.lock</code>, so a PyPI mirror setting
+   (<code>UV_DEFAULT_INDEX</code>, <code>UV_INDEX_URL</code>) does <strong>not</strong> redirect it. Packaged
+   setup uses your system proxy, or <code>HTTPS_PROXY</code> when it is set. See
+   <a href="#first-run-setup-is-slow-or-stalls-on-a-download">First-run setup is slow or stalls on a download</a>.</li>
+<li>The bootstrap already raises the network budget for you
+   (<code>UV_HTTP_TIMEOUT=900</code>, <code>UV_HTTP_CONNECT_TIMEOUT=30</code>, <code>UV_HTTP_RETRIES=5</code>);
+   you can raise them further in the environment if a mirror is very slow.</li>
+</ol>
+<p><strong>Linked issues:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/130">#130</a>, <a href="https://github.com/redacid/VoiceStudioRed/issues/60">#60</a>, <a href="https://github.com/redacid/VoiceStudioRed/issues/57">#57</a></p>
+<h2 id="first-run-setup-is-slow-or-stalls-on-a-download">First-run setup is slow or stalls on a download</h2>
+<p><strong>Symptom:</strong> first-run setup sits on <strong>Installing…</strong> for a long time, shows a
+low speed (about 1 MB/s) on a fast connection, or shows <strong>No data from
+<code>&lt;host&gt;</code> for N s</strong>.</p>
+<p><strong>What the screen shows:</strong> while dependencies download, the setup screen names
+the host the current download comes from. When no data has arrived for 45
+seconds, it says the download has stalled and names that host. The setup log
+(<strong>Details</strong> or <strong>Download setup log</strong>; see
+<a href="#reading-the-first-run-install-log-after-setup-finishes">Reading the first-run install log</a>)
+records each source host, a progress line every 30 seconds, and when the
+download stalled or resumed. Attach those lines to a bug report.</p>
+<p><strong>Where the downloads come from:</strong> the wheels pinned in <code>uv.lock</code>, nothing else:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>files.pythonhosted.org</code> (PyPI)</td>
+<td>Most packages, and on Linux the <code>nvidia-*</code> CUDA libraries (~3 GB)</td>
+</tr>
+<tr>
+<td><code>download-r2.pytorch.org</code> (PyTorch)</td>
+<td><code>torch</code>, <code>torchaudio</code>, <code>torchvision</code> on Windows and Linux x64. On Windows the CUDA <code>torch</code> wheel is one file of about 3 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it can be slow:</strong> uv downloads each file over a single connection, and it
+cannot resume a file that stopped partway. A speed test opens many connections
+at once, so a network or CDN that limits each connection looks fast in a speed
+test and slow here. One large file (the Windows CUDA <code>torch</code> wheel) then decides
+the total time.</p>
+<p><strong>Large wheels use several connections:</strong> before uv runs, setup asks uv which
+wheels it still has to download and fetches every one larger than 64 MB itself,
+in byte ranges over 8 connections, from the same URL in <code>uv.lock</code> (or the
+regional mirror). Each file is checked against the sha256 pinned in <code>uv.lock</code>
+before uv installs it from disk. The setup log shows <code>Fetching torch (3.2 GB)
+from download-r2.pytorch.org over 8 connections</code> and how long it took. If a
+server refuses byte ranges or the download fails, the log says so and uv
+downloads that file as before. The files wait in the runtime's <code>.wheel-prefetch</code>
+folder and are deleted once the dependency install succeeds, including the
+partial parts of any file that fell back to uv's own download. Set <code>OMNIVOICE_SETUP_CONNECTIONS</code>
+to change the number of connections (up to 16), or to <code>1</code> to turn this off.
+The separate PyTorch download for CPU, Linux AMD (ROCm) and older NVIDIA (cu126)
+setups works the same way: it is checked against the sha256 on the PyTorch index
+page, and its finished parts wait in <code>.tmp/torch-overlay-wheels</code> beside the runtime.</p>
+<p><strong>What Cancel keeps:</strong> every file that finished downloading stays in the
+runtime's <code>.uv-cache</code> folder, and the next attempt reuses it, including after
+<strong>Clean &amp; Retry</strong>. A large wheel fetched over several connections keeps every
+finished 8 MB part in <code>.wheel-prefetch</code>, so a retry continues where it stopped.
+A file uv itself was still downloading starts again from zero.
+The next attempt deletes the unfinished parts a cancelled attempt left behind,
+so repeated retries do not fill the disk.</p>
+<p><strong>Resume after an interrupted setup</strong> keeps the existing Python environment and
+installs only what is missing, from the same <code>.uv-cache</code>; it never evicts wheels
+that already finished downloading. A runtime whose setup finished is never shown
+as interrupted, even if an old setup marker was left behind in
+<code>runtime\project</code>: VoiceStudioRed sees that setup completed after it and opens
+normally.</p>
+<p><strong>What to do:</strong></p>
+<ol>
+<li><strong>If the bytes are still moving, let it run.</strong> A stall notice only appears
+   after 45 seconds without data.</li>
+<li><strong>If it stalls, cancel and retry.</strong> Finished files are kept.</li>
+<li><strong>Use a VPN or a proxy.</strong> Setup uses your system proxy; to force one, set
+   <code>HTTPS_PROXY</code> (macOS/Linux: <code>export HTTPS_PROXY=http://host:port</code>; Windows
+   PowerShell: <code>[Environment]::SetEnvironmentVariable("HTTPS_PROXY","http://host:port","User")</code>),
+   then restart VoiceStudioRed.</li>
+<li><strong>No NVIDIA GPU, or you don't need it?</strong> The CPU build skips the large CUDA
+   downloads. Setup picks it when no NVIDIA driver is found; set
+   <code>OMNIVOICE_TORCH_VARIANT=cpu</code> to choose it.</li>
+</ol>
+<p>The <strong>download region</strong> choice on the setup screen changes where the Python
+interpreter downloads from. With <strong>China</strong> selected, setup also downloads the
+<code>files.pythonhosted.org</code> wheels from the Aliyun PyPI mirror
+(<code>mirrors.aliyun.com</code>), which serves the same files: each one is still checked
+against the hash pinned in <code>uv.lock</code>. The setup log names the mirror. With
+<strong>Auto-detect</strong>, setup runs a quick speed check first: it reads the first
+256 KB of one locked wheel from <code>files.pythonhosted.org</code> and from the Aliyun
+mirror at the same time (one request each, 6-second limit, no retries) and
+uses the mirror only when it answers and is clearly faster. Any doubt keeps
+<code>files.pythonhosted.org</code>; the setup log line <code>PyPI speed check: ...</code> shows the
+result. <strong>Global</strong> never runs the check; <strong>China</strong> always uses the mirror. If the
+mirror fails, setup retries once from <code>files.pythonhosted.org</code> and keeps every
+file that finished. The PyTorch wheels on <code>download-r2.pytorch.org</code> have no
+mirror and download from there in every region. PyPI mirror variables
+(<code>UV_DEFAULT_INDEX</code>, <code>UV_INDEX_URL</code>) do not redirect the locked wheels
+(<a href="https://github.com/redacid/VoiceStudioRed/issues/3444">#3444</a>).</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/3411">#3411</a></p>
+<h2 id="workspace-navigation-crashes-with-insertbefore--notfounderror">Workspace navigation crashes with <code>insertBefore</code> / <code>NotFoundError</code></h2>
+<p>This was a <code>v0.5.0</code> workspace-lifecycle bug exposed by rapid Launchpad ↔ Dub
+navigation while media renderers were cleaning up. Current builds isolate each
+workspace under its own DOM owner. Update VoiceStudioRed; no model or project data
+repair is required.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1590">#1590</a></p>
+<h2 id="reading-the-first-run-install-log-after-setup-finishes">Reading the first-run install log after setup finishes</h2>
+<p>The Activity panel on the first-run screen shows the install as it happens, and
+that screen closes the moment setup succeeds — so it is not where you go
+afterwards to check what was installed, or to attach the log to a bug report.</p>
+<p>Electron retains a redacted, timestamped <strong><code>setup.log</code></strong> across retries and app
+restarts. <strong>Download setup log</strong> works during installation, after failure, and
+when resuming an interrupted installation, before the backend is available.
+It saves <code>voicestudio-setup.log</code> to a location you choose. Nothing is uploaded.
+Normal app shutdown waits for pending setup log writes before exiting.</p>
+<p>Default locations of the retained log (portable/profile configurations may differ):</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Location</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>macOS</td>
+<td><code class="long">~/Library/Application Support/VoiceStudioRed/setup.log</code></td>
+</tr>
+<tr>
+<td>Windows</td>
+<td><code>%APPDATA%\VoiceStudioRed\setup.log</code></td>
+</tr>
+<tr>
+<td>Linux</td>
+<td><code>~/.config/VoiceStudioRed/setup.log</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>A machine that ran the app as VoiceStudio before the rename keeps using that
+profile, so its log is in the <code>VoiceStudio</code> folder instead.</p>
+<p>The log includes attempt times, phases, download hosts, effective uv timeouts,
+proxy presence (not proxy credentials), progress, connection-check results, and
+error chains. Export adds the app version, OS, architecture and current status.
+Credentials, signed URL query strings and home-directory usernames are redacted.
+The retained history is bounded: when full, it keeps the initial context and
+latest lines, marking omitted content. Review the file before attaching it.</p>
+<p>After <strong>five minutes without download progress</strong>, setup offers <strong>Report a bug</strong>,
+<strong>Get help on Discord</strong>, and <strong>Check download connection</strong>. These also appear
+immediately after an installation failure. The warning clears when progress
+resumes; it does not cancel the installation. GitHub opens a prefilled report
+for you to review and submit; attach the downloaded log manually. Discord opens
+the official server. No report or log is submitted automatically.</p>
+<p><strong>Check download connection</strong> makes a user-requested, bounded sample download
+from the affected package's pinned URL, using setup's proxy settings. It requests
+only artifacts from the lockfile compiled into the app, so changing a local
+runtime lockfile cannot redirect the diagnostic request. The check requests
+256 KiB and stops after at most 15 seconds, including connection setup. It can
+identify a blocked or failing package host; a successful sample does not prove
+that a multi-gigabyte download will finish. If no matching artifact is known,
+the check reports that it is unavailable instead of testing an unrelated host.
+The existing Auto region speed check only compares PyPI and its regional mirror;
+it does not choose a mirror for PyTorch's own servers.</p>
+<p>Setup defaults to <code>UV_HTTP_TIMEOUT=900</code> (15 minutes),
+<code>UV_HTTP_CONNECT_TIMEOUT=30</code>, and <code>UV_HTTP_RETRIES=5</code> for uv commands, including
+sync retries and fallbacks. Explicit environment overrides are preserved.
+The five-minute support prompt is independent of these timeouts. A large file
+may take longer than 15 minutes in total while continuing to make progress.</p>
+<p>If the error chain ends with <code>cannot decrypt peer's message</code>, the package
+connection failed while reading encrypted data. The preceding cache-write error
+does not by itself mean the disk is full. Resume to try again, and share the
+setup log if it repeats; completed downloads are retained.</p>
+<h2 id="rtx-50-series-blackwell-sm_120-backend-never-starts">RTX 50-series (Blackwell, <code>sm_120</code>): backend never starts</h2>
+<p><strong>Symptom.</strong> The desktop app stays on "starting backend", <code>/health</code> returns 503,
+and the backend log ends inside the <code>ml_imports</code> phase — often with a native
+crash (exit code <code>0xffffffff</code> / <code>-1073741819</code>) rather than a Python traceback.</p>
+<p><strong>Cause.</strong> Unknown so far. The pinned torch build does ship <code>sm_120</code> kernels,
+and some of these cards run CUDA on it. On the Windows machines in #1931,
+<code>import torch</code> crashes natively before VoiceStudioRed can inspect anything, so all
+the app can show is that the backend never started. Moving to torch 2.9.x fixed
+it for those users.</p>
+<p><strong>Fix.</strong> Upgrade to torch 2.9.x. From a source checkout, run these steps in the
+project folder:</p>
+<ol>
+<li>Edit <code>pyproject.toml</code> → <code>[tool.uv] constraint-dependencies</code> and raise the
+   torch constraint to <code>torch==2.9.1+cu128</code> (matching <code>torchaudio</code> /
+   <code>torchvision</code> for that release).</li>
+<li><code>uv lock</code></li>
+<li><code>uv sync --all-extras</code></li>
+</ol>
+<p>Then confirm the card is actually visible:</p>
+<pre class="highlight"><code class="language-bash">uv run python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_device_capability())"</code></pre>
+<p><code>True (12, 0)</code> means Blackwell is working.</p>
+<p><strong>Note.</strong> torchaudio 2.9 removed <code>set_audio_backend()</code>. VoiceStudioRed's call is
+guarded, so the upgrade above no longer trades one startup crash for another —
+but if you are on a build older than that guard you will see
+<code>AttributeError: module 'torchaudio' has no attribute 'set_audio_backend'</code>
+in the same phase. Update VoiceStudioRed, or delete that line in
+<code>backend/main.py</code>.</p>
+<p><strong>Why the pin has not moved.</strong> Raising it for everyone changes the CUDA build
+on every platform, in Docker, and in CI, so it is a deliberate decision rather
+than a patch. Track it in <a href="https://github.com/redacid/VoiceStudioRed/issues/1931">#1931</a>.</p>
+<h2 id="windows-smart-app-control-blocks-an-engine-dll-an-application-control-policy-has-blocked-this-file">Windows Smart App Control blocks an engine DLL (<code>An Application Control policy has blocked this file</code>)</h2>
+<p>On Windows 11, Smart App Control (or a WDAC/AppLocker policy on a work PC) can
+let the engine's <code>python.exe</code> start and then block a DLL it loads, for example
+<code>ImportError: DLL load failed while importing _sqlite3: An Application Control
+policy has blocked this file</code>. The engine runtime is made of thousands of DLLs
+built and published by other projects — the Python interpreter and packages
+such as PyTorch, NumPy and ONNX Runtime — and many of them are unsigned. Signing
+VoiceStudioRed's installer does not sign those files, so Smart App Control can
+block one even when the app itself is trusted (#3209, #1779). Smart App Control
+has no per-app exceptions. Your options:</p>
+<ul>
+<li><strong>Turn Smart App Control off</strong> in Windows Security → App &amp; browser control →
+  Smart App Control settings, then restart VoiceStudioRed. Current Windows
+  updates can turn it back on from the same page; older Windows versions may
+  need a reset to re-enable it.</li>
+<li><strong>Keep it on and run the engine where it does not apply:</strong> a WSL2 Linux distro
+  or <a href="docker.html">Docker</a> on the same PC (both run Linux binaries, which Smart App
+  Control does not check), or another computer, then connect to it in
+  Settings → Sharing → <strong>Remote backend</strong> (<a href="../remote-gpu.html">remote-gpu.md</a>).
+  A source checkout on Windows itself does not help: it downloads the same
+  Python packages.</li>
+<li><strong>Work PC:</strong> ask IT to allow VoiceStudioRed's runtime folder in the
+  application-control policy.</li>
+</ul>
+<h2 id="uninstalling--removing-all-of-voicestudioreds-data">Uninstalling / removing all of VoiceStudioRed's data</h2>
+<p>VoiceStudioRed is fully local — no accounts, no services, nothing to deactivate. To
+reclaim disk space or fully remove it, run the uninstaller, which lists every
+VoiceStudioRed folder with its size (dry-run first) and deletes on <code>--yes</code>:</p>
+<pre class="highlight"><code class="language-bash">scripts/uninstall.sh            # macOS/Linux — dry-run
+scripts/uninstall.sh --yes      # delete app data/env/config/logs
+scripts/uninstall.sh --yes --models   # also delete the shared HF model cache</code></pre>
+<pre class="highlight"><code class="language-powershell">powershell -ExecutionPolicy Bypass -File scripts\uninstall.ps1 -Yes   # Windows</code></pre>
+<p>The two big folders are the <strong>model cache</strong> (Hugging Face weights, several GB)
+and the <strong>managed Python env</strong> (<code>project/.venv</code>, a few GB). The complete
+per-platform path list, env-var overrides, portable-mode note, and the steps to
+remove the app binary itself are in
+<a href="uninstall.html">docs/install/uninstall.md</a>.</p>
+<p><strong>Linked issue:</strong> <a href="https://github.com/redacid/VoiceStudioRed/issues/1089">#1089</a></p>
+<h3 id="pedalboard-illegal-instruction-crashes">Pedalboard illegal-instruction crashes</h3>
+<p>VoiceStudioRed pins pedalboard to <code>&gt;=0.9.14,&lt;0.9.21</code> while <a href="https://github.com/spotify/pedalboard/pull/466">upstream portable-wheel repair #466</a> remains open. Re-sync the locked environment after updating from a build with newer affected wheels. This keeps the existing effects API floor while avoiding the reported Linux CPU import crash.</p>
+<h3 id="torchcodec-unavailable">TorchCodec unavailable</h3>
+<p>When torchaudio requires an unavailable TorchCodec installation, VoiceStudioRed writes through soundfile and reads audio (reference clips, dub segments, cached-segment headers) through soundfile or its FFmpeg fallback, so dub assembly works on torchaudio 2.9 without TorchCodec. Reference amplitude is normalized using the decoded sample representation, including 8-, 24-, and 32-bit PCM.</p>
+<h3 id="isolated-engine-timeouts">Isolated engine timeouts</h3>
+<p>Generation has a separate deadline from health checks. Default sidecar deadlines scale with text length and the host execution budget; per-engine timeout overrides remain supported. The outer job guard includes time for sidecar termination and error reporting. A timeout identifies the deadline, while a closed pipe without a timeout indicates a crash.</p>
+<p>VoiceStudioRed 0.5.6 could report an installed one-click TTS engine such as
+VoxCPM2 or MOSS-TTS-Nano as unavailable when <strong>Test engine</strong> probed its
+in-process adapter instead of the installed isolated runtime. Update to a
+newer desktop build; reinstalling the engine or downloading its model again
+does not correct the health-check resolver in 0.5.6.</p>
+<p>Per-engine receive overrides include <code>OMNIVOICE_CONFUCIUS4_RECV_TIMEOUT_S</code>, <code>OMNIVOICE_DOTS_TTS_RECV_TIMEOUT_S</code>, <code>OMNIVOICE_MOSS_TTS_V15_RECV_TIMEOUT_S</code>, and <code>OMNIVOICE_SUPERTONIC3_RECV_TIMEOUT_S</code> (seconds). Invalid or non-finite values use the default; values below 30 seconds are raised to 30.</p>
+<h3 id="ffprobe-alongside-ffmpeg">FFprobe alongside FFmpeg</h3>
+<p>When FFprobe is not on PATH, VoiceStudioRed also checks beside the selected FFmpeg binary. Parent folders named <code>ffmpeg</code> remain unchanged; only the executable name becomes <code>ffprobe</code> (or <code>ffprobe.exe</code> on Windows).</p>
+<h3 id="environment-file-encoding">Environment file encoding</h3>
+<p>Project <code>.env</code> files may use UTF-8 or BOM-marked UTF-16 or UTF-32. If a file
+cannot be decoded, VoiceStudio skips it for that launch and logs a warning;
+save it as UTF-8 to restore its settings. The saved per-user environment file
+uses UTF-8 and is left untouched if it cannot be read. Check the log and correct
+the file before relying on its settings.</p>
+<h3 id="subtitle-and-manuscript-encodings">Subtitle and manuscript encodings</h3>
+<p>Electron and web imports accept UTF-8, UTF-16 with a byte-order mark, and Windows-1252 text. The same decoder rules apply to uploaded subtitles and audiobook manuscripts; legacy punctuation is preserved.</p>
+<h3 id="compile-fallback-after-startup">Compile fallback after startup</h3>
+<p>An architecture accepted by the torch.compile preflight may still encounter independent Dynamo, Inductor, Triton, or CUDA-graph runtime errors. VoiceStudioRed distinguishes those from GPU memory exhaustion and retries with eager execution; architecture support alone does not guarantee compilation succeeds.</p>
+<h3 id="native-engine-installation-from-a-remote-client">Native engine installation from a remote client</h3>
+<p>Sidecar and audio.cpp runtime installation is restricted to requests from the backend computer's loopback interface. An API key does not bypass this restriction. The catalogue now shows local setup guidance instead of offering a remote install that will be rejected. Open the backend through <code>localhost</code> on that computer, or follow the engine's setup guide there. In Docker, bridge-network requests may not be loopback even when the browser runs on the host; use the documented container setup rather than weakening the native-install gate.</p>
+<h3 id="dubbing-extraction-fails">Dubbing extraction fails</h3>
+<p>Extraction errors show the FFmpeg exit code and the end of its diagnostics, with private paths scrubbed. Use the final error line to distinguish missing audio streams, unsupported inputs, permissions, or disk errors. A version banner alone does not identify the cause; include the final diagnostic and source format when reporting a failure.</p>
+<p>Explicit generation budgets remain authoritative. If an outer TTS/ASR guard times out or its caller disconnects, the active sidecar receive kills and reaps its captured child; it cannot terminate a later retry. In-process inference keeps its existing lifetime accounting until the native call returns.</p>
+<h3 id="voice-conversion-requires-a-cloning-model">Voice conversion requires a cloning model</h3>
+<p>In Electron, voice conversion stays disabled until the active text-to-speech
+model is ready and supports voice cloning. Use the Models link to choose one;
+the source recording and target voice are preserved when returning. Preset-only
+models such as MLX Kokoro cannot clone a target voice. This capability check does
+not download or load model weights.</p>
+<h3 id="native-backend-crashes-in-electron">Native backend crashes in Electron</h3>
+<p>Crash details and bug reports keep the raw exit code and name recognized Windows
+faults (for example, <code>3221225477 (0xC0000005 STATUS_ACCESS_VIOLATION)</code>). The signed
+Windows representation <code>-1073741819</code> identifies the same fault. SIGSEGV and SIGILL
+are also identified as native faults, as are <code>0xC0000006 STATUS_IN_PAGE_ERROR</code>,
+<code>0xC0000374 STATUS_HEAP_CORRUPTION</code> and the other fault statuses Windows uses for
+an unhandled native exception. These failures happen below Python, so a
+Python traceback may not exist; include the captured crash details and system/GPU
+information when reporting them. The name identifies the failure category, not
+its cause: it does not by itself prove a driver, model, or memory problem.</p>
+<p>Python's fault dump names the Python line that was running, not the library that
+crashed. On Windows, VoiceStudioRed therefore reads the Windows Error Reporting
+event for the crashed backend (Event Viewer → Windows Logs → Application,
+"Application Error", event 1000) and adds the faulting module, its version and
+the offset to the report's install-failure facts. This happens only after a
+crash, reads only the local event log, and leaves the machine only if you submit
+the report. When the module is a graphics driver or GPU library (for example
+<code>nvcuda64.dll</code>, <code>cublasLt64_12.dll</code>, <code>igc64.dll</code>, <code>amdhip64_6.dll</code>), the failure
+screen says so and offers <strong>Restart on CPU</strong>. Settings → Performance &amp; Device needs
+a running engine, so this button stores the same CPU choice (<code>compute_device</code> in
+the data folder's <code>prefs.json</code>) and starts the engine again. Switch back to Auto in
+Settings → Performance &amp; Device after updating the driver. An explicit CPU choice
+also keeps a DirectML-capable PC on the CPU, and the engine then does not probe any
+GPU runtime (CUDA, DirectML, XPU, MPS) at startup, so the faulting driver is not
+loaded again; Settings offers Auto and CPU until you choose Auto. A device override
+saved in Settings' environment variables (<code>env.OMNIVOICE_DEVICE</code> in <code>prefs.json</code>)
+is removed by this button, because it would win over the CPU choice. The button is not shown when
+<code>OMNIVOICE_DEVICE</code> is set, because that variable overrides the setting, or when
+<code>OMNIVOICE_BACKEND_CMD</code> starts a custom backend that may not read it. If the
+setting cannot be saved (an unwritable data folder or a full disk), the screen
+says so and Retry stays available.
+CPU libraries such as Intel MKL (<code>mkl_*.dll</code>) or OpenMP (<code>libiomp5md.dll</code>) do not
+count as driver faults.</p>
+<p>On macOS, stopping a timed-out engine or installer operation can race with its
+supervisor exiting. VoiceStudioRed briefly rechecks that exact owned supervisor before
+treating a process-group permission error as already-completed cleanup;
+permission failures for a live operation still surface as errors.</p>
+<h3 id="backend-would-not-start-windows-spawn-unknown-did-not-answer-environment-incomplete">Backend would not start (Windows: <code>spawn UNKNOWN</code>, "did not answer", "environment incomplete")</h3>
+<p>Three different startup failures share the same screen. The app now names the
+program it tried to launch, quotes what the backend last printed (or says it
+printed nothing, or that nothing was spawned), and adds a localized hint under
+the message:</p>
+<p>If Windows refuses to launch the selected Python interpreter during the initial
+dependency check, the failure names that interpreter and uses the same launch
+guidance below, without automatically reinstalling it. With no custom runtime
+selected, VoiceStudioRed can still reuse another compatible runtime; a blocked,
+unused legacy runtime does not prevent setup of a missing default runtime.
+An explicitly selected runtime remains authoritative. Missing interpreters and
+import errors still use the normal setup or repair flow.</p>
+<p>When the app recognises the cause it also names it in one line and puts the
+matching action first: <strong>Choose another folder</strong> for a missing environment, a
+write-permission error or a cloud-synced folder (installed app only; a source
+checkout gets <strong>Retry</strong>, which re-checks its <code>.venv</code> after <code>bun run setup:api</code>), <strong>Copy diagnostics</strong> for a
+native crash such as exit code <code>3221225477</code>, and <strong>Retry</strong> otherwise.</p>
+<p>The failure screen shows a single status pill (Starting, Recovering or Failed)
+with the elapsed time; repeated identical failures count up on the pill instead
+of redrawing the screen, and the raw message and log tail sit under <strong>Details</strong>.
+While a running engine is only busy, a slim bar at the bottom says it is
+reconnecting automatically; the workspace stays usable.</p>
+<ul>
+<li><strong><code>Could not start &lt;program&gt;: spawn UNKNOWN</code></strong> — Windows (or your security
+  software) refused to run the Python runtime; <code>UNKNOWN</code> is how the OS reports a
+  blocked executable. Add VoiceStudioRed's runtime folder to your antivirus
+  exclusions (Windows Security → Virus &amp; threat protection → Manage settings →
+  Exclusions) and make sure it is not inside OneDrive, then retry.</li>
+<li><strong><code>… spawn UNKNOWN. Windows Smart App Control blocked it.</code></strong> — Smart App
+  Control (Windows 11) blocks programs without a known reputation, including the
+  runtime's <code>python.exe</code>; Event Viewer → Applications and Services Logs →
+  Microsoft → Windows → CodeIntegrity → Operational shows event 3077 for it.
+  Unlike antivirus it has <strong>no per-app exceptions</strong>, so an exclusion cannot help.
+  Either turn it off (Windows Security → App &amp; browser control → Smart App
+  Control settings) or connect
+  VoiceStudioRed to an engine running on another computer. The app says this only
+  when it reads Smart App Control as on or in evaluation
+  (<code>VerifiedAndReputablePolicyState</code> 1 or 2 under
+  <code>HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy</code>); otherwise it shows the
+  antivirus advice above (#3224).</li>
+<li><strong><code>Backend exited (exit code 1): Windows refused to load one of the engine's
+  files.</code></strong> — the engine started, but Windows blocked one of its DLLs, e.g.
+  <code>ImportError: DLL load failed while importing _sqlite3: An Application Control
+  policy has blocked this file</code>. When Windows reports it in English, the message
+  names who blocked it: <strong>Smart App Control</strong> (same options as above), <strong>your
+  antivirus</strong> (add the runtime folder to its exclusions), or <strong>a Windows
+  application control policy</strong> your organization set (ask your administrator to
+  allow the runtime folder). On other Windows display languages only Smart App
+  Control is recognized (from its registry setting); otherwise check those three
+  in that order. The
+  files themselves are intact, so VoiceStudioRed does not download the runtime
+  again, which would be blocked the same way (#3209).</li>
+<li><strong><code>Backend did not answer on port 3900 within N s</code></strong> — the wait for the
+  backend ran out. The budget (<code>OMNIVOICE_STARTUP_BUDGET_S</code>) now starts when the
+  backend process is spawned, not when the launch began, defaults to 300 s (600 s
+  on a machine with four or fewer cores or 8 GB of RAM or less, where a PC
+  without a dedicated GPU is usually found), and is extended while the backend is
+  still printing, up to three times the budget. The runtime health probe that
+  runs before the launch also gets 180 s instead of 30 s, and a probe that merely
+  ran out of time is treated as inconclusive instead of sending an intact
+  runtime back to the setup screen. The first start after an install is the
+  slowest because antivirus scans every new file; later starts are much faster.</li>
+<li><strong>Installed app, Python environment deleted</strong> (antivirus, disk cleanup, interrupted update): VoiceStudioRed rebuilds it by itself on the next launch with the normal setup progress screen, once per launch. If that repair fails the setup screen says so; check the engine log and press Retry. Your voices and projects are never touched.</li>
+<li><strong><code>The Python environment in &lt;folder&gt; is missing</code></strong> or <strong><code>… is incomplete:
+  &lt;reason&gt;</code></strong> (running from a source checkout, e.g. <code>bun run dev</code>; an installed app never shows this message and repairs its own runtime from the setup screen) — run <code>bun run setup:api</code> in the
+  repository, let it finish, then press <strong>Retry</strong> (the message names the folder to open the terminal in; it is never taken from the terminal's working directory, so running from <code>C:\Windows\System32</code> does not matter). A folder without <code>pyproject.toml</code> is not a source checkout: install from the release installer instead. <em>Missing</em> means no <code>.venv</code> exists yet.
+  <em>Incomplete</em> quotes the import that failed, e.g. <code>ModuleNotFoundError: No
+  module named 'sentencepiece'</code> (setup did not finish: rerun it) or <code>ImportError:
+  DLL load failed</code> (Windows: rerun setup, which installs the Visual C++
+  runtime). If the folder is inside OneDrive, Dropbox, iCloud Drive or Google
+  Drive, move the checkout to a plain local folder first: online-only
+  placeholders and file locking break the Python environment. The same applies to <code>error loading dynamically imported module: http://localhost:3902/@fs/…/node_modules/.vite/deps/…</code> from a dev server running inside OneDrive (installed builds never load from a dev server).</li>
+<li><strong><code>EPERM: operation not permitted, rename …\.previous-backend</code></strong> or <strong><code>… rename …\.incoming-backend -&gt; …\backend</code></strong> — a scanner, OneDrive or a VoiceStudioRed backend still running held the runtime folder while VoiceStudioRed refreshed it. The app retries each rename, copy and cleanup step for about 10 s, then updates the files in place. If a file stays locked through all of that, setup says <strong>Another program is using VoiceStudioRed's files</strong>: pause OneDrive (or other sync apps), exclude the runtime folder from antivirus, quit any VoiceStudioRed left in Task Manager, then press Retry.</li>
+</ul>
+<p>A native crash (<code>3221225477</code>, <code>-1073741819</code>) right after pressing Generate
+shortly after launch was caused by the startup preload and the first generation
+loading the TTS model at the same time. Cold loads are now serialized across both
+paths; if a load ever wedges past its deadline, retries fail immediately with a
+"restart the backend" message instead of queueing behind it. If a native crash
+persists, attach the full faulthandler dump (the <code>Windows fatal exception</code> block
+including every <code>Thread</code> section) from Settings → Logs → Backend. Bug reports
+already carry a condensed copy: the crash message names the faulting frame, and
+the report keeps the faulting thread's VoiceStudioRed frames (which model or job
+was loading) plus the frame each other thread was running.</p>
+<h3 id="asr-initialization-errors">ASR initialization errors</h3>
+<p>A PyTorch Whisper initialization failure can come from an import, checkpoint,
+network or memory problem. The error preserves the original exception and the
+backend log contains its traceback. “PyTorch should be installed” alone does not
+prove that torch and torchvision versions are mismatched. Save the diagnostic
+bundle and check package versions in the environment running the backend before
+reinstalling anything. Faster Whisper is an alternative when only transcription
+is affected; it does not diagnose or repair the original environment.</p>
+<h2 id="concurrent-migration-backups">Concurrent migration backups</h2>
+<p>Concurrent pre-migration database snapshots reserve distinct backup counters before copying. Reservation files are not recovery backups. A reservation left by an interrupted writer is skipped by subsequent snapshots rather than reused.</p>
+<h2 id="this-model-cant-be-used-until-you-accept-its-licence">"This model can't be used until you accept its licence"</h2>
+<p>VoiceStudioRed does not own or license the models it runs. Models whose licence is
+not plainly commercial (non-commercial, conditional or unidentified terms, such
+as the default OmniVoice model) are blocked until you accept their licence once.
+Accept it in the dialog that appears, or in <strong>Model Manager → the model's
+Licence icon</strong>. Nothing is re-downloaded. Headless and API users can accept with
+<code>POST /models/licenses/accept</code>; see
+<a href="../licensing/model-review-workflow.html#licence-acceptance-before-use">Licence acceptance before use</a>.</p>
+<h3 id="setup-stops-at-voicestudio_cudnn8_probe-on-a-cpu-only-computer">Setup stops at <code>VOICESTUDIO_CUDNN8_PROBE</code> on a CPU-only computer</h3>
+<p>If an older installer exits with code <code>3221225477</code> at this probe, install the
+updated desktop build and retry <strong>Install local runtime</strong>. CPU and ROCm setup
+now skip the native CUDA compatibility probe; runtime imports are still verified
+before setup finishes. If verification also fails, include the new setup log in
+your report rather than deleting saved voices or projects. The probe is also
+advisory now: if it still crashes natively, setup continues and the import
+verification decides whether the runtime works.</p>
+<p>The import verification now prints <code>VOICESTUDIO_IMPORT=&lt;module&gt;</code> before loading
+each runtime module, and a crash names the module in the error (<code>the import
+check stopped while importing "&lt;module&gt;"</code>). Include that line from the setup log
+in your report: the last <code>VOICESTUDIO_IMPORT=</code> line is the module that crashed.</p>
+<p>If that module is <code>sentencepiece</code> (or another C++ library) and the system's
+Visual C++ runtime is older than 14.40, setup now says so: <strong>This Windows
+system's Microsoft Visual C++ Redistributable (x64) is too old</strong>, with the
+<code>MSVCP140.dll</code> path and version it found. Newer wheels such as sentencepiece
+0.2.2 are built with Visual Studio 2022 17.10 or later and crash with
+<code>3221225477</code> against an older <code>MSVCP140.dll</code>. Install the latest
+<a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Microsoft Visual C++ Redistributable (x64)</a>
+and press Retry; reinstalling the Python packages cannot update a system library.</p>
+<h3 id="backend-exited-unexpectedly-exit-code-3221225477-while-loading-a-model">"Backend exited unexpectedly (exit code 3221225477)" while loading a model</h3>
+<p>A cut-off model download makes Windows kill the backend with an access violation
+(<code>0xC0000005</code>) when the weights are read. VoiceStudioRed now checks each
+<code>.safetensors</code> file's header against its size before loading and re-downloads a
+truncated file automatically. If you point <code>OMNIVOICE_CHECKPOINT</code> at your own
+folder, it names the incomplete file instead; delete it and download it again.</p>
+<h3 id="backend-is-running-but-busy--not-responding-on-port-3900">"Backend is running but busy / not responding on port 3900"</h3>
+<p>If the log shows <code>Event loop has not run for N s</code>, the stack dump right below it
+names the call that blocked the backend; include it in your report. Set
+<code>OMNIVOICE_LOOP_STALL_S</code> to change the 4 s threshold (<code>0</code> turns it off).</p>
+<h3 id="backend-exits-with-code-3-and-errno-13-error-while-attempting-to-bind">Backend exits with code 3 and "[Errno 13] error while attempting to bind"</h3>
+<p>Windows or another program refused access to the port, often a reserved range
+(Hyper-V, WSL, Docker). Check with
+<code>netsh interface ipv4 show excludedportrange protocol=tcp</code>, then set
+<code>OMNIVOICE_PORT</code> to a different free port.</p>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="../integration-directory.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">All integrations</span>
+</a>
+    
+    
+    <a class="button secondary" href="dependencies.html">
+    <span class="max-[500px]:hidden truncate">Dependencies</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="../index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" >
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="windows.html" >Install on Windows</a>
+        
+        <a href="macos.html" >Install on macOS</a>
+        
+        <a href="linux.html" >Install on Linux</a>
+        
+        <a href="../mobile.html" >Phone apps</a>
+        
+        <a href="docker.html" >Docker</a>
+        
+        <a href="script.html" >Install script</a>
+        
+        <a href="nix.html" >Nix</a>
+        
+        <a href="agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="wsl-amd-rocm.html" >ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="../feature-catalog.html" >What it can do</a>
+        
+        <a href="../electron-launchpad.html" >Launchpad</a>
+        
+        <a href="../electron-runtime.html" >Runtime setup</a>
+        
+        <a href="../downloading-models.html" >Downloading models</a>
+        
+        <a href="../local-model-folders.html" >Local model folders</a>
+        
+        <a href="../setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="../update-channels.html" >Updates</a>
+        
+        <a href="../electron-migration.html" >Moving to Electron</a>
+        
+        <a href="uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="../readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="../readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="../readme/README_JA.html" >Japanese</a>
+        
+        <a href="../readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="../electron-voice-design.html" >Voice design</a>
+        
+        <a href="../voice-design.html" >Design attributes</a>
+        
+        <a href="../electron-gallery.html" >Voice gallery</a>
+        
+        <a href="../profile-portraits.html" >Voice profiles</a>
+        
+        <a href="../persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="../expressive-speech.html" >Expressive speech</a>
+        
+        <a href="../audio-quality.html" >Audio quality</a>
+        
+        <a href="../generation-parameters.html" >Generation parameters</a>
+        
+        <a href="../languages.html" >Languages</a>
+        
+        <a href="../electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="../electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="../dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="../dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="../dubbing/export.html" >Export a dub</a>
+        
+        <a href="../electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="../electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="../electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="../features/dictation.html" >Dictation</a>
+        
+        <a href="../features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="../electron-projects.html" >Projects</a>
+        
+        <a href="../electron-tools.html" >Tools</a>
+        
+        <a href="../electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="../electron-performance.html" >Compute and performance</a>
+        
+        <a href="../electron-language-picker.html" >Interface language</a>
+        
+        <a href="../electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="../electron-connections.html" >Network and credentials</a>
+        
+        <a href="../electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="../electron-storage.html" >Storage settings</a>
+        
+        <a href="../electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="../runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="../remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="../sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="../performance.html" >Performance guide</a>
+        
+        <a href="../benchmarks.html" >Benchmarks</a>
+        
+        <a href="../hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="../engines/index.html" >Choose an engine</a>
+        
+        <a href="../engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="../engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="../engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="../engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="../engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="../engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="../engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="../engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="../engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="../engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="../engines/indextts.html" >IndexTTS</a>
+        
+        <a href="../engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="../engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="../engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="../engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="../engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="../engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="../engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="../engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="../engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="../engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="../engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="../engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="../engines/funasr.html" >FunASR</a>
+        
+        <a href="../engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="../engines/moonshine.html" >Moonshine</a>
+        
+        <a href="../engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="../engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="../engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="../engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="../engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="../engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="../licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="../licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="../model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="../training.html" >Training</a>
+        
+        <a href="../data_preparation.html" >Data preparation</a>
+        
+        <a href="../data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="../evaluation.html" >Evaluation</a>
+        
+        <a href="../migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="../speech-platform.html" >Local speech API</a>
+        
+        <a href="../api-auth.html" >Authentication</a>
+        
+        <a href="../elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="../production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="../mcp.html" >MCP server</a>
+        
+        <a href="../agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="../calls.html" >Workflows and Calls</a>
+        
+        <a href="../integrations/calls.html" >Call agent</a>
+        
+        <a href="../integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="../integrations/n8n.html" >n8n</a>
+        
+        <a href="../integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" open>
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="troubleshooting.html" aria-current="page">Troubleshooting</a>
+        
+        <a href="dependencies.html" >Dependencies</a>
+        
+        <a href="../electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="../electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#start-here-self-diagnosis" data-active="false" data-depth="2">
+            Start here: self-diagnosis
+        </a>
+        
+
+        
+        <a href="#install-failure-codes" data-active="false" data-depth="2">
+            Install failure codes
+        </a>
+        
+        
+        <a href="#windows_app_control_blocked" data-active="false" data-depth="3">
+            WINDOWS_APP_CONTROL_BLOCKED
+        </a>
+        
+        <a href="#antivirus_blocked" data-active="false" data-depth="3">
+            ANTIVIRUS_BLOCKED
+        </a>
+        
+        <a href="#exec_refused" data-active="false" data-depth="3">
+            EXEC_REFUSED
+        </a>
+        
+        <a href="#gatekeeper_quarantine" data-active="false" data-depth="3">
+            GATEKEEPER_QUARANTINE
+        </a>
+        
+        <a href="#exec_noexec_mount" data-active="false" data-depth="3">
+            EXEC_NOEXEC_MOUNT
+        </a>
+        
+        <a href="#runtime_download_stalled" data-active="false" data-depth="3">
+            RUNTIME_DOWNLOAD_STALLED
+        </a>
+        
+        <a href="#runtime_download_interrupted" data-active="false" data-depth="3">
+            RUNTIME_DOWNLOAD_INTERRUPTED
+        </a>
+        
+        <a href="#disk_full" data-active="false" data-depth="3">
+            DISK_FULL
+        </a>
+        
+        <a href="#runtime_folder_denied" data-active="false" data-depth="3">
+            RUNTIME_FOLDER_DENIED
+        </a>
+        
+        <a href="#runtime_files_locked" data-active="false" data-depth="3">
+            RUNTIME_FILES_LOCKED
+        </a>
+        
+        <a href="#runtime_in_synced_folder" data-active="false" data-depth="3">
+            RUNTIME_IN_SYNCED_FOLDER
+        </a>
+        
+        <a href="#system_library_problem" data-active="false" data-depth="3">
+            SYSTEM_LIBRARY_PROBLEM
+        </a>
+        
+        <a href="#unsupported_platform" data-active="false" data-depth="3">
+            UNSUPPORTED_PLATFORM
+        </a>
+        
+        <a href="#source_env_incomplete" data-active="false" data-depth="3">
+            SOURCE_ENV_INCOMPLETE
+        </a>
+        
+        <a href="#broken_venv" data-active="false" data-depth="3">
+            BROKEN_VENV
+        </a>
+        
+        <a href="#native_access_violation" data-active="false" data-depth="3">
+            NATIVE_ACCESS_VIOLATION
+        </a>
+        
+        <a href="#native_illegal_instruction" data-active="false" data-depth="3">
+            NATIVE_ILLEGAL_INSTRUCTION
+        </a>
+        
+        <a href="#native_in_page_error" data-active="false" data-depth="3">
+            NATIVE_IN_PAGE_ERROR
+        </a>
+        
+        <a href="#native_crash" data-active="false" data-depth="3">
+            NATIVE_CRASH
+        </a>
+        
+        <a href="#startup_timeout_silent" data-active="false" data-depth="3">
+            STARTUP_TIMEOUT_SILENT
+        </a>
+        
+        <a href="#startup_timeout_output" data-active="false" data-depth="3">
+            STARTUP_TIMEOUT_OUTPUT
+        </a>
+        
+        <a href="#backend_startup_failed" data-active="false" data-depth="3">
+            BACKEND_STARTUP_FAILED
+        </a>
+        
+        <a href="#port_in_use" data-active="false" data-depth="3">
+            PORT_IN_USE
+        </a>
+        
+        <a href="#rocm_not_configured" data-active="false" data-depth="3">
+            ROCM_NOT_CONFIGURED
+        </a>
+        
+        
+
+        
+        <a href="#backend-cannot-bind-its-local-port" data-active="false" data-depth="2">
+            Backend cannot bind its local port
+        </a>
+        
+
+        
+        <a href="#generation-failure-diagnosis" data-active="false" data-depth="2">
+            Generation failure diagnosis
+        </a>
+        
+
+        
+        <a href="#1-pkg_resources-missing-modulenotfounderror" data-active="false" data-depth="2">
+            1. pkg_resources missing (ModuleNotFoundError)
+        </a>
+        
+        
+        <a href="#1a-model-load-fails-errno-2-no-such-file-or-directory-transformersmodeling_py" data-active="false" data-depth="3">
+            1a. Model load fails: [Errno 2] No such file or directory: '…/transformers/…/modeling_*.py'
+        </a>
+        
+        <a href="#1a-bis-same-wording-different-cause-torch--torchvision-mismatch" data-active="false" data-depth="3">
+            1a-bis. Same wording, different cause: torch ↔ torchvision mismatch
+        </a>
+        
+        <a href="#1b-dubbing-asr-backend-initialization-failed-no-module-named-lightning_fabric" data-active="false" data-depth="3">
+            1b. Dubbing: ASR backend initialization failed: No module named 'lightning_fabric'
+        </a>
+        
+        
+
+        
+        <a href="#1c-setup-blocked-system-ram--the-app-will-oom-on-first-dub" data-active="false" data-depth="2">
+            1c. Setup blocked: "System RAM … The app will OOM on first dub"
+        </a>
+        
+
+        
+        <a href="#2-hf-401--pyannote-license-not-accepted" data-active="false" data-depth="2">
+            2. HF 401 / pyannote license not accepted
+        </a>
+        
+        
+        <a href="#pockettts-gated-weights" data-active="false" data-depth="3">
+            PocketTTS gated weights
+        </a>
+        
+        
+
+        
+        <a href="#3-gatekeeper-quarantine-on-macos" data-active="false" data-depth="2">
+            3. Gatekeeper quarantine on macOS
+        </a>
+        
+
+        
+        <a href="#4-linux-blank-window-or-gpu-errors" data-active="false" data-depth="2">
+            4. Linux: blank window or GPU errors
+        </a>
+        
+
+        
+        <a href="#5-windows-triton--torchcompile-oom" data-active="false" data-depth="2">
+            5. Windows Triton / torch.compile OOM
+        </a>
+        
+
+        
+        <a href="#gpu-self-test-failed" data-active="false" data-depth="2">
+            GPU self-test failed
+        </a>
+        
+
+        
+        <a href="#older-nvidia-cards-gtx-9001000-series" data-active="false" data-depth="2">
+            Older NVIDIA cards (GTX 900/1000 series)
+        </a>
+        
+
+        
+        <a href="#5a-backend-exits-on-the-first-generate-on-an-older-nvidia-gpu" data-active="false" data-depth="2">
+            5a. Backend exits on the first /generate on an older NVIDIA GPU
+        </a>
+        
+
+        
+        <a href="#5b-rtx-50-series-blackwell-sm_120-backend-crashes-during-ml_imports" data-active="false" data-depth="2">
+            5b. RTX 50-series (Blackwell, sm_120): backend crashes during ml_imports
+        </a>
+        
+
+        
+        <a href="#5c-omnivoice-is-not-preloaded-at-startup" data-active="false" data-depth="2">
+            5c. OmniVoice is not preloaded at startup
+        </a>
+        
+
+        
+        <a href="#6-uv-venv-python-download-fails-restricted-network" data-active="false" data-depth="2">
+            6. uv venv Python download fails (restricted network)
+        </a>
+        
+
+        
+        <a href="#7-deb-ffprobe-path-conflict-on-upgrade" data-active="false" data-depth="2">
+            7. .deb ffprobe path conflict on upgrade
+        </a>
+        
+
+        
+        <a href="#7b-media-engine-unavailable--ffmpeg-questions" data-active="false" data-depth="2">
+            7b. "Media engine unavailable" / FFmpeg questions
+        </a>
+        
+        
+        <a href="#youtube-asks-you-to-sign-in-or-confirm-you-are-not-a-bot" data-active="false" data-depth="3">
+            YouTube asks you to sign in or confirm you are not a bot
+        </a>
+        
+        
+
+        
+        <a href="#8-docker-lan-access--media-preview-404" data-active="false" data-depth="2">
+            8. Docker LAN access — media preview 404
+        </a>
+        
+
+        
+        <a href="#9-apple-silicon-mlx-whisper-unavailable-on-intel-mac" data-active="false" data-depth="2">
+            9. Apple Silicon mlx-whisper unavailable on Intel mac
+        </a>
+        
+
+        
+        <a href="#10-windows-could-not-locate-cudnn_ops_infer64_8dll-during-transcription" data-active="false" data-depth="2">
+            10. Windows: Could not locate cudnn_ops_infer64_8.dll during transcription
+        </a>
+        
+
+        
+        <a href="#11-indextts--cosyvoice--chatterboxtts-clash" data-active="false" data-depth="2">
+            11. IndexTTS / CosyVoice / ChatterboxTTS clash
+        </a>
+        
+
+        
+        <a href="#12-cuda-pytorch-wheel-download-fails-on-first-run" data-active="false" data-depth="2">
+            12. CUDA PyTorch wheel download fails on first run
+        </a>
+        
+
+        
+        <a href="#12b-my-amd-radeon-gpu-is-not-used-cpu-is-busy-gpu-is-idle" data-active="false" data-depth="2">
+            12b. My AMD Radeon GPU is not used (CPU is busy, GPU is idle)
+        </a>
+        
+
+        
+        <a href="#12c-intel-arc-xpu-model-load-fails-or-every-generation-fails-after-one-out-of-memory-error" data-active="false" data-depth="2">
+            12c. Intel Arc (XPU): model load fails, or every generation fails after one out-of-memory error
+        </a>
+        
+
+        
+        <a href="#13-stuck-on-the-download-page--incomplete-model-cache-only-refs" data-active="false" data-depth="2">
+            13. Stuck on the download page / incomplete model cache ("only refs/")
+        </a>
+        
+
+        
+        <a href="#14-cant-reach-the-local-backend-during-generation--transcription--dubbing" data-active="false" data-depth="2">
+            14. "Can't reach the local backend" during generation / transcription / dubbing
+        </a>
+        
+
+        
+        <a href="#14b-cant-reach-the-local-voicestudiored-backend-flashing-during-startup-or-an-automatic-restart" data-active="false" data-depth="2">
+            14b. "Can't reach the local VoiceStudioRed backend" flashing during startup or an automatic restart
+        </a>
+        
+
+        
+        <a href="#14c-cant-reach-the-backend-in-a-browser--bun-run-dev-docker-or-lan-share" data-active="false" data-depth="2">
+            14c. "Can't reach the backend" in a browser — bun run dev, Docker, or LAN share
+        </a>
+        
+        
+        <a href="#google-colab-the-ui-loads-but-every-action-fails-with-403" data-active="false" data-depth="3">
+            Google Colab: the UI loads but every action fails with 403
+        </a>
+        
+        
+
+        
+        <a href="#14d-cant-reach-the-local-voicestudiored-backend-when-the-backend-never-started" data-active="false" data-depth="2">
+            14d. "Can't reach the local VoiceStudioRed backend" when the backend never started
+        </a>
+        
+
+        
+        <a href="#15-archived-tauri-app-stuck-at-preparing-after-a-crash-windows" data-active="false" data-depth="2">
+            15. Archived Tauri app: stuck at "preparing" after a crash (Windows)
+        </a>
+        
+
+        
+        <a href="#16-macos-microphone-permission-never-prompts-voicestudiored-never-appears-in-system-settings" data-active="false" data-depth="2">
+            16. macOS: microphone permission never prompts, VoiceStudioRed never appears in System Settings
+        </a>
+        
+
+        
+        <a href="#17-windows-backend-wont-start-with-a-non-english-cjk-username--unicodedecodeerror-in-site" data-active="false" data-depth="2">
+            17. Windows: backend won't start with a non-English (CJK) username — UnicodeDecodeError in site
+        </a>
+        
+
+        
+        <a href="#dub-translation-engine-needs-the-optional--package" data-active="false" data-depth="2">
+            Dub: "translation engine needs the optional … package"
+        </a>
+        
+
+        
+        <a href="#first-run-setup-fails-on-a-restricted-network-githubpypi-blocked" data-active="false" data-depth="2">
+            First-run setup fails on a restricted network (GitHub/PyPI blocked)
+        </a>
+        
+
+        
+        <a href="#first-run-setup-is-slow-or-stalls-on-a-download" data-active="false" data-depth="2">
+            First-run setup is slow or stalls on a download
+        </a>
+        
+
+        
+        <a href="#workspace-navigation-crashes-with-insertbefore--notfounderror" data-active="false" data-depth="2">
+            Workspace navigation crashes with insertBefore / NotFoundError
+        </a>
+        
+
+        
+        <a href="#reading-the-first-run-install-log-after-setup-finishes" data-active="false" data-depth="2">
+            Reading the first-run install log after setup finishes
+        </a>
+        
+
+        
+        <a href="#rtx-50-series-blackwell-sm_120-backend-never-starts" data-active="false" data-depth="2">
+            RTX 50-series (Blackwell, sm_120): backend never starts
+        </a>
+        
+
+        
+        <a href="#windows-smart-app-control-blocks-an-engine-dll-an-application-control-policy-has-blocked-this-file" data-active="false" data-depth="2">
+            Windows Smart App Control blocks an engine DLL (An Application Control policy has blocked this file)
+        </a>
+        
+
+        
+        <a href="#uninstalling--removing-all-of-voicestudioreds-data" data-active="false" data-depth="2">
+            Uninstalling / removing all of VoiceStudioRed's data
+        </a>
+        
+        
+        <a href="#pedalboard-illegal-instruction-crashes" data-active="false" data-depth="3">
+            Pedalboard illegal-instruction crashes
+        </a>
+        
+        <a href="#torchcodec-unavailable" data-active="false" data-depth="3">
+            TorchCodec unavailable
+        </a>
+        
+        <a href="#isolated-engine-timeouts" data-active="false" data-depth="3">
+            Isolated engine timeouts
+        </a>
+        
+        <a href="#ffprobe-alongside-ffmpeg" data-active="false" data-depth="3">
+            FFprobe alongside FFmpeg
+        </a>
+        
+        <a href="#environment-file-encoding" data-active="false" data-depth="3">
+            Environment file encoding
+        </a>
+        
+        <a href="#subtitle-and-manuscript-encodings" data-active="false" data-depth="3">
+            Subtitle and manuscript encodings
+        </a>
+        
+        <a href="#compile-fallback-after-startup" data-active="false" data-depth="3">
+            Compile fallback after startup
+        </a>
+        
+        <a href="#native-engine-installation-from-a-remote-client" data-active="false" data-depth="3">
+            Native engine installation from a remote client
+        </a>
+        
+        <a href="#dubbing-extraction-fails" data-active="false" data-depth="3">
+            Dubbing extraction fails
+        </a>
+        
+        <a href="#voice-conversion-requires-a-cloning-model" data-active="false" data-depth="3">
+            Voice conversion requires a cloning model
+        </a>
+        
+        <a href="#native-backend-crashes-in-electron" data-active="false" data-depth="3">
+            Native backend crashes in Electron
+        </a>
+        
+        <a href="#backend-would-not-start-windows-spawn-unknown-did-not-answer-environment-incomplete" data-active="false" data-depth="3">
+            Backend would not start (Windows: spawn UNKNOWN, "did not answer", "environment incomplete")
+        </a>
+        
+        <a href="#asr-initialization-errors" data-active="false" data-depth="3">
+            ASR initialization errors
+        </a>
+        
+        
+
+        
+        <a href="#concurrent-migration-backups" data-active="false" data-depth="2">
+            Concurrent migration backups
+        </a>
+        
+
+        
+        <a href="#this-model-cant-be-used-until-you-accept-its-licence" data-active="false" data-depth="2">
+            "This model can't be used until you accept its licence"
+        </a>
+        
+        
+        <a href="#setup-stops-at-voicestudio_cudnn8_probe-on-a-cpu-only-computer" data-active="false" data-depth="3">
+            Setup stops at VOICESTUDIO_CUDNN8_PROBE on a CPU-only computer
+        </a>
+        
+        <a href="#backend-exited-unexpectedly-exit-code-3221225477-while-loading-a-model" data-active="false" data-depth="3">
+            "Backend exited unexpectedly (exit code 3221225477)" while loading a model
+        </a>
+        
+        <a href="#backend-is-running-but-busy--not-responding-on-port-3900" data-active="false" data-depth="3">
+            "Backend is running but busy / not responding on port 3900"
+        </a>
+        
+        <a href="#backend-exits-with-code-3-and-errno-13-error-while-attempting-to-bind" data-active="false" data-depth="3">
+            Backend exits with code 3 and "[Errno 13] error while attempting to bind"
+        </a>
+        
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="../search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="../js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="../js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="../js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

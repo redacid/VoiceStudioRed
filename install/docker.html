@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL("..", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="../js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>Docker</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/install/docker.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="Docker">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/install/docker.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="Docker">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="../logo.svg" rel="icon" />
+
+    <link href="../css/base.css" rel="stylesheet" />
+    <link href="../css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="../css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="../css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="../site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="../js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="../js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="../">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="../speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Install</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="windows.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="macos.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on macOS
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="linux.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install on Linux
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../mobile.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Phone apps
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="docker.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Docker
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="script.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Install script
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="nix.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Nix
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="agent.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        With an AI agent
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        AMD graphics cards</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="windows-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm on Windows
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="wsl-amd-rocm.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        ROCm in WSL
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        First steps</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../feature-catalog.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        What it can do
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-launchpad.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Launchpad
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-runtime.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Runtime setup
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../downloading-models.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Downloading models
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../local-model-folders.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Local model folders
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../setup/huggingface-token.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Hugging Face token
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Keep it up to date</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../update-channels.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Updates
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../electron-migration.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Moving to Electron
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="uninstall.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Uninstall
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        In other languages</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_UK.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Ukrainian
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_CN.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Chinese (Simplified)
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_JA.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Japanese
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="../readme/README_KO.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Korean
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          Docker
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/install/docker.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="../mobile.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="script.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="voicestudiored--install-with-docker">VoiceStudioRed — Install with Docker</h1>
+<p>For headless servers, dedicated GPUs, or "I want one command" deployments.
+The docker image bundles the backend; the UI is served over HTTP and you open
+it in a normal browser. It is built from the same maintained renderer as the
+Electron desktop app; controls that require native desktop access are hidden.</p>
+<p>Inference runs inside the container. Nothing is sent off the machine without
+your explicit yes. This fork has no product analytics at all (see
+<a href="https://github.com/redacid/VoiceStudioRed/blob/main/FORK.md">FORK.md</a>). Model weights download from Hugging Face when you install a model.</p>
+<p><strong>Official images:</strong> <a href="https://github.com/redacid/VoiceStudioRed/pkgs/container/voicestudiored"><code>ghcr.io/redacid/voicestudiored</code></a>
+and, when the Docker Hub secrets are configured, <code>redacid/voicestudiored</code> on
+Docker Hub — same images, same tags. VoiceStudioRed publishes <code>linux/amd64</code>
+<strong>CPU</strong> (<code>-cpu</code>) and <strong>NVIDIA CUDA</strong> (<code>-gpu</code>) images; the AMD ROCm and ARM64
+NVIDIA variants are built from source (see below).</p>
+<h2 id="architecture">Architecture</h2>
+<p>The published CPU and GPU images are <code>linux/amd64</code>. On an ARM64 machine,
+pulling them fails with <code>no matching manifest for linux/arm64/v8</code>; build the
+ARM64 NVIDIA variant locally instead.</p>
+<ul>
+<li><strong>Apple Silicon:</strong> use the <a href="macos.html">native macOS app</a>. Linux containers
+  cannot use an Apple GPU through MPS or MLX.</li>
+<li><strong>AMD64 emulation on ARM64:</strong> if Docker supports emulation, put
+  <code>--platform linux/amd64</code> before the image name in both <code>docker pull</code> and
+  <code>docker run</code> from the CPU instructions below. This is emulated CPU execution,
+  not native ARM64 support or a GPU workaround, and it can be much slower. Use
+  an AMD64 server when emulation is unavailable.</li>
+<li><strong>ARM64 with an NVIDIA GPU:</strong> build the arm64 image as described in
+  <a href="#pull-and-run-arm64-nvidia-gpu">Pull and run (ARM64 NVIDIA GPU)</a>. Jetson
+  devices using L4T/JetPack are outside this image's support because they need
+  JetPack-specific PyTorch packages.</li>
+</ul>
+<h2 id="image-tags">Image tags</h2>
+<blockquote>
+<p><strong>Image ↔ version mapping</strong> (each tag exists for both <code>-cpu</code> and <code>-gpu</code>)</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>:stable-cpu</code> / <code>:stable-gpu</code></td>
+<td>Most recent stable release — moves on a <code>vX.Y.Z</code> tag, never on a beta. Use this in production.</td>
+</tr>
+<tr>
+<td><code>:0.6.8-cpu</code> / <code>:0.6.8-gpu</code></td>
+<td>Exact release version (also <code>:X.Y.Z-beta.N-*</code> for betas)</td>
+</tr>
+<tr>
+<td><code>:latest-cpu</code> / <code>:latest-gpu</code></td>
+<td><strong>Rolling preview</strong> — newest image from any build, including every push to <code>main</code></td>
+</tr>
+<tr>
+<td><code>:latest</code> / <code>:stable</code></td>
+<td>The same images as <code>:latest-gpu</code> / <code>:stable-gpu</code>. They also run without a GPU, but <code>-cpu</code> is a much smaller download</td>
+</tr>
+<tr>
+<td><code>:sha-xxxxxxx-cpu</code> / <code>-gpu</code></td>
+<td>Exact commit — every <code>main</code> push and manual run</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are no <code>:X.Y</code> minor tags, no unsuffixed version tags (<code>:X.Y.Z</code>), and no
+published <code>-rocm</code> or <code>-cuda-arm64</code> images in VoiceStudioRed.</p>
+<p><strong>Note on desktop-only controls:</strong> Electron updates, global shortcuts, native
+file pickers, and runtime management do <strong>not</strong> apply to Docker. To update a
+Docker deployment, pull the new image tag and recreate the container
+(<code>docker compose pull &amp;&amp; docker compose up -d</code>).</p>
+</blockquote>
+<p>Docker's NAT prevents the backend from proving that a browser is on the host,
+so server-mode settings and diagnostics require an administrator API key even
+when the published port is loopback-only. That includes the runtime log
+(<code>GET /system/logs</code>), the log stream (<code>/system/logs/stream</code>), recent errors and
+the last-run crash report: they are readable only from loopback or with the
+key, because they contain host paths and crash records. Finished dubs, their
+transcripts and exports, and the job lists (<code>/dub/*</code>, <code>/jobs</code>, <code>/batch/*</code>) likewise need a real
+tier: loopback, the key or a signed-in session, a share PIN, or a trusted
+network. So do the generation history and its audio (<code>/history</code>, <code>/audio/{id}/quality</code>,
+and a generated render fetched as <code>/audio/&lt;8-hex-id&gt;.ogg|opus</code>): they hand back
+recorded speech and its transcript text however old the render is. Saved projects
+and handoff bundles, voice samples (<code>/profiles/{id}/audio</code>, <code>/voice_audio/*</code>) and where
+a voice was used, the audiobook and story lists, export history and project glossaries
+need the same tier; the list of voice names stays readable. Longform and
+audiobook files served by the <code>/audio</code> mount keep working without a tier. Bare-server
+bootstrap discovery stays open without a key (<code>GET /system/info</code>, <code>GET /stats/usage</code>).
+Generate a key before using any Studio profile or <code>docker run</code> command below:</p>
+<pre class="highlight"><code class="language-bash">export OMNIVOICE_API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"</code></pre>
+<p>Keep that shell open until the container starts. The web UI asks for this key
+and exchanges it for a short-lived browser session; it does not persist the
+master key.</p>
+<h2 id="pull-and-run-cpu">Pull and run (CPU)</h2>
+<pre class="highlight"><code class="language-bash">docker pull ghcr.io/redacid/voicestudiored:stable-cpu
+
+docker run -d --name omnivoice \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -v omnivoice-data:/app/omnivoice_data \
+  ghcr.io/redacid/voicestudiored:stable-cpu</code></pre>
+<blockquote>
+<p><strong>Docker Hub mirror:</strong> when configured, the same images are published to
+<code>redacid/voicestudiored</code> on Docker Hub with identical tags — swap the image
+for <code>redacid/voicestudiored:stable-cpu</code> if you prefer Docker Hub.</p>
+</blockquote>
+<p>Open <a href="http://localhost:3900">http://localhost:3900</a>. The first run downloads
+~2.4 GB of model weights — follow <code>docker logs -f omnivoice</code> to watch.</p>
+<h2 id="pull-and-run-nvidia-gpu">Pull and run (NVIDIA GPU)</h2>
+<pre class="highlight"><code class="language-bash">docker run -d --name omnivoice --gpus all \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -v omnivoice-data:/app/omnivoice_data \
+  ghcr.io/redacid/voicestudiored:stable-gpu</code></pre>
+<p>GPU mode requires the
+<a href="https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html">NVIDIA Container Toolkit</a>
+on the host.</p>
+<h2 id="pull-and-run-arm64-nvidia-gpu">Pull and run (ARM64 NVIDIA GPU)</h2>
+<p><a id="pull-and-run-arm64-nvidia-gpu"></a></p>
+<p>For ARM servers with an NVIDIA GPU (DGX Spark / GB10, GH200, GB200), build the
+native <code>linux/arm64</code> image on the host (VoiceStudioRed publishes none):</p>
+<pre class="highlight"><code class="language-bash">docker build -f deploy/Dockerfile --platform linux/arm64 \
+  --build-arg BASE_IMAGE=cuda-arm64-base --build-arg GPU_FLAVOR=cuda \
+  -t voicestudiored:cuda-arm64 .</code></pre>
+<p>Then run it:</p>
+<pre class="highlight"><code class="language-bash">docker run -d --name omnivoice --gpus all \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -v omnivoice-data:/app/omnivoice_data \
+  voicestudiored:cuda-arm64</code></pre>
+<p>It needs the NVIDIA Container Toolkit and a driver that supports CUDA 12.9.
+The image is built from Ubuntu 24.04 with PyTorch 2.10.0 for CUDA 12.9 on
+GitHub's native arm64 runners. Differences from the x86-64 CUDA image:</p>
+<ul>
+<li>CTranslate2-based ASR engines (faster-whisper, WhisperX) report unavailable:
+  NVIDIA ships no aarch64 build of the cuDNN 8 libraries they need. Use
+  <code>pytorch-whisper</code> for GPU transcription.</li>
+<li>PyTorch engines such as OmniVoice and CosyVoice use the GPU.</li>
+<li>Jetson (L4T/JetPack) is not supported.</li>
+</ul>
+<p>CI does not build or run this image; please report problems with your host
+and <code>docker logs</code> output.</p>
+<p>From a source checkout, <code>make</code> builds a two-layer image (<code>make help</code> lists
+every target). A <strong>base image</strong> per flavor holds the system and Python
+dependencies and is rebuilt only when <code>pyproject.toml</code> or <code>deploy/</code> pins
+change; the <strong>app image</strong> adds the current source on top and rebuilds in
+minutes:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Built from</th>
+<th>Tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU base</td>
+<td><code>deploy/Dockerfile.base</code>, <code>FLAVOR=cpu</code></td>
+<td><code>redacid/voicestudiored:base-cpu</code></td>
+</tr>
+<tr>
+<td>GPU base (CUDA 12.8)</td>
+<td><code>deploy/Dockerfile.base</code>, <code>FLAVOR=cuda</code></td>
+<td><code>redacid/voicestudiored:base-gpu</code></td>
+</tr>
+<tr>
+<td>App</td>
+<td><code>deploy/Dockerfile.app</code> on a base</td>
+<td><code>:&lt;version&gt;-cpu</code> / <code>:&lt;version&gt;-gpu</code>, plus <code>:latest-cpu</code> / <code>:latest-gpu</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="highlight"><code class="language-bash">make docker-base-cpu          # or docker-base-gpu, or docker-base for both
+make docker-app-cpu           # or docker-app-gpu, or docker-app for both
+make docker-build             # both bases, then both app images
+make docker-run-cpu           # run the local image in the foreground (or docker-run-gpu)
+make docker-up FLAVOR=gpu     # run it in the background; docker-logs / docker-stop
+docker login &amp;&amp; make docker-push   # push bases and app images to Docker Hub</code></pre>
+<p>The run targets publish the UI on <code>http://localhost:3900</code> (<code>PORT=</code>) with the
+<code>omnivoice-data</code> volume. They reuse <code>OMNIVOICE_API_KEY</code> from your shell, or
+generate one on first run into the git-ignored <code>.env</code>.</p>
+<p>Override <code>IMAGE</code>, <code>IMAGE_TAG</code>, <code>PLATFORM</code> (default <code>linux/amd64</code>),
+<code>BASE_FROM_cpu</code> / <code>BASE_FROM_gpu</code> or <code>DOCKER_BUILD_ARGS</code> on the command line.</p>
+<p>CI builds the same images with these targets
+(<code>.github/workflows/docker-images.yml</code>) on every push to <code>main</code>, on <code>v*</code> tags
+and on manual runs:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Trigger</th>
+<th>App tags (per flavor)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>push to <code>main</code>, manual run</td>
+<td><code>:sha-&lt;short&gt;-cpu</code> / <code>-gpu</code>, <code>:latest-cpu</code> / <code>-gpu</code>, <code>:latest</code></td>
+</tr>
+<tr>
+<td><code>vX.Y.Z</code> tag (must equal <code>package.json</code>)</td>
+<td><code>:X.Y.Z-cpu</code> / <code>-gpu</code>, <code>:latest-cpu</code> / <code>-gpu</code>, <code>:latest</code>; without <code>-beta.N</code> also <code>:stable-cpu</code> / <code>-gpu</code>, <code>:stable</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The base is reused as <code>:base-&lt;flavor&gt;-&lt;hash&gt;</code> (<code>make docker-base-hash
+FLAVOR=cpu|gpu</code>) and rebuilt only when its inputs change, or on a manual run
+with <strong>rebuild_base</strong>. Images go to Docker Hub (<code>vars.DOCKERHUB_IMAGE</code>, default
+<code>redacid/voicestudiored</code>) when the <code>DOCKERHUB_USERNAME</code> / <code>DOCKERHUB_TOKEN</code>
+repository secrets are set, and always to <code>ghcr.io/&lt;owner&gt;/voicestudiored</code>.</p>
+<p>All image variants verify installed dependency versions against
+<code>deploy/uv-overrides.txt</code> after installation. The check strips surrounding
+whitespace and line endings before parsing requirements, including with
+<code>packaging</code> 26.3; an installed version below the required floor still fails the build.
+They also apply the security floors from <code>pyproject.toml</code>
+(<code>deploy/security-constraints.txt</code>): <code>deploy/security_floors.py</code> upgrades any
+package the base image ships below its floor, and a package still below it
+fails the build.</p>
+<h2 id="pull-and-run-amd-gpu--rocm">Pull and run (AMD GPU / ROCm)</h2>
+<p>AMD GPUs use the dedicated <strong>ROCm image variant</strong>, which VoiceStudioRed does
+not publish — build it once from the repository root:</p>
+<pre class="highlight"><code class="language-bash">docker build -f deploy/Dockerfile \
+  --build-arg BASE_IMAGE=rocm/pytorch:rocm7.2.4_ubuntu24.04_py3.12_pytorch_release_2.10.0 \
+  --build-arg GPU_FLAVOR=rocm -t voicestudiored:rocm .</code></pre>
+<p>The default (CUDA) image runs CPU-only on AMD hardware. The ROCm userspace ships inside the
+image; the host only needs the <code>amdgpu</code> kernel driver. Pass the GPU through
+as plain device nodes (no container toolkit needed):</p>
+<pre class="highlight"><code class="language-bash">docker run -d --name omnivoice \
+  --device /dev/kfd --device /dev/dri \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -v omnivoice-data:/app/omnivoice_data \
+  voicestudiored:rocm</code></pre>
+<h3 id="amd-gpu-on-wsl2">AMD GPU on WSL2</h3>
+<p>WSL exposes AMD compute through <code>/dev/dxg</code>, not native Linux's <code>/dev/kfd</code> and
+<code>/dev/dri</code>. First install ROCm and <code>librocdxg</code> in the WSL distribution and
+confirm the host-side <code>rocminfo</code> lists the GPU. Then use the WSL-specific
+bridge flags from AMD's <code>librocdxg</code> container contract (to run it in a WSL
+distro directly, without a container, see <a href="wsl-amd-rocm.html">wsl-amd-rocm.md</a>):</p>
+<pre class="highlight"><code class="language-bash">docker run -d --name omnivoice \
+  --device /dev/dxg \
+  -v /usr/lib/wsl/lib/libdxcore.so:/usr/lib/libdxcore.so \
+  -v /opt/rocm/lib/librocdxg.so:/usr/lib/librocdxg.so \
+  -v /opt/rocm/share/rocdxg/dids.conf:/usr/share/rocdxg/dids.conf \
+  -e HSA_ENABLE_DXG_DETECTION=1 \
+  --cap-add SYS_PTRACE \
+  --security-opt seccomp=unconfined \
+  --ipc=host --shm-size 8G \
+  -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -v omnivoice-data:/app/omnivoice_data \
+  voicestudiored:rocm</code></pre>
+<p>The image currently uses ROCm 7.2.x, so <code>HSA_ENABLE_DXG_DETECTION=1</code> is
+required; AMD removed that requirement only in ROCk 7.13. The ptrace and
+unconfined-seccomp flags weaken container isolation, so keep the published port
+on <code>127.0.0.1</code> and do not run untrusted workloads in this container. See AMD's
+<a href="https://github.com/ROCm/librocdxg#4-container-launch--wsl-specific-flags"><code>librocdxg</code> WSL container instructions</a>
+for the driver/runtime compatibility matrix.</p>
+<h4 id="wsl2-architecture-compatibility-matrix">WSL2 architecture compatibility matrix</h4>
+<p>VoiceStudioRed classifies the architecture result separately from device-node
+visibility. <code>/dev/dxg</code> alone is not proof of acceleration; a supported claim
+also needs the runtime probe, application routing, a completed workload, and
+GPU-utilization evidence.</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Classification</th>
+<th>Evidence required</th>
+<th>VoiceStudioRed behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supported</strong></td>
+<td>The native GFX tag is in the shipped PyTorch architecture list, and the named hardware has a published successful workload with GPU-utilization evidence.</td>
+<td>Report the measured provider and device from Settings and diagnostics.</td>
+</tr>
+<tr>
+<td><strong>Best-effort override</strong></td>
+<td>The native tag is absent, a mapped target is present in the PyTorch build, and <code>HSA_OVERRIDE_GFX_VERSION</code> is applied. No hardware validation is implied.</td>
+<td>Attempt the mapped kernels; capture execution evidence and treat failures as unsupported for that host.</td>
+</tr>
+<tr>
+<td><strong>Unverified</strong></td>
+<td>The bridge or override is configured, but no published end-to-end result exists for the named card and stack.</td>
+<td>Do not advertise the card as supported; run the checks below before relying on it.</td>
+</tr>
+<tr>
+<td><strong>Unsupported</strong></td>
+<td>Neither the native tag nor a usable mapped target is present, or the runtime/workload rejects the device.</td>
+<td>Use an intentional CPU route or a different supported accelerator.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Hardware / architecture</th>
+<th>Current classification</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMD Radeon RX 6700 XT / <code>gfx1031</code> through WSL2 ROCDXG</td>
+<td><strong>Unverified</strong></td>
+<td>VoiceStudioRed can map <code>gfx1031</code> to <code>gfx1030</code> when that target exists in the PyTorch build, but no RX 6700 XT end-to-end validation has been published.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For an RX 6700 XT result to move out of <strong>Unverified</strong>, record the Windows AMD
+driver, WSL kernel/distribution, image and ROCDXG/ROCm versions,
+<code>torch.version.hip</code>, device name/count and compiled architecture list, effective
+HSA override, <code>rocminfo</code>, VoiceStudioRed self-check and engine-routing output, and
+one successful PyTorch TTS and ASR workload with utilization plus cold/warm
+latency. Record whether either workload fell back to CPU and, when it did, the
+CPU fallback stage and reason reported by VoiceStudioRed. A CPU-only completion
+does not qualify as successful GPU validation.</p>
+<p>The same flags work with <strong>Podman</strong> (<code>podman run --device /dev/kfd
+--device /dev/dri …</code>); in a <strong>Quadlet</strong> unit that's two <code>AddDevice=</code> lines:</p>
+<pre class="highlight"><code class="language-ini"># ~/.config/containers/systemd/omnivoice.container
+[Container]
+Image=voicestudiored:rocm
+AddDevice=/dev/kfd
+AddDevice=/dev/dri
+PublishPort=127.0.0.1:3900:3900
+Volume=omnivoice-data:/app/omnivoice_data
+Environment=OMNIVOICE_API_KEY=replace-with-a-long-random-key</code></pre>
+<blockquote>
+<p><strong>Consumer cards and APUs (RX 6000/7000/9000, Strix Point/Halo):</strong> the backend
+auto-sets <code>HSA_OVERRIDE_GFX_VERSION</code> when — and only when — your card's GFX
+ID is missing from the shipped ROCm build's architecture list, picking the
+closest same-generation target that list contains (never across a
+generation), so try without any override first. Overriding a natively-supported GPU (gfx1151 on
+ROCm 7.x, for example) only forces it onto foreign kernels. If the GPU still
+isn't used, force a same-generation value on the container, for example
+<code>-e HSA_OVERRIDE_GFX_VERSION=11.0.0</code> for an RX 7000 (gfx11xx) card or
+<code>10.3.0</code> for an RX 6000 (gfx103x) card. It is deliberately <strong>not</strong> baked into
+the image, because the right value depends on your card, and a value you set
+is always respected as-is. <strong>Never set it on an RX 9000 (RDNA4, gfx12xx)
+card:</strong> the ROCm image supports those natively, and an RDNA3 value maps them
+onto kernels they cannot run.</p>
+<p><strong>Rootless / non-root hosts:</strong> if <code>/dev/kfd</code> is group-owned, the container
+user needs those groups too — add <code>--group-add</code> for your host's <code>render</code> and
+<code>video</code> GIDs (<code>getent group render video</code>).</p>
+</blockquote>
+<p>Verify the container sees the GPU:</p>
+<pre class="highlight"><code class="language-bash">docker exec &lt;container&gt; python3 -c \
+  "import torch; ok = torch.cuda.is_available(); print(ok, torch.cuda.get_device_name(0) if ok else 'unavailable')"</code></pre>
+<p>Use <code>omnivoice</code> for the <code>docker run</code> examples above. Docker Compose names the
+ROCm container <code>voicestudiored-rocm</code> (CPU: <code>voicestudiored</code>, NVIDIA:
+<code>voicestudiored-gpu</code>); <code>docker compose ps</code> shows the exact active name.</p>
+<p>(ROCm-built PyTorch reports through <code>torch.cuda.*</code> — <code>True</code> plus your card's
+name means torch can see the GPU.) That check alone isn't proof the app is
+using it: <strong>Settings → Performance &amp; Device</strong> shows the device VoiceStudioRed
+actually resolved.
+<strong>Model Catalogue</strong> should report both <code>omnivoice</code> and
+<code>omnivoice-subprocess</code> as accelerated on ROCm, rather than a CPU-fallback
+warning.
+If it reads <code>cpu</code> while the command above prints <code>True</code>, the backend log line
+starting <code>Falling back to CPU:</code> names the architecture mismatch it hit.</p>
+<p>The image installs and launches VoiceStudioRed through that same <code>python3</code>
+interpreter. To verify this invariant on an older or custom image, compare
+<code>docker exec &lt;container&gt; python3 -c "import sys, torch; print(sys.executable,
+torch.version.hip)"</code> with <code>docker exec &lt;container&gt; sh -c 'tr "\\0" " "
+&lt;/proc/1/cmdline'</code>; PID 1 must begin with <code>python3 -m uvicorn</code>.</p>
+<p>If the command prints <code>False</code>, run <strong>Settings → About → Run self-check</strong>;
+the GPU row says why. Native Linux has three common answers:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>What it says</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dev/kfd is not present</code></td>
+<td>The container was started without <code>--device /dev/kfd --device /dev/dri</code>, or the host's <code>amdgpu</code> driver isn't loaded.</td>
+</tr>
+<tr>
+<td><code>this process cannot open it</code></td>
+<td>A group problem. Run <code>ls -l /dev/kfd /dev/dri/render*</code> <strong>on the host</strong>, and pass those GIDs with <code>--group-add</code>. The numbers differ between machines — a <code>--group-add 39</code> copied from someone else's command grants nothing.</td>
+</tr>
+<tr>
+<td><code>no GPU was enumerated</code></td>
+<td>The device nodes are fine and the runtime still found nothing — usually a card newer than the image's ROCm. Check <code>rocminfo</code> on the host, and see the <code>HSA_OVERRIDE_GFX_VERSION</code> note above.</td>
+</tr>
+</tbody>
+</table></div>
+<p>On WSL, the self-check instead distinguishes a missing <code>/dev/dxg</code> permission,
+the pre-7.13 <code>HSA_ENABLE_DXG_DETECTION</code> opt-in, and incomplete ROCDXG runtime
+mounts.</p>
+<h2 id="docker-compose-recommended">Docker Compose (recommended)</h2>
+<pre class="highlight"><code class="language-bash"># Generate this once in the shell that runs Compose.
+export OMNIVOICE_API_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(32))')"
+
+# CPU
+docker compose -f deploy/docker-compose.yml --profile cpu up -d
+
+# NVIDIA GPU
+docker compose -f deploy/docker-compose.yml --profile gpu up -d
+
+# AMD GPU (ROCm)
+docker compose -f deploy/docker-compose.yml --profile rocm up -d</code></pre>
+<blockquote>
+<p><strong>ARM64 hosts:</strong> Compose has no per-command <code>--platform</code> flag, so the
+override that works for <code>docker pull</code> and <code>docker run</code> does not reach it.
+Set <code>DOCKER_DEFAULT_PLATFORM=linux/amd64</code> in the shell you run Compose from,
+or the image resolves to the ARM64 manifest that does not exist and fails
+with <code>no matching manifest for linux/arm64/v8</code>. Only the CPU profile makes
+sense under emulation — it is not a GPU workaround.</p>
+<pre class="highlight"><code class="language-bash">export DOCKER_DEFAULT_PLATFORM=linux/amd64
+docker compose -f deploy/docker-compose.yml --profile cpu pull
+docker compose -f deploy/docker-compose.yml --profile cpu up -d</code></pre>
+<p>In PowerShell, set both the administrator key and target platform for the
+current session before issuing the same Compose commands. This uses .NET and
+does not require Python on the host:</p>
+<pre class="highlight"><code class="language-powershell">$randomBytes = [byte[]]::new(32)
+$generator = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+try {
+  $generator.GetBytes($randomBytes)
+} finally {
+  $generator.Dispose()
+}
+# URL-safe encoding matters when the key is supplied through ?api_key=,
+# where an unescaped plus sign would otherwise decode as a space.
+$env:OMNIVOICE_API_KEY = [Convert]::ToBase64String($randomBytes).Replace('+', '-').Replace('/', '_').TrimEnd('=')
+$env:DOCKER_DEFAULT_PLATFORM = 'linux/amd64'
+docker compose -f deploy/docker-compose.yml --profile cpu pull
+docker compose -f deploy/docker-compose.yml --profile cpu up -d</code></pre>
+<p>Either way the setting lives only in that shell and the processes it starts.
+The <a href="#architecture">architecture limits</a> still apply: this is emulated CPU
+inference, not native ARM64 support.</p>
+</blockquote>
+<p>The <code>docker-compose.yml</code> shipped in <code>deploy/</code> defaults to <code>127.0.0.1:3900</code>
+on the host. The backend inside the container binds to <code>0.0.0.0</code> so the
+host port mapping can forward — the host-side <code>127.0.0.1</code> binding is what
+enforces loopback-only.</p>
+<h2 id="lan-access">LAN access</h2>
+<p><a id="lan-access"></a></p>
+<p>To expose VoiceStudioRed on your LAN (e.g. you're running it on a homelab box and
+opening the UI from a laptop), change the host port mapping:</p>
+<pre class="highlight"><code class="language-yaml"># deploy/docker-compose.yml
+services:
+  omnivoice:
+    ports:
+      - "0.0.0.0:3900:3900"   # ← was 127.0.0.1:3900:3900</code></pre>
+<p>The VoiceStudioRed frontend defaults to the <strong>same origin</strong> the page was served
+from, so opening the UI from <code>http://&lt;lan-ip&gt;:3900</code> Just Works for both the
+page load <em>and</em> the API/media requests it makes afterwards.</p>
+<p>If you front the app with a <strong>reverse proxy</strong> and the API and UI land on
+different origins, pin the API base explicitly. Use <strong><code>OMNIVOICE_PUBLIC_API_BASE</code></strong>
+— a <em>runtime</em> env var the backend injects into the page, so it works with the
+prebuilt image via <code>docker run -e</code> (the older <code>VITE_OMNIVOICE_API</code> is inlined at
+<em>build</em> time and cannot be set on a prebuilt image):</p>
+<pre class="highlight"><code class="language-bash">docker run -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -e OMNIVOICE_PUBLIC_API_BASE=https://api.your-host.example \
+  -e OMNIVOICE_ALLOWED_ORIGINS=https://ui.your-host.example \
+  -p 0.0.0.0:3900:3900 \
+  ghcr.io/redacid/voicestudiored:stable-cpu</code></pre>
+<p>List the UI's origin in <code>OMNIVOICE_ALLOWED_ORIGINS</code> so the API accepts its
+requests. Video previews and download links send no <code>Origin</code>; the API accepts
+them when their <code>Referer</code> is that origin, so keep the browser's default
+referrer policy on the UI host (a proxy that sets <code>Referrer-Policy: no-referrer</code>
+breaks them).</p>
+<blockquote>
+<p><code>OMNIVOICE_PUBLIC_API_BASE</code> must be a plain <code>http(s)://…</code> URL; anything else
+is ignored and the app falls back to same-origin. If you build from source you
+may instead bake <code>VITE_OMNIVOICE_API</code> at build time, but the runtime var above
+is simpler and image-agnostic.</p>
+<p><strong>Security:</strong> Loopback-only publishing is the safe default. On a trusted LAN,
+set a long random <code>OMNIVOICE_API_KEY</code> with <code>docker run -e</code> or Compose; the
+browser will prompt for it. The optional six-digit share PIN permits casual
+consumption access but does not authorize administration or dictation. On any
+untrusted network, plain HTTP is not safe for the API key or session cookie.
+Keep the backend on an encrypted private overlay such as Tailscale/ZeroTier;
+do not expose it directly to the public internet. See <a href="../api-auth.html">API
+authentication</a> for the complete access model.</p>
+</blockquote>
+<h3 id="share-pin-for-the-hosts-own-browser-opt-in">Share PIN for the host's own browser (opt-in)</h3>
+<p><a id="trust-host-loopback"></a></p>
+<p>When network sharing is on, the share PIN also applies to the browser on the
+Docker host itself: Docker forwards a published port through its proxy, so
+<code>http://127.0.0.1:3900</code> arrives inside the container from the bridge gateway
+(for example <code>172.17.0.1</code>), not from loopback. That is the default and stays
+so. If the host is yours alone, you can let it skip the PIN:</p>
+<pre class="highlight"><code class="language-bash">docker run -d -p 127.0.0.1:3900:3900 \
+  -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
+  -e OMNIVOICE_TRUST_HOST_LOOPBACK=1 \
+  -v voicestudio_data:/app/omnivoice_data \
+  ghcr.io/redacid/voicestudiored:stable-cpu</code></pre>
+<p>With <code>OMNIVOICE_TRUST_HOST_LOOPBACK=1</code>, requests whose socket address is
+exactly the container's default gateway skip the PIN on the main port.
+Everything else is unchanged:</p>
+<ul>
+<li>Other LAN machines, other containers and requests on the LAN-share port
+  still need the PIN.</li>
+<li><code>X-Forwarded-For</code>, <code>X-Real-IP</code> and <code>Forwarded</code> headers are never used for
+  this check; Uvicorn only applies them for peers listed in
+  <code>FORWARDED_ALLOW_IPS</code> (default <code>127.0.0.1</code>).</li>
+<li>It replaces the PIN only. It does not replace <code>OMNIVOICE_API_KEY</code> and never
+  unlocks admin routes.</li>
+</ul>
+<blockquote>
+<p><strong>Risk:</strong> anything that can reach the gateway address skips the PIN, which
+means every local user and process on the host, and anything a host-side
+proxy forwards. Keep the main port published on <code>127.0.0.1</code> only. Docker
+Desktop (macOS, Windows) does not keep the real client address for
+published ports, so on <code>0.0.0.0:3900:3900</code> it would present LAN clients
+from the same gateway address, and they would skip the PIN too. Do not set
+this behind a reverse proxy on the host unless that proxy is listed in
+<code>FORWARDED_ALLOW_IPS</code>.</p>
+</blockquote>
+<h2 id="volume-mounts">Volume mounts</h2>
+<p>Persist one path across container restarts:</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Mount</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>omnivoice-data:/app/omnivoice_data</code></td>
+<td>Project DB, user voices, settings, encrypted HF token, <strong>and the Hugging Face model cache</strong> — survives upgrades</td>
+</tr>
+</tbody>
+</table></div>
+<p>The image sets <code>HF_HOME=/app/omnivoice_data/huggingface</code>, so downloaded models
+already live in that volume; mounting a host cache at
+<code>/root/.cache/huggingface</code> has no effect. To reuse an existing host cache
+instead, bind it to the image's cache path:
+<code>-v ~/.cache/huggingface:/app/omnivoice_data/huggingface</code>. The container runs
+as root, so files it adds there are root-owned on the host.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+<li><strong>"Enter access PIN" on the Docker host:</strong> see <a href="#recovering-from-a-lost-share-pin">Recovering from a lost share PIN</a> below.</li>
+<li><strong>Container reports an older or newer version than expected:</strong> <code>:latest</code>
+  follows <code>main</code>, not releases. For a released version, pull <code>:stable</code> or the
+  exact <code>:X.Y.Z-cpu</code> / <code>:X.Y.Z-gpu</code> tag and recreate the container. The running version is shown
+  in <strong>Settings → About → Version</strong> (read live from the backend).</li>
+<li><strong>Checking which version is running:</strong> <code>docker exec &lt;container&gt; python3 -c "import importlib.metadata; print(importlib.metadata.version('omnivoice'))"</code>, or hit the <code>/health</code> endpoint — it returns <code>{"status": "ok", "device": ..., "engine": ..., "version": "0.3.x"}</code>, where <code>device</code> is what the active TTS engine generates on (<code>vulkan (...)</code>, <code>cuda (...)</code>, <code>rocm (...)</code>, <code>xpu (...)</code>, <code>mps</code> or <code>cpu</code>). GPU names are included only when the runtime identifies them or the host has a single accelerator family; otherwise the label is the bare family. An unverified native device is <code>unknown</code>; a conservative CPU timeout budget does not establish CPU execution. Explicit native CPU selection still reports <code>cpu</code>. Use the container name listed by <code>docker compose ps</code> (or <code>omnivoice</code> for the <code>docker run</code> examples).</li>
+<li><strong>Watching startup:</strong> the port answers within about a second of container
+  start, but heavy initialization (PyTorch, API routes, database migration)
+  continues in the background. During that window <code>/health</code> returns <strong>503</strong>
+  with the current step, and <code>GET /startup/progress</code> returns the full
+  step-by-step ledger (<code>status</code>, current <code>step</code>/<code>label</code>, per-step states) —
+  useful when a start seems slow and you want to see where it actually is.
+  The Docker <code>HEALTHCHECK</code> flips healthy only once <code>/health</code> is 200.</li>
+<li><strong>"Loopback origin required" errors (and a blank version):</strong> the desktop
+  build restricts the <code>/system/*</code> and <code>/api/settings/*</code> routes to a loopback
+  origin, but Docker's NAT makes every request look non-loopback, so the gate
+  used to 403 the whole admin UI (issue #261). The image now ships with
+  <code>OMNIVOICE_SERVER_MODE=1</code>, which relaxes that gate for the headless
+  deployment. Admin mutations still require <code>OMNIVOICE_API_KEY</code>, and so do the
+  runtime log, log stream, recent errors and last-run crash report (they carry
+  host paths and crash records); all commands
+  above pass it into the container, and the UI prompts for it on first use.
+  Exposure is governed by your <code>-p</code> port mapping (keep the <code>127.0.0.1:</code> prefix
+  to stay local) plus authentication. If you front
+  the container with your own auth proxy on loopback, set <code>OMNIVOICE_SERVER_MODE=0</code>
+  to re-enable the strict gate.</li>
+<li><strong>"Request refused: VoiceStudioRed was addressed by an unrecognized host name":</strong>
+  without an API key, the backend answers only to <code>localhost</code>, IP addresses and
+  configured names, so another website cannot rebind its domain onto it. Open
+  it by IP address, sign in with the API key, or add the name with
+  <code>-e OMNIVOICE_ALLOWED_HOSTS=nas.lan</code> (see
+  <a href="../api-auth.html#requests-from-other-websites-and-host-names">API authentication</a>).</li>
+<li><strong>URL import refused as a private network address:</strong> imports fetch public
+  addresses only. To import from a media server on your network, set
+  <code>-e OMNIVOICE_ALLOW_PRIVATE_URL_IMPORTS=1</code>.</li>
+<li><strong>Media-preview 404 in LAN mode:</strong> see the <a href="#lan-access">LAN access</a> section
+  above — the <code>window.location.host</code> fix shipped in v0.3.</li>
+<li><strong>GPU not detected (NVIDIA):</strong> verify <code>docker run --rm --gpus all nvidia/cuda:12.8.0-base-ubuntu22.04 nvidia-smi</code> succeeds first.</li>
+<li><strong>GPU not detected (AMD):</strong> make sure you built and run the <code>voicestudiored:rocm</code>
+  image (the published images are CPU and CUDA only) and passed <code>--device /dev/kfd --device /dev/dri</code>. Check
+  the container sees the card with
+  <code>docker exec omnivoice rocminfo | grep -i gfx</code>. On consumer cards, run
+  <strong>without</strong> any <code>HSA_OVERRIDE_GFX_VERSION</code> first — the backend sets it
+  itself when your card needs it, and overriding a natively-supported GPU
+  only forces it onto foreign kernels. See
+  <a href="#pull-and-run-amd-gpu--rocm">Pull and run (AMD GPU / ROCm)</a> above for when
+  to set one by hand.</li>
+<li>More entries: <a href="troubleshooting.html">docs/install/troubleshooting.md</a>.</li>
+</ul>
+<h3 id="recovering-from-a-lost-share-pin">Recovering from a lost share PIN</h3>
+<p>If you enable <strong>Settings → Sharing &amp; Remote Access</strong> and then lose the browser's
+PIN cookie, even <code>http://127.0.0.1:3900/</code> on the Docker host can ask for the PIN.
+Docker forwards that connection through its bridge, so the backend sees a
+non-loopback peer (for example, <code>172.17.0.1</code>). The host's loopback port binding
+limits who can connect; it does not make the peer inside the container loopback.</p>
+<p>The PIN lives only in the running backend process, not in <code>prefs.json</code>. The API
+key and share PIN are separate gates: signing in with <code>OMNIVOICE_API_KEY</code> does
+not bypass an active PIN gate on ordinary HTTP requests.</p>
+<p>To recover, restart the existing container. This interrupts running jobs and
+clears the in-memory sharing state and server-side administrator sessions. It
+does not erase the administrator credential stored in the browser:</p>
+<pre class="highlight"><code class="language-bash">docker restart omnivoice</code></pre>
+<p>Replace <code>omnivoice</code> with your container's name if different. Reopen
+<code>http://127.0.0.1:3900/</code> once startup completes and sign in with the same
+<code>OMNIVOICE_API_KEY</code> supplied when the container was created. Restarting keeps
+the existing data volume, voices, projects, settings and downloaded models;
+there is no need to delete the container or its volume.</p>
+<p>For host-only Docker use, leave in-app network sharing off and retain
+<code>-p 127.0.0.1:3900:3900</code>. For access from another device, follow
+<a href="#lan-access">LAN access</a> and keep the administrator API key configured.</p>
+<p>On a host you alone use, set <code>OMNIVOICE_TRUST_HOST_LOOPBACK=1</code> to let that
+browser skip the share PIN without trusting a Docker subnet. It applies only
+to the container's default gateway on the main port, and it does not replace
+<code>OMNIVOICE_API_KEY</code>. See
+<a href="#trust-host-loopback">Share PIN for the host's own browser</a>.</p>
+<p><code>OMNIVOICE_TRUSTED_NETWORKS</code> can exempt selected peer addresses from the PIN
+and API-key consumption gates, but it does <strong>not</strong> grant administrator access.
+Do not trust an entire Docker subnet just to dismiss the PIN prompt: other
+containers or forwarded clients may share that network identity. See
+<a href="../api-auth.html#trusted-networks">trusted networks</a> before choosing this deployment policy.</p>
+<h3 id="ctranslate2-compatibility">CTranslate2 compatibility</h3>
+<p>CUDA images include an isolated cuDNN 8 compatibility library directory for WhisperX and faster-whisper alongside the base PyTorch cuDNN 9 runtime. The image build verifies the compatibility libraries exist. ROCm images skip this NVIDIA-only dependency.</p>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="../mobile.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">Phone apps</span>
+</a>
+    
+    
+    <a class="button secondary" href="script.html">
+    <span class="max-[500px]:hidden truncate">Install script</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="../index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" open>
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="windows.html" >Install on Windows</a>
+        
+        <a href="macos.html" >Install on macOS</a>
+        
+        <a href="linux.html" >Install on Linux</a>
+        
+        <a href="../mobile.html" >Phone apps</a>
+        
+        <a href="docker.html" aria-current="page">Docker</a>
+        
+        <a href="script.html" >Install script</a>
+        
+        <a href="nix.html" >Nix</a>
+        
+        <a href="agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="wsl-amd-rocm.html" >ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="../feature-catalog.html" >What it can do</a>
+        
+        <a href="../electron-launchpad.html" >Launchpad</a>
+        
+        <a href="../electron-runtime.html" >Runtime setup</a>
+        
+        <a href="../downloading-models.html" >Downloading models</a>
+        
+        <a href="../local-model-folders.html" >Local model folders</a>
+        
+        <a href="../setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="../update-channels.html" >Updates</a>
+        
+        <a href="../electron-migration.html" >Moving to Electron</a>
+        
+        <a href="uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="../readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="../readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="../readme/README_JA.html" >Japanese</a>
+        
+        <a href="../readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="../electron-voice-design.html" >Voice design</a>
+        
+        <a href="../voice-design.html" >Design attributes</a>
+        
+        <a href="../electron-gallery.html" >Voice gallery</a>
+        
+        <a href="../profile-portraits.html" >Voice profiles</a>
+        
+        <a href="../persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="../expressive-speech.html" >Expressive speech</a>
+        
+        <a href="../audio-quality.html" >Audio quality</a>
+        
+        <a href="../generation-parameters.html" >Generation parameters</a>
+        
+        <a href="../languages.html" >Languages</a>
+        
+        <a href="../electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="../electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="../dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="../dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="../dubbing/export.html" >Export a dub</a>
+        
+        <a href="../electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="../electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="../electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="../features/dictation.html" >Dictation</a>
+        
+        <a href="../features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="../electron-projects.html" >Projects</a>
+        
+        <a href="../electron-tools.html" >Tools</a>
+        
+        <a href="../electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="../electron-performance.html" >Compute and performance</a>
+        
+        <a href="../electron-language-picker.html" >Interface language</a>
+        
+        <a href="../electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="../electron-connections.html" >Network and credentials</a>
+        
+        <a href="../electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="../electron-storage.html" >Storage settings</a>
+        
+        <a href="../electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="../runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="../remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="../sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="../performance.html" >Performance guide</a>
+        
+        <a href="../benchmarks.html" >Benchmarks</a>
+        
+        <a href="../hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="../engines/index.html" >Choose an engine</a>
+        
+        <a href="../engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="../engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="../engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="../engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="../engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="../engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="../engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="../engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="../engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="../engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="../engines/indextts.html" >IndexTTS</a>
+        
+        <a href="../engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="../engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="../engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="../engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="../engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="../engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="../engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="../engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="../engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="../engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="../engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="../engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="../engines/funasr.html" >FunASR</a>
+        
+        <a href="../engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="../engines/moonshine.html" >Moonshine</a>
+        
+        <a href="../engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="../engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="../engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="../engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="../engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="../engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="../licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="../licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="../model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="../training.html" >Training</a>
+        
+        <a href="../data_preparation.html" >Data preparation</a>
+        
+        <a href="../data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="../evaluation.html" >Evaluation</a>
+        
+        <a href="../migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="../speech-platform.html" >Local speech API</a>
+        
+        <a href="../api-auth.html" >Authentication</a>
+        
+        <a href="../elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="../production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="../mcp.html" >MCP server</a>
+        
+        <a href="../agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="../calls.html" >Workflows and Calls</a>
+        
+        <a href="../integrations/calls.html" >Call agent</a>
+        
+        <a href="../integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="../integrations/n8n.html" >n8n</a>
+        
+        <a href="../integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="troubleshooting.html" >Troubleshooting</a>
+        
+        <a href="dependencies.html" >Dependencies</a>
+        
+        <a href="../electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="../electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#architecture" data-active="false" data-depth="2">
+            Architecture
+        </a>
+        
+
+        
+        <a href="#image-tags" data-active="false" data-depth="2">
+            Image tags
+        </a>
+        
+
+        
+        <a href="#pull-and-run-cpu" data-active="false" data-depth="2">
+            Pull and run (CPU)
+        </a>
+        
+
+        
+        <a href="#pull-and-run-nvidia-gpu" data-active="false" data-depth="2">
+            Pull and run (NVIDIA GPU)
+        </a>
+        
+
+        
+        <a href="#pull-and-run-arm64-nvidia-gpu" data-active="false" data-depth="2">
+            Pull and run (ARM64 NVIDIA GPU)
+        </a>
+        
+
+        
+        <a href="#pull-and-run-amd-gpu--rocm" data-active="false" data-depth="2">
+            Pull and run (AMD GPU / ROCm)
+        </a>
+        
+        
+        <a href="#amd-gpu-on-wsl2" data-active="false" data-depth="3">
+            AMD GPU on WSL2
+        </a>
+        
+        
+
+        
+        <a href="#docker-compose-recommended" data-active="false" data-depth="2">
+            Docker Compose (recommended)
+        </a>
+        
+
+        
+        <a href="#lan-access" data-active="false" data-depth="2">
+            LAN access
+        </a>
+        
+        
+        <a href="#share-pin-for-the-hosts-own-browser-opt-in" data-active="false" data-depth="3">
+            Share PIN for the host's own browser (opt-in)
+        </a>
+        
+        
+
+        
+        <a href="#volume-mounts" data-active="false" data-depth="2">
+            Volume mounts
+        </a>
+        
+
+        
+        <a href="#troubleshooting" data-active="false" data-depth="2">
+            Troubleshooting
+        </a>
+        
+        
+        <a href="#recovering-from-a-lost-share-pin" data-active="false" data-depth="3">
+            Recovering from a lost share PIN
+        </a>
+        
+        <a href="#ctranslate2-compatibility" data-active="false" data-depth="3">
+            CTranslate2 compatibility
+        </a>
+        
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="../search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="../js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="../js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="../js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>

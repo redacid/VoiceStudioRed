@@ -1,0 +1,1610 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <script>
+        const base_url = (new URL(".", window.location)).href.replace(/\/+$/, ""); /* for search plugin notably */
+    </script>
+    <script integrity="sha384-m6cZ+Whl1ci89lidlu8DH4C+sZLNOYBvImtjUIhUK+iaNffXhqtbYgBVuuPfRsa0" src="js/dark.js"></script>
+
+
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+
+    
+    
+
+
+<title>Performance guide</title>
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="https://redacid.github.io/VoiceStudioRed/performance.html">
+
+
+<!-- Open Graph (Facebook, LinkedIn) -->
+
+<meta property="og:title" content="Performance guide">
+
+
+
+
+
+<meta property="og:url" content="https://redacid.github.io/VoiceStudioRed/performance.html">
+
+
+
+
+
+
+<!-- Twitter Card -->
+
+<meta name="twitter:title" content="Performance guide">
+
+
+
+
+
+
+<!-- JSON-LD Structured Data -->
+
+
+
+    
+    <link href="logo.svg" rel="icon" />
+
+    <link href="css/base.css" rel="stylesheet" />
+    <link href="css/geist.css" rel="stylesheet" />
+
+    
+    
+
+<link id="pygments-light" rel="stylesheet"
+    href="css/pygments/shadcn-light.css">
+<link id="pygments-dark" rel="stylesheet"
+    href="css/pygments/github-dark.css"
+    media="(prefers-color-scheme: dark)">
+
+
+    
+
+    <style>
+        :root {
+            --theme-accent: #d62246;
+        }
+    </style>
+    <link href="site.css" rel="stylesheet" />
+
+    
+
+    <script integrity="sha384-2hn3q9jeDV70Gb3DuyWPKgeRxkowIjEpcHeOXSvWCEq2uHJHvXiVer7rbM8HYzYz"
+        src="js/callbacks.js"></script>
+    <script defer="" integrity="sha384-ljmRPFWw/c4kKFaKY5DIe8bgppHI9VBBrg7WZa8UPd23U9dEFesxZ1Ng8Hzjq2WB"
+        src="js/toc.js"></script>
+
+    
+
+    
+
+    
+
+    
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll("a.headerlink").forEach(function (link) {
+            link.addEventListener("click", function (e) {
+                e.preventDefault();
+
+                // Build the full URL with the anchor fragment
+                const url = window.location.origin + window.location.pathname + this.getAttribute("href");
+
+                navigator.clipboard.writeText(url).then(function () {
+                    // Optional: brief visual feedback
+                });
+            });
+        });
+    });
+</script>
+    
+
+    
+    
+</head>
+
+<body
+    class="text-foreground group/body overscroll-none font-sans antialiased [--footer-height:calc(var(--spacing)*14)] [--header-height:calc(var(--spacing)*14)] lg:[--header-height:calc(var(--spacing)*16)] xl:[--footer-height:calc(var(--spacing)*24)] theme-default">
+    <div class="bg-background relative z-10 flex min-h-svh flex-col" id="inner-body">
+        <header class="bg-background sticky top-0 z-50 w-full" view-transition-name="header">
+    <div class="container-wrapper 3xl:fixed:px-0 px-6">
+        <div class="3xl:fixed:container flex h-(--header-height) items-center gap-2 **:data-[slot=separator]:!h-4">
+            <button id="burger-button" data-slot="popover-trigger" onclick="onMobileMenuButtonClick(event)" class="group"
+    
+    type="button" aria-haspopup="dialog" data-state="closed">
+    <div class="relative flex h-8 w-4 items-center justify-center">
+        <div class="relative size-4">
+            <!-- 16px x 16px -->
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="0" x2="16" y1="5" y2="5"
+                    class="group-data-[state=open]:translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:rotate-45 transition-all duration-300 origin-center" />
+                <line x1="0" x2="16" y1="11" y2="11"
+                    class="group-data-[state=open]:-translate-y-[2.25px] group-data-[state=open]:-translate-x-[2.25px] group-data-[state=open]:-rotate-45 transition-all duration-300 origin-center" />
+            </svg>
+        </div>
+
+        <span class="sr-only">Toggle Menu</span>
+    </div>
+    <span class="flex h-8 items-center text-lg leading-none font-medium">Menu</span>
+</button>
+            <a data-slot="button" class="button ghost gap-2 hidden lg:flex"
+    
+    href="./">
+    <span class="flex flex-row justify-center items-center">
+        
+
+
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">VoiceStudioRed</title>
+  <desc id="description">White equalizer bars with a small amber dot on a red rounded tile.</desc>
+  <defs>
+    <linearGradient id="tile" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#7A0E1F"/>
+    </linearGradient>
+    <linearGradient id="voice" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FFE1E5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.12"/>
+  <path d="M14 27v10M23 20v24M32 13v38M41 22v20M50 28v8" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M51 8a5 5 0 1 1 0 10a5 5 0 1 1 0-10Z" fill="#FFD166"/>
+</svg>
+
+
+
+
+    </span>
+
+    
+    <h1>VoiceStudioRed</h1>
+    
+</a>
+            
+            <nav class="items-center gap-0.5 hidden lg:flex">
+    
+    
+    
+    
+    <a class="ghost button" href="install/windows.html">
+        Get started
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="electron-voice-design.html">
+        Use the app
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="runpod.html">
+        RunPod and GPUs
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="engines/index.html">
+        Engines and models
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="speech-platform.html">
+        API and integrations
+    </a>
+    
+    
+    
+    
+    
+    <a class="ghost button" href="install/troubleshooting.html">
+        Help
+    </a>
+    
+    
+</nav>
+            
+            <div class="ml-auto flex items-center gap-2 md:flex-1 md:justify-end">
+                <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+                    <div class="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
+    <button onclick="onSearchBarClick(event)" data-slot="dialog-trigger" data-variant="outline" data-size="default"
+    class="search secondary" type="button" aria-haspopup="dialog" aria-controls="search-dialog" data-state="closed">
+    <span class="hidden lg:inline-flex">Search documentation...</span>
+    <span class="inline-flex lg:hidden">Search...</span>
+</button>
+</div>
+<dialog id="search-dialog" onclick="onSearchDialogClick(event)"
+    class="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-background rounded-lg shadow-lg border overflow-hidden p-0">
+    <div class="w-lg gap-4">
+        <div class="flex h-full w-full flex-col overflow-hidden rounded-md bg-popover text-popover-foreground">
+            <div data-slot="command-input-wrapper" class="flex h-9 items-center gap-2 border-b px-3">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-search size-4 shrink-0 opacity-50">
+    <circle cx="11" cy="11" r="8"></circle>
+    <path d="m21 21-4.3-4.3"></path>
+</svg>
+                <input data-slot="command-input"
+                    class="placeholder:text-muted-foreground flex h-10 w-full rounded-md bg-transparent py-3 text-sm outline-hidden disabled:cursor-not-allowed disabled:opacity-50"
+                    placeholder="Search documentation..." cmdk-input="" autocomplete="off" autocorrect="off"
+                    spellcheck="false" aria-label="Search documentation" type="search" value=""
+                    oninput="onInputHandler(event)">
+            </div>
+        </div>
+        <div id="mkdocs-search-results">
+            <!-- search results go there -->
+        </div>
+    </div>
+</dialog>
+<script>
+    document.removeEventListener("keydown", searchShortcutHandler);
+    document.addEventListener("keydown", searchShortcutHandler);
+</script>
+                </div>
+                
+                
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <a href="https://github.com/redacid/VoiceStudioRed" class="button ghost">
+    <svg viewBox="0 0 438.549 438.549" class="h-4.5">
+    <path fill="currentColor"
+        d="M409.132 114.573c-19.608-33.596-46.205-60.194-79.798-79.8-33.598-19.607-70.277-29.408-110.063-29.408-39.781 0-76.472 9.804-110.063 29.408-33.596 19.605-60.192 46.204-79.8 79.8C9.803 148.168 0 184.854 0 224.63c0 47.78 13.94 90.745 41.827 128.906 27.884 38.164 63.906 64.572 108.063 79.227 5.14.954 8.945.283 11.419-1.996 2.475-2.282 3.711-5.14 3.711-8.562 0-.571-.049-5.708-.144-15.417a2549.81 2549.81 0 01-.144-25.406l-6.567 1.136c-4.187.767-9.469 1.092-15.846 1-6.374-.089-12.991-.757-19.842-1.999-6.854-1.231-13.229-4.086-19.13-8.559-5.898-4.473-10.085-10.328-12.56-17.556l-2.855-6.57c-1.903-4.374-4.899-9.233-8.992-14.559-4.093-5.331-8.232-8.945-12.419-10.848l-1.999-1.431c-1.332-.951-2.568-2.098-3.711-3.429-1.142-1.331-1.997-2.663-2.568-3.997-.572-1.335-.098-2.43 1.427-3.289 1.525-.859 4.281-1.276 8.28-1.276l5.708.853c3.807.763 8.516 3.042 14.133 6.851 5.614 3.806 10.229 8.754 13.846 14.842 4.38 7.806 9.657 13.754 15.846 17.847 6.184 4.093 12.419 6.136 18.699 6.136 6.28 0 11.704-.476 16.274-1.423 4.565-.952 8.848-2.383 12.847-4.285 1.713-12.758 6.377-22.559 13.988-29.41-10.848-1.14-20.601-2.857-29.264-5.14-8.658-2.286-17.605-5.996-26.835-11.14-9.235-5.137-16.896-11.516-22.985-19.126-6.09-7.614-11.088-17.61-14.987-29.979-3.901-12.374-5.852-26.648-5.852-42.826 0-23.035 7.52-42.637 22.557-58.817-7.044-17.318-6.379-36.732 1.997-58.24 5.52-1.715 13.706-.428 24.554 3.853 10.85 4.283 18.794 7.952 23.84 10.994 5.046 3.041 9.089 5.618 12.135 7.708 17.705-4.947 35.976-7.421 54.818-7.421s37.117 2.474 54.823 7.421l10.849-6.849c7.419-4.57 16.18-8.758 26.262-12.565 10.088-3.805 17.802-4.853 23.134-3.138 8.562 21.509 9.325 40.922 2.279 58.24 15.036 16.18 22.559 35.787 22.559 58.817 0 16.178-1.958 30.497-5.853 42.966-3.9 12.471-8.941 22.457-15.125 29.979-6.191 7.521-13.901 13.85-23.131 18.986-9.232 5.14-18.182 8.85-26.84 11.136-8.662 2.286-18.415 4.004-29.263 5.146 9.894 8.562 14.842 22.077 14.842 40.539v60.237c0 3.422 1.19 6.279 3.572 8.562 2.379 2.279 6.136 2.95 11.276 1.995 44.163-14.653 80.185-41.062 108.068-79.226 27.88-38.161 41.825-81.126 41.825-128.906-.01-39.771-9.818-76.454-29.414-110.049z">
+    </path>
+</svg>
+    
+</a>
+                
+
+
+                
+
+                
+                
+                
+                <div class="hidden 3xl:flex items-center gap-2">
+                    <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                    <button class="ghost icon" title="Toggle layout" onclick="toggleLayout(event)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="lucide lucide-gallery-horizontal">
+    <path d="M2 3v18"></path>
+    <rect width="12" height="18" x="6" y="3" rx="2"></rect>
+    <path d="M22 3v18"></path>
+</svg>
+</button>
+                </div>
+                <div data-orientation="vertical" role="none" data-slot="separator"
+    class="bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px">
+</div>
+                <button class="ghost icon" onclick="onThemeSwitch(event)" title="Toggle theme">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="size-4.5">
+    <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+    <path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0"></path>
+    <path d="M12 3l0 18"></path>
+    <path d="M12 9l4.65 -4.65"></path>
+    <path d="M12 14.3l7.37 -7.37"></path>
+    <path d="M12 19.6l8.85 -8.85"></path>
+</svg>
+</button>
+            </div>
+        </div>
+    </div>
+</header>
+        <main class="flex flex-1 flex-col">
+            <div class="container-wrapper flex flex-1 flex-col px-2">
+                <div class="group/sidebar-wrapper has-data-[variant=inset]:bg-sidebar flex w-full 3xl:fixed:container 3xl:fixed:px-3 min-h-min flex-1 items-start px-0 [--sidebar-width:220px] [--top-spacing:0] lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)] lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+                    data-slot="sidebar-wrapper"
+                    style="--sidebar-width:calc(var(--spacing) * 72);--sidebar-width-icon:3rem;">
+                    <div class="w-(--sidebar-width) flex-col text-sidebar-foreground sticky top-[calc(var(--header-height)+0.6rem)] z-30 hidden max-h-[calc(100svh-10rem)] overscroll-none bg-transparent [--sidebar-menu-width:--spacing(56)] lg:flex"
+                        data-slot="sidebar">
+                        <div class="h-9"></div>
+                        <div
+                            class="absolute top-8 z-10 h-8 w-(--sidebar-menu-width) shrink-0 bg-gradient-to-b from-background via-background/80 to-background/50 blur-xs">
+                        </div>
+                        <div
+                            class="absolute top-12 right-2 bottom-0 hidden h-full w-px bg-gradient-to-b from-transparent via-border to-transparent lg:flex">
+                        </div>
+                        <div class="flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden mx-auto no-scrollbar w-(--sidebar-menu-width) overflow-x-hidden px-2"
+                            data-sidebar="content" data-slot="sidebar-content" view-transition-name="sidebar">
+                            
+                            
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Rent or connect a GPU</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="runpod.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Rent a GPU on RunPod
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="remote-gpu.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Use your own GPU machine
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="sharing.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Sharing and remote access
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+<div data-slot="sidebar-group" data-sidebar="group" class="relative flex w-full min-w-0 flex-col p-2">
+    <div data-slot="sidebar-group-label" data-sidebar="group-label"
+        class="flex h-8 shrink-0 items-center rounded-md px-2 text-xs ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0 group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 font-medium text-muted-foreground">
+        Speed</div>
+    <div data-slot="sidebar-group-content" data-sidebar="group-content" class="w-full text-sm">
+        <ul data-slot="sidebar-menu" data-sidebar="menu" class="flex w-full min-w-0 flex-col gap-0.5">
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="true" data-sidebar="menu-button"
+        data-size="default" href="performance.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Performance guide
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="benchmarks.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Benchmarks
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+            
+            <li data-slot="sidebar-menu-item" data-sidebar="menu-item" class="group/menu-item relative">
+    <a data-slot="sidebar-menu-button" data-active="false" data-sidebar="menu-button"
+        data-size="default" href="hardware-notes-tesla-t4.html"
+        class="peer/menu-button flex items-center gap-2 rounded-md p-2 text-left ring-sidebar-ring outline-hidden transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[active=true]:font-medium data-[active=true]:text-sidebar-accent-foreground data-[state=open]:hover:bg-sidebar-accent data-[state=open]:hover:text-sidebar-accent-foreground [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground relative h-[30px] w-fit overflow-visible border border-transparent text-[0.8rem] font-medium after:absolute after:inset-x-0 after:-inset-y-1 after:z-0 after:rounded-md data-[active=true]:border-accent data-[active=true]:bg-accent 3xl:fixed:w-full 3xl:fixed:max-w-48">
+        
+        Tesla T4 notes
+        
+        
+        
+        
+    </a>
+</li>
+            
+            
+        </ul>
+    </div>
+</div>
+
+
+
+
+
+<div
+    class="sticky -bottom-1 z-10 h-16 shrink-0 bg-gradient-to-t from-background via-background/80 to-background/50 blur-xs">
+</div>
+                            
+                        </div>
+                    </div>
+                    <div class="h-full w-full">
+                        <div class="flex items-stretch text-[1.05rem] sm:text-[15px] xl:w-full" data-slot="docs">
+                            <div class="flex min-w-0 flex-1 flex-col">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <article class="w-full" view-transition-name="page">
+  <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-2">
+      <div id="page-header" class="flex items-start justify-between">
+        <h1 class="scroll-m-20 text-4xl font-semibold tracking-tight sm:text-3xl xl:text-4xl">
+          Performance guide
+        </h1>
+        <div class="flex items-start gap-2">
+          
+          <button id="copy-page"
+    onclick="fetch(`https://redacid.github.io/VoiceStudioRed/performance.md`).then((r) => r.text()).then((text) => navigator.clipboard.write([new ClipboardItem({ 'text/plain': text })]))"
+    data-slot="button" class="secondary cursor-pointer sm">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy ">
+        <path
+            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z">
+        </path>
+        <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path>
+    </svg>
+    <span class="max-md:hidden">Copy Page</span>
+</button>
+          
+          
+          <a id="previous-button" class="button secondary icon sm" href="sharing.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="sr-only">Previous</span>
+</a>
+          
+          
+          <a id="next-button" class="button secondary icon sm" href="benchmarks.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+    <span class="sr-only">Next</span>
+</a>
+          
+        </div>
+      </div>
+      
+    </div>
+    <div class="flex justify-end items-center">
+      
+
+      
+    </div>
+  </div>
+  <div class="typography w-full flex-1 *:data-[slot=alert]:first:mt-0">
+    <h1 id="performance-guide">Performance guide</h1>
+<p>Where the time goes when VoiceStudioRed feels slow, what you can tune, and what you
+should leave alone. Everything here applies to the current release; numbers
+marked "measured" come from <code>scripts/bench_pipeline.py</code> on a 16 GB Apple
+Silicon M2 — your hardware will differ, but the <em>ratios</em> hold.</p>
+<h2 id="first-the-classic-causes-of-it-got-slow">First: the classic causes of "it got slow"</h2>
+<p>Before touching any knob, check these — they account for most slowness reports:</p>
+<ol>
+<li><strong>A voice profile with an empty Transcript field.</strong> Cloning needs the
+   reference clip's transcript. If the profile doesn't have one, the app runs a
+   full Whisper transcription of the clip — and before v0.3.15 it did that on
+   <strong>every single generate</strong> (the "TTS got much slower after updating, CPU
+   pegged at 100%" regression, #1032). Since v0.3.15 the auto-transcription
+   runs once and is saved onto the profile, but a profile that still has an
+   empty transcript (e.g. imported or hand-edited data) keeps paying an ASR
+   pass per generation. <strong>Fix:</strong> open the voice's editor and check the
+   Transcript box — if it's empty, type or paste what the reference clip says
+   (or just generate once on v0.3.15+ and confirm the box filled itself in).</li>
+<li><strong>The first generation after a (re)start is always the slowest.</strong> Model
+   weights load lazily (~8 s), CUDA builds torch.compile kernels, Apple Silicon
+   warms Metal kernels. Judge speed from the <em>second</em> generation onward.</li>
+<li><strong>Memory pressure.</strong> On a 16 GB unified-memory machine, a browser with 40
+   tabs next to a dub means the OS pages the model in and out — or kills the
+   backend outright ("Can't reach the local backend"). Check Settings →
+   Models for what's resident, and Settings → Performance for free RAM. See
+   <a href="#flush-caches--unload-resident-model">Flush caches / Unload resident model</a>
+   for freeing memory without a restart.</li>
+<li><strong>You're generating on CPU without realizing it.</strong> A driver update, a
+   CUDA/torch mismatch, or simply running on hardware with no supported GPU
+   path silently drops you to CPU — everything works, just several times
+   slower. Three places tell you the truth:
+   - <strong>Settings → Performance → Device &amp; compute</strong> shows the live compute
+     device (<code>cuda</code> / <code>mps</code> / <code>cpu</code>), a "GPU active" badge, and RAM/VRAM
+     readouts.
+   - <strong>Settings → About → Run self-check</strong> (the <code>/system/diagnose</code> endpoint)
+     warns explicitly: <em>"cpu (no GPU acceleration detected)"</em> with a hint
+     about drivers.
+   - <strong>Model Catalogue</strong> shows a routing badge per engine — "GPU active",
+     "CPU fallback", "CPU", or "unknown" when a sidecar GPU runtime has not
+     been verified — with the <em>reason</em> shown as small text under
+     the badge (full text on hover).
+   Note: <strong>PyTorch GPU acceleration on Windows is NVIDIA/CUDA-only</strong> — AMD and
+   Intel GPUs run PyTorch engines on the CPU there (audio.cpp can still use a
+   Radeon through Vulkan; see <a href="install/windows.html">Windows install notes</a>).
+   <strong>Settings → Performance → GPU acceleration</strong> (<code>GET /api/settings/gpu-report</code>)
+   lists, per engine, whether it uses the GPU on this machine and why not
+   otherwise — including "your Radeon was found but this PyTorch build is
+   NVIDIA-only".</li>
+<li><strong>You aborted a dub earlier (fixed in v0.3.23).</strong> Dubbing moves the TTS
+   model to CPU to free VRAM for the ASR model, then moves it back when the
+   transcription finishes. Before v0.3.23 that move-back only ran on the fully
+   successful path, so cancelling a dub, hitting a dub error, or closing the
+   tab mid-transcription left the TTS model stranded on CPU — and <strong>every</strong>
+   later generation ran there, 10-50x slower with the CPU pegged, until the
+   ~15-minute idle unload happened to fire. Restarting the backend cleared it,
+   which made it look random or time-of-day related (#1191). Since v0.3.23 the
+   move-back runs on every exit path, <em>and</em> each generation verifies the model
+   is on the expected device and moves it back itself — so no future code path
+   can strand it again. If you are on an older build, restart the backend.</li>
+</ol>
+<h2 id="what-a-generation-actually-spends-time-on">What a generation actually spends time on</h2>
+<p>For a cloned voice, one generation is: encode the reference clip (~0.4 s,
+measured; cached after the first use for the voices you reuse — a dub's
+per-line clips are each used once, so there's nothing for a cache to save
+there) → synthesize (the bulk; scales with output length) → post-process
+(mastering, watermark; fractions of a second). Long texts are split into
+chunks synthesized sequentially — time scales roughly linearly with text
+length.</p>
+<p>For a dub, the stages are: audio extraction + vocal separation (one-time,
+minutes for long videos) → transcription (on the best accelerator available —
+Apple Silicon uses MLX since v0.3.21, NVIDIA uses CUDA; CPU-only installs fall
+back to the processor) → translation (parallel, 6 concurrent requests for LLM
+providers) → per-segment synthesis (sequential, the bulk of the time) →
+mixing and export (mostly stream-copied, fast).</p>
+<h2 id="knobs-you-can-actually-turn">Knobs you can actually turn</h2>
+<p>All of these are environment variables read by the backend at start. Set them
+in <code>~/.config/omnivoice/env</code> (created by the installer) or your shell profile.
+None of them are required — the defaults are chosen for the common case.</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>OMNIVOICE_DEVICE</code></td>
+<td><code>auto</code></td>
+<td>Pin the compute device (<code>cuda</code> / <code>rocm</code> / <code>xpu</code> / <code>mps</code> / <code>cpu</code>) instead of auto-detect. Same control lives in <strong>Settings → Performance &amp; Device</strong> (the env var wins over the UI pick). Honored only for devices the host actually has — a family that isn't detected is noted and ignored, never obeyed blindly. <code>cpu</code> also hides NVIDIA and AMD GPUs from speech recognition, translation and separately installed engines. Applies at the next backend start.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_XPU_DTYPE</code></td>
+<td><code>bfloat16</code></td>
+<td>Precision OmniVoice loads in on Intel XPU: <code>bfloat16</code>, <code>float16</code> or <code>float32</code>. Unknown values are ignored.</td>
+</tr>
+<tr>
+<td><code>CUDA_VISIBLE_DEVICES</code></td>
+<td>all NVIDIA GPUs</td>
+<td>On a multi-GPU NVIDIA host, expose only the selected physical adapter to VoiceStudioRed and its engine subprocesses. <strong>Settings → Performance &amp; Device → CUDA</strong> lists adapters by index and name, persists their stable GPU UUID, and applies the choice after restart. An externally supplied environment variable wins over the saved UI choice.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_FLASHINFER</code></td>
+<td><code>0</code></td>
+<td>CUDA-only accelerated decoding for the default engine via <a href="https://github.com/flashinfer-ai/flashinfer">FlashInfer</a> kernels (packed CFG attention, fused RMSNorm/RoPE/GEMM) — ~2x on upstream's benchmarks. <code>1</code> enables it; <code>graph</code> also captures CUDA graphs (best when you render one thing at a time). Requires installing the optional <code>flashinfer-python</code> package into the backend environment first (<code class="long">uv pip install flashinfer-python flashinfer-jit-cache --extra-index-url https://flashinfer.ai/whl/cu128/</code>, matching your CUDA build). Replaces <code>torch.compile</code> for that session, pins inference to a single GPU thread (the FlashInfer attention plan is per-generation state), and keeps fused copies of the attention/MLP weights resident (~roughly half the LLM's weight size extra VRAM) — leave it off on tight-VRAM cards. If the package is missing or a FlashInfer/CUDA-graph kernel fails at runtime, the app logs the reason and falls back to the standard path; failures outside those kernels (e.g. a genuine out-of-memory) surface normally.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_PROMPT_DISK_CACHE</code></td>
+<td><code>1</code></td>
+<td>Persist encoded voice-clone references (<code>prompt_cache/</code> in the app data dir, ~10 KB per voice, 32 newest kept) so the first generation with a known voice after a restart skips the reference re-encode and any auto-transcription. Set <code>0</code> to keep the cache in memory only.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_IDLE_TIMEOUT_S</code></td>
+<td><code>900</code></td>
+<td>Seconds of idle before the TTS model unloads to free memory. Raise it (e.g. <code>3600</code>) if you generate in bursts and dislike the ~8 s reload; lower it on tight-memory machines.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_OFFLOAD_AFTER_GENERATION</code></td>
+<td>off</td>
+<td><code>1</code> moves the built-in TTS model to system RAM once generation finishes, and back on the next generation. Same toggle as <strong>Settings → Performance &amp; Device → Memory management</strong> (the env var wins over the UI). See <a href="#offload-to-ram-after-generation">Offload to RAM after generation</a>.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_OFFLOAD_AFTER_GENERATION_GRACE_S</code></td>
+<td><code>3</code></td>
+<td>How long the GPU must stay idle after a generation before that offload runs.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_SIDECAR_IDLE_TIMEOUT_S</code></td>
+<td><code>300</code></td>
+<td>Same idea for sidecar engines (IndexTTS 2.5 etc.).</td>
+</tr>
+<tr>
+<td><code>MIOPEN_FIND_MODE</code></td>
+<td><code>FAST</code></td>
+<td>MIOpen (ROCm) algorithm search. The default exhaustive search costs ~18 s every time it sees a new convolution shape — shape-varying vocoders like IndexTTS's BigVGAN paid it on nearly every chunk. <code>FAST</code> finds a near-optimal kernel in well under a second; the backend sets it at startup, only MIOpen reads it (ROCm on Linux or Windows; inert on CUDA/MPS/CPU), and an exported value always wins over the default.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_LLM_CONCURRENCY</code></td>
+<td><code>6</code></td>
+<td>Parallel LLM translation calls during a dub. Raise for a fast API endpoint, lower if your provider rate-limits.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_GPU_WORKERS</code></td>
+<td>auto</td>
+<td>Concurrent generations on the GPU. Auto-sized from free VRAM (1 worker per 5 GB, max 4); MPS and CPU always get 1. <strong>Do not raise this on ≤10 GB cards or Apple Silicon</strong> — two concurrent jobs over-committing VRAM is exactly the crash class (#567) the auto-sizing exists to prevent.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_CPU_POOL</code></td>
+<td><code>min(8, cores)</code></td>
+<td>Thread pool for CPU-side work (translation dispatch, audio I/O).</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_SINGLE_ENGINE_RESIDENT</code></td>
+<td><code>1</code></td>
+<td>Keep only one TTS engine in memory at a time. Set <code>0</code> on 32 GB+ machines to keep several engines warm across switches.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_UNIFIED_OFFLOAD_HEADROOM_GB</code></td>
+<td><code>6</code></td>
+<td>On unified memory (Apple Silicon): if free RAM is below this when a dub needs the transcription model, the TTS model is fully released first (it reloads on the next generation). Raise to be more aggressive about freeing, lower on 32 GB+ machines to avoid the reload.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_FREE_VRAM_BEFORE_GENERATE</code></td>
+<td><code>auto</code></td>
+<td>Free idle GPU memory (the dictation model, cached voice prompts, allocator caches) just before a generation. <code>auto</code> does it when free RAM is below <code>OMNIVOICE_UNIFIED_OFFLOAD_HEADROOM_GB</code>, or when a CUDA/ROCm GPU has less free VRAM than <code>OMNIVOICE_LOW_MEMORY_HEADROOM_GB</code> (2 GB, the same figure that logs "Low GPU memory"). On a small card a nearly full VRAM otherwise spills into shared system memory and renders several times slower. <code>always</code> frees before every generation; <code>never</code> turns it off.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_INDEXTTS_FP16</code></td>
+<td><code>1</code></td>
+<td>IndexTTS half-precision. Leave on. On ROCm the bfloat16 claim is verified with a tiny test matmul in a child process first: GPUs whose rocBLAS crashes on bf16 load fp32 automatically instead of segfaulting the sidecar. Set <code>0</code> to force fp32 outright.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_ASR_VRAM_PREFLIGHT</code></td>
+<td><code>1</code></td>
+<td>Downgrade transcription precision instead of crashing when VRAM is short (CUDA). Leave on.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_GENERATE_TIMEOUT_S</code></td>
+<td><code>300</code></td>
+<td>Abandon a generation after this many seconds <strong>of actual compute</strong> on an accelerated (GPU-family) host — the clock starts when a worker picks the job up, never while it waits in line. It's a floor, not a ceiling: the budget grows with the text (+1 s per 40 characters past the first 1200), so long inputs rarely need this raised. A <strong>CUDA or ROCm</strong> GPU with less dedicated VRAM than the engine declares it needs is the exception — it pages to system RAM and renders slower than the same machine's CPU, so it gets the CPU budget below instead, length scaling included. An Apple Silicon (MPS) Mac whose memory share (half its RAM) is below that floor — an 8 GB Mac on OmniVoice — gets the same CPU budget, without the low-VRAM warning, because the engine runs there but several times slower than real time. Setting <strong>this</strong> var explicitly turns that off — an explicit value here is the base on every device, under-provisioned or not, so lowering it to fail fast still works. Also settable from <strong>Settings → Performance &amp; Device → Compute-time budget</strong> (persists to <code>prefs.json</code>; takes effect on the next backend restart, same as <code>OMNIVOICE_DEVICE</code> above).</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code></td>
+<td><code>600</code></td>
+<td>Same budget, for hosts that render on the CPU — correct CPU synthesis legitimately takes longer than the accelerated floor, so it gets its own, higher one. It is also the floor a CUDA/ROCm GPU below the engine's declared VRAM floor gets, since that is the performance class it actually falls into. An explicit value here always governs CPU-family generation, independent of <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> above — that var only doubles as a CPU floor when <em>this</em> one is left unset (a legacy shortcut: setting only <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> lowers the watchdog everywhere with one var). Also settable from <strong>Settings → Performance &amp; Device</strong>, which flags a row an external env var is already shadowing instead of claiming a save will apply.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_ENGINE_IMPORT_PROBE_TIMEOUT_S</code></td>
+<td><code>60</code></td>
+<td>How long to wait while checking that a sidecar engine's virtualenv can import the engine. Only affects how quickly a <em>broken</em> venv is ruled out — a probe that runs out of time is treated as "unproven", and the venv is used anyway, so a slow machine is never told its engine is missing. Per-engine override: <code>OMNIVOICE_INDEXTTS_IMPORT_PROBE_TIMEOUT_S</code> (and the same shape for <code>CONFUCIUS4</code>, <code>DOTS_TTS</code>, <code>MOSS_TTS_V15</code>).</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_GPU_QUEUE_TIMEOUT_S</code></td>
+<td><code>1800</code></td>
+<td>How long a job may sit in the GPU queue before it's reported as a saturated pool (a retryable condition — nothing ran). Waiting is normal on 1-worker machines; lower this only if you'd rather fail fast than queue.</td>
+</tr>
+<tr>
+<td><code>OMNIVOICE_PROGRESS_EXTENSION_CAP_S</code></td>
+<td><code>1800</code></td>
+<td>Extra time a job that keeps reporting progress (a model download heartbeat, a finished chunk) may run past its budget — the larger of this and three times the job's own budget. A job that goes silent still stops at its budget. Replaces the old name <code>OMNIVOICE_MODEL_LOAD_TIMEOUT_S</code>, which is still accepted but deprecated; it is unrelated to the cold-load ceiling <code>OMNIVOICE_MODEL_LOAD_TIMEOUT</code>. The app waits out the backend's longest default budget before it gives up on a request itself.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>torch.compile</code> is controlled by capability probes, not an operating-system allowlist. It is attempted only for CUDA when Triton can be imported and the GPU architecture is supported; CPU, MPS, and ordinary Windows installations without a Triton wheel use eager execution. <strong>Settings → Performance → Disable torch.compile</strong> is available on every host for partial Triton installs or GPUs whose compiled kernels fail. The environment alternatives <code>TORCH_COMPILE_DISABLE=1</code>, <code>TORCHDYNAMO_DISABLE=1</code>, and <code>TORCHINDUCTOR_DISABLE=1</code> apply to both the in-process model and subprocess engines. See the <a href="install/windows.html#torch-compile-oom">Windows troubleshooting guide</a>.</p>
+<p>On Ampere (sm_80) and newer CUDA devices, the compile mode is <code>reduce-overhead</code>, which uses CUDA graphs. Turing and Volta devices such as the Tesla T4 use <code>default</code>: Inductor kernels remain compiled, but graph capture is omitted because it could terminate the backend (<a href="https://github.com/redacid/VoiceStudioRed/issues/2135">#2135</a>). <code>OMNIVOICE_FORCE_CUDAGRAPH=1</code> restores the graph mode for controlled benchmarking.</p>
+<h2 id="warnings-before-a-slow-generation">Warnings before a slow generation</h2>
+<p>The 300 s budget used to be discovered the hard way: you pressed Generate,
+waited out the whole budget, and were then told the job was too heavy. Two
+checks now run <strong>before</strong> the request leaves the app, at the one call every
+synthesis path shares (Generate, voice previews, the compare modal, the stories
+editor, profile previews, and streaming).</p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>What you see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The engine declares a VRAM floor above what this GPU has, or routing fell back to CPU</td>
+<td>The routing caveat, naming your card, the engine's floor, and the ways around it. A CUDA/ROCm card below the floor is also <em>budgeted</em> as the CPU-class hardware it performs like — it gets the CPU budget, length scaling included, unless <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> is explicitly set</td>
+</tr>
+<tr>
+<td>The host synthesizes on the CPU <strong>and</strong> the text is over 1200 characters</td>
+<td>A heads-up that this generation may exceed the time budget</td>
+</tr>
+<tr>
+<td>The host synthesizes on Apple Silicon (MPS) <strong>and</strong> the text is over 1200 characters</td>
+<td>The same heads-up — a Mac with enough memory gets the accelerated-host budget (<code>OMNIVOICE_GENERATE_TIMEOUT_S</code>), which a long render can still legitimately exceed; a Mac below the engine's floor (8 GB on OmniVoice) gets the CPU budget</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why 1200 characters:</strong> this advisory threshold matches the free allowance in
+the legacy accelerated/explicit-budget rule: the first 1200 characters get the
+flat base, then the budget grows by 1 s per 40 characters. Default CPU budgeting
+uses a separate rule: its 4 s per character exceeds the 600 s floor above 150
+characters, so a 400-character passage receives 1600 s even though no length
+warning appears. The warning threshold itself is unchanged.</p>
+<p><strong>Which base applies:</strong></p>
+<div class="table-wrapper"><table>
+<thead>
+<tr>
+<th>Host</th>
+<th>Base budget</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Renders on the CPU</td>
+<td><code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code> (see below: with the default value it also scales with the input at CPU speed)</td>
+</tr>
+<tr>
+<td>CUDA/ROCm GPU below the engine's declared VRAM floor, or an Apple Silicon Mac whose half-RAM share is below it, when <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> is not explicitly set</td>
+<td><code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code> (whichever of the two is larger), scaled like a CPU host while the CPU budget is at its default</td>
+</tr>
+<tr>
+<td>Any other accelerated host, MPS included</td>
+<td><code>OMNIVOICE_GENERATE_TIMEOUT_S</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CPU hosts scale much faster than the +1 s per 40 characters.</strong> A CPU render is
+often 10-50x slower than on a GPU, so while <code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code> is
+left at its default the budget grows at 4 s per input character (a 400-character
+passage gets about 27 minutes), capped at 2 hours of base compute allowance.
+Queueing, model loading and the existing progress-extension allowance are
+separate. Each streamed chunk is budgeted from its own text; a silent, wedged job
+exhausts its compute allowance. Setting the CPU budget explicitly turns this
+scaling off and uses your value as the floor (plus the standard +1 s per 40
+characters) — an explicit setting is always authoritative.</p>
+<p>The desktop backstop accounts for the reported automatic CPU ceiling on local
+CPU-routed jobs, and on accelerators budgeted as CPU-class, with the default budget. MCP tools conservatively allow that
+ceiling whenever the CPU budget is not explicitly set. Both waits also include
+model-load, queue, sidecar and progress-extension allowances. The ceiling avoids
+guessing the compute budget from typed text that number normalization or
+pronunciation rules can expand before synthesis.</p>
+<p>MCP generation also allows a separate reference-transcription job before
+synthesis for clone profiles without a cached transcript. That job uses the
+generation base budget, its own queue and progress extension; it does not use
+the standalone transcription timeout. MCP includes this allowance conservatively
+because it cannot inspect the backend's cached reference transcript.</p>
+<p>Both rows above can be overridden, and the two vars are independent:</p>
+<ul>
+<li>An explicit <code>OMNIVOICE_CPU_GENERATE_TIMEOUT_S</code> always governs CPU-family
+  generation, even when the accelerated var is also set.</li>
+<li>An explicit <code>OMNIVOICE_GENERATE_TIMEOUT_S</code> is used verbatim on every
+  accelerated host — <strong>including</strong> an under-provisioned one, which then keeps
+  the value you chose rather than being floored. That is deliberate: it is what
+  lets you lower the watchdog to fail fast everywhere with one setting.</li>
+</ul>
+<p>Both warnings are <strong>advisory</strong> — nothing is blocked. A driver can page to system
+RAM, and a short input fits where a long one does not, so the engine still runs
+if you want it to. Each fires <strong>once per engine per session</strong>, keyed on the
+reason, so a genuinely different problem still gets through but the same
+sentence is not repeated on every synthesis. Switching engines re-arms it.</p>
+<p>If you are already on a CPU-tuned engine (OmniVoice GGUF, Supertonic-3) the
+warning drops the "try a CPU-tuned engine" suggestion — it would be advice to
+switch to what you are already using.</p>
+<h2 id="flush-caches--unload-resident-model">Flush caches / Unload resident model</h2>
+<p>This is the feature the VRAM-starved timeout error ("TTS generate ran for more
+than 300s … Flush caches / Unload the resident model") points at. It frees
+RAM/VRAM <strong>without restarting the app</strong>, and it never loses data — an
+unloaded model simply reloads lazily (~8 s) on the next generation.</p>
+<p>One thing Flush <strong>can't</strong> free: the job that just timed out. An abandoned
+generation cannot be killed from Python — its thread runs to completion and
+holds its VRAM until it does, so a Flush (or a retry) issued seconds after a
+timeout is competing with a job that is still on the device. Wait for it to
+drain, or restart the backend, and then Flush.</p>
+<p>The default OmniVoice engine is quicker to let go: a cancelled or timed-out
+render stops after the decoding step it is on. Only a step that is itself stuck
+keeps the device.</p>
+<p>A <code>/generate</code> request is cancelled when its client disconnects, streamed or not.
+An unfinished take is not saved to history, so keep the connection open until
+the audio arrives. The paired phone apps are the exception: a phone drops its
+connection when it locks, so its take is finished and saved to history.</p>
+<p>Audiobook and Stories chapters are the exception: an abandoned chapter does
+not start another chunk. It stops using the GPU once the chunk it is rendering
+returns. A chunk that is itself stalled still holds the device until it returns.
+Each line (span) is cached once all of its chunks are done, so a retry or resume
+reuses every finished line. It re-renders only the line that was interrupted.</p>
+<p>A render that keeps finishing chunks (a long Generate text or an audiobook
+chapter) is not abandoned when it reaches its budget. It gets extra time while
+chunks keep landing, up to three times its own budget or 30 minutes, whichever
+is longer (#2287). With the default OmniVoice engine, each decoding step inside
+a chunk counts as well, so one long chunk on a slow computer keeps its extra
+time. A render that reports no progress for 5 minutes is still abandoned once
+its budget is used up. Finishing a chapter counts too: joining, watermarking
+and writing it report progress, so a long chapter is not dropped after its last
+chunk (#4903).</p>
+<p>Subprocess-engine unload skips a sidecar while an operation holds its lock, including engine-switch unloads. An idle sidecar is released immediately and respawns on its next request. Explicit shutdown remains the termination path for application exit and failed operations.</p>
+<p><strong>Where it lives:</strong></p>
+<ul>
+<li><strong>Top toolbar → Flush</strong> (the button next to the model-status badge). The
+  dropdown lists every model currently in memory — the TTS model, its
+  co-loaded ASR, the diarization pipeline, and any resident engines or
+  sidecars — with its device and VRAM use, and a per-model <strong>Unload</strong> button
+  where unloading is possible (WhisperX is released together with the TTS
+  model, so it has no button of its own). An engine left resident after you
+  switched away from it is marked <em>"not active — safe to unload"</em>. Below the
+  list are the two bulk actions:</li>
+<li><strong>Flush caches</strong> — runs a multi-pass garbage collection and releases the
+    accelerator's cached memory (CUDA/MPS/XPU/NPU <code>empty_cache</code>). Models stay
+    loaded, so there's no reload cost; this recovers cache/fragmentation
+    memory only.</li>
+<li><strong>Unload all + flush</strong> — the above <strong>plus</strong> fully unloads the resident
+    TTS model. Frees the most memory; the next generation pays the ~8 s
+    reload.</li>
+<li>the engine's <strong>Weights</strong> list in <strong>Model Catalogue</strong> — rows whose weights are resident right now show an
+  "In memory" badge with the same per-model <strong>Unload</strong> button.</li>
+</ul>
+<p><strong>From a script</strong> (the local API on port 3900), the same operations:</p>
+<pre class="highlight"><code class="language-bash">curl -X POST "http://127.0.0.1:3900/system/flush-memory"                    # flush caches
+curl -X POST "http://127.0.0.1:3900/system/flush-memory?unload_model=true"  # + unload TTS model
+curl "http://127.0.0.1:3900/model/loaded"                                   # what's resident
+# unload one model — ids: tts | diarization | sidecar:&lt;id&gt; | sidecars
+curl -X POST "http://127.0.0.1:3900/model/unload/tts"</code></pre>
+<p><strong>When to use it:</strong></p>
+<ul>
+<li><strong>After a VRAM-starved 503 timeout</strong> — a resident model and your generate
+  were contending for GPU memory. Unload all + flush, then retry.</li>
+<li><strong>Before a dub on a tight-memory machine</strong> — transcription needs room the
+  resident TTS model is holding (on Apple Silicon the app does this
+  automatically, see <code>OMNIVOICE_UNIFIED_OFFLOAD_HEADROOM_GB</code> above).</li>
+<li><strong>After switching engines</strong> — with <code>OMNIVOICE_SINGLE_ENGINE_RESIDENT=0</code>,
+  or for sidecar engines, the previous engine can stay in memory; the
+  dropdown shows it and marks it safe to unload.</li>
+<li><strong>Mid batch-run on a small GPU</strong> — an occasional
+  <code>POST /system/flush-memory</code> between jobs keeps cache growth from
+  starving later generations.</li>
+</ul>
+<p><strong>When it won't help:</strong> many generate errors are <em>not</em> memory problems, and
+their messages say so explicitly ("the Flush button won't help here") —
+missing env vars, network failures during a model download, a broken native
+component. Believe the message; Flush only fixes memory contention. Also
+note the app already frees memory on its own when idle
+(<code>OMNIVOICE_IDLE_TIMEOUT_S</code>) — Flush is for when you need the memory <em>now</em>,
+between jobs.</p>
+<h2 id="offload-to-ram-after-generation">Offload to RAM after generation</h2>
+<p>For machines that share the GPU with something else that needs a lot of VRAM,
+such as a local LLM, a game or an image model. <strong>Settings → Performance &amp;
+Device → Memory management → Move the voice model to system RAM after
+generation</strong> (off by default; <code>OMNIVOICE_OFFLOAD_AFTER_GENERATION=1</code> does the
+same and wins over the toggle).</p>
+<ul>
+<li>When a generation finishes and the GPU has been idle for
+  <code>OMNIVOICE_OFFLOAD_AFTER_GENERATION_GRACE_S</code> (3 s), the built-in OmniVoice
+  model moves from the GPU to system RAM. The next generation moves it back
+  first. That takes a few seconds, much less than the ~8 s reload after
+  <strong>Unload</strong>.</li>
+<li>Nothing moves while another generation is running or queued, or while a
+  dub, batch or audiobook job is active; during such a job the check repeats
+  every 10 s, so the model still moves once the job finishes. A run of
+  back-to-back generations pays for one move at the end, not one per
+  generation.</li>
+<li>With <code>OMNIVOICE_FLASHINFER</code> on, its fused weights and captured CUDA graphs
+  are released with the move and rebuilt when the model is back on the GPU.
+  The dub's transcription offload does the same.</li>
+<li>NVIDIA (CUDA), AMD (ROCm), Intel XPU and Apple Silicon (MPS) are supported.
+  On Apple Silicon memory is unified: the move frees the GPU's working set for
+  other GPU apps, not total RAM. On CPU the model already lives in RAM, so the
+  setting does nothing.</li>
+<li>If another app has taken the VRAM when the next generation starts, the move
+  back fails. That generation then runs on the CPU (slower, not an error), and
+  the next one tries again.</li>
+<li>Engines that run in their own process (sidecars such as IndexTTS) are not
+  moved. They release their memory on their own idle timeout
+  (<code>OMNIVOICE_SIDECAR_IDLE_TIMEOUT_S</code>).</li>
+</ul>
+<p>If the timeout error keeps recurring even right after an unload, see
+<a href="install/troubleshooting.html#14-cant-reach-the-local-backend-during-generation--transcription--dubbing">troubleshooting §14</a>
+— the same starvation class has more remedies there (smaller ASR model,
+CPU ASR, the crash-isolated ASR engine).</p>
+<h2 id="platform-notes">Platform notes</h2>
+<ul>
+<li><strong>Apple Silicon</strong>: everything runs on the GPU via MPS/MLX. One generation at
+  a time by design — unified memory means TTS and ASR compete for the same
+  RAM, and the app actively unloads one to make room for the other on 16 GB
+  machines. More RAM directly improves dub throughput (fewer unload/reload
+  cycles).</li>
+<li><strong>NVIDIA</strong>: fp16 + torch.compile on by default. ≥16 GB VRAM parallelizes up
+  to 3-4 concurrent generations (API/batch workloads); ≤10 GB deliberately
+  serializes.</li>
+<li><strong>CPU-only</strong>: expect ~2x slower than MPS, more against CUDA. Prefer the
+  smaller/faster engines (see Model Catalogue) and short reference clips.</li>
+</ul>
+<h2 id="measuring-instead-of-guessing">Measuring instead of guessing</h2>
+<p><code>scripts/bench_pipeline.py</code> (repo checkouts) profiles each stage one at a
+time, memory-safely — it refuses to start a stage without enough free RAM,
+and unloads models between stages:</p>
+<pre class="highlight"><code class="language-bash"># stop the app first — a running backend holds a model and skews numbers
+uv run python scripts/bench_pipeline.py            # everything
+uv run python scripts/bench_pipeline.py tts clone  # just these stages</code></pre>
+<p>If you report a performance issue, pasting its table (plus your platform and
+RAM/VRAM) turns a guessing game into a bisect.</p>
+<p>Measured results per engine/device — and how to contribute yours — live in
+<a href="benchmarks.html">benchmarks.md</a>.</p>
+<h2 id="performance-budgets">Performance budgets</h2>
+<p>CI guards the hot paths above against regressions — not with wall-clock
+budgets (CI hardware varies too much for a stable "≤5 % slower" threshold),
+but with <strong>operation-count budgets</strong> in
+<code>tests/test_perf_operation_budgets.py</code>, which fail on <em>any</em> regression:</p>
+<ul>
+<li><strong>Streaming TTS (<code>/ws/tts</code>)</strong>: exactly one engine <code>generate</code> per sentence
+  chunk, and exactly one text-normalization pass per request (never one per
+  sentence).</li>
+<li><strong>Dub re-mix</strong>: a fit-only re-mix (<code>regen_only=[]</code>) of cached segments
+  makes <strong>zero</strong> TTS calls. The zero-decode / zero-rewrite budget activates
+  with the natural-rate cached fast path (each cache is then decoded exactly
+  once, by the final assembly).</li>
+<li><strong>Dubbing synthesis (native batches)</strong>: N renderable segments at batch width W
+  cost exactly ⌈N/W⌉ <code>generate_batch</code> calls and zero per-segment <code>generate</code>
+  calls when native batching is enabled, in both interactive and queued jobs.</li>
+<li><strong>NLLB dubbing translation</strong>: rows sharing a target language render in
+  bounded batches instead of one model forward per subtitle. Mixed targets
+  retain their request order, and a failed batch retries per row.</li>
+</ul>
+<p>Updating a budget is a deliberate act: if a change legitimately adds an
+operation to a guarded path, change the expected count in the same PR with a
+comment justifying the new floor. Never loosen a budget just to make CI pass
+— that is the regression the budget exists to catch.</p>
+<h2 id="batch-and-streaming-behavior">Batch and streaming behavior</h2>
+<p>Interactive and Batch Dubbing render several segments in one native forward pass when the
+selected engine supports it. The width is derived from the host rather than
+fixed, because a wider forward pass needs proportionally more device memory:
+CPU hosts and cards with less than ~2 GB of headroom above the engine's
+single-job requirement stay at one segment, and the width steps up to 2, 4,
+and 8 as headroom allows. <code>OMNIVOICE_DUB_BATCH_WIDTH</code> overrides it (1 disables
+batching, 16 is the ceiling). Engines without native batching inherit a
+compatibility fallback that preserves the one-segment behavior.</p>
+<p>NLLB similarly groups subtitles by target language and translates four rows
+per forward pass on CPU/MPS or eight on CUDA by default. Set
+<code>OMNIVOICE_NLLB_BATCH_SIZE=1</code> to disable it or choose up to 32 explicitly.</p>
+<p>Streaming clients also receive measured latency in the <code>/ws/tts</code> terminal
+ <code>done</code> frame: <code>ttfa_ms</code> is request-to-first-audio, <code>gen_time_s</code> is the
+end-to-end wall clock including delivery, and <code>rtf</code> is <em>synthesis</em> time
+divided by generated-audio duration — measured around the render calls only,
+so a slow client cannot inflate it. The backend log records the same values, so a slow first chunk is
+ distinguishable from a fast first chunk followed by a long render.</p>
+<h2 id="things-that-look-like-knobs-but-arent">Things that look like knobs but aren't</h2>
+<ul>
+<li><strong>Deleting and re-adding a voice</strong> doesn't speed anything up; the reference
+  encode is cached per file for voices you reuse. (A dub's per-line reference
+  clips are the deliberate exception — each is a distinct clip used once, so
+  there's nothing for a cache to save.)</li>
+<li><strong>Killing the backend between generations</strong> makes everything slower — you
+  pay the model load every time. The idle timeout already frees memory when
+  it's genuinely idle.</li>
+<li><strong>Reloading speech-to-text per request</strong> isn't needed either: accurate
+  dictation, voice-clone reference transcripts, <code>/v1/audio/transcriptions</code> and
+  voice conversion share one loaded model between requests. It is released
+  after the idle timeout, before a TTS model loads or generates, or from the
+  loaded-models <strong>Unload</strong> control (listed as <em>transcription</em>).</li>
+<li><strong><code>OMNIVOICE_PRELOAD_TTS_ASR</code></strong> exists for a legacy in-process Whisper
+  fallback; enabling it costs memory on every start and speeds up nothing on
+  a default install.</li>
+</ul>
+<h2 id="long-books">Long books</h2>
+<p>The Audiobook and Stories tracker shows the realtime factor as the render
+runs. Below 1× the book renders slower than it plays: a 3 h 40 min book at
+0.5× needs about 7 h 20 min. The time left follows the measured rate, so it
+settles after the first few chunks. To go faster, pick <strong>Fast</strong> or <strong>Balanced</strong>
+under Speed / quality (fewer OmniVoice sampling steps), or preview one chapter
+first to compare engines. A tracker that reports a stall has finished no chunk
+for several typical chunk times; check Logs → Backend, then Stop and create
+again — finished chapters and lines are cached and are not re-rendered.</p>
+<p>Every chapter reuses the warm engine. Earlier builds created a fresh engine for
+each chapter, which for a sidecar engine (OmniVoice on Apple Silicon included)
+meant a new process and a full model load per chapter, with the previous
+process left resident until the app quit (#3417).</p>
+<h2 id="local-render-diagnostics">Local render diagnostics</h2>
+<p>For a slow Studio, Stories or Audiobook render, save a diagnostic bundle from
+<strong>Settings → About → Save diagnostic bundle</strong> before restarting the backend.
+<code>render_traces.json</code> contains the last 32 completed or interrupted render
+requests in this backend process. The same compact records appear in the backend
+log. Nothing is uploaded automatically; you choose whether to share the bundle.</p>
+<p>Each record has a random correlation ID, render surface, total elapsed seconds,
+transport outcome, and per-stage elapsed seconds, call counts and failure counts:
+<code>synthesis</code>, <code>join</code>, <code>effects</code>, <code>save</code>, <code>watermark</code>, <code>cache</code>, and <code>mux</code> where used.
+Scripts, voice names, file paths, audio and exception messages are never recorded.
+The recorder is in-memory, bounded, and behaves the same on every supported OS.</p>
+<p>Timings cover the full HTTP response, including streamed work and GPU-pool jobs.
+They are inclusive wall-clock durations: overlapping/nested stages must not be
+added together. Model loading, queueing, network waits and other uninstrumented
+work remain in the total. <code>complete</code> means the HTTP stream completed; a stream can
+still contain a handled generation error, so check stage failures and the error
+log too. Disconnects preserve partial timings. A backend crash loses unfinished in-memory
+traces, so attach the crash log as well.</p>
+<p><code>tests/test_render_trace.py</code> protects 100- and 400-chunk Studio/long-form renders
+with hardware-independent budgets: one synthesis per chunk, one assembly,
+one final Studio effects pass, and linear copied sample volume. No model download
+or wall-clock speed threshold is involved. These complement the streaming/dub
+budgets in <code>tests/test_perf_operation_budgets.py</code>.</p>
+  </div>
+</article>
+                                <div id="bottom-navigation" class="mx-auto flex h-16 w-full max-w-2xl items-center justify-between gap-2 px-4 md:px-0">
+    
+    <a class="button secondary" href="sharing.html">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-left">
+    <path d="M5 12l14 0"></path>
+    <path d="M5 12l6 6"></path>
+    <path d="M5 12l6 -6"></path>
+</svg>
+    <span class="max-[500px]:hidden truncate">Sharing and remote access</span>
+</a>
+    
+    
+    <a class="button secondary" href="benchmarks.html">
+    <span class="max-[500px]:hidden truncate">Benchmarks</span>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+    class="tabler-icon tabler-icon-arrow-right">
+    <path d="M5 12l14 0"></path>
+    <path d="M13 18l6 -6"></path>
+    <path d="M13 6l6 6"></path>
+</svg>
+</a>
+    
+</div>
+                                
+                                
+                            </div>
+                            
+                            
+<dialog id="bottom-sidebar" class="phone-menu" aria-label="Menu" onclick="onBottomSidebarDialogClick(event)">
+    <form method="dialog"><button>✕ Close</button></form>
+    
+    
+    <a href="index.html">VoiceStudioRed</a>
+    
+    
+    
+    <details name="section" >
+        <summary>Get started</summary>
+        
+        <p>Install</p>
+        
+        <a href="install/windows.html" >Install on Windows</a>
+        
+        <a href="install/macos.html" >Install on macOS</a>
+        
+        <a href="install/linux.html" >Install on Linux</a>
+        
+        <a href="mobile.html" >Phone apps</a>
+        
+        <a href="install/docker.html" >Docker</a>
+        
+        <a href="install/script.html" >Install script</a>
+        
+        <a href="install/nix.html" >Nix</a>
+        
+        <a href="install/agent.html" >With an AI agent</a>
+        
+        
+        <p>AMD graphics cards</p>
+        
+        <a href="install/windows-rocm.html" >ROCm on Windows</a>
+        
+        <a href="install/wsl-amd-rocm.html" >ROCm in WSL</a>
+        
+        
+        <p>First steps</p>
+        
+        <a href="feature-catalog.html" >What it can do</a>
+        
+        <a href="electron-launchpad.html" >Launchpad</a>
+        
+        <a href="electron-runtime.html" >Runtime setup</a>
+        
+        <a href="downloading-models.html" >Downloading models</a>
+        
+        <a href="local-model-folders.html" >Local model folders</a>
+        
+        <a href="setup/huggingface-token.html" >Hugging Face token</a>
+        
+        
+        <p>Keep it up to date</p>
+        
+        <a href="update-channels.html" >Updates</a>
+        
+        <a href="electron-migration.html" >Moving to Electron</a>
+        
+        <a href="install/uninstall.html" >Uninstall</a>
+        
+        
+        <p>In other languages</p>
+        
+        <a href="readme/README_UK.html" >Ukrainian</a>
+        
+        <a href="readme/README_CN.html" >Chinese (Simplified)</a>
+        
+        <a href="readme/README_JA.html" >Japanese</a>
+        
+        <a href="readme/README_KO.html" >Korean</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Use the app</summary>
+        
+        <p>Voices</p>
+        
+        <a href="electron-voice-design.html" >Voice design</a>
+        
+        <a href="voice-design.html" >Design attributes</a>
+        
+        <a href="electron-gallery.html" >Voice gallery</a>
+        
+        <a href="profile-portraits.html" >Voice profiles</a>
+        
+        <a href="persona-format.html" >Portable personas</a>
+        
+        
+        <p>Speech</p>
+        
+        <a href="expressive-speech.html" >Expressive speech</a>
+        
+        <a href="audio-quality.html" >Audio quality</a>
+        
+        <a href="generation-parameters.html" >Generation parameters</a>
+        
+        <a href="languages.html" >Languages</a>
+        
+        <a href="electron-playback.html" >Playback</a>
+        
+        
+        <p>Dubbing</p>
+        
+        <a href="electron-dubbing.html" >Dubbing workspace</a>
+        
+        <a href="dubbing/multi-speaker-guide.html" >Several speakers</a>
+        
+        <a href="dubbing/translation-engines.html" >Translation engines</a>
+        
+        <a href="dubbing/export.html" >Export a dub</a>
+        
+        <a href="electron-batch.html" >Batch dubbing</a>
+        
+        
+        <p>Stories and text</p>
+        
+        <a href="electron-longform.html" >Stories and Audiobooks</a>
+        
+        <a href="electron-transcriptions.html" >Transcriptions</a>
+        
+        <a href="features/dictation.html" >Dictation</a>
+        
+        <a href="features/diarization.html" >Speaker diarization</a>
+        
+        
+        <p>Projects and tools</p>
+        
+        <a href="electron-projects.html" >Projects</a>
+        
+        <a href="electron-tools.html" >Tools</a>
+        
+        <a href="electron-workflows.html" >Workflows</a>
+        
+        
+        <p>Settings</p>
+        
+        <a href="electron-performance.html" >Compute and performance</a>
+        
+        <a href="electron-language-picker.html" >Interface language</a>
+        
+        <a href="electron-llm-providers.html" >LLM providers</a>
+        
+        <a href="electron-connections.html" >Network and credentials</a>
+        
+        <a href="electron-privacy.html" >Privacy and retention</a>
+        
+        <a href="electron-storage.html" >Storage settings</a>
+        
+        <a href="electron-macos-shell.html" >macOS shell</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" open>
+        <summary>RunPod and GPUs</summary>
+        
+        <p>Rent or connect a GPU</p>
+        
+        <a href="runpod.html" >Rent a GPU on RunPod</a>
+        
+        <a href="remote-gpu.html" >Use your own GPU machine</a>
+        
+        <a href="sharing.html" >Sharing and remote access</a>
+        
+        
+        <p>Speed</p>
+        
+        <a href="performance.html" aria-current="page">Performance guide</a>
+        
+        <a href="benchmarks.html" >Benchmarks</a>
+        
+        <a href="hardware-notes-tesla-t4.html" >Tesla T4 notes</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Engines and models</summary>
+        
+        <p>Overview</p>
+        
+        <a href="engines/index.html" >Choose an engine</a>
+        
+        <a href="engines/disk-usage.html" >Disk usage</a>
+        
+        
+        <p>Speech engines</p>
+        
+        <a href="engines/omnivoice.html" >OmniVoice (default)</a>
+        
+        <a href="engines/omnivoice-gguf.html" >OmniVoice GGUF</a>
+        
+        <a href="engines/omnivoice-subprocess.html" >OmniVoice, isolated</a>
+        
+        <a href="engines/audio-cpp.html" >audio.cpp</a>
+        
+        <a href="engines/confucius4-tts.html" >Confucius4-TTS</a>
+        
+        <a href="engines/cosyvoice.html" >CosyVoice</a>
+        
+        <a href="engines/cosyvoice-gguf.html" >CosyVoice 3 GGUF</a>
+        
+        <a href="engines/dots-tts.html" >dots.tts</a>
+        
+        <a href="engines/gpt-sovits.html" >GPT-SoVITS</a>
+        
+        <a href="engines/indextts.html" >IndexTTS</a>
+        
+        <a href="engines/kittentts.html" >KittenTTS</a>
+        
+        <a href="engines/mlx-audio.html" >MLX-Audio</a>
+        
+        <a href="engines/moss-tts-nano.html" >MOSS-TTS-Nano</a>
+        
+        <a href="engines/moss-tts-v15.html" >MOSS-TTS-v1.5</a>
+        
+        <a href="engines/pockettts.html" >PocketTTS</a>
+        
+        <a href="engines/sherpa-onnx.html" >Sherpa-ONNX</a>
+        
+        <a href="engines/supertonic3.html" >Supertonic-3</a>
+        
+        <a href="engines/voxcpm2.html" >VoxCPM2</a>
+        
+        
+        <p>Sound effects</p>
+        
+        <a href="engines/moss-soundeffect.html" >MOSS-SoundEffect</a>
+        
+        
+        <p>Transcription engines</p>
+        
+        <a href="engines/whisperx.html" >WhisperX (default)</a>
+        
+        <a href="engines/faster-whisper.html" >Faster-Whisper</a>
+        
+        <a href="engines/faster-whisper-isolated.html" >Faster-Whisper, isolated</a>
+        
+        <a href="engines/funasr.html" >FunASR</a>
+        
+        <a href="engines/mlx-whisper.html" >MLX Whisper</a>
+        
+        <a href="engines/moonshine.html" >Moonshine</a>
+        
+        <a href="engines/openai-compatible-asr.html" >OpenAI-compatible</a>
+        
+        <a href="engines/nemo-parakeet.html" >Parakeet (NeMo)</a>
+        
+        <a href="engines/parakeet-mlx.html" >Parakeet (MLX)</a>
+        
+        <a href="engines/pytorch-whisper.html" >PyTorch Whisper</a>
+        
+        <a href="engines/sherpa-onnx-asr.html" >Sherpa-ONNX dictation</a>
+        
+        <a href="engines/whisper-cpp.html" >whisper.cpp</a>
+        
+        
+        <p>Licences</p>
+        
+        <a href="licensing/model-inventory.html" >Model licences</a>
+        
+        <a href="licensing/model-review-workflow.html" >Reviewing notices</a>
+        
+        <a href="model-credits.html" >Model credits</a>
+        
+        
+        <p>Train your own</p>
+        
+        <a href="training.html" >Training</a>
+        
+        <a href="data_preparation.html" >Data preparation</a>
+        
+        <a href="data_preparation_advanced.html" >Advanced preparation</a>
+        
+        <a href="evaluation.html" >Evaluation</a>
+        
+        <a href="migration/real-time-voice-cloning.html" >From Real-Time-Voice-Cloning</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>API and integrations</summary>
+        
+        <p>API</p>
+        
+        <a href="speech-platform.html" >Local speech API</a>
+        
+        <a href="api-auth.html" >Authentication</a>
+        
+        <a href="elevenlabs-api.html" >ElevenLabs-compatible API</a>
+        
+        <a href="production-private-api.html" >Production service</a>
+        
+        
+        <p>AI agents</p>
+        
+        <a href="mcp.html" >MCP server</a>
+        
+        <a href="agentic-voice.html" >Agentic voice</a>
+        
+        
+        <p>Phone calls</p>
+        
+        <a href="calls.html" >Workflows and Calls</a>
+        
+        <a href="integrations/calls.html" >Call agent</a>
+        
+        <a href="integrations/twilio.html" >Twilio</a>
+        
+        
+        <p>Other services</p>
+        
+        <a href="integrations/n8n.html" >n8n</a>
+        
+        <a href="integration-directory.html" >All integrations</a>
+        
+        
+    </details>
+    
+    
+    
+    <details name="section" >
+        <summary>Help</summary>
+        
+        <p>When something goes wrong</p>
+        
+        <a href="install/troubleshooting.html" >Troubleshooting</a>
+        
+        <a href="install/dependencies.html" >Dependencies</a>
+        
+        <a href="electron-logs.html" >Logs and diagnostics</a>
+        
+        <a href="electron-repair.html" >VoiceStudioRed Agent</a>
+        
+        
+    </details>
+    
+    
+</dialog>
+                            <div
+                                class="sticky top-[calc(var(--header-height)+1px)] ml-auto hidden h-[calc(100svh-var(--header-height)-var(--footer-height))] w-72 flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
+                                <div class="h-(--top-spacing) shrink-0"></div>
+                                
+                                
+                                <div id="toc" view-transition-name="toc" class="no-scrollbar overflow-y-auto px-8">
+    <div class="flex flex-col gap-2 p-4 pt-0 text-sm">
+        <p class="text-muted-foreground bg-background sticky top-0 h-6 text-xs">On This Page</p>
+        
+        
+        
+        
+        <a href="#first-the-classic-causes-of-it-got-slow" data-active="false" data-depth="2">
+            First: the classic causes of "it got slow"
+        </a>
+        
+
+        
+        <a href="#what-a-generation-actually-spends-time-on" data-active="false" data-depth="2">
+            What a generation actually spends time on
+        </a>
+        
+
+        
+        <a href="#knobs-you-can-actually-turn" data-active="false" data-depth="2">
+            Knobs you can actually turn
+        </a>
+        
+
+        
+        <a href="#warnings-before-a-slow-generation" data-active="false" data-depth="2">
+            Warnings before a slow generation
+        </a>
+        
+
+        
+        <a href="#flush-caches--unload-resident-model" data-active="false" data-depth="2">
+            Flush caches / Unload resident model
+        </a>
+        
+
+        
+        <a href="#offload-to-ram-after-generation" data-active="false" data-depth="2">
+            Offload to RAM after generation
+        </a>
+        
+
+        
+        <a href="#platform-notes" data-active="false" data-depth="2">
+            Platform notes
+        </a>
+        
+
+        
+        <a href="#measuring-instead-of-guessing" data-active="false" data-depth="2">
+            Measuring instead of guessing
+        </a>
+        
+
+        
+        <a href="#performance-budgets" data-active="false" data-depth="2">
+            Performance budgets
+        </a>
+        
+
+        
+        <a href="#batch-and-streaming-behavior" data-active="false" data-depth="2">
+            Batch and streaming behavior
+        </a>
+        
+
+        
+        <a href="#things-that-look-like-knobs-but-arent" data-active="false" data-depth="2">
+            Things that look like knobs but aren't
+        </a>
+        
+
+        
+        <a href="#long-books" data-active="false" data-depth="2">
+            Long books
+        </a>
+        
+
+        
+        <a href="#local-render-diagnostics" data-active="false" data-depth="2">
+            Local render diagnostics
+        </a>
+        
+
+        
+        
+        
+        
+
+    </div>
+    <div class="h-12"></div>
+
+</div>
+                                
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer view-transition-name="footer"
+    class="group-has-[.section-soft]/body:bg-surface/40 3xl:fixed:bg-transparent dark:bg-transparent">
+    <div class="container-wrapper px-4 xl:px-6">
+        <div class="flex h-(--footer-height) items-center justify-between">
+            <div class="text-muted-foreground w-full text-center text-xs leading-loose sm:text-sm">
+                
+                <a href="https://github.com/asiffer/mkdocs-shadcn">shadcn theme</a> provided by
+                <a href="https://github.com/asiffer">@asiffer</a>
+            </div>
+        </div>
+    </div>
+</footer>
+    </div>
+     
+
+<script src="search/main.js"></script>
+
+
+    
+
+    <script integrity="sha384-JLNLRFGzvOp0up707XKgSnAjjt1w5BF/+lbeLQvlf6mNwf0m89IXFdpNAk4t6Hcs"
+        src="js/copy-button.js"></script>
+    <script integrity="sha384-JBx6cBEiyhK1KPwZgBHiI6GDaAmvlOxMQFyWAZTEpW5Ifo5XQ2LBcJ61GVOumwF1"
+        src="js/sidebar.js"></script>
+    <script integrity="sha384-fNURFMRt0p/HqXnQnV4+CT9dX1GiU5F0fC3pFbg7gfoANytoUMErSW7suWSBkSuF"
+        src="js/slider.js"></script>
+    <script>updatePygmentsStylesheet();</script>
+    
+    
+    
+    <script type="speculationrules">
+{
+  "prerender": [
+    {
+      "where": {
+          "selector_matches": ["#next-button", "#previous-button"]
+      }
+    }
+  ]
+}
+</script>
+</body>
+
+</html>
