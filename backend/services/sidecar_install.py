@@ -1200,10 +1200,71 @@ _MISSING_COMPILER_MARKERS = (
 )
 
 
+def _flat_output(lines: Iterable[str]) -> str:
+    """Output as one lower-case line, so a wrapped message still matches.
+
+    Build tools wrap long messages ("... 14.0 or greater is\\n required", #4559),
+    and uv also draws its error tree (``│``, ``├─▶``) through the wrapped text.
+    """
+    return " ".join(re.sub(r"[│├╰─▶×]", " ", " ".join(lines)).split()).lower()
+
+
 def _output_shows_missing_compiler(lines: Iterable[str]) -> bool:
     """True when a failing build's own output says no compiler is installed."""
-    text = "\n".join(lines).lower()
+    text = _flat_output(lines)
     return any(marker in text for marker in _MISSING_COMPILER_MARKERS)
+
+
+_TRANSIENT_NETWORK_MARKERS = (
+    "error sending request",
+    "connection reset",
+    "connection closed before",
+    "connection error",
+    "connectionerror",
+    "operation timed out",
+    "read timed out",
+    "error decoding response body",
+    "end of file before message length",
+    "http status server error",
+    "429 too many requests",
+    "dns error",
+)
+
+
+def _failed_package(lines: Iterable[str]) -> "tuple[str, str] | None":
+    """``(reason, remedy)`` when a package itself is the problem, else None.
+
+    Running the install again gives the same answer, so these must not read as a
+    network failure. The wording is uv's own (0.11).
+    """
+    text = _flat_output(lines)
+    if any(marker in text for marker in _TRANSIENT_NETWORK_MARKERS):
+        return None  # the connection failed too, so the network advice is right
+    if "hash mismatch for" in text:
+        return "a downloaded package does not match its expected checksum", (
+            "The file was changed on the way (a proxy, antivirus or mirror) or replaced "
+            "at its source, so it was not installed. Turn off the mirror or proxy if you "
+            "use one, then re-run the install. If it happens again, please report it."
+        )
+    gone = "http status client error (404" in text or "http status client error (410" in text
+    if gone or "no solution found when resolving dependencies" in text:
+        return "a package version this engine needs is not available", (
+            "Running the install again will not help. Update VoiceStudioRed and try again. "
+            "If you are on the latest version, please report it with this log."
+        )
+    return None
+
+
+def _user_index_mirror(env: "dict[str, str]") -> "tuple[str, str] | None":
+    """``(host, settings that name it)`` of the user's PyPI mirror, if any."""
+    from urllib.parse import urlsplit
+
+    chosen = {}
+    for key in ("UV_DEFAULT_INDEX", "UV_INDEX_URL"):
+        host = urlsplit(env.get(key, "").strip().rpartition("=")[2]).hostname
+        if host and host not in ("pypi.org", "files.pythonhosted.org"):
+            chosen[key] = host
+    return (next(iter(chosen.values())), " and ".join(chosen)) if chosen else None
 
 
 def _missing_compiler_remediation(platform: str = sys.platform) -> str:
@@ -1938,11 +1999,12 @@ def _step_install_deps(spec: SidecarSpec, job: dict) -> None:
     # Always `--python <this engine's venv>`: the install can only ever land in
     # the venv this engine owns, never the app's interpreter.
     job.pop("_last_run_output", None)
+    env = uv_subprocess_env(Path(get_engines_dir(DATA_DIR)))
     rc = _run_logged(
         job,
         [uv, "pip", "install", "--python", str(py), *target],
         timeout=_UV_PIP_INSTALL_TIMEOUT_S,
-        env=uv_subprocess_env(Path(get_engines_dir(DATA_DIR))),
+        env=env,
     )
     if rc != 0:
         if _output_shows_disk_full(job.get("_last_run_output") or ()):
@@ -1953,6 +2015,16 @@ def _step_install_deps(spec: SidecarSpec, job: dict) -> None:
                 f"uv pip install failed (exit {rc}): no C++ compiler found.",
                 _missing_compiler_remediation(),
             )
+        package = _failed_package(job.get("_last_run_output") or ())
+        if package:
+            reason, remedy = package
+            mirror = _user_index_mirror(env)
+            if mirror:
+                remedy = (
+                    f"Your package mirror ({mirror[0]}) may be out of date: clear {mirror[1]} "
+                    f"in Settings → Environment and re-run the install. {remedy}"
+                )
+            raise _StepError(f"uv pip install failed (exit {rc}): {reason}.", remedy)
         hint = (
             "Usually a network hiccup — re-run the install to resume. Behind a "
             "proxy, set HTTPS_PROXY in Settings → Environment first."
