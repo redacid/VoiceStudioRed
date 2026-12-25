@@ -1387,6 +1387,19 @@ def _run_inference(
                 postprocess_output=postprocess_output, **kwargs
             )
 
+        def _render(seed, *args):
+            """One piece of the take; tried once more if it comes back empty."""
+            from services.chunked_tts import next_seed, retry_empty_take
+
+            def take(wanted):
+                if wanted is not None:
+                    torch.manual_seed(wanted)
+                return _gen(*args)[0]
+
+            return retry_empty_take(
+                take(seed), lambda: take(next_seed(used_seed if seed is None else seed)),
+                voice_is_fixed=bool(ref_audio_path))
+
         # Inline [pause Nms] markers (issue #276), SSML-lite tags and the
         # opt-in paragraph gaps: split the text and stitch silence
         # between independently-synthesized spans. Plain text with default
@@ -1405,11 +1418,11 @@ def _run_inference(
                 # An explicit overall `duration` can't be split across spans, so
                 # it only applies to a take that is one unsplit span. Chunks
                 # of a long span get the no-pause path's per-chunk seed.
-                if chunk_index is not None and used_seed is not None:
-                    torch.manual_seed(used_seed + chunk_index)
+                seed = (used_seed + chunk_index
+                        if chunk_index is not None and used_seed is not None else None)
                 span_duration = duration if (len(segments) == 1 and chunk_index is None
                                              and speed_factor is None) else None
-                return _gen(span_text, span_duration, _span_speed(speed, speed_factor))[0]
+                return _render(seed, span_text, span_duration, _span_speed(speed, speed_factor))
             audio_out = _render_with_pauses(
                 _gen_span, segments, sr, trim_spans=trim_spans,
                 max_chunk_chars=_max_chars, crossfade_ms=_xfade_ms, dropped_sink=dropped_sink,
@@ -1425,15 +1438,14 @@ def _run_inference(
                 for i, chunk_text in enumerate(text_chunks):
                     # Vary the seed per chunk (deterministically) to avoid
                     # correlated RNG artifacts across chunk boundaries.
-                    if used_seed is not None:
-                        torch.manual_seed(used_seed + i)
-                    parts.append(_gen(chunk_text, None)[0])
+                    parts.append(_render(
+                        None if used_seed is None else used_seed + i, chunk_text, None))
                     _note_generate_progress()
                 audio_out = concatenate_audio_chunks(parts, sr, _xfade_ms,
                                                      texts=text_chunks,
                                                      sink=dropped_sink)
             else:
-                audio_out = _gen(text, duration)[0]
+                audio_out = _render(None, text, duration)
 
         # Apply DSP effect preset. The VoiceStudioRed model never masters its own
         # output, so mastering always runs here (unchanged behavior).
@@ -1508,6 +1520,25 @@ def _run_backend_inference(
             })
         sr = backend.sample_rate
 
+        from services.tts_backend import speaks_in_default_voice
+        voice_is_fixed = bool(ref_audio_path or preset_voice or speaks_in_default_voice(backend))
+
+        def _render(piece, length, call_kwargs, seed):
+            """One piece of the take; tried once more if it comes back empty."""
+            from services.chunked_tts import next_seed, retry_empty_take
+
+            def take(params):
+                return trace_call("synthesis", backend.generate, piece, duration=length, **params)
+
+            def again():
+                other = next_seed(seed)
+                if other is None:
+                    return take(call_kwargs)
+                torch.manual_seed(other)
+                return take({**call_kwargs, **({"seed": other} if forwards_seed else {})})
+
+            return retry_empty_take(take(call_kwargs), again, voice_is_fixed=voice_is_fixed)
+
         # Inline [pause Nms] markers (issue #276), SSML-lite tags and the
         # opt-in gaps work for every engine — the silence stitching is model-free.
         segments, has_pause, trim_spans = _plan_generate(text, joins, effect_preset)
@@ -1538,8 +1569,9 @@ def _run_backend_inference(
                 span_kwargs["speed"] = _span_speed(speed, speed_factor)
                 span_duration = duration if (len(segments) == 1 and chunk_index is None
                                              and speed_factor is None) else None
-                return trace_call("synthesis", backend.generate, span_text,
-                                  duration=span_duration, **span_kwargs)
+                return _render(span_text, span_duration, span_kwargs,
+                               used_seed + chunk_index if chunk_index is not None and used_seed is not None
+                               else used_seed)
             audio_out = _render_with_pauses(
                 _gen_span, segments, sr, trim_spans=trim_spans,
                 max_chunk_chars=_max_chars, crossfade_ms=_xfade_ms, dropped_sink=dropped_sink,
@@ -1556,9 +1588,8 @@ def _run_backend_inference(
                     chunk_kwargs = dict(gen_kwargs)
                     if forwards_seed and used_seed is not None:
                         chunk_kwargs["seed"] = used_seed + i
-                    parts.append(trace_call("synthesis", backend.generate,
-                        chunk_text, duration=None, **chunk_kwargs
-                    ))
+                    parts.append(_render(chunk_text, None, chunk_kwargs,
+                                         None if used_seed is None else used_seed + i))
                     _note_generate_progress()
                 audio_out = concatenate_audio_chunks(parts, sr, _xfade_ms,
                                                      texts=text_chunks,
@@ -1566,7 +1597,7 @@ def _run_backend_inference(
             else:
                 if forwards_seed and used_seed is not None:
                     gen_kwargs["seed"] = used_seed
-                audio_out = trace_call("synthesis", backend.generate, text, duration=duration, **gen_kwargs)
+                audio_out = _render(text, duration, gen_kwargs, used_seed)
 
         return _apply_effect_chain(
             audio_out, sr, effect_preset,
@@ -2492,48 +2523,55 @@ async def generate_speech(
             so what the user hears mid-stream matches the saved take.
             """
             import torch
-            try:
-                if used_seed is not None:
-                    torch.manual_seed(used_seed + i)
+            from services.chunked_tts import next_seed, retry_empty_take
+            from services.tts_backend import generate_with_cached_ref, speaks_in_default_voice
+
+            def synthesize(seed):
+                if seed is not None:
+                    torch.manual_seed(seed)
+                advanced = {
+                    key: value for key, value in {
+                        "t_shift": t_shift,
+                        "layer_penalty_factor": layer_penalty_factor,
+                        "position_temperature": position_temperature,
+                        "class_temperature": class_temperature,
+                    }.items() if value is not None
+                }
                 if _backend is not None:
                     _lang = None if (language and language.lower() == "auto") else language
-                    raw = trace_call("synthesis", _backend.generate,
+                    return trace_call("synthesis", _backend.generate,
                         chunk_text, duration=None, language=_lang,
                         ref_audio=ref_audio_path, ref_text=ref_text,
                         instruct=instruct, num_step=num_step,
                         guidance_scale=guidance_scale, speed=speed,
                         denoise=denoise, postprocess_output=postprocess_output,
+                        **({"voice": preset_voice} if preset_voice else {}),
                         **(emotion_kwargs if getattr(_backend, "supports_emotion", False) else {}),
-                        **({
-                            key: value for key, value in {
-                                "t_shift": t_shift,
-                                "layer_penalty_factor": layer_penalty_factor,
-                                "position_temperature": position_temperature,
-                                "class_temperature": class_temperature,
-                            }.items() if value is not None
-                        } if getattr(
+                        **(advanced if getattr(
                             _backend, "supports_native_omnivoice_controls", False
                         ) else {}),
-                        **({"seed": used_seed + i} if used_seed is not None and _backend_supports_seed(_backend) else {}),
+                        **({"seed": seed} if seed is not None and _backend_supports_seed(_backend) else {}),
                     )
+                # Same cached-reference path as _run_inference: chunk 0 encodes
+                # the reference, chunks 1..N hit the cache instead of re-encoding.
+                return trace_call("synthesis", generate_with_cached_ref,
+                    _model, ref_audio=ref_audio_path, ref_text=ref_text,
+                    text=chunk_text, language=language, instruct=instruct,
+                    duration=None, num_step=num_step,
+                    guidance_scale=guidance_scale, speed=speed, denoise=denoise,
+                    postprocess_output=postprocess_output, **advanced
+                )[0]
+
+            try:
+                seed = None if used_seed is None else used_seed + i
+                raw = retry_empty_take(
+                    synthesize(seed), lambda: synthesize(next_seed(seed)),
+                    voice_is_fixed=bool(ref_audio_path or preset_voice or (
+                        _backend is not None and speaks_in_default_voice(_backend))))
+                if _backend is not None:
                     sr = _backend.sample_rate
                     skip = getattr(_backend, "applies_own_mastering", False)
                 else:
-                    kwargs = {}
-                    if t_shift is not None: kwargs["t_shift"] = t_shift
-                    if layer_penalty_factor is not None: kwargs["layer_penalty_factor"] = layer_penalty_factor
-                    if position_temperature is not None: kwargs["position_temperature"] = position_temperature
-                    if class_temperature is not None: kwargs["class_temperature"] = class_temperature
-                    # Same cached-reference path as _run_inference: chunk 0 encodes
-                    # the reference, chunks 1..N hit the cache instead of re-encoding.
-                    from services.tts_backend import generate_with_cached_ref
-                    raw = trace_call("synthesis", generate_with_cached_ref,
-                        _model, ref_audio=ref_audio_path, ref_text=ref_text,
-                        text=chunk_text, language=language, instruct=instruct,
-                        duration=None, num_step=num_step,
-                        guidance_scale=guidance_scale, speed=speed, denoise=denoise,
-                        postprocess_output=postprocess_output, **kwargs
-                    )[0]
                     sr = _model.sampling_rate if hasattr(_model, "sampling_rate") else 24000
                     skip = False
                 preview = _apply_effect_chain(raw, sr, effect_preset, skip_mastering=skip)

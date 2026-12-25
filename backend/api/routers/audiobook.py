@@ -478,6 +478,11 @@ LONGFORM_NUM_STEP = 32
 LONGFORM_GUIDANCE_SCALE = 2.0
 
 
+#: Occurrence number for the second try of a piece that rendered no audio: a
+#: pinned seed must change for it, and no real repeat ever counts this high.
+_RETAKE_NONCE = 1 << 20
+
+
 def _seed_segment_rng(base_seed, text: str, nonce: int = 0) -> int | None:
     """Apply a profile's pinned seed to this synth call (#1139).
 
@@ -671,9 +676,9 @@ def _build_synth(
              else _generic_extra_kwargs(opts))
     next_nonce = _make_occ_counter(opts)
 
-    def synth(text, voice_id, speed=None, emotion=None):
+    def synth(text, voice_id, speed=None, emotion=None, *, retake=False):
         v = resolve(voice_id)
-        seed = _seed_segment_rng(_base_seed(opts, v), text, next_nonce())
+        seed = _seed_segment_rng(_base_seed(opts, v), text, _RETAKE_NONCE if retake else next_nonce())
         call_extra = dict(extra)
         if native_proxy and seed is not None:
             call_extra["seed"] = seed
@@ -713,11 +718,11 @@ async def _prepare_synth(
         sampling = _omnivoice_sampling_kwargs(opts)
         next_nonce = _make_occ_counter(opts)
 
-        def synth(text, voice_id, speed=None, emotion=None):
+        def synth(text, voice_id, speed=None, emotion=None, *, retake=False):
             # OmniVoice takes no emotion (expression_caps "none"): a span's
             # [emotion:] is already stripped from the text and is ignored here.
             v = resolve(voice_id)
-            _seed_segment_rng(_base_seed(opts, v), text, next_nonce())
+            _seed_segment_rng(_base_seed(opts, v), text, _RETAKE_NONCE if retake else next_nonce())
             # A book is the worst case for the re-encode this avoids: hundreds of
             # segments, one voice. The reference is encoded on the first segment
             # and reused for every one after it.

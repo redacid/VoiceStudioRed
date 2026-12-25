@@ -242,7 +242,7 @@ def test_every_multi_part_render_loop_reports_progress():
             if not isinstance(n, ast.Call):
                 continue
             f = n.func
-            if isinstance(f, ast.Name) and f.id in {"_gen", "gen_span"}:
+            if isinstance(f, ast.Name) and f.id in {"_gen", "_render", "gen_span"}:
                 return True
             if (isinstance(f, ast.Name) and f.id == "trace_call"
                     and len(n.args) > 1):
